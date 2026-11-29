@@ -1,1268 +1,1208 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Computer Essentials - 12 Slides Exam Prep</title>
+  <title>Digital Logic Midterm Prep — 10 Questions (OR, NOR, AND, NAND, NOT, XOR, XNOR)</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --accent: #0ea5e9;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --accent: #0284c7;
+      --hard: #b91c1c;
+      --hard-bg: #fef2f2;
+      --easy: #0f766e;
+      --easy-bg: #f0fdfa;
       --text: #0f172a;
       --muted: #475569;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --wire: #b91c1c;
+      --gate-fill: #f8fafc;
+      --gate-stroke: #1e293b;
+      --out-label: #15803d;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
+      margin: 0;
+      padding: 20px 14px 60px;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 18px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1050px;
       margin: 0 auto;
     }
 
-    /* Header */
-    .topbar {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 18px;
-      padding: 16px 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+
+    .header p {
+      margin: 4px 0;
+      opacity: 0.92;
+    }
+
+    .badini {
+      direction: rtl;
+      text-align: right;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+
+    .controls {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand h1 {
-      font-size: 1.25rem;
-      color: var(--primary-dark);
-    }
-
-    .brand p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .controls-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
+      margin-top: 16px;
     }
 
-    .badge-score {
-      background: #eff6ff;
-      color: var(--primary-dark);
-      border: 1px solid #bfdbfe;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .btn {
+    button.btn {
       border: none;
+      padding: 10px 16px;
       border-radius: 10px;
-      padding: 9px 16px;
+      font-weight: 600;
+      cursor: pointer;
       font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-light { background: #ffffff; color: #0f172a; }
+    .btn-accent { background: #38bdf8; color: #0f172a; }
+    .btn-print { background: #22c55e; color: #052e16; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    .section-title {
+      margin: 0 0 14px;
+      color: var(--primary);
+      font-size: 1.25rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
+    /* Overline notation for Boolean algebra */
+    .bar {
+      display: inline-block;
+      border-top: 2px solid currentColor;
+      padding-top: 1px;
+      line-height: 1.1;
+      margin-top: 2px;
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 2px solid var(--primary);
+    /* Quick Reference Grid */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
 
-    .btn-outline:hover {
-      background: #eff6ff;
+    .ref-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
     }
 
-    .btn-success {
-      background: var(--success);
-      color: #fff;
+    .ref-box h3 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 1.05rem;
     }
 
-    .btn-success:hover {
-      background: #15803d;
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3px 6px;
+      text-align: center;
+    }
+    .mini-table th {
+      background: #e2e8f0;
+      color: #0f172a;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Slide Nav Pills */
-    .slide-pills {
+    /* Question Cards */
+    .q-header {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      justify-content: center;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 6px 13px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .pill:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: #38bdf8;
-      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.45);
-    }
-
-    /* Main Slide Card */
-    .slide-card {
-      background: var(--surface);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .slide-header {
-      background: linear-gradient(120deg, #1d4ed8 0%, #0284c7 100%);
-      color: #fff;
-      padding: 24px 28px;
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .slide-num {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .badge {
       display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-std { background: var(--easy-bg); color: var(--easy); border: 1px solid #99f6e4; }
+    .badge-hard { background: var(--hard-bg); color: var(--hard); border: 1px solid #fecaca; }
+
+    .formula-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      margin: 10px 0 14px;
+      color: #0f172a;
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      color: #1e293b;
       margin-bottom: 6px;
     }
 
-    .slide-title-en {
-      font-size: 1.55rem;
-      font-weight: 800;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .slide-title-ku {
-      font-size: 1.15rem;
-      color: #e0f2fe;
-      margin-top: 4px;
-    }
-
-    .slide-body {
-      padding: 26px 28px;
-    }
-
-    /* Summary Box */
-    .summary-section {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-right: 6px solid var(--primary);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 26px;
-    }
-
-    .section-heading {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .points-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-    }
-
-    .point-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-    }
-
-    .point-en {
-      direction: ltr;
-      text-align: left;
-      font-weight: 700;
-      color: #1e293b;
-      font-size: 0.96rem;
-      margin-bottom: 5px;
-      background: #f1f5f9;
-      padding: 5px 9px;
-      border-radius: 7px;
-      display: inline-block;
-    }
-
-    .point-ku {
-      font-size: 0.94rem;
-      color: #334155;
-      margin-top: 4px;
-    }
-
-    .practical-box {
+    details.solution {
       margin-top: 14px;
-      background: var(--warning-bg);
-      border: 1px solid #fcd34d;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 14px 16px;
+      overflow: hidden;
     }
 
-    .practical-box strong {
-      color: #92400e;
-    }
-
-    .kbd {
-      display: inline-block;
-      direction: ltr;
-      background: #1e293b;
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-family: Consolas, monospace;
-      font-size: 0.85rem;
-      margin: 0 2px;
-    }
-
-    /* Questions Section */
-    .questions-header {
+    details.solution > summary {
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
     }
 
-    .question-card {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      transition: border-color 0.2s;
+    details.solution > summary::after {
+      content: "▼ Show / Hide";
+      font-size: 0.82rem;
+      color: #0284c7;
     }
 
-    .q-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
+    .sol-body {
+      padding: 18px;
+      background: #ffffff;
     }
 
-    .q-badge {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    .q-en {
-      direction: ltr;
-      text-align: left;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #0f172a;
-      width: 100%;
-    }
-
-    .q-ku {
-      font-size: 0.95rem;
-      color: #475569;
-      background: #f8fafc;
-      padding: 7px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      border-right: 3px solid var(--accent);
-    }
-
-    .options-grid {
+    .sol-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      align-items: start;
     }
 
-    .option-btn {
-      direction: ltr;
-      text-align: left;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #1e293b;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: inherit;
+    @media (max-width: 820px) {
+      .sol-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
+    .sub-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Truth Table */
+    table.tt {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "Courier New", monospace;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    table.tt th, table.tt td {
+      border: 1.5px solid #334155;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    table.tt th {
+      background: #f1f5f9;
+      color: #b91c1c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-weight: 700;
+    }
+    table.tt th.col-mid {
+      color: #15803d;
+    }
+    table.tt th.col-z {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+    table.tt td.cell-z {
       background: #eff6ff;
+      font-weight: 700;
+      color: #1e3a8a;
     }
-
-    .option-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: #14532d;
+    table.tt td.one {
+      color: #15803d;
       font-weight: 700;
     }
 
-    .option-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: #7f1d1d;
+    /* SVG Container */
+    .design-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      background: #fcfcfd;
+      overflow-x: auto;
     }
 
-    .q-explain {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #ecfdf5;
-      border: 1px solid #86efac;
-      color: #14532d;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .q-explain.show {
+    svg.circuit {
+      width: 100%;
+      min-width: 440px;
+      height: auto;
       display: block;
     }
 
-    /* Footer Nav */
-    .slide-footer {
-      background: #f1f5f9;
-      padding: 18px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border);
+    .rail { stroke: var(--wire); stroke-width: 2.2; }
+    .wire { stroke: var(--wire); stroke-width: 2; fill: none; }
+    .dot { fill: var(--wire); }
+    .gate { fill: var(--gate-fill); stroke: var(--gate-stroke); stroke-width: 2.2; stroke-linejoin: round; }
+    .xor-arc { fill: none; stroke: var(--gate-stroke); stroke-width: 2.2; stroke-linecap: round; }
+    .bubble { fill: #ffffff; stroke: var(--gate-stroke); stroke-width: 2.2; }
+    .lbl-in { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #b91c1c; text-anchor: middle; }
+    .lbl-mid { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #15803d; }
+    .lbl-out { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #1e3a8a; }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .exp-en {
+      font-size: 0.93rem;
+      color: #1e293b;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .exp-ku {
+      font-size: 0.98rem;
+      color: #0f172a;
+      line-height: 1.8;
     }
 
-    @media (max-width: 640px) {
-      body { padding: 10px; }
-      .slide-header, .slide-body, .slide-footer { padding: 16px; }
-      .slide-title-en { font-size: 1.25rem; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      .card { break-inside: avoid; box-shadow: none; border: 1px solid #94a3b8; }
+      details.solution > summary::after { display: none; }
     }
   </style>
 </head>
 <body>
-
 <div class="container">
-  <!-- Top Bar -->
-  <div class="topbar">
-    <div class="brand">
-      <h1>ئامادەکاری بۆ ئەزموونا Computer Essentials (١٢ سلاید)</h1>
-      <p>هەمی بابەتێن عەمەلی و نەزەری ب ئینگلیزی + وەرگێرانا بادینی بۆ ١٠٠/١٠٠</p>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Digital Logic Gates — Midterm Exam Prep (10 Questions)</h1>
+    <p>Topics: <strong>NOT, AND, OR, NAND, NOR, XOR, XNOR</strong> — Truth Tables &amp; Logic Circuit Design</p>
+    <p class="badini">سلاڤ برا! ئەڤە ١٠ پسیارێن گەلەک جوان و وەک ستایلێ ئەزموونا ئینگلیزی و دەفتەرا تە نە (٧ پسیارێن سەرەکی + ٣ پسیارێن زەحمەتتر بۆ 100/100). هەمی تروس تەیبل و دیزاین ب ١٠٠٪ دروستی هاتینە چێکرن. خودێ هاریکارێ تە بیت سوبەهی!</p>
+    <div class="controls">
+      <button class="btn btn-light" onclick="toggleAll(true)">Open All Solutions (هەمیان ڤەکە)</button>
+      <button class="btn btn-accent" onclick="toggleAll(false)">Hide All Solutions (هەمیان بڤەشێرە)</button>
+      <button class="btn btn-print" onclick="window.print()">Print / Save PDF</button>
     </div>
-    <div class="controls-top">
-      <span class="badge-score" id="scoreDisplay">نمرە: 0 / 60</span>
-      <button class="btn btn-success" id="toggleAllBtn" onclick="toggleShowAll()">نیشاندانا هەمی بەرسڤان</button>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="card">
+    <h2 class="section-title">Quick Reference: All 7 Logic Gates (پێداچوونا خێرا بۆ هەمی گیتان)</h2>
+    <p class="badini" style="margin-top:0; color:#334155;">بەری دەست ب پسیاران بکەی، د ١ خولەکێ دا سەحکە ڤان ٧ گیتان دا قەت خەلەت نەبی:</p>
+    <div class="ref-grid">
+
+      <!-- NOT -->
+      <div class="ref-box">
+        <h3>NOT Gate (Inverter)</h3>
+        <div>Formula: <strong>Z = <span class="bar">A</span></strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="25" x2="45" y2="25" class="wire"/>
+          <polygon points="45,10 77,25 45,40" class="gate"/>
+          <circle cx="82" cy="25" r="4.5" class="bubble"/>
+          <line x1="86.5" y1="25" x2="120" y2="25" class="wire"/>
+          <text x="8" y="29" class="lbl-in" style="font-size:12px">A</text>
+          <text x="128" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>Z</th></tr>
+          <tr><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">ئەنجامی بەروڤاژی دکەت (0→1، 1→0)</div>
+      </div>
+
+      <!-- AND -->
+      <div class="ref-box">
+        <h3>AND Gate</h3>
+        <div>Formula: <strong>Z = A · B</strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="16" x2="42" y2="16" class="wire"/>
+          <line x1="15" y1="34" x2="42" y2="34" class="wire"/>
+          <path d="M42,8 L68,8 A17,17 0 0,1 68,42 L42,42 Z" class="gate"/>
+          <line x1="85" y1="25" x2="120" y2="25" class="wire"/>
+          <text x="8" y="20" class="lbl-in" style="font-size:12px">A</text>
+          <text x="8" y="38" class="lbl-in" style="font-size:12px">B</text>
+          <text x="128" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>B</th><th>Z</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">تەنێ دەما هەردوو 1 بن دێ 1 دەرکەڤیت</div>
+      </div>
+
+      <!-- OR -->
+      <div class="ref-box">
+        <h3>OR Gate</h3>
+        <div>Formula: <strong>Z = A + B</strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="16" x2="46" y2="16" class="wire"/>
+          <line x1="15" y1="34" x2="46" y2="34" class="wire"/>
+          <path d="M42,8 Q54,25 42,42 Q68,42 86,25 Q68,8 42,8 Z" class="gate"/>
+          <line x1="86" y1="25" x2="120" y2="25" class="wire"/>
+          <text x="8" y="20" class="lbl-in" style="font-size:12px">A</text>
+          <text x="8" y="38" class="lbl-in" style="font-size:12px">B</text>
+          <text x="128" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>B</th><th>Z</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">هەکە ئێک ژی 1 بیت دێ 1 دەرکەڤیت</div>
+      </div>
+
+      <!-- NAND -->
+      <div class="ref-box">
+        <h3>NAND Gate</h3>
+        <div>Formula: <strong>Z = <span class="bar">A · B</span></strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="16" x2="42" y2="16" class="wire"/>
+          <line x1="15" y1="34" x2="42" y2="34" class="wire"/>
+          <path d="M42,8 L66,8 A17,17 0 0,1 66,42 L42,42 Z" class="gate"/>
+          <circle cx="87.5" cy="25" r="4.5" class="bubble"/>
+          <line x1="92" y1="25" x2="122" y2="25" class="wire"/>
+          <text x="8" y="20" class="lbl-in" style="font-size:12px">A</text>
+          <text x="8" y="38" class="lbl-in" style="font-size:12px">B</text>
+          <text x="130" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>B</th><th>Z</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">بەروڤاژیا ANDـە (تەنێ 1 و 1 دێ 0 بیت)</div>
+      </div>
+
+      <!-- NOR -->
+      <div class="ref-box">
+        <h3>NOR Gate</h3>
+        <div>Formula: <strong>Z = <span class="bar">A + B</span></strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="16" x2="46" y2="16" class="wire"/>
+          <line x1="15" y1="34" x2="46" y2="34" class="wire"/>
+          <path d="M42,8 Q54,25 42,42 Q68,42 86,25 Q68,8 42,8 Z" class="gate"/>
+          <circle cx="90.5" cy="25" r="4.5" class="bubble"/>
+          <line x1="95" y1="25" x2="122" y2="25" class="wire"/>
+          <text x="8" y="20" class="lbl-in" style="font-size:12px">A</text>
+          <text x="8" y="38" class="lbl-in" style="font-size:12px">B</text>
+          <text x="130" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>B</th><th>Z</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">بەروڤاژیا ORـە (تەنێ 0 و 0 دێ 1 بیت)</div>
+      </div>
+
+      <!-- XOR -->
+      <div class="ref-box">
+        <h3>XOR Gate</h3>
+        <div>Formula: <strong>Z = A ⊕ B</strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="16" x2="40" y2="16" class="wire"/>
+          <line x1="15" y1="34" x2="40" y2="34" class="wire"/>
+          <path d="M36,8 Q48,25 36,42" class="xor-arc"/>
+          <path d="M42,8 Q54,25 42,42 Q68,42 86,25 Q68,8 42,8 Z" class="gate"/>
+          <line x1="86" y1="25" x2="122" y2="25" class="wire"/>
+          <text x="8" y="20" class="lbl-in" style="font-size:12px">A</text>
+          <text x="8" y="38" class="lbl-in" style="font-size:12px">B</text>
+          <text x="130" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>B</th><th>Z</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">هەکە جودا بن (0,1 یان 1,0) دێ 1 بیت</div>
+      </div>
+
+      <!-- XNOR -->
+      <div class="ref-box">
+        <h3>XNOR Gate</h3>
+        <div>Formula: <strong>Z = A ⊙ B = <span class="bar">A ⊕ B</span></strong></div>
+        <svg viewBox="0 0 140 50" width="130" height="46">
+          <line x1="15" y1="16" x2="40" y2="16" class="wire"/>
+          <line x1="15" y1="34" x2="40" y2="34" class="wire"/>
+          <path d="M36,8 Q48,25 36,42" class="xor-arc"/>
+          <path d="M42,8 Q54,25 42,42 Q68,42 86,25 Q68,8 42,8 Z" class="gate"/>
+          <circle cx="90.5" cy="25" r="4.5" class="bubble"/>
+          <line x1="95" y1="25" x2="122" y2="25" class="wire"/>
+          <text x="8" y="20" class="lbl-in" style="font-size:12px">A</text>
+          <text x="8" y="38" class="lbl-in" style="font-size:12px">B</text>
+          <text x="130" y="29" class="lbl-out" style="font-size:12px">Z</text>
+        </svg>
+        <table class="mini-table">
+          <tr><th>A</th><th>B</th><th>Z</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <div class="badini" style="font-size:0.82rem; margin-top:6px;">هەکە وەک ئێک بن (0,0 یان 1,1) دێ 1 بیت</div>
+      </div>
+
     </div>
   </div>
 
-  <!-- Slide Selector Pills -->
-  <div class="slide-pills" id="slidePills"></div>
-
-  <!-- Main Slide Card -->
-  <div class="slide-card">
-    <div class="slide-header">
-      <div>
-        <span class="slide-num" id="slideNumLabel">سلاید ١ ژ ١٢</span>
-        <div class="slide-title-en" id="slideTitleEn"></div>
-        <div class="slide-title-ku" id="slideTitleKu"></div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-outline" style="background:#fff;" id="prevBtnTop" onclick="changeSlide(-1)">⬅ سلایدێ پێشتر</button>
-        <button class="btn btn-outline" style="background:#fff;" id="nextBtnTop" onclick="changeSlide(1)">سلایدێ دویڤدا ➡</button>
-      </div>
+  <!-- ================= QUESTION 1 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 1</h2>
+      <span class="badge badge-std">Standard • NOT + AND + OR</span>
     </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = <span class="bar">A</span>B + C</div>
 
-    <div class="slide-body">
-      <!-- Summary -->
-      <div class="summary-section">
-        <div class="section-heading">📘 پووختەیا بابەتی و هەنگاڤێن عەمەلی (بۆ ئەزموونێ ژبەر بکە)</div>
-        <div class="points-grid" id="summaryGrid"></div>
-        <div class="practical-box" id="practicalTip"></div>
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid"><span class="bar">A</span></th><th class="col-mid"><span class="bar">A</span>B</th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="cell-z one">1</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 520 185">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="170" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="170" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="170" class="rail"/>
+
+                <!-- NOT A -->
+                <circle cx="40" cy="60" r="3.8" class="dot"/>
+                <line x1="40" y1="60" x2="170" y2="60" class="wire"/>
+                <polygon points="170,48 194,60 170,72" class="gate"/>
+                <circle cx="198" cy="60" r="4" class="bubble"/>
+                <polyline points="202,60 240,60 240,75 260,75" class="wire"/>
+                <text x="210" y="52" class="lbl-mid">A&#773;</text>
+
+                <!-- AND (A'B) -->
+                <circle cx="80" cy="95" r="3.8" class="dot"/>
+                <line x1="80" y1="95" x2="260" y2="95" class="wire"/>
+                <path d="M260,65 L286,65 A20,20 0 0,1 286,105 L260,105 Z" class="gate"/>
+                <polyline points="306,85 350,85 350,110 385,110" class="wire"/>
+                <text x="315" y="77" class="lbl-mid">A&#773;B</text>
+
+                <!-- OR (A'B + C) -->
+                <circle cx="120" cy="130" r="3.8" class="dot"/>
+                <line x1="120" y1="130" x2="385" y2="130" class="wire"/>
+                <path d="M380,100 Q394,120 380,140 Q410,140 430,120 Q410,100 380,100 Z" class="gate"/>
+                <line x1="430" y1="120" x2="485" y2="120" class="wire"/>
+                <text x="492" y="125" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> First invert <strong>A</strong> using a NOT gate to get <strong>A&#773;</strong>. Feed <strong>A&#773;</strong> and <strong>B</strong> into an AND gate to obtain <strong>A&#773;B</strong>. Finally, OR the result with <strong>C</strong> to get <strong>Z</strong>.</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. بەری هەمی تشتی، ستونەکا نوی بۆ <span dir="ltr"><strong>A&#773;</strong></span> چێکە کو بەروڤاژیا ستونا A یە (0 دبیتە 1 و 1 دبیتە 0).<br>
+            ٢. پاشی <span dir="ltr"><strong>A&#773;</strong></span> ل گەل <strong>B</strong> بکە د ناڤ گیتا <strong>AND</strong> دا (تەنێ دەما هەردوو 1 بن دێ 1 دەرکەڤیت).<br>
+            ٣. ل دوماهیێ ئەنجامێ وێ ل گەل <strong>C</strong> بکە د ناڤ گیتا <strong>OR</strong> دا؛ واتە هەکە ئێک ژ وان 1 بیت، دێ <strong>Z = 1</strong> بیت.
+          </div>
+        </div>
       </div>
-
-      <!-- Questions -->
-      <div class="questions-header">
-        <div class="section-heading" style="margin-bottom:0;">📝 ٥ پسیارێن گرنگ یێن ڤی سلایدی</div>
-        <span style="font-size:0.88rem; color:var(--muted);">کلیکێ ل سەر بەرسڤا دروست بکە بۆ تاقیکرنا خۆ</span>
-      </div>
-      <div id="questionsContainer"></div>
-    </div>
-
-    <div class="slide-footer">
-      <button class="btn btn-primary" id="prevBtnBottom" onclick="changeSlide(-1)">⬅ سلایدێ پێشتر</button>
-      <span id="footerCounter" style="font-weight:700; color:#334155;"></span>
-      <button class="btn btn-primary" id="nextBtnBottom" onclick="changeSlide(1)">سلایدێ دویڤدا ➡</button>
-    </div>
+    </details>
   </div>
-</div>
 
-<script>
-const slides = [
-  // SLIDE 1
-  {
-    titleEn: "1. Computer Essentials & Hardware Basics",
-    titleKu: "کەلوپەلێن سەرەکی یێن کۆمپیوتەری (Hardware & Software)",
-    points: [
-      { en: "Hardware (HW)", ku: "پارچێن فیزیکی یێن کۆمپیوتەری کو ب دەست دهێنە گرتن (وەک کیبۆرد، ماوس، شاشە، CPU)." },
-      { en: "Software (SW)", ku: "بەرنامە و سیستەمێن ناڤ کۆمپیوتەری کو ب دەست ناهێنە گرتن (وەک Windows، MS Word)." },
-      { en: "CPU (Central Processing Unit)", ku: "مێشکێ کۆمپیوتەرییە (Brain of Computer)، هەمی کار و حساباتان جێبەجێ دکەت." },
-      { en: "RAM (Random Access Memory)", ku: "بیرگەها کاتی (Temporary)؛ دەمێ کارەب ژ کۆمپیوتەری بچیت زانیاریێن ناڤدا ژناڤدچن." },
-      { en: "ROM (Read Only Memory)", ku: "بیرگەها هەمیشەیی (Permanent)؛ زانیاریێن هەلکرنا کۆمپیوتەری تێدا پاراستینە." },
-      { en: "Motherboard", ku: "تەختێ سەرەکییە کو هەمی پارچێن ناڤ کۆمپیوتەری (CPU, RAM) پێکڤە گرێددەت." }
-    ],
-    practical: "💡 <strong>تێبینییا ئەزموونێ:</strong> د ئەزموونێ دا ئەگەر گۆت <strong>Physical parts</strong> یان <strong>Can be touched</strong> مەبەست پێ <strong>Hardware</strong>ـە. ئەگەر گۆت <strong>Programs</strong> مەبەست پێ <strong>Software</strong>ـە.",
-    questions: [
-      {
-        qEn: "Which part is known as the 'Brain of the Computer'?",
-        qKu: "کیژ پارچە ب 'مێشکێ کۆمپیوتەری' دهێتە ناسین؟",
-        options: ["A) RAM", "B) CPU", "C) Monitor", "D) Keyboard"],
-        correct: 1,
-        explain: "CPU (Central Processing Unit) مێشکێ کۆمپیوتەرییە چونکی هەمی فرمان و حساباتان جێبەجێ دکەت."
-      },
-      {
-        qEn: "The physical components of a computer that you can touch are called:",
-        qKu: "پارچێن فیزیکی یێن کۆمپیوتەری کو تو دشێی دەستی بکەیێ چ دبێژنێ؟",
-        options: ["A) Software", "B) Hardware", "C) Operating System", "D) Files"],
-        correct: 1,
-        explain: "Hardware ئانکو پارچێن ڕەق و فیزیکی یێن کۆمپیوتەری وەک ماوس و کیبۆرد و شاشە."
-      },
-      {
-        qEn: "Which memory is temporary and loses its data when the power is turned off?",
-        qKu: "کیژ بیرگەهـ کاتییە و دەمێ کۆمپیوتەر دهێتە گرتن زانیاریێن تێدا دچن؟",
-        options: ["A) ROM", "B) Hard Disk", "C) RAM", "D) USB Flash"],
-        correct: 2,
-        explain: "RAM بیرگەهەکا کاتییە (Temporary/Volatile) و ب تنێ دەمێ کۆمپیوتەر هەلکری زانیاریان هەلدگریت."
-      },
-      {
-        qEn: "Microsoft Word and Windows 10 are examples of:",
-        qKu: "بەرنامێ Word و سیستەمێ Windows 10 نموونەنە ل سەر چ؟",
-        options: ["A) Hardware", "B) Input Devices", "C) Software", "D) Storage Devices"],
-        correct: 2,
-        explain: "بەرنامە و سیستەمێن کارپێکرنێ دچنە ناڤ خانەیا Software دا."
-      },
-      {
-        qEn: "What connects the CPU, RAM, and all internal parts together?",
-        qKu: "چ تشت CPU و RAM و هەمی پارچێن ناڤخۆیی پێکڤە گرێددەت؟",
-        options: ["A) Motherboard", "B) Printer", "C) Scanner", "D) Speaker"],
-        correct: 0,
-        explain: "Motherboard تەختێ سەرەکییە کو هەمی پارچێن کۆمپیوتەری ل سەر دهێنە گرێدان."
-      }
-    ]
-  },
+  <!-- ================= QUESTION 2 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 2</h2>
+      <span class="badge badge-std">Standard • NOR + AND</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = (<span class="bar">A + B</span>) · C</div>
 
-  // SLIDE 2
-  {
-    titleEn: "2. Input, Output & Storage Devices",
-    titleKu: "ئامێرێن تێخستنێ (Input)، دەرخستنێ (Output) و هەلگرتنێ (Storage)",
-    points: [
-      { en: "Input Devices", ku: "ئامێرێن تێخستنێ: زانیاریان دکەنە د ناڤ کۆمپیوتەری دا. نموونە: Keyboard، Mouse، Microphone، Scanner، Webcam." },
-      { en: "Output Devices", ku: "ئامێرێن دەرخستنێ: زانیاریان ژ کۆمپیوتەری دەرێخنە دەرڤە. نموونە: Monitor (شاشە)، Printer (چاپکەر)، Speakers (بلندگۆ)، Projector." },
-      { en: "Storage Devices", ku: "ئامێرێن هەلگرتنێ: فایل و زانیاریان ب هەمیشەیی هەلدگرن. نموونە: Hard Disk (HDD)، SSD، USB Flash Drive." },
-      { en: "Touchscreen", ku: "شاشا دەستی (Touchscreen) هەم Inputـە و هەم Outputـە!" },
-      { en: "SSD vs HDD", ku: "SSD گەلەک ژ Hard Disk (HDD) بلەزترە (Faster)." },
-      { en: "Scanner vs Printer", ku: "Scanner کاغەزێ دکەتە د ناڤ کۆمپیوتەری دا (Input)؛ بەلێ Printer فایلێ دەرێخیتە سەر کاغەزێ (Output)." }
-    ],
-    practical: "💡 <strong>تێبینییا ئەزموونێ:</strong> جوداهییا گرنگ: <strong>Scanner = Input</strong> (وێنەی دبەتە ناڤ کۆمپیوتەری) | <strong>Printer = Output</strong> (نڤیسینێ دەرێخیتە سەر کاغەزێ).",
-    questions: [
-      {
-        qEn: "Which of the following is an Input device?",
-        qKu: "کیژ ژ ڤان ئامێرێ تێخستنێ (Input) یە؟",
-        options: ["A) Printer", "B) Monitor", "C) Keyboard", "D) Speaker"],
-        correct: 2,
-        explain: "Keyboard زانیاریان دکەتە د ناڤ کۆمپیوتەری دا، لەوما Input Deviceـە."
-      },
-      {
-        qEn: "Which device converts digital documents into paper copies (Output)?",
-        qKu: "کیژ ئامێر بەلگەنامێن ناڤ کۆمپیوتەری چاپ دکەتە سەر کاغەزێ (Output)؟",
-        options: ["A) Scanner", "B) Mouse", "C) Printer", "D) Microphone"],
-        correct: 2,
-        explain: "Printer ئامێرێ دەرخستنێیە (Output) کو فایلان چاپ دکەتە سەر کاغەزێ."
-      },
-      {
-        qEn: "Which device is used to input sound/voice into the computer?",
-        qKu: "کیژ ئامێر بۆ تێخستنا دەنگی بۆ ناڤ کۆمپیوتەری دهێتە بکارئینان؟",
-        options: ["A) Speaker", "B) Microphone", "C) Monitor", "D) Projector"],
-        correct: 1,
-        explain: "Microphone دەنگی دبەتە ناڤ کۆمپیوتەری (Input)، بەلێ Speaker دەنگی دەرێخیت (Output)."
-      },
-      {
-        qEn: "Which of the following is a Storage device?",
-        qKu: "کیژ ژ ڤان ئامێرێ هەلگرتنا فایلانە (Storage)؟",
-        options: ["A) Hard Disk (HDD)", "B) Mouse", "C) CPU", "D) Webcam"],
-        correct: 0,
-        explain: "Hard Disk (HDD)، SSD و USB Flash ئامێرێن هەلگرتنا فایلانن."
-      },
-      {
-        qEn: "A device that works as BOTH Input and Output is:",
-        qKu: "ئامێرەک کو د هەمان دەم دا هەم Inputـە و هەم Outputـە کیژە؟",
-        options: ["A) Keyboard", "B) Touchscreen", "C) Printer", "D) Microphone"],
-        correct: 1,
-        explain: "Touchscreen (شاشا لەمسێ) هەم وێنەی نیشان ددەت (Output) و هەم ب دەست فەرمانێ وەردگریت (Input)."
-      }
-    ]
-  },
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid">A+B</th><th class="col-mid"><span class="bar">A+B</span></th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 500 175">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="160" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="160" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="160" class="rail"/>
 
-  // SLIDE 3
-  {
-    titleEn: "3. Operating Computer, Power & Desktop",
-    titleKu: "هەلکرن و گرتنا کۆمپیوتەری (تشغيل و إطفاء) و شاشا سەرەکی",
-    points: [
-      { en: "Start > Power > Shut down", ku: "بۆ گرتنا تەمام یا کۆمپیوتەری: کلیکێ ل Start بکە پاش Power پاش Shut down." },
-      { en: "Start > Power > Restart", ku: "بۆ گرتن و دوبارە هەلکرنا کۆمپیوتەری ب ئۆتۆماتیکی." },
-      { en: "Start > Power > Sleep", ku: "بۆ نڤاندنا کۆمپیوتەری ب کاتی (کارەبا کێم دچیت و بەرنامە ڤەکرینە)." },
-      { en: "Desktop", ku: "شاشا سەرەکییا ویندۆزییە کو Icons و Taskbar تێدانە." },
-      { en: "Taskbar", ku: "ئەو شریتێ ل بنێ شاشێیە کو Start button، دەمژمێر و بەرنامێن ڤەکری تێدانە." },
-      { en: "Recycle Bin", ku: "سەلکا گلێشی؛ هەر فایلەکێ ب Delete ژێ ببەی دچیتە د ناڤ ڤێرێ دا." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی د ئەزموونێ دا:</strong> بۆ قفلکرنا شاشێ ب بلەزی <span class='kbd'>Win + L</span> داگرە. بۆ گوهۆرینا وێنێ شاشێ: <strong>Right-click on Desktop > Personalize > Background</strong>.",
-    questions: [
-      {
-        qEn: "Which option turns off the computer completely?",
-        qKu: "کیژ هەلبژاردن کۆمپیوتەری ب تەمامی دگریت (ڤەدمرینیت)؟",
-        options: ["A) Restart", "B) Sleep", "C) Shut down", "D) Minimize"],
-        correct: 2,
-        explain: "Shut down کۆمپیوتەری ب تەمامی دگریت، بەلێ Restart دگریت و جارەکا دی هەلدکەتەڤە."
-      },
-      {
-        qEn: "Where do deleted files go first in Windows?",
-        qKu: "فایلێن ژێبری (Delete) د ویندۆزی دا ل دەستپێکێ دچنە کیڤە؟",
-        options: ["A) Control Panel", "B) Recycle Bin", "C) Start Menu", "D) Taskbar"],
-        correct: 1,
-        explain: "هەر فایلەکێ ب ئاسایی بێتە ژێبرن دچیتە د ناڤ Recycle Bin دا و تو دشێی بزڤرینیەڤە (Restore)."
-      },
-      {
-        qEn: "What is the long bar at the bottom of the Windows desktop called?",
-        qKu: "ئەو شریتێ درێژ یێ ل بنێ شاشا سەرەکییا ویندۆزی چ دبێژنێ؟",
-        options: ["A) Title Bar", "B) Menu Bar", "C) Taskbar", "D) Scroll Bar"],
-        correct: 2,
-        explain: "Taskbar شریتێ خوارێ یێ ویندۆزییە کو دوگمەیا Start و بەرنامێن ڤەکری و دەمژمێر ل سەرن."
-      },
-      {
-        qEn: "Which option closes all programs and restarts the computer automatically?",
-        qKu: "کیژ هەلبژاردن هەمی بەرنامان دگریت و کۆمپیوتەری دوبارە هەلدکەتەڤە؟",
-        options: ["A) Sleep", "B) Restart", "C) Lock", "D) Shut down"],
-        correct: 1,
-        explain: "Restart کۆمپیوتەری دکوژینیت و ئێکسەر هەلدکەتەڤە."
-      },
-      {
-        qEn: "To change the Desktop wallpaper (background), we right-click the desktop and choose:",
-        qKu: "بۆ گوهۆرینا وێنێ شاشێ (Background)، ل سەر شاشێ Right-Click دکەین و کیژێ هەلدبژێرین؟",
-        options: ["A) Refresh", "B) Sort by", "C) Personalize", "D) Paste"],
-        correct: 2,
-        explain: "ب رێکا Right-Click > Personalize تو دشێی وێنێ پشتێ (Background) و رەنگان بگوهۆری."
-      }
-    ]
-  },
+                <!-- NOR (A+B)' -->
+                <circle cx="40" cy="65" r="3.8" class="dot"/>
+                <line x1="40" y1="65" x2="205" y2="65" class="wire"/>
+                <circle cx="80" cy="85" r="3.8" class="dot"/>
+                <line x1="80" y1="85" x2="205" y2="85" class="wire"/>
+                <path d="M200,55 Q214,75 200,95 Q230,95 250,75 Q230,55 200,55 Z" class="gate"/>
+                <circle cx="254" cy="75" r="4" class="bubble"/>
+                <polyline points="258,75 305,75 305,100 340,100" class="wire"/>
+                <text x="262" y="67" class="lbl-mid">(A+B)&#773;</text>
 
-  // SLIDE 4
-  {
-    titleEn: "4. File Management & Windows Shortcuts",
-    titleKu: "کارکرن ل سەر فۆڵدەر و فایلان د ویندۆزی دا",
-    points: [
-      { en: "Create New Folder", ku: "دروستکرنا فۆڵدەرێ نوی: Right-click > New > Folder یان ب کیبۆردی Ctrl + Shift + N." },
-      { en: "Rename File/Folder (F2)", ku: "گوهۆرینا ناڤێ فایل یان فۆڵدەری: Right-click > Rename یان دوگمەیا F2." },
-      { en: "Copy (Ctrl + C) & Paste (Ctrl + V)", ku: "کۆپی کرن (Copy) ئانکو دانانا وێنەکێ دی بێی یێ ئەسڵی ژێ بچیت." },
-      { en: "Cut (Ctrl + X) & Paste (Ctrl + V)", ku: "ڤەگوهاستن (Move)؛ فایلی ژ جهێ کەڤن دئینیتە جهێ نوی." },
-      { en: "Shift + Delete", ku: "ژێبرنا هەمیشەیی (Permanent Delete) بێی کو بچیتە ناڤ Recycle Bin!" },
-      { en: "File Extensions (.docx, .pdf, .jpg)", ku: ".docx بۆ Wordـە، .xlsx بۆ Excelـە، .pptx بۆ PowerPointـە، .jpg بۆ وێنەیە." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی د ئەزموونێ دا:</strong> ئەگەر مامۆستایی گۆت <strong>Create a folder on Desktop and name it...</strong> ل سەر شاشێ <strong>Right-click > New > Folder</strong> بکە و ناڤی بنڤیسە پاش <span class='kbd'>Enter</span> داگرە.",
-    questions: [
-      {
-        qEn: "Which keyboard key is used to Rename a selected file or folder?",
-        qKu: "کیژ دوگمەیا کیبۆردی بۆ گوهۆرینا ناڤێ (Rename) فایلەکێ دهێتە بکارئینان؟",
-        options: ["A) F1", "B) F2", "C) F5", "D) F12"],
-        correct: 1,
-        explain: "دوگمەیا F2 د ویندۆزی دا ناڤێ فایل یان فۆڵدەرێ هەلبژارتی دگوهۆریت (Rename)."
-      },
-      {
-        qEn: "How do you permanently delete a file without sending it to the Recycle Bin?",
-        qKu: "تو دێ چەوا فایلەکێ ب هەمیشەیی ژێ بەیی بێی کو بچیتە ناڤ Recycle Bin؟",
-        options: ["A) Ctrl + Delete", "B) Alt + Delete", "C) Shift + Delete", "D) Delete key only"],
-        correct: 2,
-        explain: "ب لێدانا Shift + Delete فایل ئێکسەر ژناڤدچیت و ناچیتە ناڤ Recycle Bin."
-      },
-      {
-        qEn: "Which shortcut is used to Move (Cut) a file to another location?",
-        qKu: "کیژ کۆرتکرن بۆ برنا/ڤەگوهاستنا (Cut) فایلەکێ دهێتە بکارئینان؟",
-        options: ["A) Ctrl + C", "B) Ctrl + X", "C) Ctrl + V", "D) Ctrl + Z"],
-        correct: 1,
-        explain: "Ctrl + X فایلی Cut دکەت (ڤەدگوهێزیت)، بەلێ Ctrl + C کۆپی دکەت."
-      },
-      {
-        qEn: "What is the default file extension of a Microsoft Word document?",
-        qKu: "پاشگرێ (Extension) فایلێ بەرنامێ Microsoft Word چییە؟",
-        options: ["A) .xlsx", "B) .jpg", "C) .docx", "D) .mp3"],
-        correct: 2,
-        explain: "فایلێن MS Word ب .docx یان .doc دهێنە خەزنکرن."
-      },
-      {
-        qEn: "What are the steps to create a new folder on the Desktop?",
-        qKu: "هەنگاڤێن دروستکرنا فۆڵدەرەکێ نوی ل سەر Desktop چینە؟",
-        options: [
-          "A) Right-click > New > Folder",
-          "B) Left-click > View > Folder",
-          "C) Right-click > Delete > Folder",
-          "D) Start > Settings > Folder"
-        ],
-        correct: 0,
-        explain: "ل جهەکێ ڤالا ل سەر Desktop کلیکێ ڕاستێ بکە (Right-click) پاش New پاش Folder."
-      }
-    ]
-  },
+                <!-- AND with C -->
+                <circle cx="120" cy="120" r="3.8" class="dot"/>
+                <line x1="120" y1="120" x2="340" y2="120" class="wire"/>
+                <path d="M340,90 L366,90 A20,20 0 0,1 366,130 L340,130 Z" class="gate"/>
+                <line x1="386" y1="110" x2="455" y2="110" class="wire"/>
+                <text x="464" y="115" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> A and B enter a NOR gate producing <strong>(A+B)&#773;</strong>, which is 1 only when A=0 and B=0. That output is ANDed with C, so Z=1 only at row <code>001</code>.</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. بەری هەر تشتەکی ناڤ کەڤانێ چێکە: <strong>A</strong> و <strong>B</strong> دچنە ناڤ گیتا <strong>NOR</strong> دا (یان بەری حەل بکەی ستونا <code>A+B</code> بنڤیسە پاشی بەروڤاژی بکە دا قەت خەلەت نەبی).<br>
+            ٢. گیتا <strong>NOR</strong> تەنێ دەما هەردوو <strong>0</strong> بن ئەنجامێ وێ <strong>1</strong> دەرکەڤیت.<br>
+            ٣. ئەنجامێ <strong>NOR</strong> ل گەل <strong>C</strong> دچیتە ناڤ گیتا <strong>AND</strong>؛ لەورا تەنێ ل رێزا دووێ (<code>A=0, B=0, C=1</code>) دێ <strong>Z = 1</strong> دەرکەڤیت!
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-  // SLIDE 5
-  {
-    titleEn: "5. MS Word Interface & Basic File Commands",
-    titleKu: "پێکهاتێ بەرنامێ Word و فەرمانێن سەرەکی (Save, Open, Print)",
-    points: [
-      { en: "Title Bar", ku: "شریتێ سەری یێ بەرنامەییە کو ناڤێ فایلێ (مەسەلەن Document1) تێدا دیار دبیت." },
-      { en: "Ribbon & Tabs", ku: "ئەو تەختێ مەزنێ سەرییە کو Tabs تێدانە وەک: File, Home, Insert, Design, Layout." },
-      { en: "Save (Ctrl + S) vs Save As (F12)", ku: "Save گوهۆرینان خەزن دکەت؛ بەلێ Save As فایلێ ب ناڤەکێ نوی یان جهەکێ نوی یان وەک PDF خەزن دکەت." },
-      { en: "Undo (Ctrl + Z) & Redo (Ctrl + Y)", ku: "Undo زڤراندنا هەنگاڤەکا خەلەتە؛ Redo پێشڤەبرنەڤەیە." },
-      { en: "New Document (Ctrl + N)", ku: "ڤەکرنا بەلگەنامەکا سپیا نوی د ناڤ Word دا." },
-      { en: "Print (Ctrl + P)", ku: "چاپکرنا فایلێ: File > Print یان Ctrl + P." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی د ئەزموونێ دا:</strong> بۆ خەزنکرنا فایلێ Word وەک PDF: <strong>File > Save As > Browse > Save as type: PDF</strong>.",
-    questions: [
-      {
-        qEn: "Which shortcut is used to Undo the last action in MS Word?",
-        qKu: "کیژ کۆرتکرن کارێ دوماهیکێ دزڤرینیتەڤە (پاشگەزبوون - Undo)؟",
-        options: ["A) Ctrl + Y", "B) Ctrl + Z", "C) Ctrl + S", "D) Ctrl + U"],
-        correct: 1,
-        explain: "Ctrl + Z کارێ پێشتر دزڤرینیتەڤە (Undo)، و Ctrl + Y دووبارە دکەتەڤە (Redo)."
-      },
-      {
-        qEn: "Where is the name of the current Word document displayed?",
-        qKu: "ناڤێ بەلگەنامەیا Word یا نوکە ل کیڤە دیار دبیت؟",
-        options: ["A) Status Bar", "B) Title Bar", "C) Scroll Bar", "D) Taskbar"],
-        correct: 1,
-        explain: "Title Bar ل هەری سەرێ پەنجەرا بەرنامەی ناڤێ فایلێ نیشان ددەت."
-      },
-      {
-        qEn: "Which command is used to save an existing document with a NEW name or new location?",
-        qKu: "کیژ فەرمان بۆ خەزنکرنا فایلەکێ ب ناڤەکێ نوی یان ل جهەکێ نوی دهێتە بکارئینان؟",
-        options: ["A) Open", "B) New", "C) Save As", "D) Print"],
-        correct: 2,
-        explain: "Save As (یان F12) ڕێکێ ددەت فایلێ ب ناڤەکێ نوی، جهەکێ نوی یان شێوێ PDF خەزن بکەی."
-      },
-      {
-        qEn: "What is the shortcut to Print a document?",
-        qKu: "کۆرتکرنا چاپکرنا (Print) بەلگەنامەیێ چییە؟",
-        options: ["A) Ctrl + P", "B) Ctrl + R", "C) Ctrl + O", "D) Ctrl + N"],
-        correct: 0,
-        explain: "Ctrl + P پەنجەرا چاپکرنێ (Print) ڤەدکەت."
-      },
-      {
-        qEn: "Which shortcut creates a brand new blank document in MS Word?",
-        qKu: "کیژ کۆرتکرن لاپەڕەکێ نوی یێ سپی د Word دا ڤەدکەت؟",
-        options: ["A) Ctrl + O", "B) Ctrl + N", "C) Ctrl + S", "D) Ctrl + W"],
-        correct: 1,
-        explain: "Ctrl + N ئانکو New Document (بەلگەنامەکا نوی)، بەلێ Ctrl + O بۆ ڤەکرنا فایلەکا کەڤنە."
-      }
-    ]
-  },
+  <!-- ================= QUESTION 3 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 3</h2>
+      <span class="badge badge-std">Standard • NAND + OR</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = (<span class="bar">A · B</span>) + (<span class="bar">B · C</span>)</div>
 
-  // SLIDE 6
-  {
-    titleEn: "6. Text Formatting & Design in Word (Home > Font)",
-    titleKu: "دیزاینکرن و رێکخستنا نڤیسینێ د Word دا (Font)",
-    points: [
-      { en: "Bold (Ctrl + B)", ku: "تۆخکرنا نڤیسینێ (ئەستوورکرنا پیتان) - دوگمەیا <strong>B</strong> ل گروپێ Font." },
-      { en: "Italic (Ctrl + I)", ku: "خوارکرنا نڤیسینێ (لارکرن) - دوگمەیا <strong>I</strong>." },
-      { en: "Underline (Ctrl + U)", ku: "دانانا هێلەکێ ل بنێ نڤیسینێ - دوگمەیا <strong>U</strong>." },
-      { en: "Font & Font Size", ku: "گوهۆرینا جۆرێ خەتی (وەک Arial / Times New Roman) و قەبارێ خەتی (وەک 14, 16)." },
-      { en: "Font Color & Text Highlight Color", ku: "Font Color رەنگێ پیتان دگوهۆریت؛ Text Highlight Color ڕەنگێ پشت پیتان دگوهۆریت (وەک قەلەمێ فسفۆری)." },
-      { en: "Change Case (Aa)", ku: "گوهۆرینا پیتێن ئینگلیزی بۆ مەزن (UPPERCASE) یان بچویک (lowercase)." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی د ئەزموونێ دا:</strong> پێش هەر دیزاینەکێ بۆ نڤیسینێ، دڤێت ل دەستپێکێ نڤیسینێ هەلبژێری (<strong>Select text</strong> ب ماوسی یان <span class='kbd'>Ctrl + A</span> بۆ هەمیێ)، پاش ژ تابا <strong>Home > Font</strong> رەنگ و قەبارە و خەتی بگوهۆرە!",
-    questions: [
-      {
-        qEn: "Which tab contains the Font formatting tools (Bold, Italic, Font Size, Color)?",
-        qKu: "کیژ تاب (Tab) ئامرازێن دیزاینکرنا نڤیسینێ (Font) تێدانە؟",
-        options: ["A) Insert", "B) Home", "C) Layout", "D) View"],
-        correct: 1,
-        explain: "هەمی ئامرازێن گوهۆرینا خەت و رەنگ و قەبارەی د تابا Home > گروپێ Font دانە."
-      },
-      {
-        qEn: "What does the shortcut Ctrl + B do to selected text?",
-        qKu: "کۆرتکرنا Ctrl + B چ دکەتە نڤیسینا هەلبژارتی؟",
-        options: ["A) Makes it Italic", "B) Underlines it", "C) Makes it Bold", "D) Changes its color"],
-        correct: 2,
-        explain: "Ctrl + B نڤیسینێ تۆخ/ئەستوور دکەت (Bold)."
-      },
-      {
-        qEn: "Which tool puts a colored background behind text like a marker pen?",
-        qKu: "کیژ ئامراز رەنگەکێ ددانیتە پشت نڤیسینێ وەکی قەلەمێ دیارکرنێ؟",
-        options: ["A) Font Color", "B) Text Highlight Color", "C) Clear Formatting", "D) Strikethrough"],
-        correct: 1,
-        explain: "Text Highlight Color رەنگێ پشت پیتان دکەت، بەلێ Font Color رەنگێ پیتان ب خۆ دگوهۆریت."
-      },
-      {
-        qEn: "To convert English text from small letters to ALL CAPITAL LETTERS, we use:",
-        qKu: "بۆ گوهۆرینا نڤیسینا ئینگلیزی ژ پیتێن بچویک بۆ پیتێن مەزن (UPPERCASE)، ئەم کیژێ بکار دئینین؟",
-        options: ["A) Change Case (Aa)", "B) Subscript", "C) Superscript", "D) Line Spacing"],
-        correct: 0,
-        explain: "دوگمەیا Change Case (Aa) ل تابا Home نڤیسینێ دکەتە UPPERCASE یان lowercase."
-      },
-      {
-        qEn: "What must you do BEFORE changing the font size or color of existing text?",
-        qKu: "بەری کو تو قەبارە یان رەنگێ نڤیسینەکا هەیی بگوهۆری، دڤێت چ بکەی؟",
-        options: ["A) Print the page", "B) Select the text", "C) Close Word", "D) Insert a table"],
-        correct: 1,
-        explain: "دڤێت ل دەستپێکێ نڤیسینێ هەلبژێری (Select)، پاش دیزاینێ ل سەر جێبەجێ بکەی."
-      }
-    ]
-  },
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid"><span class="bar">AB</span></th><th class="col-mid"><span class="bar">BC</span></th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 500 190">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="175" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="175" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="175" class="rail"/>
 
-  // SLIDE 7
-  {
-    titleEn: "7. Paragraph Formatting & Alignment (Home > Paragraph)",
-    titleKu: "رێکخستنا پەرەگراف، ئاراستە و رێزکرنا نڤیسینێ",
-    points: [
-      { en: "Align Left (Ctrl + L)", ku: "برنا نڤیسینێ بۆ لایێ چەپێ (بۆ زمانێ ئینگلیزی)." },
-      { en: "Center (Ctrl + E)", ku: "دانانا نڤیسینێ ل ناڤەراستا لاپەڕەی (بۆ سەردێڕ و ناڤنیشانان - Title)." },
-      { en: "Align Right (Ctrl + R)", ku: "برنا نڤیسینێ بۆ لایێ ڕاستێ (بۆ زمانێ کوردی و عەرەبی)." },
-      { en: "Justify (Ctrl + J)", ku: "رێککرنا هەردو لێڤێن پەرەگرافی ژ ڕاستێ و چەپێ ڤە دا جوان دیار بیت." },
-      { en: "Bullets & Numbering", ku: "دانانا خاڵان (Bullets •) یان ژمارەیان (Numbering 1,2,3) بۆ لیستان." },
-      { en: "Line and Paragraph Spacing", ku: "گوهۆرینا دووراتیا د ناڤبەرا رێزان دا (وەک 1.0, 1.5, 2.0)." }
-    ],
-    practical: "💡 <strong>تێبینییا زۆر گرنگ:</strong> سەحکە جوداهیێ: <strong>Center = Ctrl + E</strong> (نەک C، چونکی C بۆ Copy یە!). و بۆ نڤیسینا عەرەبی/کوردی <strong>Right-to-Left text direction</strong> هەلبژێرە.",
-    questions: [
-      {
-        qEn: "Which shortcut aligns text to the CENTER of the page?",
-        qKu: "کیژ کۆرتکرن نڤیسینێ دئینیتە ناڤەراستا (Center) لاپەڕەی؟",
-        options: ["A) Ctrl + C", "B) Ctrl + E", "C) Ctrl + L", "D) Ctrl + R"],
-        correct: 1,
-        explain: "Ctrl + E نڤیسینێ دئینیتە ناڤەراستێ (Center)؛ Ctrl + C بۆ Copy یە."
-      },
-      {
-        qEn: "Which alignment makes both the left and right edges of a paragraph straight and even?",
-        qKu: "کیژ رێکخستن هەردو لێڤێن چەپ و ڕاستێن پەرەگرافی وەک ئێک ڕێک دکەت؟",
-        options: ["A) Align Left", "B) Center", "C) Justify", "D) Align Right"],
-        correct: 2,
-        explain: "Justify (Ctrl + J) هەردو لایێن پەرەگرافی ب ڕێکی و تەرازی رێک دکەت."
-      },
-      {
-        qEn: "To create a numbered list (1, 2, 3...) in MS Word, we use:",
-        qKu: "بۆ دروستکرنا لیستەکا ب ژمارە (1، 2، 3...) د Word دا، ئەم چ بکار دئینین؟",
-        options: ["A) Bullets", "B) Numbering", "C) Borders", "D) Shading"],
-        correct: 1,
-        explain: "Numbering ژمارەیان (1, 2, 3) ددانیت، بەلێ Bullets خاڵ و نیشانان (•) ددانیت."
-      },
-      {
-        qEn: "Which shortcut aligns text to the RIGHT?",
-        qKu: "کیژ کۆرتکرن نڤیسینێ دبەتە لایێ ڕاستێ (Align Right)؟",
-        options: ["A) Ctrl + R", "B) Ctrl + L", "C) Ctrl + J", "D) Ctrl + E"],
-        correct: 0,
-        explain: "Ctrl + R ئانکو Align Right (ڕاست)، و Ctrl + L ئانکو Align Left (چەپ)."
-      },
-      {
-        qEn: "To increase the vertical space between lines of text (e.g., to 1.5 or 2.0), we use:",
-        qKu: "بۆ زێدەکرنا دووراتیا د ناڤبەرا رێزێن نڤیسینێ دا، ئەم کیژ ئامرازی بکار دئینین؟",
-        options: ["A) Font Size", "B) Line and Paragraph Spacing", "C) Indent", "D) Margins"],
-        correct: 1,
-        explain: "ژ تابا Home > گروپێ Paragraph دوگمەیا Line and Paragraph Spacing دووراتیا رێزان دگوهۆریت."
-      }
-    ]
-  },
+                <!-- NAND 1: (AB)' -->
+                <circle cx="40" cy="55" r="3.8" class="dot"/>
+                <line x1="40" y1="55" x2="200" y2="55" class="wire"/>
+                <circle cx="80" cy="75" r="3.8" class="dot"/>
+                <line x1="80" y1="75" x2="200" y2="75" class="wire"/>
+                <path d="M200,45 L226,45 A20,20 0 0,1 226,85 L200,85 Z" class="gate"/>
+                <circle cx="250" cy="65" r="4" class="bubble"/>
+                <polyline points="254,65 310,65 310,92 355,92" class="wire"/>
+                <text x="260" y="57" class="lbl-mid">(AB)&#773;</text>
 
-  // SLIDE 8
-  {
-    titleEn: "8. Designing Shapes in MS Word (Insert > Shapes)",
-    titleKu: "دروستکرن و دیزاینکرنا شێوەیان (Shapes) د Word دا",
-    points: [
-      { en: "Insert > Shapes", ku: "هەنگاڤا ئێکێ بۆ دانانا شێوەیەکێ (وەک لاکێشە، بازنە، تیر): بچۆ تابا Insert پاش Shapes، شێوەی هەلبژێرە و ب ماوسی بکێشە." },
-      { en: "Shape Format Tab", ku: "پشتی شێوەی دکێشی، د سەریدا تابەکا نوی ب ناڤێ Shape Format (یان Format) ڤەدبیت!" },
-      { en: "Shape Fill", ku: "رەنگکرنا ناڤێ شێوەی (ب رەنگەکێ، وێنەیەکێ یان Gradient)." },
-      { en: "Shape Outline", ku: "گوهۆرینا رەنگ و ئەستووراتیا (Weight) هێلا دەرڤە یا شێوەی." },
-      { en: "Shape Effects", ku: "دانانا سێبەرێ (Shadow)، ڕۆناهیێ (Glow) یان 3D بۆ شێوەی." },
-      { en: "Add Text to Shape", ku: "نڤیسین د ناڤ شێوەی دا: ل سەر شێوەی Right-click بکە پاش Add Text (یان ئێکسەر بنڤیسە)." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی یێن تاقیکرنا سبەهی:</strong> ئەگەر گۆت 'شێوەیەکێ دیزاین بکە': <br>١) <strong>Insert > Shapes</strong> (هەلبژێرە و بکێشە). <br>٢) ل تابا <strong>Shape Format</strong>: <strong>Shape Fill</strong> رەنگێ ناڤدایە، <strong>Shape Outline</strong> رەنگێ سنوورییە. <br>٣) بۆ نڤیسینا تێدا: <strong>Right-click on shape > Add Text</strong>.",
-    questions: [
-      {
-        qEn: "Which tab do you open to draw a rectangle, circle, or arrow in MS Word?",
-        qKu: "بۆ کێشانا شێوەیەکێ وەک لاکێشە یان بازنە د Word دا، دڤێت کیژ تابێ ڤەکەی؟",
-        options: ["A) Home", "B) Insert", "C) Layout", "D) Review"],
-        correct: 1,
-        explain: "ئامرازێ Shapes د ناڤ تابا Insert > Illustrations دا یێ هەیی."
-      },
-      {
-        qEn: "To change the inside background color of a shape, you use:",
-        qKu: "بۆ گوهۆرینا رەنگێ ناڤخۆیی یێ شێوەیەکێ، تو کیژ ئامرازی بکار دئینی؟",
-        options: ["A) Shape Outline", "B) Shape Fill", "C) Shape Effects", "D) Text Fill"],
-        correct: 1,
-        explain: "Shape Fill رەنگێ ناڤ شێوەی دگوهۆریت."
-      },
-      {
-        qEn: "Which option changes the border color and thickness of a shape?",
-        qKu: "کیژ هەلبژاردن رەنگ و ئەستووراتیا هێلا دەرڤە (سنوور) یا شێوەی دگوهۆریت؟",
-        options: ["A) Shape Fill", "B) Shape Outline", "C) Font Color", "D) Wrap Text"],
-        correct: 1,
-        explain: "Shape Outline رەنگ و ئەستووراتی (Weight) و شێوێ هێلا دەرڤە یا شێوەی دگوهۆریت."
-      },
-      {
-        qEn: "How do you write text inside a shape in MS Word?",
-        qKu: "تو دێ چەوا د ناڤ شێوەیەکێ دا نڤیسی د Word دا؟",
-        options: [
-          "A) Right-click the shape > Add Text",
-          "B) Insert > Table",
-          "C) File > New",
-          "D) Layout > Margins"
-        ],
-        correct: 0,
-        explain: "کلیکێ ڕاستێ ل سەر شێوەی بکە و Add Text هەلبژێرە (یان دەما شێوە هەلبژارتییە ئێکسەر بنڤیسە)."
-      },
-      {
-        qEn: "To add a Shadow or 3-D rotation to a shape, you click:",
-        qKu: "بۆ دانانا سێبەرێ (Shadow) یان شێوێ 3D بۆ شێوەیەکێ، کلیکێ ل سەر کیژێ دکەی؟",
-        options: ["A) Shape Effects", "B) Shape Fill", "C) Page Borders", "D) Crop"],
-        correct: 0,
-        explain: "Shape Effects شێوازێن جوانکاریێ وەک Shadow و Glow و 3D ددەتە شێوەی."
-      }
-    ]
-  },
+                <!-- NAND 2: (BC)' -->
+                <circle cx="80" cy="130" r="3.8" class="dot"/>
+                <line x1="80" y1="130" x2="200" y2="130" class="wire"/>
+                <circle cx="120" cy="150" r="3.8" class="dot"/>
+                <line x1="120" y1="150" x2="200" y2="150" class="wire"/>
+                <path d="M200,120 L226,120 A20,20 0 0,1 226,160 L200,160 Z" class="gate"/>
+                <circle cx="250" cy="140" r="4" class="bubble"/>
+                <polyline points="254,140 310,140 310,112 355,112" class="wire"/>
+                <text x="260" y="132" class="lbl-mid">(BC)&#773;</text>
 
-  // SLIDE 9
-  {
-    titleEn: "9. Creating & Designing Tables in Word (Insert > Table)",
-    titleKu: "دروستکرن و دیزاینکرنا خشتەیان (Table) د Word دا",
-    points: [
-      { en: "Insert > Table", ku: "دروستکرنا خشتەی: بچۆ تابا Insert پاش Table، ژمارا Columns (ستوون - ستوونی) و Rows (رێز - ئاسۆیی) هەلبژێرە." },
-      { en: "Cell, Row, Column", ku: "Row = رێزا ئاسۆیی | Column = ستوونا ستوونی | Cell = خانە (چوارگۆشا بچویک)." },
-      { en: "Merge Cells (Table Layout)", ku: "ئێکگرتنا چەند خانەیان بۆ ئێک خانە: خانەیان هەلبژێرە > Right-click > Merge Cells." },
-      { en: "Shading & Borders (Table Design)", ku: "Shading رەنگێ ناڤ خانەیان دگوهۆریت؛ Borders هێل و سنوورێن خشتەی دگوهۆریت." },
-      { en: "Insert Row Above/Below", ku: "زێدەکرنا رێزەکا نوی: Right-click inside table > Insert > Insert Rows Above/Below." },
-      { en: "Table Styles", ku: "دیزاینێن ئامادە یێن رەنگاورەنگ ژ تابا Table Design > Table Styles." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی یێن تاقیکرنا سبەهی:</strong> ئەگەر گۆت 'خشتەیەکێ ٣ ستوون و ٤ رێزان چێکە': <br><strong>Insert > Table > Insert Table...</strong> بنڤیسە <strong>Number of columns: 3</strong> و <strong>Number of rows: 4</strong> پاش <strong>OK</strong>. بۆ ڕەنگکرنێ: <strong>Table Design > Shading</strong>.",
-    questions: [
-      {
-        qEn: "Where do you click to create a new Table in MS Word?",
-        qKu: "بۆ دروستکرنا خشتەیەکێ (Table) نوی د Word دا، دچییە کیڤە؟",
-        options: ["A) Home > Table", "B) Insert > Table", "C) Layout > Table", "D) Design > Table"],
-        correct: 1,
-        explain: "هەمی تشتێن نوی یێن زێدەکرنێ (وێنە، شێوە، خشتە) د ناڤ تابا Insert دانە: Insert > Table."
-      },
-      {
-        qEn: "In a table, horizontal lines of boxes are called _____, and vertical lines are called _____.",
-        qKu: "د خشتەی دا رێزێن ئاسۆیی چ دبێژنێ و یێن ستوونی چ دبێژنێ؟",
-        options: [
-          "A) Columns / Rows",
-          "B) Rows / Columns",
-          "C) Cells / Borders",
-          "D) Margins / Pages"
-        ],
-        correct: 1,
-        explain: "Rows ئانکو رێزێن ئاسۆیی (Horizontal)، بەلێ Columns ئانکو ستوونێن ستوونی (Vertical)."
-      },
-      {
-        qEn: "What does 'Merge Cells' do in a Word table?",
-        qKu: "فەرمانا 'Merge Cells' چ دکەت د خشتێ Word دا؟",
-        options: [
-          "A) Deletes the table",
-          "B) Combines two or more cells into one cell",
-          "C) Splits one cell into many",
-          "D) Colors the table"
-        ],
-        correct: 1,
-        explain: "Merge Cells دو یان پتر خانەیێن هەلبژارتی دکەتە ئێک خانەیا مەزن."
-      },
-      {
-        qEn: "To color the background of selected cells in a table, we use:",
-        qKu: "بۆ رەنگکرنا پشتا خانەیێن هەلبژارتی د خشتەی دا، ئەم کیژێ بکار دئینین؟",
-        options: ["A) Shading", "B) Font Size", "C) Split Cells", "D) Page Color"],
-        correct: 0,
-        explain: "ل تابا Table Design (یان Home) ئامرازێ Shading (سەتڵێ رەنگی) ناڤ خانەیان رەنگ دکەت."
-      },
-      {
-        qEn: "How do you move quickly from one cell to the next cell in a Word table?",
-        qKu: "ب کیژ دوگمەیا کیبۆردی تو دشێی ب بلەزی ژ خانەیەکێ بچییە خانەیا دویڤدا؟",
-        options: ["A) Esc", "B) Tab", "C) Ctrl + Z", "D) Shift"],
-        correct: 1,
-        explain: "لێدانا دوگمەیا Tab د ناڤ خشتەی دا تە دبەتە خانەیا دویڤدا (و ل خانەیا دوماهیکێ رێزەکا نوی زێدە دکەت!)."
-      }
-    ]
-  },
+                <!-- OR -->
+                <path d="M350,82 Q364,102 350,122 Q380,122 400,102 Q380,82 350,82 Z" class="gate"/>
+                <line x1="400" y1="102" x2="455" y2="102" class="wire"/>
+                <text x="464" y="107" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> Two NAND gates compute <strong>(AB)&#773;</strong> and <strong>(BC)&#773;</strong>. Remember NAND outputs 0 only when all inputs are 1. Their outputs feed an OR gate, giving Z=0 only when both NANDs output 0 (at <code>111</code>).</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. دوو گیتێن <strong>NAND</strong> هەنە: یا ئێکێ بۆ <strong>(AB)&#773;</strong> و یا دووێ بۆ <strong>(BC)&#773;</strong>.<br>
+            ٢. گیتا <strong>NAND</strong> تەنێ دەما هەردوو ئینپوت <strong>1</strong> بن دبیتە <strong>0</strong>؛ یانی <span dir="ltr">(AB)&#773;</span> تەنێ ل رێزا <code>110</code> و <code>111</code> دبیتە 0.<br>
+            ٣. هەردوو ئەنجام دچنە ناڤ گیتا <strong>OR</strong>، لەورا تەنێ ل رێزا دوماهیێ (<code>111</code>) کو هەردوو 0ـن دێ <strong>Z = 0</strong> بیت و یێن دی هەمی 1ـن.
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-  // SLIDE 10
-  {
-    titleEn: "10. Pictures, WordArt & Headers/Footers",
-    titleKu: "زێدەکرنا وێنە، WordArt و سەر و بنێ لاپەڕەی",
-    points: [
-      { en: "Insert > Pictures", ku: "ئینانا وێنەی ژ ناڤ کۆمپیوتەری بۆ د ناڤ Word دا." },
-      { en: "Wrap Text (Square / In Front of Text)", ku: "ڕێکدانا جوولاندنا وێنەی! بێی Wrap Text وێنە ب ئاسانی ناهێتە جوولاندن ل سەر لاپەڕەی." },
-      { en: "Insert > WordArt", ku: "نڤیسینەکا دیزاینکرای یا خەملاندی و سێبەردار (گەلەک بۆ سەردێڕان دهێتە بکارئینان)." },
-      { en: "Insert > Header & Footer", ku: "Header نڤیسینا ل سەرێ هەمی لاپەڕانە؛ Footer نڤیسینا ل بنێ هەمی لاپەڕانە." },
-      { en: "Insert > Page Number", ku: "دانانا ژمارا لاپەڕان ل سەر یان بنێ لاپەڕان ب ئۆتۆماتیکی." },
-      { en: "Crop", ku: "برینا لێڤێن زێدە یێن وێنەی ژ تابا Picture Format." }
-    ],
-    practical: "💡 <strong>نهێنیا ئەزموونا عەمەلی:</strong> ئەگەر وێنەیەک تە ئینا ناڤ Word و <strong>نەهاتە جوولاندن</strong>: کلیکێ ل وێنەی بکە > <strong>Picture Format > Wrap Text > Square</strong> (یان In Front of Text)، ئێکسەر دێ وێنە ب ئازادی جوولیت!",
-    questions: [
-      {
-        qEn: "To freely move a picture anywhere on the Word page, you should change:",
-        qKu: "دا کو تو بشێی وێنەی ب ئازادی ل هەر جهەکێ لاپەڕەی بجوولینی، دڤێت چ بگوهۆری؟",
-        options: ["A) Wrap Text", "B) Font Size", "C) Page Size", "D) Line Spacing"],
-        correct: 0,
-        explain: "Wrap Text (وەک Square یان In Front of Text) ڕێکێ ددەت وێنە ل هەر جهەکێ لاپەڕەی بهێتە جوولاندن."
-      },
-      {
-        qEn: "Which feature allows you to create decorative, stylized text with shadows and colors?",
-        qKu: "کیژ تایبەتمەندی نڤیسینەکا خەملاندی و دیزاینکرای یا تایبەت دروست دکەت؟",
-        options: ["A) WordArt", "B) Bullets", "C) Margins", "D) Find"],
-        correct: 0,
-        explain: "Insert > WordArt نڤیسینا دیزاینکرای و خەملاندی دروست دکەت."
-      },
-      {
-        qEn: "Text placed in the _____ appears automatically at the TOP of every page.",
-        qKu: "نڤیسینا دهێتە دانان د _____ دا ب ئۆتۆماتیکی ل سەرێ هەمی لاپەڕان دیار دبیت.",
-        options: ["A) Footer", "B) Header", "C) Margin", "D) Table"],
-        correct: 1,
-        explain: "Header ل سەرێ لاپەڕانە (Top) و Footer ل بنێ لاپەڕانە (Bottom)."
-      },
-      {
-        qEn: "Which tool is used to cut off unwanted outer edges of a picture?",
-        qKu: "کیژ ئامراز بۆ برینا لێڤێن نەپێدڤی یێن وێنەی دهێتە بکارئینان؟",
-        options: ["A) Crop", "B) Copy", "C) Bold", "D) Shading"],
-        correct: 0,
-        explain: "Picture Format > Crop بۆ برینا پارچێن زێدە یێن وێنەیە."
-      },
-      {
-        qEn: "Where do you go to add automatic Page Numbers to your document?",
-        qKu: "بۆ دانانا ژمارا لاپەڕان ب ئۆتۆماتیکی، دچییە کیڤە؟",
-        options: ["A) Home > Font", "B) Insert > Page Number", "C) View > Zoom", "D) File > Save"],
-        correct: 1,
-        explain: "ل تابا Insert > گروپێ Header & Footer ئامرازێ Page Number هەیە."
-      }
-    ]
-  },
+  <!-- ================= QUESTION 4 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 4</h2>
+      <span class="badge badge-std">Standard • XOR + AND + OR</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = (A ⊕ B) + BC</div>
 
-  // SLIDE 11
-  {
-    titleEn: "11. Page Layout, Borders & Printing",
-    titleKu: "رێکخستنا لاپەڕەی، چوارچوڤە (Borders) و چاپکرن",
-    points: [
-      { en: "Layout > Orientation (Portrait / Landscape)", ku: "Portrait = لاپەڕێ ستوونی (ڕاوەستای) | Landscape = لاپەڕێ ئاسۆیی (پان)." },
-      { en: "Layout > Margins", ku: "بۆشاییا سپی یا چار لێڤێن لاپەڕەی (Top, Bottom, Left, Right)." },
-      { en: "Layout > Size (A4 / Letter)", ku: "قەبارێ کاغەزێ؛ کاغەزا ئاسایی یا چاپکرنێ ل کوردستانێ A4ـە." },
-      { en: "Design > Page Borders", ku: "دانانا چوارچوڤەیەکێ (چ هێل یان نەخش و نێگار) ل دورێ لاپەڕەی!" },
-      { en: "Design > Watermark", ku: "نڤیسینەکا ڤەشارتی یا سپی/بۆر ل پشت نڤیسینێ (وەک CONFIDENTIAL یان ناڤێ تە)." },
-      { en: "Design > Page Color", ku: "گوهۆرینا رەنگێ هەمی لاپەڕەی." }
-    ],
-    practical: "💡 <strong>هەنگاڤێن عەمەلی یێن تاقیکرنا سبەهی:</strong> ئەگەر گۆت 'لاپەڕەی بکە ئاسۆیی': <strong>Layout > Orientation > Landscape</strong>. ئەگەر گۆت 'چوارچوڤەکی بدانە سەر لاپەڕەی': <strong>Design > Page Borders > Box</strong>.",
-    questions: [
-      {
-        qEn: "Which Page Orientation makes the page taller than it is wide (vertical)?",
-        qKu: "کیژ ئاراستێ لاپەڕەی، لاپەڕەی دکەتە ستوونی (درێژتر ژ پانیێ)؟",
-        options: ["A) Landscape", "B) Portrait", "C) Justify", "D) A4"],
-        correct: 1,
-        explain: "Portrait لاپەڕێ ستوونی یە، بەلێ Landscape لاپەڕێ ئاسۆیی یە."
-      },
-      {
-        qEn: "The blank white space around the edges of a page is called:",
-        qKu: "ئەو بۆشاییا سپی یا ل چار لێڤێن لاپەڕەی چ دبێژنێ؟",
-        options: ["A) Header", "B) Margins", "C) Columns", "D) Shading"],
-        correct: 1,
-        explain: "Margins بۆشاییا د ناڤبەرا نڤیسینێ و لێڤێن لاپەڕەیی دایە (Layout > Margins)."
-      },
-      {
-        qEn: "Which tab contains Page Borders, Page Color, and Watermark in modern MS Word?",
-        qKu: "کیژ تاب Page Borders و Page Color و Watermark تێدا هەنە؟",
-        options: ["A) Design", "B) View", "C) Review", "D) Mailings"],
-        correct: 0,
-        explain: "د Word یێن نوی دا (2013 هەتا 365)، Page Borders و Watermark د ناڤ تابا Design دانە."
-      },
-      {
-        qEn: "What is the standard paper size commonly used for printing in Iraq/Europe?",
-        qKu: "قەبارێ کاغەزێ یێ ستاندارد یێ بۆ چاپکرنێ دهێتە بکارئینان چییە؟",
-        options: ["A) A4", "B) A1", "C) Tabloid", "D) B5"],
-        correct: 0,
-        explain: "A4 قەبارێ کاغەزێ یێ ئاسایی و بەربەلاڤە بۆ چاپکرنێ (Layout > Size > A4)."
-      },
-      {
-        qEn: "To put a faint text or logo behind the main text on every page, we use:",
-        qKu: "بۆ دانانا نڤیسینەکا لاواز و فاهیم ل پشت نڤیسینا سەرەکی ل سەر هەمی لاپەڕان، چ بکار دئینین؟",
-        options: ["A) WordArt", "B) Watermark", "C) Footer", "D) Highlight"],
-        correct: 1,
-        explain: "Design > Watermark نڤیسینەکا بۆر/کاڵ ددانیتە پشت نڤیسینا لاپەڕەی."
-      }
-    ]
-  },
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid">A⊕B</th><th class="col-mid">BC</th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="cell-z one">1</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 500 190">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="175" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="175" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="175" class="rail"/>
 
-  // SLIDE 12
-  {
-    titleEn: "12. Master Keyboard Shortcuts & Exam Checklist",
-    titleKu: "کۆرتکرنێن گرنگ یێن ئەزموونێ و ئامادەکاریا دوماهیکێ بۆ ١٠٠/١٠٠",
-    points: [
-      { en: "Ctrl + A (Select All)", ku: "هەلبژارتنا هەمی نڤیسین یان هەمی فایلێن ناڤ فۆڵدەرەکێ." },
-      { en: "Ctrl + C / X / V", ku: "Copy (کۆپی) / Cut (ڤەگوهاستن) / Paste (لێکدان)." },
-      { en: "Ctrl + Z / Y", ku: "Undo (زڤراندنەڤە) / Redo (دوبارەکرنەڤە)." },
-      { en: "Ctrl + B / I / U", ku: "Bold (تۆخ) / Italic (لار) / Underline (هێل ل بن)." },
-      { en: "Ctrl + S / P / F", ku: "Save (خەزنکرن) / Print (چاپکرن) / Find (گەریان ل ناڤ نڤیسینێ)." },
-      { en: "Ctrl + E / L / R / J", ku: "Center (ناڤەراست) / Left (چەپ) / Right (ڕاست) / Justify (رێک)." }
-    ],
-    practical: "🏆 <strong>پەیمانا ١٠٠/١٠٠ بۆ سبەهی:</strong> د ئەزموونێ دا نەترسە! هەر پەیڤەکا ئینگلیزی تە دیت، سەحکە ناڤێ تابێ: <strong>Home</strong> (نڤیسین و ڕەنگ) | <strong>Insert</strong> (تشتێن زێدە: خشتە، شێوە، وێنە) | <strong>Design</strong> (چوارچوڤێ لاپەڕەی) | <strong>Layout</strong> (قەبارە و ئاسۆیی/ستوونی).",
-    questions: [
-      {
-        qEn: "Which shortcut selects EVERYTHING in a document or folder?",
-        qKu: "کیژ کۆرتکرن هەمی تشتێ د ناڤ لاپەڕەی یان فۆڵدەری دا هەلدبژێریت (Select All)؟",
-        options: ["A) Ctrl + S", "B) Ctrl + A", "C) Ctrl + X", "D) Ctrl + E"],
-        correct: 1,
-        explain: "Ctrl + A هەمی نڤیسین یان فایلان ب ئێک جار هەلدبژێریت (Select All)."
-      },
-      {
-        qEn: "Which shortcut opens the Find box to search for a word in MS Word?",
-        qKu: "کیژ کۆرتکرن بۆ گەریانێ (Find) ل دویڤ پەیڤەکێ د ناڤ Word دا دهێتە بکارئینان؟",
-        options: ["A) Ctrl + F", "B) Ctrl + H", "C) Ctrl + G", "D) Ctrl + P"],
-        correct: 0,
-        explain: "Ctrl + F بۆ گەریانێیە (Find)، و Ctrl + H بۆ گوهۆرینا پەیڤەکێیە (Replace)."
-      },
-      {
-        qEn: "If you want to underline text using the keyboard, you press:",
-        qKu: "ئەگەر تە بڤێت هێلەکێ بدانێیە بنێ نڤیسینێ ب کیبۆردی، دێ چ داگری؟",
-        options: ["A) Ctrl + I", "B) Ctrl + U", "C) Ctrl + B", "D) Ctrl + L"],
-        correct: 1,
-        explain: "Ctrl + U ژ پەیڤا Underline هاتییە کو هێلەکێ ددانیتە بنێ نڤیسینێ."
-      },
-      {
-        qEn: "Which shortcut pastes copied or cut content?",
-        qKu: "کیژ کۆرتکرن تشتێ کۆپیکری یان کەتکری ددانیت (Paste)؟",
-        options: ["A) Ctrl + C", "B) Ctrl + P", "C) Ctrl + V", "D) Ctrl + X"],
-        correct: 2,
-        explain: "Ctrl + V بۆ Pasteـە؛ بەلێ Ctrl + P بۆ Printـە."
-      },
-      {
-        qEn: "You want to save your practical exam document quickly so you don't lose your work. Press:",
-        qKu: "تە دڤێت کارێ خۆ یێ ئەزموونا عەمەلی ب بلەزی خەزن بکەی دا ژێ نەچیت، چ دادگری؟",
-        options: ["A) Ctrl + S", "B) Ctrl + N", "C) Ctrl + Z", "D) Ctrl + W"],
-        correct: 0,
-        explain: "Ctrl + S فایلێ خەزن دکەت (Save). ل ئەزموونێ هەر چەند دەقیقان جارەکێ Ctrl + S داگرە!"
-      }
-    ]
-  }
-];
+                <!-- XOR (A ^ B) -->
+                <circle cx="40" cy="55" r="3.8" class="dot"/>
+                <line x1="40" y1="55" x2="198" y2="55" class="wire"/>
+                <circle cx="80" cy="75" r="3.8" class="dot"/>
+                <line x1="80" y1="75" x2="198" y2="75" class="wire"/>
+                <path d="M193,45 Q207,65 193,85" class="xor-arc"/>
+                <path d="M200,45 Q214,65 200,85 Q230,85 250,65 Q230,45 200,45 Z" class="gate"/>
+                <polyline points="250,65 310,65 310,92 355,92" class="wire"/>
+                <text x="258" y="57" class="lbl-mid">A⊕B</text>
 
-let currentSlide = 0;
-let showAll = false;
-// Store user answers: key = "slideIndex-qIndex", value = chosenOptionIndex
-const userAnswers = {};
+                <!-- AND (BC) -->
+                <circle cx="80" cy="130" r="3.8" class="dot"/>
+                <line x1="80" y1="130" x2="200" y2="130" class="wire"/>
+                <circle cx="120" cy="150" r="3.8" class="dot"/>
+                <line x1="120" y1="150" x2="200" y2="150" class="wire"/>
+                <path d="M200,120 L226,120 A20,20 0 0,1 226,160 L200,160 Z" class="gate"/>
+                <polyline points="246,140 310,140 310,112 355,112" class="wire"/>
+                <text x="258" y="132" class="lbl-mid">BC</text>
 
-function renderPills() {
-  const container = document.getElementById("slidePills");
-  container.innerHTML = "";
-  slides.forEach((s, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "pill" + (idx === currentSlide ? " active" : "");
-    btn.textContent = "سلاید " + (idx + 1);
-    btn.onclick = () => {
-      currentSlide = idx;
-      renderSlide();
-    };
-    container.appendChild(btn);
-  });
-}
+                <!-- OR -->
+                <path d="M350,82 Q364,102 350,122 Q380,122 400,102 Q380,82 350,82 Z" class="gate"/>
+                <line x1="400" y1="102" x2="455" y2="102" class="wire"/>
+                <text x="464" y="107" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> An XOR gate produces <strong>A ⊕ B</strong> (1 when A and B differ). An AND gate produces <strong>BC</strong> (1 when B=1 and C=1). Both enter an OR gate to form Z.</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. ستونا <strong>A⊕B</strong>: گیتا XOR تەنێ دەما A و B جودا بن (0,1 یان 1,0) دێ <strong>1</strong> بیت، دەما وەک ئێک بن (0,0 یان 1,1) دێ <strong>0</strong> بیت.<br>
+            ٢. ستونا <strong>BC</strong>: گیتا AND تەنێ دەما B=1 و C=1 بن دێ <strong>1</strong> بیت.<br>
+            ٣. هەردوو دچنە ناڤ گیتا <strong>OR</strong> دا؛ ئاگادار بە ل رێزا دوماهیێ <code>111</code> هەرچەندە XOR سفرا، بەلێ ژبەر کو BC=1ـە، ئەنجامێ <strong>Z = 1</strong> دەرکەڤیت.
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-function updateScore() {
-  let correctCount = 0;
-  for (const key in userAnswers) {
-    const [sIdx, qIdx] = key.split("-").map(Number);
-    if (userAnswers[key] === slides[sIdx].questions[qIdx].correct) {
-      correctCount++;
-    }
-  }
-  document.getElementById("scoreDisplay").textContent = "نمرە: " + correctCount + " / 60";
-}
+  <!-- ================= QUESTION 5 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 5</h2>
+      <span class="badge badge-std">Standard • XNOR + NOT + AND</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = (<span class="bar">A ⊕ B</span>) · <span class="bar">C</span> &nbsp;&nbsp;<span style="font-size:0.95rem;color:#475569;">(i.e. (A ⊙ B) · <span class="bar">C</span>)</span></div>
 
-function selectOption(sIdx, qIdx, optIdx) {
-  const key = sIdx + "-" + qIdx;
-  if (userAnswers[key] !== undefined) return; // Lock once answered
-  userAnswers[key] = optIdx;
-  updateScore();
-  renderQuestions();
-}
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid">A⊙B</th><th class="col-mid"><span class="bar">C</span></th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 500 190">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="175" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="175" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="175" class="rail"/>
 
-function renderQuestions() {
-  const slide = slides[currentSlide];
-  const qContainer = document.getElementById("questionsContainer");
-  qContainer.innerHTML = "";
+                <!-- XNOR (A @ B) -->
+                <circle cx="40" cy="55" r="3.8" class="dot"/>
+                <line x1="40" y1="55" x2="198" y2="55" class="wire"/>
+                <circle cx="80" cy="75" r="3.8" class="dot"/>
+                <line x1="80" y1="75" x2="198" y2="75" class="wire"/>
+                <path d="M193,45 Q207,65 193,85" class="xor-arc"/>
+                <path d="M200,45 Q214,65 200,85 Q230,85 250,65 Q230,45 200,45 Z" class="gate"/>
+                <circle cx="254" cy="65" r="4" class="bubble"/>
+                <polyline points="258,65 310,65 310,92 350,92" class="wire"/>
+                <text x="263" y="57" class="lbl-mid">A⊙B</text>
 
-  slide.questions.forEach((q, qIdx) => {
-    const key = currentSlide + "-" + qIdx;
-    const chosen = userAnswers[key];
-    const isAnswered = chosen !== undefined;
+                <!-- NOT C -->
+                <circle cx="120" cy="140" r="3.8" class="dot"/>
+                <line x1="120" y1="140" x2="200" y2="140" class="wire"/>
+                <polygon points="200,128 224,140 200,152" class="gate"/>
+                <circle cx="228" cy="140" r="4" class="bubble"/>
+                <polyline points="232,140 310,140 310,112 350,112" class="wire"/>
+                <text x="242" y="132" class="lbl-mid">C&#773;</text>
 
-    const card = document.createElement("div");
-    card.className = "question-card";
+                <!-- AND -->
+                <path d="M350,82 L376,82 A20,20 0 0,1 376,122 L350,122 Z" class="gate"/>
+                <line x1="396" y1="102" x2="455" y2="102" class="wire"/>
+                <text x="464" y="107" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> An XNOR gate outputs 1 when A equals B (<code>00</code> or <code>11</code>). A NOT gate inverts C to <strong>C&#773;</strong>. The final AND gate outputs 1 only when both are 1 (rows <code>000</code> and <code>110</code>).</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. نیشانا <span dir="ltr">(A ⊕ B)&#773;</span> یان <span dir="ltr">A ⊙ B</span> هەردوو رامانا گیتا <strong>XNOR</strong> ددەن (ل ئەزموونان هەردوو شێوە دهێن!).<br>
+            ٢. گیتا <strong>XNOR</strong> بەروڤاژیا XORـە: تەنێ دەما A و B وەک ئێک بن (0,0 یان 1,1) دێ <strong>1</strong> بیت.<br>
+            ٣. <strong>C</strong> دچیتە ناڤ گیتا NOT دا ببیتە <span dir="ltr"><strong>C&#773;</strong></span>، و پاشی ب گیتا <strong>AND</strong> تێکەل دبن؛ لەورا تەنێ ل رێزێن <code>000</code> و <code>110</code> ئەنجام <strong>Z = 1</strong> دەرکەڤیت.
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-    const top = document.createElement("div");
-    top.className = "q-top";
-    top.innerHTML = `<span class="q-badge">پسیارا ${qIdx + 1}</span><div class="q-en">${q.qEn}</div>`;
-    card.appendChild(top);
+  <!-- ================= QUESTION 6 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 6</h2>
+      <span class="badge badge-std">Standard • NOR + NOR + OR</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = (<span class="bar">A + B</span>) + (<span class="bar">B + C</span>)</div>
 
-    const ku = document.createElement("div");
-    ku.className = "q-ku";
-    ku.textContent = "وەرگێران: " + q.qKu;
-    card.appendChild(ku);
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid"><span class="bar">A+B</span></th><th class="col-mid"><span class="bar">B+C</span></th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="cell-z">0</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 500 190">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="175" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="175" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="175" class="rail"/>
 
-    const optGrid = document.createElement("div");
-    optGrid.className = "options-grid";
+                <!-- NOR 1: (A+B)' -->
+                <circle cx="40" cy="55" r="3.8" class="dot"/>
+                <line x1="40" y1="55" x2="205" y2="55" class="wire"/>
+                <circle cx="80" cy="75" r="3.8" class="dot"/>
+                <line x1="80" y1="75" x2="205" y2="75" class="wire"/>
+                <path d="M200,45 Q214,65 200,85 Q230,85 250,65 Q230,45 200,45 Z" class="gate"/>
+                <circle cx="254" cy="65" r="4" class="bubble"/>
+                <polyline points="258,65 310,65 310,92 355,92" class="wire"/>
+                <text x="262" y="57" class="lbl-mid">(A+B)&#773;</text>
 
-    q.options.forEach((optText, optIdx) => {
-      const btn = document.createElement("button");
-      btn.className = "option-btn";
-      btn.textContent = optText;
+                <!-- NOR 2: (B+C)' -->
+                <circle cx="80" cy="130" r="3.8" class="dot"/>
+                <line x1="80" y1="130" x2="205" y2="130" class="wire"/>
+                <circle cx="120" cy="150" r="3.8" class="dot"/>
+                <line x1="120" y1="150" x2="205" y2="150" class="wire"/>
+                <path d="M200,120 Q214,140 200,160 Q230,160 250,140 Q230,120 200,120 Z" class="gate"/>
+                <circle cx="254" cy="140" r="4" class="bubble"/>
+                <polyline points="258,140 310,140 310,112 355,112" class="wire"/>
+                <text x="262" y="132" class="lbl-mid">(B+C)&#773;</text>
 
-      if (isAnswered || showAll) {
-        if (optIdx === q.correct) {
-          btn.classList.add("correct");
-          btn.textContent = optText + "  ✔";
-        } else if (isAnswered && optIdx === chosen) {
-          btn.classList.add("wrong");
-          btn.textContent = optText + "  ✖";
-        }
-      }
+                <!-- OR -->
+                <path d="M350,82 Q364,102 350,122 Q380,122 400,102 Q380,82 350,82 Z" class="gate"/>
+                <line x1="400" y1="102" x2="455" y2="102" class="wire"/>
+                <text x="464" y="107" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> Notice this is the exact NOR-OR version of Question 3! NOR1 outputs 1 when A=B=0 (<code>000, 001</code>). NOR2 outputs 1 when B=C=0 (<code>000, 100</code>). The final OR gate outputs 1 at <code>000, 001, 100</code>.</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. دوو گیتێن <strong>NOR</strong> مە هەنە: یا ئێکێ <span dir="ltr">(A+B)&#773;</span> تەنێ دەما A=0 و B=0 بن (واتە رێزێن <code>000</code> و <code>001</code>) دێ <strong>1</strong> بیت.<br>
+            ٢. یا دووێ <span dir="ltr">(B+C)&#773;</span> تەنێ دەما B=0 و C=0 بن (واتە رێزێن <code>000</code> و <code>100</code>) دێ <strong>1</strong> بیت.<br>
+            ٣. ب گیتا <strong>OR</strong> تێکەل دبن، لەورا ئەنجام <strong>Z = 1</strong> دێ تەنێ ل <code>000, 001, 100</code> بیت.
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-      if (isAnswered) {
-        btn.disabled = true;
-      } else {
-        btn.onclick = () => selectOption(currentSlide, qIdx, optIdx);
-      }
+  <!-- ================= QUESTION 7 ================= -->
+  <div class="card">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0;">Question 7</h2>
+      <span class="badge badge-std">Standard • AND feeding NOR</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box">F(Z) = <span class="bar">(A · B) + C</span></div>
 
-      optGrid.appendChild(btn);
-    });
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid">AB</th><th class="col-mid">AB+C</th><th class="col-z">Z = <span class="bar">AB+C</span></th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 500 175">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="160" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="160" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="160" class="rail"/>
 
-    card.appendChild(optGrid);
+                <!-- AND (AB) -->
+                <circle cx="40" cy="65" r="3.8" class="dot"/>
+                <line x1="40" y1="65" x2="200" y2="65" class="wire"/>
+                <circle cx="80" cy="85" r="3.8" class="dot"/>
+                <line x1="80" y1="85" x2="200" y2="85" class="wire"/>
+                <path d="M200,55 L226,55 A20,20 0 0,1 226,95 L200,95 Z" class="gate"/>
+                <polyline points="246,75 300,75 300,100 345,100" class="wire"/>
+                <text x="255" y="67" class="lbl-mid">AB</text>
 
-    const exp = document.createElement("div");
-    exp.className = "q-explain" + (isAnswered || showAll ? " show" : "");
-    exp.innerHTML = "<strong>✔ ڕۆهنکرن:</strong> " + q.explain;
-    card.appendChild(exp);
+                <!-- NOR ((AB)+C)' -->
+                <circle cx="120" cy="120" r="3.8" class="dot"/>
+                <line x1="120" y1="120" x2="345" y2="120" class="wire"/>
+                <path d="M340,90 Q354,110 340,130 Q370,130 390,110 Q370,90 340,90 Z" class="gate"/>
+                <circle cx="394" cy="110" r="4" class="bubble"/>
+                <line x1="398" y1="110" x2="455" y2="110" class="wire"/>
+                <text x="464" y="115" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> Notice this is the exact opposite (NOR instead of OR) of the first image in your notebook! First compute <strong>AB</strong> using an AND gate, then feed <strong>AB</strong> and <strong>C</strong> into a <strong>NOR</strong> gate.</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی:</strong><br>
+            ١. ئەڤ پسیارە رێک وەک پسیارا وێنێ ئێکێ یێ دەفتەرا تە یە، بەس ل شوینا OR، گیتا <strong>NOR</strong> یا هاتیە بکارئینان (خەتا درێژ ل سەر هەمیێ هەیە)!<br>
+            ٢. بەری هەر تشتەکی ستونا <strong>AB</strong> چێکە، پاشی ستونا <strong>AB + C</strong> چێکە.<br>
+            ٣. ل دوماهیێ بۆ <strong>Z</strong>، هەمی بەرسڤێن <code>AB + C</code> بەروڤاژی بکە (0→1 و 1→0) چونکی ل سەر هەمیێ NOR هەیە!
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-    qContainer.appendChild(card);
-  });
-}
+  <!-- ================= QUESTION 8 (HARD 1) ================= -->
+  <div class="card" style="border: 2px solid #fecaca;">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0; color:#b91c1c;">Question 8 (Hard Challenge #1)</h2>
+      <span class="badge badge-hard">Hard • NAND + XNOR feeding NOR</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box" style="border-left-color:#b91c1c;">F(Z) = <span class="bar">(<span class="bar">A · B</span>) + (B ⊙ C)</span></div>
 
-function renderSlide() {
-  const slide = slides[currentSlide];
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid"><span class="bar">AB</span></th><th class="col-mid">B⊙C</th><th class="col-mid"><span class="bar">AB</span>+(B⊙C)</th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 510 190">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="175" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="175" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="175" class="rail"/>
 
-  document.getElementById("slideNumLabel").textContent = `سلاید ${currentSlide + 1} ژ ${slides.length}`;
-  document.getElementById("footerCounter").textContent = `سلاید ${currentSlide + 1} / ${slides.length}`;
-  document.getElementById("slideTitleEn").textContent = slide.titleEn;
-  document.getElementById("slideTitleKu").textContent = slide.titleKu;
+                <!-- NAND (AB)' -->
+                <circle cx="40" cy="55" r="3.8" class="dot"/>
+                <line x1="40" y1="55" x2="200" y2="55" class="wire"/>
+                <circle cx="80" cy="75" r="3.8" class="dot"/>
+                <line x1="80" y1="75" x2="200" y2="75" class="wire"/>
+                <path d="M200,45 L226,45 A20,20 0 0,1 226,85 L200,85 Z" class="gate"/>
+                <circle cx="250" cy="65" r="4" class="bubble"/>
+                <polyline points="254,65 315,65 315,92 365,92" class="wire"/>
+                <text x="260" y="57" class="lbl-mid">(AB)&#773;</text>
 
-  // Render summary points
-  const summaryGrid = document.getElementById("summaryGrid");
-  summaryGrid.innerHTML = "";
-  slide.points.forEach(pt => {
-    const div = document.createElement("div");
-    div.className = "point-item";
-    div.innerHTML = `<div class="point-en">${pt.en}</div><div class="point-ku">${pt.ku}</div>`;
-    summaryGrid.appendChild(div);
-  });
+                <!-- XNOR (B @ C) -->
+                <circle cx="80" cy="130" r="3.8" class="dot"/>
+                <line x1="80" y1="130" x2="198" y2="130" class="wire"/>
+                <circle cx="120" cy="150" r="3.8" class="dot"/>
+                <line x1="120" y1="150" x2="198" y2="150" class="wire"/>
+                <path d="M193,120 Q207,140 193,160" class="xor-arc"/>
+                <path d="M200,120 Q214,140 200,160 Q230,160 250,140 Q230,120 200,120 Z" class="gate"/>
+                <circle cx="254" cy="140" r="4" class="bubble"/>
+                <polyline points="258,140 315,140 315,112 365,112" class="wire"/>
+                <text x="263" y="132" class="lbl-mid">B⊙C</text>
 
-  document.getElementById("practicalTip").innerHTML = slide.practical;
+                <!-- NOR -->
+                <path d="M360,82 Q374,102 360,122 Q390,122 410,102 Q390,82 360,82 Z" class="gate"/>
+                <circle cx="414" cy="102" r="4" class="bubble"/>
+                <line x1="418" y1="102" x2="470" y2="102" class="wire"/>
+                <text x="478" y="107" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> This tricky problem combines NAND, XNOR, and NOR. For the final NOR gate to output 1, <strong>both</strong> inputs must be 0: (AB)&#773;=0 (meaning A=1, B=1) AND (B⊙C)=0 (meaning B≠C, so C=0). Thus Z=1 only at <code>110</code>!</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی (تێبینیەکا گرنگ!):</strong><br>
+            ١. ل دوماهیێ گیتا <strong>NOR</strong> یا مەزن ل سەر هەمیێ هەیە. بۆ هندێ <strong>Z = 1</strong> دەرکەڤیت، دڤێت هەردوو تێکەلێن ناڤ NOR <strong>سفر (0)</strong> بن!<br>
+            ٢. کەنگی <span dir="ltr">(AB)&#773; = 0</span>ـە؟ تەنێ دەما A=1 و B=1 بن (ل رێزێن <code>110</code> و <code>111</code>).<br>
+            ٣. کەنگی <span dir="ltr">B ⊙ C = 0</span>ـە؟ دەما B و C جودا بن. د ناڤ وان دوو رێزان دا تەنێ ل رێزا <code>110</code> (کو B=1 و C=0) هەردوو سفرن، لەورا تەنێ ل <code>110</code> دێ <strong>Z = 1</strong> بیت و یێن دی هەمی 0ـن!
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
 
-  // Buttons state
-  const isFirst = currentSlide === 0;
-  const isLast = currentSlide === slides.length - 1;
-  document.getElementById("prevBtnTop").disabled = isFirst;
-  document.getElementById("prevBtnBottom").disabled = isFirst;
-  document.getElementById("nextBtnTop").disabled = isLast;
-  document.getElementById("nextBtnBottom").disabled = isLast;
+  <!-- ================= QUESTION 9 (HARD 2) ================= -->
+  <div class="card" style="border: 2px solid #fecaca;">
+    <div class="q-header">
+      <h2 class="section-title" style="border:none;margin:0;padding:0; color:#b91c1c;">Question 9 (Hard Challenge #2)</h2>
+      <span class="badge badge-hard">Hard • 3-Input XOR + NOT + NAND + AND</span>
+    </div>
+    <div class="q-prompt">Construct the Truth Table and draw the Logic Circuit Design for the following Boolean function:</div>
+    <div class="formula-box" style="border-left-color:#b91c1c;">F(Z) = (A ⊕ B ⊕ C) · (<span class="bar"><span class="bar">A</span> · C</span>)</div>
 
-  renderPills();
-  renderQuestions();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+    <details class="solution" open>
+      <summary>Solution: Truth Table, Logic Design &amp; Explanation</summary>
+      <div class="sol-body">
+        <div class="sol-grid">
+          <div>
+            <div class="sub-title">Truth Table</div>
+            <table class="tt">
+              <tr><th>A</th><th>B</th><th>C</th><th class="col-mid">A⊕B</th><th class="col-mid">A⊕B⊕C</th><th class="col-mid"><span class="bar">A</span></th><th class="col-mid"><span class="bar"><span class="bar">A</span>C</span></th><th class="col-z">Z</th></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="cell-z one">1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="cell-z">0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="cell-z one">1</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="sub-title">Logic Circuit Design</div>
+            <div class="design-box">
+              <svg class="circuit" viewBox="0 0 545 205">
+                <text x="40" y="22" class="lbl-in">A</text>
+                <text x="80" y="22" class="lbl-in">B</text>
+                <text x="120" y="22" class="lbl-in">C</text>
+                <line x1="40" y1="30" x2="40" y2="190" class="rail"/>
+                <line x1="80" y1="30" x2="80" y2="190" class="rail"/>
+                <line x1="120" y1="30" x2="120" y2="190" class="rail"/>
 
-function changeSlide(step) {
-  const next = currentSlide + step;
-  if (next >= 0 && next < slides.length) {
-    currentSlide = next;
-    renderSlide();
-  }
-}
+                <!-- XOR1 (A ^ B) -->
+                <circle cx="40" cy="50" r="3.8" class="dot"/>
+                <line x1="40" y1="50" x2="178" y2="50" class="wire"/>
+                <circle cx="80" cy="70" r="3.8" class="dot"/>
+                <line x1="80" y1="70" x2="178" y2="70" class="wire"/>
+                <path d="M173,40 Q187,60 173,80" class="xor-arc"/>
+                <path d="M180,40 Q194,60 180,80 Q210,80 230,60 Q210,40 180,40 Z" class="gate"/>
+                <polyline points="230,60 260,60 260,65 288,65" class="wire"/>
+                <text x="235" y="52" class="lbl-mid">A⊕B</text>
 
-function toggleShowAll() {
-  showAll = !showAll;
-  const btn = document.getElementById("toggleAllBtn");
-  btn.textContent = showAll ? "ڤەشارتنا بەرسڤان" : "نیشاندانا هەمی بەرسڤان";
-  renderQuestions();
-}
+                <!-- XOR2 ((A^B) ^ C) -->
+                <circle cx="120" cy="85" r="3.8" class="dot"/>
+                <line x1="120" y1="85" x2="288" y2="85" class="wire"/>
+                <path d="M283,55 Q297,75 283,95" class="xor-arc"/>
+                <path d="M290,55 Q304,75 290,95 Q320,95 340,75 Q320,55 290,55 Z" class="gate"/>
+                <polyline points="340,75 385,75 385,107 420,107" class="wire"/>
+                <text x="342" y="67" class="lbl-mid">A⊕B⊕C</text>
 
-// Initial render
-renderSlide();
-</script>
+                <!-- NOT A -->
+                <circle cx="40" cy="150" r="3.8" class="dot"/>
+                <line x1="40" y1="150" x2="175" y2="150" class="wire"/>
+                <polygon points="175,138 199,150 175,162" class="gate"/>
+                <circle cx="203" cy="150" r="4" class="bubble"/>
+                <line x1="207" y1="150" x2="290" y2="150" class="wire"/>
+                <text x="225" y="142" class="lbl-mid">A&#773;</text>
 
-</body>
-</html>
+                <!-- NAND (A'C)' -->
+                <circle cx="120" cy="170" r="3.8" class="dot"/>
+                <line x1="120" y1="170" x2="290" y2="170" class="wire"/>
+                <path d="M290,140 L316,140 A20,20 0 0,1 316,180 L290,180 Z" class="gate"/>
+                <circle cx="340" cy="160" r="4" class="bubble"/>
+                <polyline points="344,160 385,160 385,127 420,127" class="wire"/>
+                <text x="348" y="152" class="lbl-mid">(A&#773;C)&#773;</text>
+
+                <!-- Final AND -->
+                <path d="M420,97 L446,97 A20,20 0 0,1 446,137 L420,137 Z" class="gate"/>
+                <line x1="466" y1="117" x2="515" y2="117" class="wire"/>
+                <text x="522" y="122" class="lbl-out">Z</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-en"><strong>English:</strong> Build <strong>A ⊕ B ⊕ C</strong> with two XOR gates in series (outputs 1 when the number of 1s is odd: rows <code>001, 010, 100, 111</code>). Build <strong>(A&#773;·C)&#773;</strong> using NOT on A followed by NAND with C (outputs 0 only when A=0 and C=1: rows <code>001, 011</code>). ANDing them gives Z=1 at <code>010, 100, 111</code>.</div>
+          <div class="exp-ku badini"><strong>شەرح ب بادینی (تێبینی ل سەر سێ XOR):</strong><br>
+            ١. دەما ٣ ئینپوت ل گەل XOR هاتن (<span dir="ltr">A ⊕ B ⊕ C</span>): بەری هەر تشتی <code>A⊕B</code
