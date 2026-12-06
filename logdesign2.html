@@ -3,1353 +3,949 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Logic Design - Lecture 02 | شڕۆڤەکرنا تەمام ب بادینی</title>
+  <title>سمینارا باینەری — سلایدێ ٦ و ٧ ب بادینی</title>
   <style>
     :root {
-      --bg-dark: #091526;
-      --bg-navy: #0f2137;
-      --card-bg: rgba(17, 34, 58, 0.88);
-      --card-border: rgba(20, 184, 166, 0.28);
-      --teal: #14b8a6;
-      --teal-light: #5eead4;
-      --blue: #38bdf8;
-      --gold: #fbbf24;
-      --green: #34d399;
-      --red: #fb7185;
-      --text-main: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --code-bg: #07101d;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #192f4d;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --teal: #0d9488;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --rose: #be123c;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #133152 0%, #0b192c 45%, #060e1a 100%);
-      background-attachment: fixed;
-      color: var(--text-main);
-      line-height: 1.85;
-      padding: 20px 14px 70px;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.75;
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1040px;
       margin: 0 auto;
+      padding: 0 18px;
     }
 
-    /* LTR helper for numbers, English terms, equations */
-    .ltr {
-      direction: ltr;
-      unicode-bidi: embed;
-      display: inline-block;
-      font-family: "Consolas", "Courier New", monospace;
-    }
-
-    .en {
-      direction: ltr;
-      unicode-bidi: embed;
-      display: inline-block;
-      color: var(--teal-light);
-      font-weight: 600;
-      font-family: "Segoe UI", Tahoma, sans-serif;
-    }
-
-    .math-box {
-      direction: ltr;
-      unicode-bidi: isolate;
-      background: var(--code-bg);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-left: 4px solid var(--teal);
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin: 12px 0;
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 1.04rem;
-      color: #e2e8f0;
-      overflow-x: auto;
-      line-height: 1.8;
-    }
-
-    .result-box {
-      direction: ltr;
-      unicode-bidi: isolate;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 10px;
-      padding: 12px 18px;
-      margin-top: 12px;
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--green);
-      text-align: center;
-    }
-
-    /* Hero Header */
-    .hero {
-      background: linear-gradient(135deg, rgba(15, 33, 55, 0.96), rgba(14, 116, 144, 0.35));
-      border: 1px solid rgba(20, 184, 166, 0.4);
-      border-radius: 20px;
-      padding: 32px 26px;
-      margin-bottom: 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
+    /* Header */
+    header {
+      position: sticky;
       top: 0;
-      right: 0;
-      width: 8px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--teal), var(--blue));
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .badge-row {
+    .nav-bar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      padding: 8px 0;
     }
 
-    .badge {
-      background: rgba(20, 184, 166, 0.18);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      color: var(--teal-light);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .badge.gold {
-      background: rgba(251, 191, 36, 0.15);
-      border-color: rgba(251, 191, 36, 0.4);
-      color: var(--gold);
-    }
-
-    .hero h1 {
-      font-size: 2rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .hero-actions {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, #0d9488, #0284c7);
-      color: #fff;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-    }
-
-    /* Quick Navigation */
-    .nav-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 26px;
-    }
-
-    .nav-card h2 {
-      font-size: 1.15rem;
-      color: var(--teal-light);
-      margin-bottom: 12px;
     }
 
     .nav-links {
       display: flex;
+      gap: 18px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
     .nav-links a {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--text-main);
       text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      transition: all 0.2s;
-    }
-
-    .nav-links a:hover {
-      background: rgba(20, 184, 166, 0.22);
-      border-color: var(--teal);
-      color: var(--teal-light);
-    }
-
-    /* Section Headings */
-    .section-title {
-      font-size: 1.45rem;
-      color: #ffffff;
-      margin: 34px 0 16px;
-      padding-right: 14px;
-      border-right: 5px solid var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Slide Card */
-    .slide-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(8px);
-    }
-
-    .slide-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .slide-num {
-      background: linear-gradient(135deg, #0f766e, #0369a1);
-      color: #fff;
-      padding: 4px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .slide-title-ku {
-      font-size: 1.24rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .slide-title-en {
-      font-size: 0.95rem;
-      color: var(--blue);
+      color: var(--muted);
+      font-size: 14px;
       font-weight: 600;
-      direction: ltr;
-      unicode-bidi: embed;
     }
 
-    /* Callouts */
-    .note {
-      border-radius: 12px;
-      padding: 13px 16px;
-      margin: 14px 0 4px;
-      font-size: 0.97rem;
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 42px 0 32px;
     }
 
-    .note-exam {
-      background: rgba(251, 191, 36, 0.11);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-right: 4px solid var(--gold);
-    }
-
-    .note-exam strong {
-      color: var(--gold);
-    }
-
-    .note-warn {
-      background: rgba(251, 113, 133, 0.11);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      border-right: 4px solid var(--red);
-    }
-
-    .note-warn strong {
-      color: var(--red);
-    }
-
-    .note-tip {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-right: 4px solid var(--blue);
-    }
-
-    .note-tip strong {
-      color: var(--blue);
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 14px 0;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: rgba(8, 18, 34, 0.78);
-      text-align: center;
-    }
-
-    th {
-      background: #0d2b45;
-      color: var(--teal-light);
-      padding: 11px 12px;
-      font-size: 0.96rem;
-      border-bottom: 2px solid rgba(20, 184, 166, 0.4);
-    }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 0.96rem;
-    }
-
-    tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.025);
-    }
-
-    /* Visual Bit Boxes */
-    .bit-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 14px 0;
-      direction: ltr;
-    }
-
-    .bit-box {
-      min-width: 68px;
-      background: linear-gradient(145deg, #0d9488, #0369a1);
-      border-radius: 12px;
-      padding: 10px 14px;
-      text-align: center;
-      color: #fff;
-      font-family: "Consolas", monospace;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .bit-box.dark {
-      background: linear-gradient(145deg, #1e3a5f, #0f2942);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-    }
-
-    .bit-box .val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      display: block;
-    }
-
-    .bit-box .sub {
-      font-size: 0.78rem;
-      color: #bae6fd;
-      display: block;
-      margin-top: 2px;
-    }
-
-    ul.clean-list {
-      padding-right: 22px;
-      margin: 10px 0;
-    }
-
-    ul.clean-list li {
+    .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
       margin-bottom: 8px;
     }
 
-    /* Grid for cheat sheet / glossary */
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.3;
+      margin: 0 0 14px;
+      color: var(--navy);
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 0 0 10px;
+      color: var(--navy);
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 22px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #102138; }
+
+    .btn-teal {
+      background: var(--teal-bg);
+      color: #115e59;
+      border-color: var(--teal-border);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section.white-bg { background: var(--surface); }
+
+    /* Cards & Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card-alt {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card-easy {
+      background: var(--surface);
+      border: 1px solid var(--teal-border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .box-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .box-teal {
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    /* Binary Bits */
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bits-row {
+      display: inline-flex;
+      gap: 8px;
+      direction: ltr;
+      align-items: center;
+    }
+
+    .bit {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .bit-navy { background: var(--navy); }
+    .bit-amber { background: var(--amber); }
+    .bit-teal { background: var(--teal); }
+
+    .weights-row {
+      display: inline-flex;
+      gap: 8px;
+      direction: ltr;
+      margin-bottom: 4px;
+    }
+
+    .weight {
+      width: 44px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+
+    .rules-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      direction: ltr;
+      margin: 14px 0;
+    }
+
+    .rule-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Solver controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    select, input[type="text"] {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .step-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .step-item.borrow {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .mono-badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 13px;
+    }
+
+    /* Practice Questions */
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
       margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .mini-card {
-      background: rgba(8, 18, 34, 0.75);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 14px;
-      padding: 16px;
+    .q-solution {
+      display: none;
+      margin-top: 16px;
     }
 
-    .mini-card h3 {
-      color: var(--gold);
-      font-size: 1.05rem;
-      margin-bottom: 8px;
+    .q-solution.open { display: block; }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
     }
+
+    .ok { color: var(--teal); }
+    .err { color: var(--rose); }
+
+    ol, ul {
+      margin: 8px 0 0;
+      padding-right: 20px;
+    }
+
+    li { margin-bottom: 6px; }
 
     footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
       text-align: center;
-      margin-top: 40px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      padding: 18px;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
     }
 
     @media print {
-      body {
-        background: #ffffff;
-        color: #111827;
-        padding: 0;
-      }
-      .hero, .slide-card, .nav-card, .mini-card {
-        background: #ffffff !important;
-        color: #111827 !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .math-box, .result-box, table, th, td {
-        background: #f8fafc !important;
-        color: #0f172a !important;
-        border-color: #cbd5e1 !important;
-      }
-      .hero-actions, .nav-card {
-        display: none;
-      }
-      .slide-title-ku, .section-title, h1, h2, h3 {
-        color: #0f172a !important;
-      }
+      header, .no-print { display: none !important; }
+      .q-solution { display: block !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
 
-    <!-- HERO HEADER -->
-    <header class="hero">
-      <div class="badge-row">
-        <span class="badge">Digital Logic Design — Lecture 02</span>
-        <span class="badge gold">ئامادەکاری بۆ ئەزموونا میدتێرم (Midterm)</span>
-        <span class="badge">Instructor: Redeer Avdal Saleh</span>
-      </div>
-      <h1>سیستەمێن ژماران و گوهۆڕینا وان (Number Systems and Conversions)</h1>
-      <p>
-        شڕۆڤەکرنا تەمام و ١٠٠٪ دروست یا هەمی ٢٨ لاپەڕێن لێکچەرا دووێ ب زمانەکێ زۆر سادە یێ <strong>بادینی</strong>، دگەل زاراڤێن ئینگلیزی یێن ئەزموونێ، تێبینیێن گرنگ، و شیکارکرنا هەمی پرسیار و ئەرکێ مالێ (Homework).
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">سمینارا باینەری</a>
+      <nav class="nav-links">
+        <a href="#story">چیرۆکا سلایدان</a>
+        <a href="#solver">تاقیگەها ٢ ڕێکان</a>
+        <a href="#questions">پسیار و حەلکرن</a>
+        <a href="#script">دەقێ سمینارێ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="container hero">
+      <div class="kicker">ئامادەکرنا سمینارا سوباهی · سلایدێ ٦ و سلایدێ ٧ · هەمی ب بادینی</div>
+      <h1>ژێبرنا باینەری و ژمارێن نێگەتیڤ ب ڕێکەکا گەلەک جوان و بساناهی</h1>
+      <p class="lead">
+        ئەڤ هەردوو سلایدە بەحسێ دوو تشتێن گرنگ دکەن: چەوا کۆمپیوتەر ب <strong>قەرزکرنێ (Borrowing)</strong> ژماران ژێک دئینیت، و چەوا ب بێی نیشانا کێم (<span class="ltr">-</span>) فێڵا <strong>Two's Complement</strong> بکاردئینیت دا ژمارێن سالب دروست بکەت. بۆ هەر پسیارەکێ <strong>٢ ڕێک</strong> ل ڤێرێ هەنە: ڕێکەکا گەلەک بساناهی و ڕێکا ئێساسی.
       </p>
-      <div class="hero-actions">
-        <button class="btn" onclick="window.print()">🖨️ چاپکرن یان خەزنکرن وەک PDF</button>
-        <a class="btn btn-outline" href="#cheatsheet">⚡ پوختەیا زێڕین بۆ سوباهی</a>
-        <a class="btn btn-outline" href="#homework">📝 شیکارکرنا ئەرکێ مالێ (Homework)</a>
+      <div class="btn-row">
+        <a href="#story" class="btn btn-primary">شڕۆڤەیا هەر دوو سلایدان</a>
+        <a href="#solver" class="btn btn-teal">تاقیگەها ٢ ڕێکان ڤەکە</a>
+        <button type="button" class="btn btn-outline no-print" onclick="window.print()">چاپکرن / PDF</button>
       </div>
-    </header>
+    </div>
 
-    <!-- QUICK NAVIGATION -->
-    <nav class="nav-card">
-      <h2>📌 لێستێ بابەتان (ب لەز بچە سەر هەر پشکەکی):</h2>
-      <div class="nav-links">
-        <a href="#basics">١. بنەما و ڕەقەمێن ڕێپێدای (لاپەڕە ١–٤)</a>
-        <a href="#bin-dec">٢. ژ Binary بۆ Decimal (لاپەڕە ٥–٧)</a>
-        <a href="#dec-bin">٣. ژ Decimal بۆ Binary (لاپەڕە ٨–١٠)</a>
-        <a href="#oct-hex-dec">٤. گوهۆڕینێن Octal و Hex دگەل Decimal (لاپەڕە ١١–١٥)</a>
-        <a href="#bin-oct-hex">٥. گوهۆڕینێن راستەوخۆ: Binary ↔ Octal ↔ Hex (لاپەڕە ١٦–٢٢)</a>
-        <a href="#activity">٦. چالاکییا پۆلێ (لاپەڕە ٢٣–٢٤)</a>
-        <a href="#quiz">٧. مینی کویز (لاپەڕە ٢٥–٢٦)</a>
-        <a href="#homework">٨. ئەرکێ مالێ Homework (لاپەڕە ٢٧–٢٨)</a>
-        <a href="#glossary">٩. زاراڤێن ئینگلیزی بۆ ئەزموونێ</a>
-      </div>
-    </nav>
+    <!-- Section 1: Story of Both Slides -->
+    <section id="story" class="white-bg">
+      <div class="container">
+        <div class="kicker">بەشێ ١ · شڕۆڤەیا بنەڕەتی</div>
+        <h2>چیرۆکا هەر دوو سلایدان چییە؟</h2>
 
-    <!-- ================= SECTION 1: BASICS (PAGES 1-4) ================= -->
-    <h2 class="section-title" id="basics">پشکا ١: دەستپێک و بنەمایێن سیستەمێن ژماران (لاپەڕە ١ هەتا ٤)</h2>
+        <div class="grid-2" style="margin-top: 20px;">
+          <!-- Slide 6 -->
+          <div class="card-alt">
+            <h3>سلایدێ ٦: ژێبرنا سادە و قەرزکرن (Simple Subtraction &amp; Borrowing)</h3>
+            <p>د سیستەمێ باینەری دا تەنێ <span class="mono-badge">0</span> و <span class="mono-badge">1</span> هەنە. سێ قانوون گەلەک دئاسانن:</p>
+            <div class="rules-3">
+              <div class="rule-cell">0 - 0 = 0</div>
+              <div class="rule-cell">1 - 0 = 1</div>
+              <div class="rule-cell">1 - 1 = 0</div>
+            </div>
+            <div class="box-amber">
+              <strong>ئەگەر (0 - 1) هات چی دکەین؟</strong>
+              <p style="margin: 6px 0 0; font-size: 14px;">
+                ئەم نەشێین ١ ژ سفرێ ببەین! لەوما ژ جیرانێ چەپێ <strong>١ـەکێ قەرز (Borrow)</strong> دکەین. چونکو سیستەم دوویی یە، ئەو ١ـا قەرزکری ب بھایێ <strong>٢</strong> دهێتە ڤێرێ، و سفر دبیتە <span class="mono-badge">10</span> (کو د باینەری دا یانی ٢!). پاش <span class="mono-badge">10 - 1 = 1</span>.
+              </p>
+            </div>
+            <p style="font-size: 14px; margin-bottom: 10px;"><strong>نموونەیا سلایدی (9 - 3 = 6):</strong></p>
+            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="ltr" style="width:45px; font-weight:700;">9 :</span>
+                <div class="bits-row">
+                  <span class="bit bit-navy">1</span><span class="bit bit-navy">0</span><span class="bit bit-navy">0</span><span class="bit bit-navy">1</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="ltr" style="width:45px; font-weight:700;">- 3 :</span>
+                <div class="bits-row">
+                  <span class="bit bit-navy">0</span><span class="bit bit-navy">0</span><span class="bit bit-navy">1</span><span class="bit bit-navy">1</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; padding-top:6px; border-top:2px solid #0f172a;">
+                <span class="ltr" style="width:45px; font-weight:700; color:var(--teal);">= 6 :</span>
+                <div class="bits-row">
+                  <span class="bit bit-teal">0</span><span class="bit bit-teal">1</span><span class="bit bit-teal">1</span><span class="bit bit-teal">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-    <!-- Page 1 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 1 (Slide 01)</span>
-          <div class="slide-title-ku">سەرناڤێ لێکچەرا دووێ</div>
+          <!-- Slide 7 -->
+          <div class="card-alt">
+            <h3>سلایدێ ٧: ژمارێن نێگەتیڤ ب Two's Complement</h3>
+            <p>د ناڤ چیپێ کۆمپیوتەری دا نیشانا سالب (<span class="mono-badge">-</span>) نینە! تەنێ سویچێن <span class="mono-badge">0</span> و <span class="mono-badge">1</span> هەنە. بۆ نیشاندانا ژمارا سالب (وەک <span class="mono-badge">-5</span> ب ٤ بیت) کۆمپیوتەر ڤێ فێڵێ دکەت:</p>
+            <ol style="font-size: 14px;">
+              <li>ژمارا پۆزەتیڤ ب ٤ بیت بنڤیسە (<span class="mono-badge">+5 = 0101</span>).</li>
+              <li><strong>پێنگاڤا ١ (Flip):</strong> هەمی بیتان پێچەوانە بکە؛ <span class="mono-badge">0</span> دبیتە <span class="mono-badge">1</span> و <span class="mono-badge">1</span> دبیتە <span class="mono-badge">0</span>.</li>
+              <li><strong>پێنگاڤا ٢ (Add 1):</strong> ژمارە <span class="mono-badge">1</span> ل سەر زێدە بکە.</li>
+            </ol>
+
+            <div style="margin: 16px 0; display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span style="font-size:13px; font-weight:700; width:105px;">پۆزەتیڤ (+5):</span>
+                <div class="bits-row">
+                  <span class="bit bit-navy">0</span><span class="bit bit-navy">1</span><span class="bit bit-navy">0</span><span class="bit bit-navy">1</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span style="font-size:13px; font-weight:700; width:105px; color:var(--amber);">1. Flip (پێچەوانە):</span>
+                <div class="bits-row">
+                  <span class="bit bit-amber">1</span><span class="bit bit-amber">0</span><span class="bit bit-amber">1</span><span class="bit bit-amber">0</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span style="font-size:13px; font-weight:700; width:105px; color:var(--teal);">2. +1 ← (-5):</span>
+                <div class="bits-row">
+                  <span class="bit bit-teal">1</span><span class="bit bit-teal">0</span><span class="bit bit-teal">1</span><span class="bit bit-teal">1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="box-teal" style="margin-bottom:0;">
+              <strong>قانوونا زێڕین یا سلایدێ ٧:</strong> د ٤ بیتان دا، ئەگەر بیتا ئێکێ ژ چەپێ <span class="mono-badge">1</span> بیت، یانی ئەڤ ژمارە <strong>نێگەتیڤە (سالبە)</strong>!
+            </div>
+          </div>
         </div>
-        <span class="slide-title-en">Number Systems and Conversions</span>
       </div>
-      <p>
-        د ڤێ وانەیێ دا دێ فێر بین کا کۆمپیوتەر و ئامیرێن دیجیتاڵ چاوا سەرەدەرییێ دگەل ژماران دکەن و چاوا ژ سیستەمەکێ ژماران دگوهۆڕین بۆ سیستەمەکێ دی. هەمی ئەزموون ل سەر ٤ سیستەمانە:
-        <span class="en">Binary (Base 2)</span>، <span class="en">Octal (Base 8)</span>، <span class="en">Decimal (Base 10)</span>، و <span class="en">Hexadecimal (Base 16)</span>.
-      </p>
-    </article>
+    </section>
 
-    <!-- Page 2 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 2 (Slide 04)</span>
-          <div class="slide-title-ku">ژمارێن ڕێپێدای د هەر بنەمایەکی دا</div>
+    <!-- Section 2: Interactive Dual-Method Solver -->
+    <section id="solver">
+      <div class="container">
+        <div class="kicker">بەشێ ٢ · تاقیگەها کارلێکی</div>
+        <h2>هەر ژمارەکا تە بڤێت تاقی بکە و ب ٢ ڕێکان حەلکرنێ ببینە</h2>
+
+        <div class="tabs no-print">
+          <button type="button" class="tab-btn active" id="tab-sub" onclick="switchSolverMode('sub')">ژێبرنا باینەری (A - B)</button>
+          <button type="button" class="tab-btn" id="tab-twos" onclick="switchSolverMode('twos')">ژمارێن سالب (-X)</button>
         </div>
-        <span class="slide-title-en">Digits allowed in each base</span>
-      </div>
-      <p>
-        هەر سیستەمەکێ ژماران <strong>بنەمایەک (<span class="en">Base / Radix</span>)</strong> هەیە. ژمارا ل ژێرێ (Subscript) ل تەنیشتا ژمارێ دهێتە نڤیسین دیار دکەت کا ئەڤ ژمارە سەر ب چ سیستەمی ڤەیە.
-      </p>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>بنەما (Base)</th>
-              <th>ناڤ ب ئینگلیزی (Name)</th>
-              <th>ژمارێن ڕێپێدای (Valid digits)</th>
-              <th>نموونە (Example)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ltr"><strong>2</strong></td>
-              <td class="en">Binary (دووکی)</td>
-              <td class="ltr">0, 1</td>
-              <td class="ltr">101101<sub>2</sub></td>
-            </tr>
-            <tr>
-              <td class="ltr"><strong>8</strong></td>
-              <td class="en">Octal (هەشتکی)</td>
-              <td class="ltr">0 to 7 (0,1,2,3,4,5,6,7)</td>
-              <td class="ltr">745<sub>8</sub></td>
-            </tr>
-            <tr>
-              <td class="ltr"><strong>10</strong></td>
-              <td class="en">Decimal (دەهکی)</td>
-              <td class="ltr">0 to 9 (0,1,2,3,4,5,6,7,8,9)</td>
-              <td class="ltr">983<sub>10</sub></td>
-            </tr>
-            <tr>
-              <td class="ltr"><strong>16</strong></td>
-              <td class="en">Hexadecimal (شازدەکی)</td>
-              <td class="ltr">0–9, A–F</td>
-              <td class="ltr">B3F<sub>16</sub></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <!-- Subtraction Solver -->
+        <div id="solver-sub">
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="controls" style="margin-bottom:0;">
+              <label>ژمارا ئێکێ (A):
+                <select id="sel-a" onchange="renderSubSolver()"></select>
+              </label>
+              <label>ژمارا دووێ (B):
+                <select id="sel-b" onchange="renderSubSolver()"></select>
+              </label>
+              <span id="sub-summary" class="mono-badge" style="font-size:15px; padding:6px 12px; background:var(--teal-bg); border-color:var(--teal-border); color:#115e59;"></span>
+            </div>
+          </div>
 
-      <div class="note note-exam">
-        <strong>⭐ یاسایا زێڕین یا ئەزموونێ:</strong>
-        د هەر بنەمایەکی دا (<span class="ltr">Base b</span>)، هەمی ڕەقەمێن د ناڤ ژمارێ دا <strong>دڤێت بچووکتر بن ژ بنەمای</strong> (واتە ژ <span class="ltr">0</span> هەتا <span class="ltr">b - 1</span>).
-        بۆ نموونە: د <span class="en">Octal (Base 8)</span> دا ڕەقەمێ <strong>8</strong> و <strong>9</strong> خەلەتن و ڕێپێدای نینن! د <span class="en">Binary (Base 2)</span> دا ژی ڕەقەمێ <strong>2</strong> خەلەتە!
-      </div>
-      <div class="note note-tip">
-        <strong>💡 تێبینی بۆ Hexadecimal:</strong> د سیستەمێ شازدەکی دا پشتی 9ێ پیت دهێنە بکارئینان:
-        <span class="ltr">A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</span>. ئەڤان ٦ پیتان وەک ناڤێ خۆ ژبەر بکە!
-      </div>
-    </article>
+          <div class="grid-2">
+            <div class="card-easy">
+              <h3 style="color:var(--teal);">١. ڕێکا گەلەک بساناهی (فێڵا تبلێن 8-4-2-1)</h3>
+              <p style="font-size:14px; color:var(--muted);">بێی خۆ ب قەرزکرنێ ب ئێشینی: بھایێن خانەیان (<span class="mono-badge">8, 4, 2, 1</span>) ل سەر ژماران بێخە، بکە ژمارێن ئاسایی، ژێک کێم بکە و بزڤڕینە باینەری:</p>
+              <div id="sub-easy-body"></div>
+            </div>
 
-    <!-- Page 3 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 3 (Slide 05)</span>
-          <div class="slide-title-ku">تێگەهشتنا بەهایێ جهی (Positional Value)</div>
+            <div class="card">
+              <h3 style="color:var(--navy);">٢. ڕێکا ئێساسی / بنەڕەتی (قانوونا قەرزکرنێ)</h3>
+              <p style="font-size:14px; color:var(--muted);">ستوون ب ستوون ژ ڕاستێ بۆ چەپێ حیساب دکەین:</p>
+              <div id="sub-official-body"></div>
+            </div>
+          </div>
         </div>
-        <span class="slide-title-en">Understanding positional value</span>
-      </div>
-      <p>
-        د سیستەمێ دووکی (<span class="en">Binary</span>) دا، هەر جهەکێ ژمارێ بەهایەکێ تایبەت (<span class="en">Weight / Place value</span>) هەیە کو دوو جار هندی جهێ بەری خۆ یە.
-        د ژمارا <span class="ltr">1011<sub>2</sub></span> دا، ژ لایێ <strong>ڕاستێ بۆ چەپێ</strong>، بەهایێ جهێن وێ ئەڤەنە: <span class="ltr">1, 2, 4, 8</span> (واتە <span class="ltr">2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup>, 2<sup>3</sup></span>).
-      </p>
 
-      <div class="bit-row">
-        <div class="bit-box"><span class="val">1</span><span class="sub">بەهایێ جهی: 8</span></div>
-        <div class="bit-box dark"><span class="val">0</span><span class="sub">بەهایێ جهی: 4</span></div>
-        <div class="bit-box"><span class="val">1</span><span class="sub">بەهایێ جهی: 2</span></div>
-        <div class="bit-box dark"><span class="val">1</span><span class="sub">بەهایێ جهی: 1</span></div>
-      </div>
+        <!-- Two's Complement Solver -->
+        <div id="solver-twos" style="display:none;">
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="controls" style="margin-bottom:0;">
+              <label>ژمارا سالب هەلبژێرە (ژ -1 حەتا -7):
+                <select id="sel-neg" onchange="renderTwosSolver()">
+                  <option value="1">-1</option>
+                  <option value="2">-2</option>
+                  <option value="3">-3</option>
+                  <option value="4">-4</option>
+                  <option value="5" selected>-5 (نموونەیا سلایدی)</option>
+                  <option value="6">-6</option>
+                  <option value="7">-7</option>
+                </select>
+              </label>
+              <span id="twos-summary" class="mono-badge" style="font-size:15px; padding:6px 12px; background:var(--teal-bg); border-color:var(--teal-border); color:#115e59;"></span>
+            </div>
+          </div>
 
-      <div class="math-box">
-        1011<sub>2</sub> = (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1) = 8 + 0 + 2 + 1 = 11<sub>10</sub>
-      </div>
-    </article>
+          <div class="grid-2">
+            <div class="card-easy">
+              <h3 style="color:var(--teal);">١. ڕێکا گەلەک بساناهی (وەک خۆ حەتا ئێکەمین 1)</h3>
+              <p style="font-size:14px; color:var(--muted);">پێدڤی ب +1 زێدەکرنێ ناکەت! ژ ڕاستێ بۆ چەپێ: هەمی صفران و ئێکەمین (1) وەک خۆ بهێلە، یێن دی هەمی پێچەوانە بکە:</p>
+              <div id="twos-easy-body"></div>
+            </div>
 
-    <!-- Page 4 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 4 (Slide 06)</span>
-          <div class="slide-title-ku">نموونەیا شڕۆڤەکری: نڤیسینا جهی د سیستەمێ دەهکی دا</div>
+            <div class="card">
+              <h3 style="color:var(--navy);">٢. ڕێکا ئێساسی / بنەڕەتی (Flip + Add 1)</h3>
+              <p style="font-size:14px; color:var(--muted);">ڕێکا فەرمی یا د ناڤ سلایدێ ٧ دا:</p>
+              <div id="twos-official-body"></div>
+            </div>
+          </div>
         </div>
-        <span class="slide-title-en">Positional notation: decimal</span>
       </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">352<sub>10</sub></span> ب هێزێن دەهان (<span class="en">powers of ten</span>) ڤەکە.</p>
-      <p>ژبەر کو بنەما <span class="ltr">10</span>ـە، ژ ڕاستێ بۆ چەپێ هێزێن <span class="ltr">10<sup>0</sup> = 1</span>، <span class="ltr">10<sup>1</sup> = 10</span>، <span class="ltr">10<sup>2</sup> = 100</span> ددانین:</p>
-      <div class="math-box">
-        1.  3 × 10<sup>2</sup> = 3 × 100 = 300<br>
-        2.  5 × 10<sup>1</sup> = 5 × 10  = 50<br>
-        3.  2 × 10<sup>0</sup> = 2 × 1   = 2
-      </div>
-      <div class="result-box">352<sub>10</sub> = 300 + 50 + 2</div>
-      <div class="note note-warn">
-        <strong>⚠️ خەلەتییا بەربەلاڤ:</strong> هەر تشتەک هێزا وی سفر بیت (<span class="ltr">10<sup>0</sup></span>، <span class="ltr">2<sup>0</sup></span>، <span class="ltr">8<sup>0</sup></span>، <span class="ltr">16<sup>0</sup></span>) بەرسڤا وی هەردەم <strong>1</strong>ـە، نەک سفر!
-      </div>
-    </article>
+    </section>
 
-    <!-- ================= SECTION 2: BINARY TO DECIMAL (PAGES 5-7) ================= -->
-    <h2 class="section-title" id="bin-dec">پشکا ٢: گوهۆڕین ژ Binary بۆ Decimal (لاپەڕە ٥ هەتا ٧)</h2>
+    <!-- Section 3: Practice Questions (8 Questions, 2 Methods Each) -->
+    <section id="questions" class="white-bg">
+      <div class="container">
+        <div class="kicker">بەشێ ٣ · ڕاهێنان و ئەزموون</div>
+        <h2>٨ پسیارێن حەلکرنێ (هەر پسیارەک ب ٢ ڕێکان)</h2>
+        <p class="lead" style="margin-bottom: 24px;">بەرسڤا خۆ بنڤیسە و پشکنینێ بکە، پاش دوگمەیا «نیشاندانا ٢ ڕێکێن حەلکرنێ» کلیک بکە.</p>
+        <div id="questions-list"></div>
+      </div>
+    </section>
 
-    <!-- Page 5 & 6 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 5 و 6 (Slides 07–08)</span>
-          <div class="slide-title-ku">ژ دووکی بۆ دەهکی + خشتێ بەهایێ جهی</div>
+    <!-- Section 4: Ready Seminar Script -->
+    <section id="script">
+      <div class="container">
+        <div class="kicker">بەشێ ٤ · دەقێ سمینارێ</div>
+        <h2>سوباهي ل پۆلێ ڤی دەقی بێژە + بەرسڤا پسیارێن مامۆستایی</h2>
+
+        <div class="grid-2" style="margin-top: 20px;">
+          <div class="card">
+            <h3>دەقێ حازر بۆ گۆتنێ (٣ بۆ ٤ خولەک)</h3>
+            <p><strong>١. دەستپێک:</strong> «سڵاڤ و ڕێز بۆ مامۆستایێ هێژا و هەڤاڵێن خۆشتڤی. ئەڤرۆ دێ بەحسێ دوو بابەتێن گەلەک گرنگ د زمانێ کۆمپیوتەری دا کەین: چەوا کۆمپیوتەر ژمارێن باینەری ژێک دئینیت، و چەوا ب بێی نیشانا کێم (<span class="ltr">-</span>) ژمارێن نێگەتیڤ دروست دکەت.»</p>
+            <p><strong>٢. سلایدێ ٦:</strong> «د سلایدێ شەشێ دا سێ قانوون گەلەک ئاسانن (<span class="mono-badge">0-0=0</span>، <span class="mono-badge">1-0=1</span>، <span class="mono-badge">1-1=0</span>). تەنێ ئاریشە ل <span class="mono-badge">0-1</span> یە. لێرە ١ـەکێ ژ چەپێ قەرز دکەین. چونکو سیستەم دوویی یە، سفر دبیتە <span class="mono-badge">10</span> (کو بھایێ وێ ٢ـە) و <span class="mono-badge">10-1=1</span>. وەک نموونەیا <span class="mono-badge">9 - 3</span> کو دبیتە <span class="mono-badge">0110</span> یانی ٦.»</p>
+            <p><strong>٣. سلایدێ ٧:</strong> «کۆمپیوتەر نیشانا سالب نینە، لەوما فێڵا <strong>Two's Complement</strong> بکاردئینیت: پێنگاڤا ئێکێ هەمی بیتان پێچەوانە بکە (Flip) ئەڤجا <span class="mono-badge">+5 (0101)</span> دبیتە <span class="mono-badge">1010</span>؛ پێنگاڤا دووێ <span class="mono-badge">+1</span> ل سەر زێدە بکە دبیتە <span class="mono-badge">1011 (-5)</span>. و هەر دەمێ بیتا ئێکێ ژ چەپێ <span class="mono-badge">1</span> بوو، ژمارە سالبە.»</p>
+            <p style="margin-bottom:0;"><strong>٤. فێڵا دوماهیێ:</strong> «فێڵا بساناهی بۆ هەوە هەڤاڵان: ژ ڕاستێ هەتا ئێکەمین <span class="mono-badge">1</span> وەک خۆ بنڤیسە، و هەمی یێن مایی ل چەپێ پێچەوانە بکە! زۆر سوپاس.»</p>
+          </div>
+
+          <div class="card">
+            <h3>بەرسڤا پسیارێن چاڤەڕێکری ژ مامۆستایی</h3>
+            <p><strong>پسیار: چما دەمێ ١ قەرز دکەین، 0 دبیتە ٢ (10)؟</strong><br/>
+            بێژە: چونکو د سیستەمێ باینەری دا هەر ستوونەک ٢ جاران مەزنترە ژ یا ڕاستێ وێ (1, 2, 4, 8). لەوما ١ـا قەرزکری ب بھایێ ٢ دهێتە خوارێ، کو ب باینەری <span class="mono-badge">10</span>ـە.</p>
+
+            <p><strong>پسیار: چما 1011 دبیتە -5 و نابیتە 11؟</strong><br/>
+            بێژە: د سیستەمێ نیشاندار (Signed 4-bit) دا بیتا چەپێ بھایێ خۆ <span class="mono-badge">-8</span>ـە! ئەڤجا <span class="mono-badge">-8 + 2 + 1 = -5</span>.</p>
+
+            <p style="margin-bottom:0;"><strong>پسیار: چەوا 0101 + 1011 دبنە صفر؟</strong><br/>
+            بێژە: کۆما وان دبیتە <span class="mono-badge">10000</span>. چونکو کۆمپیوتەر تەنێ ٤ خانەیان هەڵدگریت، بیتا پێنجێ دکەڤیتە دەرڤە و <span class="mono-badge">0000</span> دمینیت!</p>
+          </div>
         </div>
-        <span class="slide-title-en">Binary to decimal &amp; Binary place-value chart</span>
       </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">101101<sub>2</sub></span> بگوهۆڕە بۆ <span class="en">Decimal</span>.</p>
-      <ul class="clean-list">
-        <li><strong>گاڤا ١:</strong> ژ ڕاستێ بۆ چەپێ بەهایێن جهی (<span class="en">Place values</span>) بنڤیسە: <span class="ltr">32, 16, 8, 4, 2, 1</span>.</li>
-        <li><strong>گاڤا ٢:</strong> هەر بیتەکێ (<span class="en">Bit</span>) ب سەنگا وی ڤە لێکبدە (<span class="en">Multiply</span>).</li>
-        <li><strong>گاڤا ٣:</strong> تنێ ئەو جهێن <span class="ltr">1</span>ـێ تێدا کۆم بکە (<span class="en">Add</span>).</li>
-      </ul>
+    </section>
+  </main>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>جهێ بیتی (Bit position)</th>
-              <td class="ltr">5</td>
-              <td class="ltr">4</td>
-              <td class="ltr">3</td>
-              <td class="ltr">2</td>
-              <td class="ltr">1</td>
-              <td class="ltr">0</td>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>سەنگ / بەهایێ جهی (Weight)</th>
-              <td class="ltr">32 (2<sup>5</sup>)</td>
-              <td class="ltr">16 (2<sup>4</sup>)</td>
-              <td class="ltr">8 (2<sup>3</sup>)</td>
-              <td class="ltr">4 (2<sup>2</sup>)</td>
-              <td class="ltr">2 (2<sup>1</sup>)</td>
-              <td class="ltr">1 (2<sup>0</sup>)</td>
-            </tr>
-            <tr>
-              <th>بیتێن ژمارێ (Binary digit)</th>
-              <td class="ltr"><strong>1</strong></td>
-              <td class="ltr">0</td>
-              <td class="ltr"><strong>1</strong></td>
-              <td class="ltr"><strong>1</strong></td>
-              <td class="ltr">0</td>
-              <td class="ltr"><strong>1</strong></td>
-            </tr>
-            <tr>
-              <th>بەشداری (Contribution)</th>
-              <td class="ltr"><strong>32</strong></td>
-              <td class="ltr">0</td>
-              <td class="ltr"><strong>8</strong></td>
-              <td class="ltr"><strong>4</strong></td>
-              <td class="ltr">0</td>
-              <td class="ltr"><strong>1</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+  <footer>
+    سەرکەفتی بی د سمینارا خۆ یا سوباهی دا · ئامادەکری ب زمانێ کوردی (بادینی)
+  </footer>
 
-      <div class="math-box">
-        (1×32) + (0×16) + (1×8) + (1×4) + (0×2) + (1×1) = 32 + 8 + 4 + 1 = 45
-      </div>
-      <div class="result-box">101101<sub>2</sub> = 45<sub>10</sub></div>
-    </article>
+  <script>
+    const WEIGHTS = [8, 4, 2, 1];
+    const COL_NAMES = [
+      "ستوونا چارێ (بھایێ 8)",
+      "ستوونا سێیێ (بھایێ 4)",
+      "ستوونا دووێ (بھایێ 2)",
+      "ستوونا ئێکێ ژ ڕاستێ (بھایێ 1)"
+    ];
 
-    <!-- Page 7 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 7 (Slide 09)</span>
-          <div class="slide-title-ku">نموونەیا دووێ ژ Binary بۆ Decimal (٨ بیت)</div>
+    function toBits4(n) {
+      const v = ((n % 16) + 16) % 16;
+      return [(v >> 3) & 1, (v >> 2) & 1, (v >> 1) & 1, v & 1];
+    }
+
+    function bitsRowHtml(bits, toneClass, showWeights, signed) {
+      const w = signed ? ["-8", "+4", "+2", "+1"] : ["8", "4", "2", "1"];
+      let html = '<div style="display:inline-flex; flex-direction:column; align-items:center;">';
+      if (showWeights) {
+        html += '<div class="weights-row">' + w.map(x => `<span class="weight">${x}</span>`).join("") + '</div>';
+      }
+      html += '<div class="bits-row">' + bits.map(b => `<span class="bit ${toneClass}">${b}</span>`).join("") + '</div></div>';
+      return html;
+    }
+
+    function weightsText(bits) {
+      const active = WEIGHTS.filter((_, i) => bits[i] === 1);
+      if (!active.length) return "0";
+      return active.join(" + ") + " = " + active.reduce((a, b) => a + b, 0);
+    }
+
+    function switchSolverMode(mode) {
+      document.getElementById("solver-sub").style.display = mode === "sub" ? "block" : "none";
+      document.getElementById("solver-twos").style.display = mode === "twos" ? "block" : "none";
+      document.getElementById("tab-sub").classList.toggle("active", mode === "sub");
+      document.getElementById("tab-twos").classList.toggle("active", mode === "twos");
+    }
+
+    function initSubSelects() {
+      const selA = document.getElementById("sel-a");
+      const selB = document.getElementById("sel-b");
+      for (let i = 0; i <= 15; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${i} (${toBits4(i).join("")})`;
+        if (i === 9) opt.selected = true;
+        selA.appendChild(opt);
+      }
+      updateBOptions(3);
+    }
+
+    function updateBOptions(preferredB) {
+      const a = Number(document.getElementById("sel-a").value);
+      const selB = document.getElementById("sel-b");
+      const current = preferredB !== undefined ? preferredB : Math.min(Number(selB.value || 0), a);
+      selB.innerHTML = "";
+      for (let i = 0; i <= a; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${i} (${toBits4(i).join("")})`;
+        if (i === current) opt.selected = true;
+        selB.appendChild(opt);
+      }
+    }
+
+    document.getElementById("sel-a").addEventListener("change", () => {
+      updateBOptions();
+      renderSubSolver();
+    });
+
+    function renderSubSolver() {
+      const a = Number(document.getElementById("sel-a").value);
+      const b = Number(document.getElementById("sel-b").value);
+      const diff = a - b;
+      const aBits = toBits4(a);
+      const bBits = toBits4(b);
+      const resBits = toBits4(diff);
+
+      document.getElementById("sub-summary").textContent = `${aBits.join("")} - ${bBits.join("")} = ${resBits.join("")} (${diff})`;
+
+      document.getElementById("sub-easy-body").innerHTML = `
+        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div><strong>١. ژمارا ئێکێ:</strong><br><span class="mono-badge">${weightsText(aBits)}</span></div>
+          ${bitsRowHtml(aBits, "bit-navy", true, false)}
         </div>
-        <span class="slide-title-en">Another binary-to-decimal example</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">11001010<sub>2</sub></span> بگوهۆڕە بۆ <span class="en">Decimal</span>.</p>
-      <p>
-        ئەڤ ژمارە ژ ٨ بیتی پێک دهێت، لەوما سەنگێن جهی ژ ڕاستێ بۆ چەپێ بریتینە ژ:
-        <span class="ltr">128, 64, 32, 16, 8, 4, 2, 1</span>.
-      </p>
-      <div class="math-box">
-        Positions:  128   64   32   16    8    4    2    1<br>
-        Bits:        1     1    0    0    1    0    1    0<br>
-        ---------------------------------------------------<br>
-        Select 1s:  128 + 64 +            8 +       2 = 202
-      </div>
-      <div class="result-box">11001010<sub>2</sub> = 202<sub>10</sub></div>
-      <div class="note note-tip">
-        <strong>💡 ڕێکا بلەز بۆ ئەزموونێ:</strong> هەر جهەکێ <span class="ltr">0</span> تێدا بیت راستەوخۆ پشتگوه بێخە، و تنێ سەنگێن بن <span class="ltr">1</span>ان کۆم بکە!
-      </div>
-    </article>
-
-    <!-- ================= SECTION 3: DECIMAL TO BINARY (PAGES 8-10) ================= -->
-    <h2 class="section-title" id="dec-bin">پشکا ٣: گوهۆڕین ژ Decimal بۆ Binary (لاپەڕە ٨ هەتا ١٠)</h2>
-
-    <!-- Page 8 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 8 (Slide 10)</span>
-          <div class="slide-title-ku">ڕێکا ١: دابەشکرنا دووبارە ل سەر ٢</div>
+        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div><strong>٢. ژمارا دووێ:</strong><br><span class="mono-badge">${weightsText(bBits)}</span></div>
+          ${bitsRowHtml(bBits, "bit-navy", true, false)}
         </div>
-        <span class="slide-title-en">Decimal to binary: repeated division</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا دەهکی <span class="ltr">25<sub>10</sub></span> بگوهۆڕە بۆ <span class="en">Binary</span>.</p>
-      <p>ژمارێ بەردەوام ل سەر <span class="ltr">2</span> دابەش دکەین هەتا ئەنجام (<span class="en">Quotient</span>) دبیتە <span class="ltr">0</span>، و هەر جار پاشماوەی (<span class="en">Remainder</span>) ل تەنیشتێ دنڤیسین:</p>
-      <div class="math-box">
-        25 ÷ 2 = 12   remainder  1   ↑ (Least Significant Bit - ڕاستترین بیت)<br>
-        12 ÷ 2 =  6   remainder  0   |<br>
-         6 ÷ 2 =  3   remainder  0   |<br>
-         3 ÷ 2 =  1   remainder  1   |<br>
-         1 ÷ 2 =  0   remainder  1   | (Most Significant Bit - چەپترین بیت)
-      </div>
-      <p><strong>گاڤا دووماهیێ:</strong> پاشماوەیان <strong>ژ بنی بۆ سەری (From bottom to top)</strong> بخوینە (ژ چەپێ بۆ ڕاستێ بنڤیسە):</p>
-      <div class="result-box">25<sub>10</sub> = 11001<sub>2</sub></div>
-      <div class="note note-warn">
-        <strong>⚠️ هشیار بە!</strong> پڕانییا قوتابییان خەلەتییێ د خویندنا پاشماوەیان دا دکەن! هەردەم ژ <strong>بنی بۆ سەری</strong> (<span class="ltr">Bottom to Top</span>) بخوینە.
-        دشیێ د ئەزموونێ دا بەرسڤا خۆ پشکنین بکەی: <span class="ltr">11001<sub>2</sub> = 16 + 8 + 1 = 25</span>. ١٠٠٪ دروستە!
-      </div>
-    </article>
-
-    <!-- Page 9 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 9 (Slide 11)</span>
-          <div class="slide-title-ku">ڕێکا ٢: بکارئینانا هێزێن دووان (Powers of Two)</div>
+        <div class="box-teal" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:0;">
+          <div><strong>٣. ژێک کێم بکە (<span class="ltr">${a} - ${b} = ${diff}</span>):</strong><br><span class="mono-badge">${weightsText(resBits)} ← ${resBits.join("")}</span></div>
+          ${bitsRowHtml(resBits, "bit-teal", true, false)}
         </div>
-        <span class="slide-title-en">Decimal to binary: powers of two</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا دەهکی <span class="ltr">45<sub>10</sub></span> بگوهۆڕە بۆ <span class="en">Binary</span>.</p>
-      <ul class="clean-list">
-        <li><strong>گاڤا ١:</strong> مەزنترین هێزا دووان کو ژ <span class="ltr">45</span> بچووکتر یان یەکسان بیت <span class="ltr">32</span>ـە. ژێ دەرێخە: <span class="ltr">45 - 32 = 13</span> (پاشماوە <span class="ltr">13</span>).</li>
-        <li><strong>گاڤا ٢:</strong> هێزا دووڤ دا <span class="ltr">16</span>ـە، بەلێ <span class="ltr">16 &gt; 13</span> لەوما بکار ناهێت (دبیتە <span class="ltr">0</span>).</li>
-        <li><strong>گاڤا ٣:</strong> <span class="ltr">8</span> بکار بینە: <span class="ltr">13 - 8 = 5</span>. پاشی <span class="ltr">4</span> بکار بینە: <span class="ltr">5 - 4 = 1</span>.</li>
-        <li><strong>گاڤا ٤:</strong> <span class="ltr">2</span> مەزنترە ژ <span class="ltr">1</span> (دبیتە <span class="ltr">0</span>). ل دووماهیێ <span class="ltr">1</span> بکار بینە: <span class="ltr">1 - 1 = 0</span>.</li>
-        <li><strong>گاڤا ٥:</strong> ل بن ئەو هێزێن تە بکارئیناین (<span class="ltr">32, 8, 4, 1</span>) ژمارا <span class="ltr">1</span> دانە، و یێن دی (<span class="ltr">16, 2</span>) بکە <span class="ltr">0</span>.</li>
-      </ul>
-      <div class="math-box">
-        Weights:   32   16    8    4    2    1<br>
-        Used?:      1    0    1    1    0    1   (because 32 + 8 + 4 + 1 = 45)
-      </div>
-      <div class="result-box">45<sub>10</sub> = 101101<sub>2</sub></div>
-    </article>
+      `;
 
-    <!-- Page 10 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 10 (Slide 12)</span>
-          <div class="slide-title-ku">نموونەیا ٤-بیتی: دەهکی 13 = دووکی 1101</div>
+      const working = [...aBits];
+      let stepsHtml = "";
+      let stepNum = 1;
+      for (let col = 3; col >= 0; col--) {
+        let borrowed = false;
+        let borrowSrc = null;
+        if (working[col] < bBits[col]) {
+          borrowed = true;
+          let j = col - 1;
+          while (j >= 0 && working[j] === 0) j--;
+          borrowSrc = j;
+          if (j >= 0) {
+            working[j] = 0;
+            for (let k = j + 1; k < col; k++) working[k] = 1;
+            working[col] = 2;
+          }
+        }
+        const effA = working[col];
+        const res = effA - bBits[col];
+        let text = "";
+        if (!borrowed) {
+          text = `قانوونا ئاسایی: <span class="mono-badge">${effA} - ${bBits[col]} = ${res}</span>`;
+        } else if (borrowSrc === col - 1) {
+          text = `0 - 1 نابیت! ژ جیرانێ چەپێ (بھایێ ${WEIGHTS[borrowSrc]}) 1ـەکێ قەرز دکەین ← 0 دبیتە 10 (واتە 2) ← <span class="mono-badge">10 - 1 = 1</span>.`;
+        } else {
+          text = `0 - 1 نابیت و جیرانێ چەپێ 0 بوو! ژ ستوونا بھایێ ${WEIGHTS[borrowSrc]} قەرز دکەین (دبیتە 0، سفرێن ناڤبەرێ دبنە 1) و ئەڤ ستوونە دبیتە 10 ← <span class="mono-badge">10 - 1 = 1</span>.`;
+        }
+        stepsHtml += `
+          <div class="step-item ${borrowed ? "borrow" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong>${stepNum++}. ${COL_NAMES[col]}</strong>
+              <span class="mono-badge">${effA === 2 ? "10" : effA} - ${bBits[col]} = ${res}</span>
+            </div>
+            <div>${text}</div>
+          </div>
+        `;
+      }
+      stepsHtml += `<div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px;"><strong>ئەنجام:</strong>${bitsRowHtml(resBits, "bit-teal", false, false)}</div>`;
+      document.getElementById("sub-official-body").innerHTML = stepsHtml;
+    }
+
+    function renderTwosSolver() {
+      const val = Number(document.getElementById("sel-neg").value);
+      const posBits = toBits4(val);
+      const flipped = posBits.map(b => b === 0 ? 1 : 0);
+      const resBits = toBits4(16 - val);
+
+      let firstOne = 3;
+      for (let i = 3; i >= 0; i--) {
+        if (posBits[i] === 1) { firstOne = i; break; }
+      }
+      const rightKept = posBits.slice(firstOne).join("");
+      const leftOrig = posBits.slice(0, firstOne).join("");
+      const leftFlip = resBits.slice(0, firstOne).join("");
+
+      const signedW = [-8, 4, 2, 1];
+      const eq = resBits.map((b, i) => b === 1 ? (signedW[i] < 0 ? signedW[i] : "+ " + signedW[i]) : null).filter(Boolean).join(" ") + " = -" + val;
+
+      document.getElementById("twos-summary").textContent = `-${val} = ${resBits.join("")}`;
+
+      document.getElementById("twos-easy-body").innerHTML = `
+        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div><strong>١. ژمارا پۆزەتیڤ (+${val}):</strong> <span class="mono-badge">${posBits.join("")}</span></div>
+          ${bitsRowHtml(posBits, "bit-navy", false, false)}
         </div>
-        <span class="slide-title-en">Decimal 13 = binary 1101</span>
-      </div>
-      <p>ل سەر سەنگێن <span class="ltr">8, 4, 2, 1</span>، ژمارا <span class="ltr">13</span> ب ڤی ڕەنگی دهێتە چێکرن: <span class="ltr">13 = 8 + 4 + 1</span> (بێی <span class="ltr">2</span>).</p>
-      <div class="bit-row">
-        <div class="bit-box"><span class="val">8</span><span class="sub">Bit = 1</span></div>
-        <div class="bit-box"><span class="val">4</span><span class="sub">Bit = 1</span></div>
-        <div class="bit-box dark"><span class="val">2</span><span class="sub">Bit = 0</span></div>
-        <div class="bit-box"><span class="val">1</span><span class="sub">Bit = 1</span></div>
-      </div>
-      <div class="result-box">13<sub>10</sub> = 1101<sub>2</sub></div>
-    </article>
-
-    <!-- ================= SECTION 4: OCTAL & HEX WITH DECIMAL (PAGES 11-15) ================= -->
-    <h2 class="section-title" id="oct-hex-dec">پشکا ٤: گوهۆڕینێن Octal و Hexadecimal دگەل Decimal (لاپەڕە ١١ هەتا ١٥)</h2>
-
-    <!-- Page 11 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 11 (Slide 13)</span>
-          <div class="slide-title-ku">ژ هەشتکی (Octal) بۆ دەهکی (Decimal)</div>
+        <div class="box-teal">
+          <strong>٢. ژ ڕاستێ هەتا ئێکەمین (1) وەک خۆ بهێلە:</strong> <span class="mono-badge">${rightKept}</span>
         </div>
-        <span class="slide-title-en">Octal to decimal</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">157<sub>8</sub></span> بگوهۆڕە بۆ <span class="en">Decimal</span>.</p>
-      <p>وەکی دووکی یە، بەلێ ل شوینا هێزێن <span class="ltr">2</span>، دێ هێزێن <span class="ltr">8</span> بکار ئینین (<span class="ltr">8<sup>2</sup>=64, 8<sup>1</sup>=8, 8<sup>0</sup>=1</span>):</p>
-      <div class="math-box">
-        1. Positional weights: 8<sup>2</sup> (64),  8<sup>1</sup> (8),  8<sup>0</sup> (1)<br>
-        2. Multiply: (1 × 64) + (5 × 8) + (7 × 1)<br>
-        3. Sum:       64 + 40 + 7 = 111
-      </div>
-      <div class="result-box">157<sub>8</sub> = 111<sub>10</sub></div>
-    </article>
-
-    <!-- Page 12 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 12 (Slide 14)</span>
-          <div class="slide-title-ku">ژ دەهکی (Decimal) بۆ هەشتکی (Octal)</div>
+        <div class="box-amber">
+          <strong>٣. یێن مایی ل چەپێ پێچەوانە بکە:</strong>
+          ${leftOrig ? `<span class="mono-badge">${leftOrig}</span> ← <span class="mono-badge">${leftFlip}</span>` : "چ بیت ل چەپێ نینن"}
         </div>
-        <span class="slide-title-en">Decimal to octal</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">83<sub>10</sub></span> ب ڕێکا دابەشکرنێ بگوهۆڕە بۆ <span class="en">Octal</span>.</p>
-      <p>بۆ گوهۆڕینا دەهکی بۆ هەر بنەمایەکی، ل سەر وی بنەمای دابەش بکە! ل ڤێرێ ل سەر <span class="ltr">8</span> دابەش دکەین:</p>
-      <div class="math-box">
-        1.  83 ÷ 8 = 10   remainder  3   ↑<br>
-        2.  10 ÷ 8 =  1   remainder  2   |<br>
-        3.   1 ÷ 8 =  0   remainder  1   |<br>
-        4. Read remainders from bottom to top: 1 2 3
-      </div>
-      <div class="result-box">83<sub>10</sub> = 123<sub>8</sub></div>
-    </article>
-
-    <!-- Page 13 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 13 (Slide 15)</span>
-          <div class="slide-title-ku">ژ شازدەکی (Hexadecimal) بۆ دەهکی (Decimal)</div>
+        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0;">
+          <div><strong>ئەنجام و پشکنینا (-8,+4,+2,+1):</strong><br><span class="mono-badge">${eq}</span></div>
+          ${bitsRowHtml(resBits, "bit-teal", true, true)}
         </div>
-        <span class="slide-title-en">Hexadecimal to decimal</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">2F<sub>16</sub></span> بگوهۆڕە بۆ <span class="en">Decimal</span>.</p>
-      <p>پێشی هەر تشتەکی پیتێ بکە ژمارە: هێمایێ <span class="ltr">F</span> بەرامبەرە ل گەل <span class="ltr">15</span>. پاشی هێزێن <span class="ltr">16</span> بکار بینە (<span class="ltr">16<sup>1</sup>=16, 16<sup>0</sup>=1</span>):</p>
-      <div class="math-box">
-        1. F = 15<br>
-        2. Compute: (2 × 16<sup>1</sup>) + (15 × 16<sup>0</sup>) = (2 × 16) + (15 × 1)<br>
-        3. Sum:     32 + 15 = 47
-      </div>
-      <div class="result-box">2F<sub>16</sub> = 47<sub>10</sub></div>
-    </article>
+      `;
 
-    <!-- Page 14 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 14 (Slide 16)</span>
-          <div class="slide-title-ku">خشتێ پێتڤی یێ شازدەکی (Hexadecimal Reference)</div>
+      document.getElementById("twos-official-body").innerHTML = `
+        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div><strong>بنەڕەتی (+${val}):</strong></div>
+          ${bitsRowHtml(posBits, "bit-navy", false, false)}
         </div>
-        <span class="slide-title-en">Hexadecimal digit reference</span>
-      </div>
-      <p>
-        ئەڤ خشتەیە کلیلێ گوهۆڕینا ناڤبەرا <span class="en">Hex</span> و <span class="en">Binary</span> و <span class="en">Decimal</span>ـە. هەر ڕەقەمەکێ <span class="en">Hex</span> راستەوخۆ یەکسانە ب <strong>٤ بیتێن دووکی (<span class="en">4-bit binary</span>)</strong>:
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Hex</th><th>Decimal</th><th>4-bit Binary</th>
-              <th>Hex</th><th>Decimal</th><th>4-bit Binary</th>
-            </tr>
-          </thead>
-          <tbody class="ltr">
-            <tr><td><strong>0</strong></td><td>0</td><td>0000</td><td><strong>8</strong></td><td>8</td><td>1000</td></tr>
-            <tr><td><strong>1</strong></td><td>1</td><td>0001</td><td><strong>9</strong></td><td>9</td><td>1001</td></tr>
-            <tr><td><strong>2</strong></td><td>2</td><td>0010</td><td><strong>A</strong></td><td>10</td><td>1010</td></tr>
-            <tr><td><strong>3</strong></td><td>3</td><td>0011</td><td><strong>B</strong></td><td>11</td><td>1011</td></tr>
-            <tr><td><strong>4</strong></td><td>4</td><td>0100</td><td><strong>C</strong></td><td>12</td><td>1100</td></tr>
-            <tr><td><strong>5</strong></td><td>5</td><td>0101</td><td><strong>D</strong></td><td>13</td><td>1101</td></tr>
-            <tr><td><strong>6</strong></td><td>6</td><td>0110</td><td><strong>E</strong></td><td>14</td><td>1110</td></tr>
-            <tr><td><strong>7</strong></td><td>7</td><td>0111</td><td><strong>F</strong></td><td>15</td><td>1111</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note note-exam">
-        <strong>⭐ تێبینییا گرنگ:</strong> د ئەزموونێ دا ئەگەر تە ژبیر کر <span class="ltr">D</span> چەندە ب Binary، ب ڤێ ڕێکێ بزانە: <span class="ltr">D = 13</span>، و ل سەر <span class="ltr">8-4-2-1</span> ژمارا <span class="ltr">13 = 8 + 4 + 1</span>، ئانکو <span class="ltr">1101</span>! پێتڤی نینە ژبەر بکەی، تنێ <span class="ltr">8-4-2-1</span> بزانە!
-      </div>
-    </article>
-
-    <!-- Page 15 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 15 (Slide 17)</span>
-          <div class="slide-title-ku">ژ دەهکی (Decimal) بۆ شازدەکی (Hexadecimal)</div>
+        <div class="step-item borrow" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div><strong>پێنگاڤا ١ (Flip):</strong><br><span style="font-size:13px;">0 دبیتە 1، 1 دبیتە 0</span></div>
+          ${bitsRowHtml(flipped, "bit-amber", false, false)}
         </div>
-        <span class="slide-title-en">Decimal to hexadecimal</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">254<sub>10</sub></span> بگوهۆڕە بۆ <span class="en">Hexadecimal</span>.</p>
-      <p>بەردەوام ل سەر <span class="ltr">16</span> دابەش بکە، و ئەگەر پاشماوە ژ <span class="ltr">9</span> مەزنتر بوو بگوهۆڕە بۆ پیتێ (<span class="ltr">A–F</span>):</p>
-      <div class="math-box">
-        1.  254 ÷ 16 = 15   remainder  14  →  14 = E   ↑<br>
-        2.   15 ÷ 16 =  0   remainder  15  →  15 = F   |<br>
-        3.  Read remainders in reverse order (bottom to top): F E
-      </div>
-      <div class="result-box">254<sub>10</sub> = FE<sub>16</sub></div>
-      <div class="note note-tip">
-        <strong>💡 شڕۆڤەکرن بۆ <span class="ltr">254 ÷ 16</span>:</strong> <span class="ltr">15 × 16 = 240</span>، و <span class="ltr">254 - 240 = 14</span>. کەواتە ئەنجام <span class="ltr">15</span>ـە و پاشماوە <span class="ltr">14 (E)</span>ـە. دەمێ <span class="ltr">15</span> ل سەر <span class="ltr">16</span> دابەش دکەین، دناڤ دا نینە واتە ئەنجام <span class="ltr">0</span>ـە و هەر <span class="ltr">15 (F)</span> دمینیتە پاشماوە!
-      </div>
-    </article>
-
-    <!-- ================= SECTION 5: BINARY <-> OCTAL <-> HEX (PAGES 16-22) ================= -->
-    <h2 class="section-title" id="bin-oct-hex">پشکا ٥: گوهۆڕینێن بلەز د ناڤبەرا Binary و Octal و Hex دا (لاپەڕە ١٦ هەتا ٢٢)</h2>
-
-    <!-- Page 16 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 16 (Slide 18)</span>
-          <div class="slide-title-ku">ژ دووکی بۆ هەشتکی: گرۆپێن ٣ بیتی</div>
+        <div class="box-teal" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0;">
+          <div><strong>پێنگاڤا ٢ (+1 زێدە بکە):</strong><br><span style="font-size:13px;">بیتا چەپێ 1ـە ← یانی سالبە (-${val})</span></div>
+          ${bitsRowHtml(resBits, "bit-teal", false, false)}
         </div>
-        <span class="slide-title-en">Binary to octal: groups of 3</span>
-      </div>
-      <p>ژبەر کو <span class="ltr">8 = 2<sup>3</sup></span>، هەر ژمارەیەکا <span class="en">Octal</span> یەکسانە ب <strong>٣ بیتێن Binary</strong> (ب سەنگا <span class="ltr">4-2-1</span>).</p>
-      <div class="bit-row">
-        <div class="bit-box"><span class="val">110</span><span class="sub">4+2 = 6</span></div>
-        <div class="bit-box dark"><span class="val">101</span><span class="sub">4+1 = 5</span></div>
-        <div class="bit-box"><span class="val">011</span><span class="sub">2+1 = 3</span></div>
-      </div>
-      <div class="result-box">110101011<sub>2</sub> = 653<sub>8</sub></div>
-    </article>
+      `;
+    }
 
-    <!-- Page 17 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 17 (Slide 19)</span>
-          <div class="slide-title-ku">ژ دووکی بۆ هەشتکی دگەل زێدەکرنا سفران (Padding)</div>
-        </div>
-        <span class="slide-title-en">Binary to octal with padding</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">1011011<sub>2</sub></span> بگوهۆڕە بۆ <span class="en">Octal</span>.</p>
-      <ul class="clean-list">
-        <li><strong>گاڤا ١:</strong> هەردەم ژ لایێ <strong>ڕاستێ</strong> دەست پێ بکە و ٣-٣ بیتان جودا بکە: <span class="ltr">1 | 011 | 011</span>.</li>
-        <li><strong>گاڤا ٢:</strong> گرۆپێ چەپێ تنێ ١ بیت تێدایە (<span class="ltr">1</span>). ب ٢ سفرێن لایێ چەپێ (<span class="en">Padding with leading zeros</span>) تەمام بکە: <span class="ltr">001 | 011 | 011</span>.</li>
-        <li><strong>گاڤا ٣:</strong> هەر گرۆپەکی بگوهۆڕە بۆ ژمارا وی: <span class="ltr">001=1, 011=3, 011=3</span>.</li>
-      </ul>
-      <div class="result-box">1011011<sub>2</sub> = 133<sub>8</sub></div>
-      <div class="note note-warn">
-        <strong>⚠️ هشیار بە!</strong> سفران هەردەم ل لایێ <strong>چەپێ (Left)</strong> زێدە بکە نەک ڕاستێ! ئەگەر ل ڕاستێ زێدە بکەی دێ بەهایێ ژمارێ ب تەمامی هێتە گوهۆڕین.
-      </div>
-    </article>
+    const QUESTIONS = [
+      {
+        id: "q1", slide: 6, level: "نموونەیا سلایدی",
+        prompt: "ئەنجامێ ژێبرنا باینەری بۆ (9 - 3) یانکو (1001 - 0011) چەندە؟",
+        answer: "0110", answerLabel: "0110 (واتە 6)",
+        easy: ["1001 = 8 + 1 = 9", "0011 = 2 + 1 = 3", "9 - 3 = 6", "6 ب (8-4-2-1) یانکو 4 + 2 ← 0110"],
+        official: ["ستوونا 1: 1 - 1 = 0", "ستوونا 2: 0 - 1 نابیت! ژ بھایێ 8 قەرز دکەین (8 دبیتە 0، 4 دبیتە 1، 2 دبیتە 10) ← 10 - 1 = 1", "ستوونا 3: 1 - 0 = 1", "ستوونا 4: 0 - 0 = 0 ← ئەنجام: 0110"]
+      },
+      {
+        id: "q2", slide: 6, level: "پرسیارا ئەزموونێ",
+        prompt: "ژێبرنا باینەری بۆ (12 - 5) یانکو (1100 - 0101) حیساب بکە.",
+        answer: "0111", answerLabel: "0111 (واتە 7)",
+        easy: ["1100 = 8 + 4 = 12", "0101 = 4 + 1 = 5", "12 - 5 = 7", "7 = 4 + 2 + 1 ← 0111"],
+        official: ["ستوونا 1: 0 - 1 نابیت! ژ 4 قەرز دکەین ← ستوونا 4 دبیتە 0، ستوونا 2 دبیتە 1، ستوونا 1 دبیتە 10 ← 10 - 1 = 1", "ستوونا 2: 1 - 0 = 1", "ستوونا 3: 0 مابوو! ژ 8 قەرز دکەین ← 10 - 1 = 1", "ستوونا 4: 0 - 0 = 0 ← 0111"]
+      },
+      {
+        id: "q3", slide: 6, level: "گرنگ بۆ تێگەهشتنێ",
+        prompt: "ئەنجامێ (8 - 3) یانکو (1000 - 0011) چەندە؟",
+        answer: "0101", answerLabel: "0101 (واتە 5)",
+        easy: ["1000 = 8", "0011 = 2 + 1 = 3", "8 - 3 = 5", "5 = 4 + 1 ← 0101"],
+        official: ["ستوونا 1: ژ بھایێ 8 قەرز دکەین (8 دبیتە 0، 4 و 2 دبنە 1، 1 دبیتە 10) ← 10 - 1 = 1", "ستوونا 2: 1 - 1 = 0", "ستوونا 3: 1 - 0 = 1", "ستوونا 4: 0 - 0 = 0 ← 0101"]
+      },
+      {
+        id: "q4", slide: 6, level: "ئاسان",
+        prompt: "ئەنجامێ (14 - 6) یانکو (1110 - 0110) چەندە؟",
+        answer: "1000", answerLabel: "1000 (واتە 8)",
+        easy: ["1110 = 8 + 4 + 2 = 14", "0110 = 4 + 2 = 6", "14 - 6 = 8", "8 ب باینەری ← 1000"],
+        official: ["ستوونا 1: 0 - 0 = 0", "ستوونا 2: 1 - 1 = 0", "ستوونا 3: 1 - 1 = 0", "ستوونا 4: 1 - 0 = 1 ← 1000"]
+      },
+      {
+        id: "q5", slide: 7, level: "نموونەیا سلایدی",
+        prompt: "ژمارا (-5) د ٤ بیت دا ب Two's Complement چەوا دهێتە نڤیسین؟ (+5 = 0101)",
+        answer: "1011", answerLabel: "1011 (-5)",
+        easy: ["+5 بنڤیسە: 0101", "ژ ڕاستێ ئێکەمین 1 وەک خۆ بهێلە (1)", "یێن مایی ل چەپێ (010) پێچەوانە بکە (101)", "ئەنجامێ ئێکسەر: 1011"],
+        official: ["+5 = 0101", "Flip: 1010", "Add 1: 1010 + 0001 = 1011"]
+      },
+      {
+        id: "q6", slide: 7, level: "پرسیارا ئەزموونێ",
+        prompt: "ژمارا (-6) د ٤ بیت دا ب Two's Complement ببينە (+6 = 0110).",
+        answer: "1010", answerLabel: "1010 (-6)",
+        easy: ["+6 بنڤیسە: 0110", "ژ ڕاستێ (0) و ئێکەمین (1) وەک خۆ بهێلە (10)", "یێن چەپێ (01) پێچەوانە بکە (10)", "ئەنجام: 1010"],
+        official: ["+6 = 0110", "Flip: 1001", "Add 1: 1001 + 0001 = 1010"]
+      },
+      {
+        id: "q7", slide: 7, level: "فێڵا مامۆستایی",
+        prompt: "ژمارا (-4) د ٤ بیت دا ب Two's Complement چەندە؟ (+4 = 0100)",
+        answer: "1100", answerLabel: "1100 (-4)",
+        easy: ["+4 = 0100", "ژ ڕاستێ 0، 0، و ئێکەمین 1 وەک خۆ بهێلە (100)", "تەنێ بیتا چەپێ (0) پێچەوانە بکە (1)", "ئەنجام: 1100"],
+        official: ["+4 = 0100", "Flip: 1011", "Add 1: 1011 + 0001 = 1100"]
+      },
+      {
+        id: "q8", slide: 7, level: "پرسیارا پێچەوانە",
+        prompt: "ئەگەر کۆمپیوتەر ژمارا (1101) ب ٤ بیت Two's Complement نیشان بدەت، ئەڤە چ ژمارەیە؟",
+        answer: "-3", answerLabel: "-3 (سالب سێ)",
+        easy: ["بھایێن ٤-بیت سالب ئەڤەنە: (-8) (+4) (+2) (+1)", "ژمارا 1101 ل سەر بێخە: -8 + 4 + 0 + 1", "ئەنجام: -3!"],
+        official: ["بیتا چەپێ 1ـە ← یانی سالبە (-)", "Flip 1101 ← 0010", "Add 1 ← 0011 (کو 3ـە) ← ئەنجام: -3"]
+      }
+    ];
 
-    <!-- Page 18 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 18 (Slide 20)</span>
-          <div class="slide-title-ku">ژ دووکی بۆ شازدەکی: گرۆپێن ٤ بیتی</div>
-        </div>
-        <span class="slide-title-en">Binary to hex: groups of 4</span>
-      </div>
-      <p>ژبەر کو <span class="ltr">16 = 2<sup>4</sup></span>، هەر ژمارەیەکا <span class="en">Hexadecimal</span> یەکسانە ب <strong>٤ بیتێن Binary</strong> (ب سەنگا <span class="ltr">8-4-2-1</span>).</p>
-      <div class="bit-row">
-        <div class="bit-box"><span class="val">1101</span><span class="sub">8+4+1 = 13 (D)</span></div>
-        <div class="bit-box dark"><span class="val">1010</span><span class="sub">8+2 = 10 (A)</span></div>
-        <div class="bit-box"><span class="val">1111</span><span class="sub">8+4+2+1 = 15 (F)</span></div>
-      </div>
-      <div class="result-box">110110101111<sub>2</sub> = DAF<sub>16</sub></div>
-    </article>
+    function renderQuestions() {
+      const container = document.getElementById("questions-list");
+      container.innerHTML = QUESTIONS.map((q, idx) => `
+        <article class="q-card">
+          <div class="q-meta">پسیارا ${idx + 1} · سلایدێ ${q.slide} · ${q.level}</div>
+          <h3>${q.prompt}</h3>
+          <div class="q-actions no-print">
+            <input type="text" id="in-${q.id}" placeholder="${q.answer === "-3" ? "-3" : "0110"}" style="width:120px; text-align:center;" />
+            <button type="button" class="btn btn-primary" onclick="checkQ('${q.id}', '${q.answer}', '${q.answerLabel}')">پشکنین</button>
+            <button type="button" class="btn btn-teal" onclick="toggleSol('${q.id}')">نیشاندانا ٢ ڕێکێن حەلکرنێ</button>
+          </div>
+          <div id="fb-${q.id}" class="feedback"></div>
+          <div id="sol-${q.id}" class="q-solution">
+            <p style="font-weight:700; color:var(--teal); margin-bottom:10px;">بەرسڤا دروست: <span class="mono-badge">${q.answerLabel}</span></p>
+            <div class="grid-2">
+              <div class="card-easy">
+                <h4 style="margin:0 0 8px; color:var(--teal);">١. ڕێکا گەلەک بساناهی</h4>
+                <ol>${q.easy.map(s => `<li>${s}</li>`).join("")}</ol>
+              </div>
+              <div class="card">
+                <h4 style="margin:0 0 8px; color:var(--navy);">٢. ڕێکا ئێساسی</h4>
+                <ol>${q.official.map(s => `<li>${s}</li>`).join("")}</ol>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
 
-    <!-- Page 19 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 19 (Slide 21)</span>
-          <div class="slide-title-ku">ژ دووکی بۆ شازدەکی (نموونەیا ٨-بیتی)</div>
-        </div>
-        <span class="slide-title-en">Binary to hexadecimal with padding</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">10110110<sub>2</sub></span> بگوهۆڕە بۆ <span class="en">Hexadecimal</span>.</p>
-      <div class="math-box">
-        1. Group 4 bits from the right:  1011  |  0110<br>
-        2. Convert 1011:  8 + 2 + 1 = 11  →  B<br>
-        3. Convert 0110:  4 + 2     =  6  →  6
-      </div>
-      <div class="result-box">10110110<sub>2</sub> = B6<sub>16</sub></div>
-      <div class="note note-tip">
-        <strong>💡 تێبینی:</strong> د ڤێ نموونەیێ دا ژمارە خۆی ژ ٨ بیتی پێک دهێت، لەوما پێتڤی ب سفرێن زێدە نەبوو. بەلێ ئەگەر د ئەزموونێ دا ژمارەیەک وەک <span class="ltr">110101<sub>2</sub></span> هات (٦ بیت)، ژ ڕاستێ ٤ان دکەیە گرۆپ <span class="ltr">11 | 0101</span> و دوو سفران ل چەپێ زێدە دکەی: <span class="ltr">0011 | 0101 = 35<sub>16</sub></span>.
-      </div>
-    </article>
+    function checkQ(id, ans, label) {
+      const val = document.getElementById("in-" + id).value.trim().replace(/\s+/g, "");
+      const fb = document.getElementById("fb-" + id);
+      if (!val) return;
+      if (val === ans) {
+        fb.className = "feedback ok";
+        fb.textContent = "دەستخۆش! بەرسڤا تە دروستە: " + label;
+        document.getElementById("sol-" + id).classList.add("open");
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = "دروست نینە — دوگمەیا حەلکرنێ کلیک بکە دا هەر ٢ ڕێکان ببینی.";
+      }
+    }
 
-    <!-- Page 20 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 20 (Slide 22)</span>
-          <div class="slide-title-ku">ژ شازدەکی (Hexadecimal) بۆ دووکی (Binary)</div>
-        </div>
-        <span class="slide-title-en">Hexadecimal to binary</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">3A<sub>16</sub></span> بگوهۆڕە بۆ <span class="en">Binary</span>.</p>
-      <p>هەر ڕەقەمەکێ شازدەکی ڤەکە بۆ <strong>٤ بیتان ب تەمامی</strong> (نابیت ژ ٤ بیتان کێمتر بن):</p>
-      <div class="math-box">
-        1. Hex 3 = 0011   (نابیت ببێژی 11، دڤێت 0011 بیت)<br>
-        2. Hex A = 1010   (چونکی A = 10 = 8 + 2)<br>
-        3. Join the four-bit groups: 0011 1010
-      </div>
-      <div class="result-box">3A<sub>16</sub> = 00111010<sub>2</sub> (or 111010<sub>2</sub> without leading zeros)</div>
-      <div class="note note-warn">
-        <strong>⚠️ خەلەتییا بەربەلاڤ:</strong> ئەگەر ل ناڤەڕاستا ژمارێ سفر هەبن وەک <span class="ltr">A3<sub>16</sub></span>، نابیت <span class="ltr">3</span> ب تنێ بکەیە <span class="ltr">11</span>! ئەگەر بکەیە <span class="ltr">101011</span> دێ خەلەت بیت؛ یا دروست <span class="ltr">1010 0011</span>ـە! سفرێن چەپێ تەنێ بۆ ڕەقەمێ هەری چەپێ دهێنە لادان.
-      </div>
-    </article>
+    function toggleSol(id) {
+      document.getElementById("sol-" + id).classList.toggle("open");
+    }
 
-    <!-- Page 21 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 21 (Slide 23)</span>
-          <div class="slide-title-ku">ژ هەشتکی (Octal) بۆ دووکی (Binary)</div>
-        </div>
-        <span class="slide-title-en">Octal to binary</span>
-      </div>
-      <p><strong>پرسیار (<span class="en">Problem</span>):</strong> ژمارا <span class="ltr">75<sub>8</sub></span> بگوهۆڕە بۆ <span class="en">Binary</span>.</p>
-      <p>هەر ڕەقەمەکێ <span class="en">Octal</span> ڤەکە بۆ <strong>٣ بیتان ب تەمامی</strong> (<span class="ltr">4-2-1</span>):</p>
-      <div class="math-box">
-        1. Each octal digit = 3 bits<br>
-        2. 7 = 111   (4 + 2 + 1)<br>
-        3. 5 = 101   (4 + 0 + 1)<br>
-        4. Join groups: 111 101
-      </div>
-      <div class="result-box">75<sub>8</sub> = 111101<sub>2</sub></div>
-    </article>
-
-    <!-- Page 22 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 22 (Slide 24)</span>
-          <div class="slide-title-ku">بەراوردکرنا بەهایێن یەکسان د هەر ٤ سیستەمان دا</div>
-        </div>
-        <span class="slide-title-en">Compare equivalent values</span>
-      </div>
-      <p>تەماشەی ڤی خشتەی بکە دا ببینی کا ئێک ژمارە د هەر چار سیستەمان دا چاوا دهێتە نڤیسین:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Decimal (10)</th>
-              <th>Binary (2)</th>
-              <th>Octal (8)</th>
-              <th>Hex (16)</th>
-            </tr>
-          </thead>
-          <tbody class="ltr">
-            <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
-            <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
-            <tr><td>16</td><td>10000</td><td>20</td><td>10</td></tr>
-            <tr><td>31</td><td>11111</td><td>37</td><td>1F</td></tr>
-            <tr><td>64</td><td>1000000</td><td>100</td><td>40</td></tr>
-            <tr><td>255</td><td>11111111</td><td>377</td><td>FF</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note note-exam">
-        <strong>⭐ تێبینی بۆ ئەزموونێ:</strong> ژمارا <span class="ltr">255<sub>10</sub></span> مەزنترین ژمارەیا ٨-بیتی یە (<span class="ltr">11111111<sub>2</sub></span>) کو د شازدەکی دا دبیتە <span class="ltr">FF<sub>16</sub></span> و د هەشتکی دا دبیتە <span class="ltr">377<sub>8</sub></span>. هەروەسا تێبینییێ ل <span class="ltr">16<sub>10</sub> = 10<sub>16</sub></span> و <span class="ltr">64<sub>10</sub> = 100<sub>8</sub></span> بکە!
-      </div>
-    </article>
-
-    <!-- ================= SECTION 6: CLASSROOM ACTIVITY (PAGES 23-24) ================= -->
-    <h2 class="section-title" id="activity">پشکا ٦: چالاکییا پۆلێ دگەل شیکارکرنا تەمام (لاپەڕە ٢٣ و ٢٤)</h2>
-
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 23 و 24 (Slides 27–28)</span>
-          <div class="slide-title-ku">چالاکییا پۆلێ و کلیلا بەرسڤان ب شڕۆڤەکرن ڤە</div>
-        </div>
-        <span class="slide-title-en">Classroom activity &amp; Answer key</span>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>پرسیار (Question)</th>
-              <th>بەرسڤا دووماهیێ (Answer)</th>
-              <th>شیکارکرنا قۆناغ ب قۆناغ (Step-by-step Reasoning)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td class="ltr">Convert 101011<sub>2</sub> to decimal</td>
-              <td class="ltr"><strong>43<sub>10</sub></strong></td>
-              <td class="ltr">Weights: 32, 16, 8, 4, 2, 1 → 32 + 8 + 2 + 1 = 43</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td class="ltr">Convert 38<sub>10</sub> to binary</td>
-              <td class="ltr"><strong>100110<sub>2</sub></strong></td>
-              <td class="ltr">38 = 32 + 4 + 2 (1 at 32, 4, 2; 0 at 16, 8, 1) → 100110<sub>2</sub></td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td class="ltr">Convert 73<sub>8</sub> to decimal</td>
-              <td class="ltr"><strong>59<sub>10</sub></strong></td>
-              <td class="ltr">(7 × 8<sup>1</sup>) + (3 × 8<sup>0</sup>) = (7 × 8) + (3 × 1) = 56 + 3 = 59</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td class="ltr">Convert 7C<sub>16</sub> to decimal</td>
-              <td class="ltr"><strong>124<sub>10</sub></strong></td>
-              <td class="ltr">C = 12 → (7 × 16<sup>1</sup>) + (12 × 16<sup>0</sup>) = 112 + 12 = 124</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td class="ltr">Convert 11100101<sub>2</sub> to hex</td>
-              <td class="ltr"><strong>E5<sub>16</sub></strong></td>
-              <td class="ltr">Group by 4 from right: 1110 | 0101 → 14 (E) | 5 → E5<sub>16</sub></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-
-    <!-- ================= SECTION 7: MINI QUIZ (PAGES 25-26) ================= -->
-    <h2 class="section-title" id="quiz">پشکا ٧: مینی کویز — پشکنینا تێگەهشتنێ (لاپەڕە ٢٥ و ٢٦)</h2>
-
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 25 و 26 (Slides 29–30)</span>
-          <div class="slide-title-ku">پرسیارێن تێوری یێن گرنگ بۆ ئەزموونێ</div>
-        </div>
-        <span class="slide-title-en">Mini quiz — check understanding</span>
-      </div>
-      <p>ئەڤ پرسیارە د ئەزموونێ دا وەک <span class="en">True/False</span>، <span class="en">MCQ</span>، یان <span class="en">Short Answer</span> دهێن، لەوما بەرسڤا وان ب ئینگلیزی و بادینی ژی بزانە:</p>
-
-      <div class="mini-card" style="margin-top: 12px;">
-        <h3>١. بۆچی کۆمپیوتەرێن دیجیتاڵ ژمارێن دووکی (Binary) بکار دئینن؟</h3>
-        <p class="en">Why do digital computers use binary numbers?</p>
-        <p><strong>بەرسڤ:</strong> چونکی دوو دۆخێن لۆژیکی یێن جوداکری (وەکو <span class="ltr">0</span> و <span class="ltr">1</span> یان <span class="ltr">ON/OFF</span>) بۆ هاردوێرێ دیجیتاڵ گەلەک د گونجای و پراکتیکینە.</p>
-        <p class="ltr" style="color: var(--green);">English Answer: Two distinguishable logical states are practical for digital hardware.</p>
-      </div>
-
-      <div class="mini-card" style="margin-top: 12px;">
-        <h3>٢. چەند ڕەقەمێن دووکی (Bits) ئێک ڕەقەمێ شازدەکی (Hex) نوێنەرایەتی دکەن؟</h3>
-        <p class="en">How many binary digits represent one hexadecimal digit?</p>
-        <p><strong>بەرسڤ:</strong> چوار بیت (<span class="ltr">4 bits</span>)، چونکی <span class="ltr">2<sup>4</sup> = 16</span>.</p>
-        <p class="ltr" style="color: var(--green);">English Answer: Four bits represent one hexadecimal digit.</p>
-      </div>
-
-      <div class="mini-card" style="margin-top: 12px;">
-        <h3>٣. بەهایێ دەهکی یێ ژمارا <span class="ltr">10000000<sub>2</sub></span> چەندە؟</h3>
-        <p class="en">What is the decimal value of 10000000<sub>2</sub>?</p>
-        <p><strong>بەرسڤ:</strong> <span class="ltr">128<sub>10</sub></span> (چونکی <span class="ltr">1</span> د جهێ حەفتێ دا یە ژ لایێ چەپێ واتە <span class="ltr">2<sup>7</sup> = 128</span>).</p>
-        <p class="ltr" style="color: var(--green);">English Answer: 10000000<sub>2</sub> = 128<sub>10</sub>.</p>
-      </div>
-
-      <div class="mini-card" style="margin-top: 12px;">
-        <h3>٤. بۆچی دەمێ گرۆپکرنا دووکی دا، دشیێ سفران ل لایێ چەپێ زێدە بکەین؟</h3>
-        <p class="en">Why can a leading zero be added during binary grouping?</p>
-        <p><strong>بەرسڤ:</strong> چونکی سفرێن لایێ چەپێ (<span class="en">Leading zeros</span>) بەهایێ ژمارا تەمام ناگوهۆڕن.</p>
-        <p class="ltr" style="color: var(--green);">English Answer: Leading zeros do not change the numeric value of an integer.</p>
-      </div>
-
-      <div class="mini-card" style="margin-top: 12px;">
-        <h3>٥. تو چاوا دزانی ژمارەیەک بۆ بنەمایەکی (Base) یا دروستە یان خەلەتە؟</h3>
-        <p class="en">How do you check whether a number is valid for a base?</p>
-        <p><strong>بەرسڤ:</strong> دڤێت هەمی ڕەقەمێن د ناڤ ژمارێ دا بچووکتر بن ژ بنەمای.</p>
-        <p class="ltr" style="color: var(--green);">English Answer: Every digit must be smaller than the base.</p>
-      </div>
-    </article>
-
-    <!-- ================= SECTION 8: HOMEWORK SOLUTIONS (PAGE 27-28) ================= -->
-    <h2 class="section-title" id="homework">پشکا ٨: شیکارکرنا تەمام یا ئەرکێ مالێ — Homework (لاپەڕە ٢٧ و ٢٨)</h2>
-
-    <!-- Homework Q1 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">Homework — پرسیارا ١ (لاپەڕە 27)</span>
-          <div class="slide-title-ku">گوهۆڕینا <span class="ltr">10110101<sub>2</sub></span> بۆ دەهکی، هەشتکی، و شازدەکی</div>
-        </div>
-        <span class="slide-title-en">Convert 10110101<sub>2</sub> to decimal, octal, and hexadecimal</span>
-      </div>
-
-      <p><strong>١) بۆ Decimal (دەهکی):</strong> ژ ڕاستێ بۆ چەپێ سەنگێن ٨-بیتی ددانین (<span class="ltr">128, 64, 32, 16, 8, 4, 2, 1</span>):</p>
-      <div class="math-box">
-        Weights:  128   64   32   16    8    4    2    1<br>
-        Bits:      1     0    1    1    0    1    0    1<br>
-        Add 1s:   128 + 32 + 16 + 4 + 1 = 181
-      </div>
-
-      <p><strong>٢) بۆ Octal (هەشتکی):</strong> ژ ڕاستێ ٣-٣ بیتان جودا بکە و سفرەکێ ل چەپێ زێدە بکە:</p>
-      <div class="math-box">
-        Group from right:   10  | 110 | 101<br>
-        Pad left with 0:   010  | 110 | 101<br>
-        Convert each:       2   |  6  |  5   →  265<sub>8</sub>
-      </div>
-
-      <p><strong>٣) بۆ Hexadecimal (شازدەکی):</strong> ژ ڕاستێ ٤-٤ بیتان جودا بکە:</p>
-      <div class="math-box">
-        Group from right:  1011 | 0101<br>
-        Convert each:       11  |  5   →  B | 5  →  B5<sub>16</sub>
-      </div>
-
-      <div class="result-box">10110101<sub>2</sub> = 181<sub>10</sub> = 265<sub>8</sub> = B5<sub>16</sub></div>
-    </article>
-
-    <!-- Homework Q2 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">Homework — پرسیارا ٢ (لاپەڕە 27)</span>
-          <div class="slide-title-ku">گوهۆڕینا <span class="ltr">197<sub>10</sub></span> بۆ Binary و Hexadecimal</div>
-        </div>
-        <span class="slide-title-en">Convert 197<sub>10</sub> to binary and hexadecimal</span>
-      </div>
-
-      <p><strong>١) بۆ Binary (دووکی) ب ڕێکا دابەشکرنا ل سەر ٢:</strong></p>
-      <div class="math-box">
-        197 ÷ 2 = 98  remainder 1  ↑<br>
-         98 ÷ 2 = 49  remainder 0  |<br>
-         49 ÷ 2 = 24  remainder 1  |<br>
-         24 ÷ 2 = 12  remainder 0  |<br>
-         12 ÷ 2 =  6  remainder 0  |<br>
-          6 ÷ 2 =  3  remainder 0  |<br>
-          3 ÷ 2 =  1  remainder 1  |<br>
-          1 ÷ 2 =  0  remainder 1  |<br>
-        Read bottom to top: 11000101<sub>2</sub><br>
-        (Check: 128 + 64 + 4 + 1 = 197)
-      </div>
-
-      <p><strong>٢) بۆ Hexadecimal (شازدەکی) ب ڕێکا دابەشکرنا ل سەر ١٦:</strong></p>
-      <div class="math-box">
-        197 ÷ 16 = 12  remainder 5   ↑   (because 12 × 16 = 192, and 197 - 192 = 5)<br>
-         12 ÷ 16 =  0  remainder 12  |   (12 maps to C)<br>
-        Read bottom to top: C5<sub>16</sub><br>
-        (Or directly from binary: 1100 | 0101 = C | 5 = C5<sub>16</sub>)
-      </div>
-
-      <div class="result-box">197<sub>10</sub> = 11000101<sub>2</sub> = C5<sub>16</sub></div>
-    </article>
-
-    <!-- Homework Q3 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">Homework — پرسیارا ٣ (لاپەڕە 27)</span>
-          <div class="slide-title-ku">گوهۆڕینا <span class="ltr">2A7<sub>16</sub></span> بۆ Decimal و Binary</div>
-        </div>
-        <span class="slide-title-en">Convert 2A7<sub>16</sub> to decimal and binary</span>
-      </div>
-
-      <p><strong>١) بۆ Decimal (دەهکی):</strong> هێزێن ١٦ بکار بینە (<span class="ltr">16<sup>2</sup>=256, 16<sup>1</sup>=16, 16<sup>0</sup>=1</span>) و <span class="ltr">A = 10</span>:</p>
-      <div class="math-box">
-        (2 × 16<sup>2</sup>) + (10 × 16<sup>1</sup>) + (7 × 16<sup>0</sup>)<br>
-        = (2 × 256) + (10 × 16) + (7 × 1)<br>
-        = 512 + 160 + 7 = 679<sub>10</sub>
-      </div>
-
-      <p><strong>٢) بۆ Binary (دووکی):</strong> هەر ڕەقەمەکی بگوهۆڕە بۆ ٤ بیتان:</p>
-      <div class="math-box">
-        2 = 0010<br>
-        A = 1010   (10 = 8 + 2)<br>
-        7 = 0111   (7 = 4 + 2 + 1)<br>
-        Join: 0010 1010 0111  →  001010100111<sub>2</sub>  (or 1010100111<sub>2</sub>)
-      </div>
-
-      <div class="result-box">2A7<sub>16</sub> = 679<sub>10</sub> = 1010100111<sub>2</sub> (or 001010100111<sub>2</sub>)</div>
-    </article>
-
-    <!-- Homework Q4 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">Homework — پرسیارا ٤ (لاپەڕە 27)</span>
-          <div class="slide-title-ku">ڕوونکرنا خەلەتییا <span class="ltr">128<sub>8</sub></span> و <span class="ltr">102<sub>2</sub></span></div>
-        </div>
-        <span class="slide-title-en">Explain why 128<sub>8</sub> and 102<sub>2</sub> are invalid representations</span>
-      </div>
-
-      <ul class="clean-list">
-        <li>
-          <strong>بۆچی <span class="ltr">128<sub>8</sub></span> خەلەتە (Invalid)؟</strong><br>
-          چونکی د سیستەمێ هەشتکی دا (<span class="en">Octal, Base 8</span>)، تنێ ڕەقەمێن ژ <span class="ltr">0</span> هەتا <span class="ltr">7</span> ڕێپێداینە. ڕەقەمێ <span class="ltr">8</span> د ناڤ وێ ژمارێ دا یەکسانە ب بنەمای و مەزنترە ژ <span class="ltr">7</span>، لەوما ناهێتە قەبیلکرن.<br>
-          <span class="ltr" style="color: var(--teal-light);">English: 128<sub>8</sub> is invalid because Base 8 (Octal) only allows digits 0–7; the digit 8 is not valid.</span>
-        </li>
-        <li>
-          <strong>بۆچی <span class="ltr">102<sub>2</sub></span> خەلەتە (Invalid)؟</strong><br>
-          چونکی د سیستەمێ دووکی دا (<span class="en">Binary, Base 2</span>)، تنێ ڕەقەمێن <span class="ltr">0</span> و <span class="ltr">1</span> ڕێپێداینە. ڕەقەمێ <span class="ltr">2</span> د دووکی دا خەلەتە.<br>
-          <span class="ltr" style="color: var(--teal-light);">English: 102<sub>2</sub> is invalid because Base 2 (Binary) only allows digits 0 and 1; the digit 2 is not valid.</span>
-        </li>
-      </ul>
-    </article>
-
-    <!-- Homework Q5 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">Homework — پرسیارا ٥ (لاپەڕە 27)</span>
-          <div class="slide-title-ku">نڤیسینا هەمی بەهایان ژ 0 هەتا 15 ب Binary و Hexadecimal</div>
-        </div>
-        <span class="slide-title-en">Write all values from decimal 0 to 15 in binary and hexadecimal</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Decimal</th><th>Binary (4-bit)</th><th>Hexadecimal</th>
-              <th>Decimal</th><th>Binary (4-bit)</th><th>Hexadecimal</th>
-            </tr>
-          </thead>
-          <tbody class="ltr">
-            <tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr>
-            <tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr>
-            <tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td>A</td></tr>
-            <tr><td>3</td><td>0011</td><td>3</td><td>11</td><td>1011</td><td>B</td></tr>
-            <tr><td>4</td><td>0100</td><td>4</td><td>12</td><td>1100</td><td>C</td></tr>
-            <tr><td>5</td><td>0101</td><td>5</td><td>13</td><td>1101</td><td>D</td></tr>
-            <tr><td>6</td><td>0110</td><td>6</td><td>14</td><td>1110</td><td>E</td></tr>
-            <tr><td>7</td><td>0111</td><td>7</td><td>15</td><td>1111</td><td>F</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-
-    <!-- Page 28 -->
-    <article class="slide-card">
-      <div class="slide-header">
-        <div>
-          <span class="slide-num">لاپەڕە 28 (Slide 33)</span>
-          <div class="slide-title-ku">وانا بهێت (لێکچەرا ٣)</div>
-        </div>
-        <span class="slide-title-en">Next lecture: Binary arithmetic</span>
-      </div>
-      <p>
-        لێکچەرا ٣ دێ ل سەر کۆمکرن و ژێدەرئێخستنا دووکی (<span class="en">Binary addition, subtraction, carry bits, and digital adders</span>) بیت.
-      </p>
-    </article>
-
-    <!-- ================= SECTION 9: EXAM CHEAT SHEET & GLOSSARY ================= -->
-    <h2 class="section-title" id="cheatsheet">⚡ پوختەیا زێڕین بۆ ئەزموونا سوباهی (Midterm Cheat Sheet)</h2>
-
-    <article class="slide-card">
-      <div class="grid-2">
-        <div class="mini-card">
-          <h3>١. چاوا ژ هەر سیستەمەکی بچینە Decimal؟</h3>
-          <p>هەر ڕەقەمەکی ب <strong>سەنگا بنەمای</strong> (<span class="ltr">Base<sup>position</sup></span>) لێکبدە و هەمییان کۆم بکە:</p>
-          <p class="ltr" style="color: var(--teal-light);">
-            Binary → Dec: multiply by 1, 2, 4, 8, 16, 32, 64, 128<br>
-            Octal → Dec: multiply by 1, 8, 64, 512<br>
-            Hex → Dec: multiply by 1, 16, 256 (A=10..F=15)
-          </p>
+    initSubSelects();
+    renderSubSolver();
+    renderTwosSolver();
+    renderQuestions();
+  </script>
+</body>
+</html>
