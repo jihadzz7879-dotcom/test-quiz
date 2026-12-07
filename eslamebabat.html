@@ -1,453 +1,684 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پسیارێن ویزاری - JEHAD ZEBARI</title>
-    <style>
-        :root {
-            --primary-color: #4a00e0;
-            --secondary-color: #8e2de2;
-            --success-color: #2ecc71;
-            --danger-color: #e74c3c;
-            --dark-color: #2c3e50;
-            --light-color: #f8f9fa;
-        }
-
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #333;
-        }
-
-        .container {
-            background-color: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            width: 100%;
-            max-width: 700px;
-            padding: 30px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 20px;
-        }
-
-        .header h1 {
-            color: var(--primary-color);
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-
-        .developer {
-            background: linear-gradient(45deg, #f1c40f, #e67e22);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: bold;
-            font-size: 22px;
-            letter-spacing: 1px;
-        }
-
-        .setup-section, .quiz-section, .result-section {
-            display: none;
-        }
-
-        .active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: var(--dark-color);
-        }
-
-        select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        select:focus {
-            border-color: var(--primary-color);
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        button:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-
-        .progress-bar {
-            height: 8px;
-            background-color: #eee;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-
-        .progress {
-            height: 100%;
-            background-color: var(--success-color);
-            width: 0%;
-            transition: 0.3s;
-        }
-
-        .question-card {
-            margin-bottom: 20px;
-        }
-
-        .question-text {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--dark-color);
-            margin-bottom: 20px;
-        }
-
-        .options-list {
-            list-style: none;
-        }
-
-        .option-item {
-            background-color: var(--light-color);
-            padding: 15px;
-            border: 2px solid #eee;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 16px;
-        }
-
-        .option-item:hover {
-            border-color: var(--secondary-color);
-            background-color: #f0ebfa;
-        }
-
-        .option-item.selected {
-            background-color: #e0d4f7;
-            border-color: var(--primary-color);
-        }
-
-        .result-info {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .score-circle {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: #f8f9fa;
-            border: 5px solid var(--primary-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 28px;
-            font-weight: bold;
-            margin: 20px auto;
-            color: var(--primary-color);
-        }
-
-        .review-container {
-            margin-top: 20px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .review-item {
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-        }
-
-        .review-item.correct {
-            background-color: #d4edda;
-            border-color: #c3e6cb;
-        }
-
-        .review-item.incorrect {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-        }
-
-        .footer-credit {
-            text-align: center;
-            margin-top: 25px;
-            font-size: 14px;
-            color: #777;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ئینگلیزیا سادە — ڕێبەر و کویزا Past Simple (١٠٠/١٠٠)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 20px 14px 50px;
+      line-height: 1.75;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .hero {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 26px; margin: 0 0 8px; color: #0f172a; }
+    h2 {
+      font-size: 21px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #cbd5e1;
+      color: #0369a1;
+    }
+    h3 { font-size: 17px; margin: 0 0 8px; color: #0f172a; }
+    p { margin: 6px 0; }
+    .ltr { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: Arial, sans-serif; }
+    .mono { font-family: Consolas, monospace; background: #f1f5f9; padding: 3px 8px; border-radius: 6px; font-size: 14px; display: inline-block; }
+    .muted { color: #475569; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .golden {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .example {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; text-align: right; font-weight: bold; }
+    .speak-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .speak-btn:hover { background: #bae6fd; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-text { font-size: 17px; font-weight: bold; color: #0f172a; }
+    .hint-btn {
+      background: #f8fafc;
+      color: #0369a1;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .hint-box {
+      display: none;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .opt:hover { border-color: #0284c7; background: #f0f9ff; }
+    .blank-input {
+      width: 140px;
+      padding: 6px 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      margin: 2px 4px;
+    }
+    .btn-primary {
+      background: #0369a1;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #075985; }
+    .btn-secondary {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .bad { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    #final-score {
+      display: none;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    .table-wrap { overflow-x: auto; }
+  </style>
 </head>
 <body>
-
 <div class="container">
-    <div class="header">
-        <h1>سیستەمێ پسیارێن ویزاری</h1>
-        <div class="developer">گەشەپێدەر: JEHAD ZEBARI</div>
+
+  <div class="hero">
+    <h1>ئینگلیزیا سادە — ئامادەکاری بۆ کویزا سوبەهی (١٠٠/١٠٠)</h1>
+    <p>هەمی ٣ لاپەڕێن پەرتووکێ ب زمانێ کوردی بادینی ژ سفرێ، ل گەل خوندن ب پیتێن کوردی، دەنگێ ئینگلیزی، و ١٠ پسیارێن کویزێ (٥ هەلبژارتن + ٥ فەراغات).</p>
+    <div class="golden">
+      <strong>٣ نهێنیێن زێڕین کو هەر دڤێت بزانی بۆ کویزێ:</strong><br />
+      ١. هەر جهێ <span class="ltr"><strong>did</strong></span> یان <span class="ltr"><strong>didn't</strong></span> تێدا بیت، کار دڤێت ب سادەیی (V1) بیت! قەت نەبێژە <span class="ltr"><s>didn't went</s></span>، بێژە <span class="ltr"><strong>didn't go</strong></span>.<br />
+      ٢. بۆ <span class="ltr"><strong>To Be (was / were)</strong></span>: <span class="ltr"><strong>I / He / She / It → was</strong></span> و <span class="ltr"><strong>You / We / They → were</strong></span>. قەت <span class="ltr">did</span> ل گەل وان ناهێت.<br />
+      ٣. <span class="ltr"><strong>Synonym</strong></span> = هەڤواتا (هەمان مەعنا) · <span class="ltr"><strong>Antonym</strong></span> = دژواتا (بەروڤاژی).
+    </div>
+  </div>
+
+  <h2>١. بکارئینانا دەمێ ڕابردووێ سادە (Past Simple Tense)</h2>
+  <p>ئەڤ دەمە بۆ وان کاران دهێتە بکارئینان کو ل دەمێ بەرێ (ڕابردوویی) دەستپێکرینە و ب دویماهی هاتینە.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="ltr"><strong>1. Finished Actions in the Past</strong></div>
+      <h3>کارێن ب دویماهی هاتین د دەمەکێ دیارکری دا</h3>
+      <p class="muted">کارەکی ل دەمەکێ دیارکری یێ بۆری دەستپێکریە و خلاس بوویە.</p>
+      <div class="example">
+        <div>
+          <div class="ltr"><strong>I visited my friend yesterday.</strong></div>
+          <div class="muted">خوندن: ئای ڤیزیتید مای فرێند یێستەردەی</div>
+          <div>دوھی من سەرەدانا هەڤالێ خۆ کر.</div>
+        </div>
+        <button class="speak-btn" onclick="speak('I visited my friend yesterday.')">دەنگ</button>
+      </div>
     </div>
 
-    <!-- Step 1: Selection -->
-    <div id="setup-section" class="setup-section active">
-        <div class="form-group">
-            <label for="year-select">سالا خواندنێ هەلبژێره:</label>
-            <select id="year-select">
-                <option value="2021">2021</option>
-                <option value="2022">2022</option>
-                <option value="2023">2023</option>
-                <option value="2024">2024</option>
-                <option value="2025">2025</option>
-            </select>
+    <div class="card">
+      <div class="ltr"><strong>2. A List of Past Actions</strong></div>
+      <h3>زنجیرەکا کارێن ل دووڤ ئێک د چیڕۆکەکێ دا</h3>
+      <p class="muted">چەند کار ئێک ل دووڤ ئێک ل ڕابردوویی دا چێبووینە.</p>
+      <div class="example">
+        <div>
+          <div class="ltr"><strong>He woke up, ate breakfast, and went outside.</strong></div>
+          <div class="muted">خوندن: هی وۆک ئەپ، ئێت برێکفاست، ئاند وێنت ئاوتساید</div>
+          <div>ئەو ژ خەو ڕابوو، تێشت خوار، و چوو ژ دەرڤە.</div>
         </div>
-        <div class="form-group">
-            <label for="round-select">خۆلێ هەلبژێره:</label>
-            <select id="round-select">
-                <option value="1">خۆلا ئێکێ (10 پسیار)</option>
-                <option value="2">خۆلا دووێ (10 پسیار)</option>
-            </select>
-        </div>
-        <button onclick="startQuiz()">دەستپێکرنا تاقیکردنێ</button>
+        <button class="speak-btn" onclick="speak('He woke up, ate breakfast, and went outside.')">دەنگ</button>
+      </div>
     </div>
 
-    <!-- Step 2: Quiz -->
-    <div id="quiz-section" class="quiz-section">
-        <div class="progress-bar">
-            <div id="progress" class="progress"></div>
+    <div class="card">
+      <div class="ltr"><strong>3. Past Habits</strong></div>
+      <h3>عەدەتێن بەرێ کو نوکە ناھێنە کرن</h3>
+      <p class="muted">تشتێن کو تە بەرێ بەردەوام دکرن بەلێ نوکە تە ھێلاینە.</p>
+      <div class="example">
+        <div>
+          <div class="ltr"><strong>We played outside every day when we were young.</strong></div>
+          <div class="muted">خوندن: وی پلەید ئاوتساید ئێڤری دەی وێن وی وێر یەنگ</div>
+          <div>دەمێ ئەم د زارۆک، مە هەر ڕۆژ ل ژ دەرڤە یاری دکرن.</div>
         </div>
-        <div id="question-container">
-            <!-- Questions injected here -->
-        </div>
-        <button id="next-btn" onclick="nextQuestion()">پسیارا پاشتر</button>
+        <button class="speak-btn" onclick="speak('We played outside every day when we were young.')">دەنگ</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Step 3: Results -->
-    <div id="result-section" class="result-section">
-        <div class="result-info">
-            <h2>ئەنجامێ تاقیکردنێ</h2>
-            <p id="quiz-details-result"></p>
-            <div id="score-display" class="score-circle">0 / 10</div>
-            <p id="feedback-message" style="font-weight: bold; font-size: 18px;"></p>
-        </div>
-        
-        <h3>پێداچوونا بەرسڤان:</h3>
-        <div id="review-container" class="review-container">
-            <!-- Review items injected here -->
-        </div>
-        
-        <button onclick="restartQuiz()" style="margin-top: 20px;">دووبارە دەستپێکرن</button>
-    </div>
+  <h2>٢. پێکهاتە و یاسایێن ڕستەیان (Sentence Structures)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>جۆرێ ڕستێ</th>
+          <th>یاسا (Structure)</th>
+          <th>نموونە و مەعنا</th>
+          <th>نهێنیا کویزێ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong class="ltr">Affirmative (+)</strong><br /><span class="muted">ڕستەیا ئاسایی (بەلێ)</span></td>
+          <td><span class="ltr mono">Subject + V2 (Past Form)</span></td>
+          <td>
+            <div class="ltr"><strong>They watched a movie yesterday.</strong> <button class="speak-btn" onclick="speak('They watched a movie yesterday.')">دەنگ</button></div>
+            <div class="muted">دوھی وان سەحکرە فیلمەکی.</div>
+          </td>
+          <td>ل ڤێرە قەت <span class="ltr">did</span> ناهێت! تەنێ V2 (ڕابردوو) بنڤیسە.</td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Negative (-)</strong><br /><span class="muted">نەرێنی (نەخێر)</span></td>
+          <td><span class="ltr mono">Subject + did not (didn't) + V1</span></td>
+          <td>
+            <div class="ltr"><strong>They did not (didn't) watch a movie yesterday.</strong> <button class="speak-btn" onclick="speak('They did not watch a movie yesterday.')">دەنگ</button></div>
+            <div class="muted">دوھی وان سەحنەکرە فیلمەکی.</div>
+          </td>
+          <td>پشتی <span class="ltr">didn't</span> هەردەم کار ب سادەیی (V1) دمینیت، بێ <span class="ltr">-ed</span>!</td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Yes/No Question (?)</strong><br /><span class="muted">پسیارا بەلێ/نەخێر</span></td>
+          <td><span class="ltr mono">Did + Subject + Base Verb (V1)?</span></td>
+          <td>
+            <div class="ltr"><strong>Did they watch a movie yesterday?</strong> <button class="speak-btn" onclick="speak('Did they watch a movie yesterday?')">دەنگ</button></div>
+            <div class="muted">ئەرێ دوھی وان سەحکرە فیلمەکی؟</div>
+          </td>
+          <td><span class="ltr">Did</span> ل دەستپێکێ، و کار هەر دمینیتە سادە (V1).</td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Wh- Question (?)</strong><br /><span class="muted">پسیار ب (کیڤە، چ، کەنگی)</span></td>
+          <td><span class="ltr mono">Wh- Word + did + Subject + V1?</span></td>
+          <td>
+            <div class="ltr"><strong>Where did they watch the movie?</strong> <button class="speak-btn" onclick="speak('Where did they watch the movie?')">دەنگ</button></div>
+            <div class="muted">ل کیڤە وان سەحکرە فیلمی؟</div>
+          </td>
+          <td>پشتی <span class="ltr">Where/What + did</span> کار هەر V1 یە!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-    <div class="footer-credit">
-        هەمی ماف دپاراستینە بۆ <strong>JEHAD ZEBARI</strong> &copy; 2026
+  <div class="card">
+    <h3>یاسایا جودا: کارێ "To Be" (was / were) — بەرانبەر (بوو / بوون)</h3>
+    <p><span class="ltr"><strong>I / He / She / It → was / was not (wasn't)</strong></span> (بۆ تاک)</p>
+    <p><span class="ltr"><strong>You / We / They → were / were not (weren't)</strong></span> (بۆ کۆم)</p>
+    <p><strong>تێبینی:</strong> قەت <span class="ltr">did</span> ل گەل <span class="ltr">was/were</span> بکارنەئینە! نموونە: <span class="ltr"><strong>Was she at home? / They were not happy.</strong></span> <button class="speak-btn" onclick="speak('Was she at home? They were not happy.')">دەنگ</button></p>
+  </div>
+
+  <h2>٣. یاسایێن ڕێنڤیسا کارێن ئاسایی (-ed)</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>١. زۆربەیا کاران: تەنێ (-ed) زێدە بکە</h3>
+      <p class="muted">چ پیت ناھێنە گوهۆڕین، تەنێ ed- زێدە بکە.</p>
+      <div class="ltr"><strong>walk → walked</strong> (پیاسە کر) · <strong>work → worked</strong> (کار کر)</div>
     </div>
+    <div class="card">
+      <h3>٢. ئەو کارێن ب (-e) ب دویماهی دهێن: تەنێ (-d)</h3>
+      <p class="muted">چونکی e هەیە، تەنێ d- بنڤیسە.</p>
+      <div class="ltr"><strong>live → lived</strong> (ژیا) · <strong>like → liked</strong> (حەژێ کر)</div>
+    </div>
+    <div class="card">
+      <h3>٣. نەبزوێن + (-y): پیتا y بگوهۆڕە بۆ (-ied)</h3>
+      <p class="muted">ئەگەر بەری y پیتەکا نەبزوێن هەبیت، y لادە و ied- بدانە.</p>
+      <div class="ltr"><strong>study → studied</strong> (خواند) · <strong>try → tried</strong> (هەول دا)</div>
+    </div>
+    <div class="card">
+      <h3>٤. کارێن کورت یێن (CVC): پیتا دویماهیێ بکە دوو + (-ed)</h3>
+      <p class="muted">نەبزوێن + بزوێن + نەبزوێن ← پیتا دویماهیێ دووبارە بکە.</p>
+      <div class="ltr"><strong>stop → stopped</strong> (ڕاوەستا) · <strong>plan → planned</strong> (پلان دانا)</div>
+    </div>
+  </div>
+
+  <h2>٤. پەیڤێن دەمێ ڕابردوو (Time Words / Signal Words)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="ltr"><strong>Yesterday</strong> (یێستەردەی) — <strong>دوھی</strong></div>
+      <div class="ltr muted">Yesterday morning, yesterday afternoon, yesterday evening</div>
+    </div>
+    <div class="card">
+      <div class="ltr"><strong>Ago</strong> (ئەگۆ) — <strong>بەری نوکە</strong></div>
+      <div class="ltr muted">Two days ago, three months ago, five years ago</div>
+    </div>
+    <div class="card">
+      <div class="ltr"><strong>Last</strong> (لاست) — <strong>یا بۆری</strong></div>
+      <div class="ltr muted">Last night, last week, last month, last year, last Tuesday</div>
+    </div>
+    <div class="card">
+      <div class="ltr"><strong>In + Past Year</strong> — <strong>د سالەکا بەرێ دا</strong></div>
+      <div class="ltr muted">In 2015, in 2020</div>
+    </div>
+  </div>
+
+  <h2>٥. پەیڤێن ڕۆژانە (Definitions, Synonyms &amp; Antonyms)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>پەیڤ (Word)</th>
+          <th>پێناسە (Definition)</th>
+          <th>هەڤواتا (Synonyms - هەمان مەعنا)</th>
+          <th>دژواتا (Antonyms - بەروڤاژی)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong class="ltr">Big</strong> <button class="speak-btn" onclick="speak('Big')">دەنگ</button><br /><strong>مەزن</strong> (بیگ)</td>
+          <td><span class="ltr">Large in size.</span><br /><span class="muted">مەزن د قەبارەی دا.</span></td>
+          <td><strong class="ltr">Large, huge</strong><br /><span class="muted">مەزن، زەبەلاح</span></td>
+          <td><strong class="ltr">Small, little</strong><br /><span class="muted">بچووک</span></td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Fast</strong> <button class="speak-btn" onclick="speak('Fast')">دەنگ</button><br /><strong>بلەز</strong> (فاست)</td>
+          <td><span class="ltr">Moving with high speed.</span><br /><span class="muted">لڤین ب لەزاتیەکا زۆر.</span></td>
+          <td><strong class="ltr">Quick, rapid</strong><br /><span class="muted">بلەز، خێرا</span></td>
+          <td><strong class="ltr">Slow</strong><br /><span class="muted">هێدی / گران</span></td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Happy</strong> <button class="speak-btn" onclick="speak('Happy')">دەنگ</button><br /><strong>کەیفخۆش</strong> (هاپی)</td>
+          <td><span class="ltr">Feeling good and pleased.</span><br /><span class="muted">هەستکرن ب باشی و خۆشییێ.</span></td>
+          <td><strong class="ltr">Glad, joyful</strong><br /><span class="muted">دلخۆش، شاد</span></td>
+          <td><strong class="ltr">Sad, unhappy</strong><br /><span class="muted">خەمگین، بێتاقەت</span></td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Help</strong> <button class="speak-btn" onclick="speak('Help')">دەنگ</button><br /><strong>هاریکاری</strong> (هێلپ)</td>
+          <td><span class="ltr">To make it easier for someone to do something.</span><br /><span class="muted">بساناهیکرنا کارەکی بۆ کەسەکی.</span></td>
+          <td><strong class="ltr">Assist, support</strong><br /><span class="muted">هاریکاری، پشتەڤانی</span></td>
+          <td><strong class="ltr">Hurt, block</strong><br /><span class="muted">ئازاردان، ڕێگریکرن</span></td>
+        </tr>
+        <tr>
+          <td><strong class="ltr">Start</strong> <button class="speak-btn" onclick="speak('Start')">دەنگ</button><br /><strong>دەستپێکرن</strong> (ستارت)</td>
+          <td><span class="ltr">To begin doing something.</span><br /><span class="muted">دەستپێکرنا کارەکی.</span></td>
+          <td><strong class="ltr">Begin, open</strong><br /><span class="muted">دەستپێکرن، ڤەکرن</span></td>
+          <td><strong class="ltr">End, stop, finish</strong><br /><span class="muted">ب دویماهی ئینان، ڕاوەستاندن، تەمامکرن</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>٦. کارێن ڕێکوپێک و شاز (Regular vs. Irregular Verbs)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>جۆر</th>
+          <th>Base Form (V1)</th>
+          <th>Simple Past (V2) — گرنگ!</th>
+          <th>Past Participle (V3)</th>
+          <th>V-ing</th>
+          <th>واتا ب بادینی</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ڕێکوپێک</td><td class="ltr"><strong>Clean</strong> (کلین)</td><td class="ltr"><strong>Cleaned</strong> (کلیند)</td><td class="ltr">Cleaned</td><td class="ltr">Cleaning</td><td>پاقژ کرن</td></tr>
+        <tr><td>ڕێکوپێک</td><td class="ltr"><strong>Help</strong> (هێلپ)</td><td class="ltr"><strong>Helped</strong> (هێلپد)</td><td class="ltr">Helped</td><td class="ltr">Helping</td><td>هاریکاری کرن</td></tr>
+        <tr><td>ڕێکوپێک</td><td class="ltr"><strong>study</strong> (ستەدی)</td><td class="ltr"><strong>studied</strong> (ستەدید)</td><td class="ltr">studied</td><td class="ltr">studying</td><td>خواندن</td></tr>
+        <tr><td>ڕێکوپێک</td><td class="ltr"><strong>Open</strong> (ئۆپێن)</td><td class="ltr"><strong>Opened</strong> (ئۆپێند)</td><td class="ltr">Opened</td><td class="ltr">Opening</td><td>ڤەکرن</td></tr>
+        <tr><td>ڕێکوپێک</td><td class="ltr"><strong>close</strong> (کلۆز)</td><td class="ltr"><strong>closed</strong> (کلۆزد)</td><td class="ltr">closed</td><td class="ltr">closing</td><td>گرتن / داخستن</td></tr>
+        <tr><td><strong>شاز</strong></td><td class="ltr"><strong>Come</strong> (کەم)</td><td class="ltr"><strong>Came</strong> (کەیم)</td><td class="ltr">Come</td><td class="ltr">Coming</td><td>هاتن</td></tr>
+        <tr><td><strong>شاز</strong></td><td class="ltr"><strong>Eat</strong> (ئیت)</td><td class="ltr"><strong>Ate</strong> (ئەیت/ئێت)</td><td class="ltr">Eaten</td><td class="ltr">Eating</td><td>خوارن</td></tr>
+        <tr><td><strong>شاز</strong></td><td class="ltr"><strong>Go</strong> (گۆ)</td><td class="ltr"><strong>Went</strong> (وێنت)</td><td class="ltr">Gone</td><td class="ltr">Going</td><td>چوون</td></tr>
+        <tr><td><strong>شاز</strong></td><td class="ltr"><strong>See</strong> (سی)</td><td class="ltr"><strong>Saw</strong> (سۆ)</td><td class="ltr">Seen</td><td class="ltr">Seeing</td><td>دیتن</td></tr>
+        <tr><td><strong>شاز</strong></td><td class="ltr"><strong>Take</strong> (تەیک)</td><td class="ltr"><strong>Took</strong> (تووک)</td><td class="ltr">Taken</td><td class="ltr">Taking</td><td>برن / وەرگرتن</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>٧. ڕاهێنانێن پەرتووکێ (لاپەڕە ٣)</h2>
+  <div class="card">
+    <h3>پشکا A: پڕکرنا فەراغان و پشکا B: ڕاستکرنا خەلەتییان</h3>
+    <p>١. <span class="ltr">Yesterday, I <strong>ate</strong> (eat) an apple.</span> — دوھی من سێڤەک خوار.</p>
+    <p>٢. <span class="ltr">She <strong>did not like (didn't like)</strong> (not / like) the food last night.</span> — شەڤا بۆری وێ حەژ خوارنێ نەکر.</p>
+    <p>٣. <span class="ltr">Where <strong>did</strong> you <strong>go</strong> yesterday?</span> — دوھی تو چوویە کیڤە؟</p>
+    <p>٤. <span class="ltr">They <strong>helped</strong> (help) the old man cross the street.</span> — وان هاریکارییا زەلامێ پیر کر ژ جادێ دەرباز ببیت.</p>
+    <p>٥. <span class="ltr">He <strong>was</strong> (be) happy yesterday.</span> — دوھی ئەو یێ کەیفخۆش بوو.</p>
+    <hr />
+    <p>ڕاستکرنا خەلەتییان: <span class="ltr">He <s>didn't went</s> → <strong>He didn't go</strong> to school yesterday.</span></p>
+    <p>ڕاستکرنا خەلەتییان: <span class="ltr">They <s>was</s> → <strong>They were</strong> happy last week.</span></p>
+  </div>
+
+  <h2>٨. کویزا ١٠ پسیاری (٥ هەلبژارتن + ٥ فەراغات — هەمی ئینگلیزی)</h2>
+  <p class="muted">هەر پسیارەک ١٠ نمرەیە. ئەگەر تە نەزانی کلیکێ ل سەر «ڕاڤەیا بادینی» بکە.</p>
+
+  <!-- 5 Multiple Choice Questions -->
+  <h3>پشکا ١: پێنج پسیارێن هەلبژارتن (Multiple Choice)</h3>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q1. She didn't ________ to school yesterday.</div>
+      <div>
+        <button class="speak-btn" onclick="speak('She did not blank to school yesterday')">دەنگ</button>
+        <button class="hint-btn" onclick="toggleHint(1)">ڕاڤەیا بادینی</button>
+      </div>
+    </div>
+    <div id="hint-1" class="hint-box">سەحکە پەیڤا (didn't)! پشتی didn't دڤێت کار چەوا بیت؟ V1 یان V2؟</div>
+    <div class="options ltr">
+      <label class="opt"><input type="radio" name="q1" value="A"> A) went</label>
+      <label class="opt"><input type="radio" name="q1" value="B"> B) go</label>
+      <label class="opt"><input type="radio" name="q1" value="C"> C) goes</label>
+      <label class="opt"><input type="radio" name="q1" value="D"> D) going</label>
+    </div>
+    <div id="fb-1" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q2. They ________ very happy at the party last night.</div>
+      <div>
+        <button class="speak-btn" onclick="speak('They blank very happy at the party last night')">دەنگ</button>
+        <button class="hint-btn" onclick="toggleHint(2)">ڕاڤەیا بادینی</button>
+      </div>
+    </div>
+    <div id="hint-2" class="hint-box">پەیڤا (They = کۆم) و (last night = شەڤا بۆری) تێدایە، و چ کارێ دی د ڕستێ دا نینە.</div>
+    <div class="options ltr">
+      <label class="opt"><input type="radio" name="q2" value="A"> A) was</label>
+      <label class="opt"><input type="radio" name="q2" value="B"> B) did</label>
+      <label class="opt"><input type="radio" name="q2" value="C"> C) were</label>
+      <label class="opt"><input type="radio" name="q2" value="D"> D) is</label>
+    </div>
+    <div id="fb-2" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q3. He ________ hard for his exam two days ago.</div>
+      <div>
+        <button class="speak-btn" onclick="speak('He blank hard for his exam two days ago')">دەنگ</button>
+        <button class="hint-btn" onclick="toggleHint(3)">ڕاڤەیا بادینی</button>
+      </div>
+    </div>
+    <div id="hint-3" class="hint-box">کارێ (study) ب پیتا نەبزوێن d + y ب دویماهی دهێت. یاسایا ڕێنڤیسا ٣ چیە؟</div>
+    <div class="options ltr">
+      <label class="opt"><input type="radio" name="q3" value="A"> A) studyed</label>
+      <label class="opt"><input type="radio" name="q3" value="B"> B) studied</label>
+      <label class="opt"><input type="radio" name="q3" value="C"> C) study</label>
+      <label class="opt"><input type="radio" name="q3" value="D"> D) studying</label>
+    </div>
+    <div id="fb-3" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q4. Which word is a SYNONYM (same meaning) for "Fast"?</div>
+      <div>
+        <button class="speak-btn" onclick="speak('Which word is a synonym for Fast?')">دەنگ</button>
+        <button class="hint-btn" onclick="toggleHint(4)">ڕاڤەیا بادینی</button>
+      </div>
+    </div>
+    <div id="hint-4" class="hint-box">Synonym یانی هەڤواتا (هەمان مەعنا). Fast یانی بلەز؛ کێژک هەمان مەعنا ددەت؟</div>
+    <div class="options ltr">
+      <label class="opt"><input type="radio" name="q4" value="A"> A) Slow</label>
+      <label class="opt"><input type="radio" name="q4" value="B"> B) Huge</label>
+      <label class="opt"><input type="radio" name="q4" value="C"> C) Quick</label>
+      <label class="opt"><input type="radio" name="q4" value="D"> D) Sad</label>
+    </div>
+    <div id="fb-4" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q5. Which word is an ANTONYM (opposite meaning) for "Start"?</div>
+      <div>
+        <button class="speak-btn" onclick="speak('Which word is an antonym for Start?')">دەنگ</button>
+        <button class="hint-btn" onclick="toggleHint(5)">ڕاڤەیا بادینی</button>
+      </div>
+    </div>
+    <div id="hint-5" class="hint-box">Antonym یانی دژواتا (بەروڤاژی). Start یانی دەستپێکرن؛ بەروڤاژییا وێ چیە؟</div>
+    <div class="options ltr">
+      <label class="opt"><input type="radio" name="q5" value="A"> A) Begin</label>
+      <label class="opt"><input type="radio" name="q5" value="B"> B) Open</label>
+      <label class="opt"><input type="radio" name="q5" value="C"> C) Assist</label>
+      <label class="opt"><input type="radio" name="q5" value="D"> D) Finish</label>
+    </div>
+    <div id="fb-5" class="feedback"></div>
+  </div>
+
+  <!-- 5 Fill in the Blanks Questions -->
+  <h3>پشکا ٢: پێنج پسیارێن فەراغات (Fill in the Blanks)</h3>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q6. Yesterday, I <input type="text" id="f6" class="blank-input" placeholder="..." /> an apple. <span style="color:#0369a1">(eat)</span></div>
+      <button class="hint-btn" onclick="toggleHint(6)">ڕاڤەیا بادینی</button>
+    </div>
+    <div id="hint-6" class="hint-box">Yesterday د ڕستێ دا هەیە و eat کارەکێ شازە. شێوێ وێ یێ ڕابردوو (V2) چیە؟</div>
+    <div id="fb-6" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q7. She <input type="text" id="f7" class="blank-input" placeholder="..." /> the food last night. <span style="color:#0369a1">(not / like)</span></div>
+      <button class="hint-btn" onclick="toggleHint(7)">ڕاڤەیا بادینی</button>
+    </div>
+    <div id="hint-7" class="hint-box">نەرێنی د ڕابردوویی دا ب didn't / did not چێدبیت و کار ب سادەیی دمینیت.</div>
+    <div id="fb-7" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q8. Where <input type="text" id="f8a" class="blank-input" style="width:95px" placeholder="..." /> you <input type="text" id="f8b" class="blank-input" style="width:95px" placeholder="..." /> yesterday? <span style="color:#0369a1">(go)</span></div>
+      <button class="hint-btn" onclick="toggleHint(8)">ڕاڤەیا بادینی</button>
+    </div>
+    <div id="hint-8" class="hint-box">پسیارە! ل فەراغا ئێکێ (did) بنڤیسە و ل فەراغا دووێ کارێ سادە (V1) وەک خۆ بنڤیسە!</div>
+    <div id="fb-8" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q9. They <input type="text" id="f9" class="blank-input" placeholder="..." /> the car near the big house. <span style="color:#0369a1">(stop)</span></div>
+      <button class="hint-btn" onclick="toggleHint(9)">ڕاڤەیا بادینی</button>
+    </div>
+    <div id="hint-9" class="hint-box">stop کارەکێ کورتێ CVC یە. بەری ed- زێدە بکەی، دڤێت پیتا (p) چ لێ بکەی؟</div>
+    <div id="fb-9" class="feedback"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-header">
+      <div class="ltr q-text">Q10. He <input type="text" id="f10" class="blank-input" placeholder="..." /> happy yesterday. <span style="color:#0369a1">(be)</span></div>
+      <button class="hint-btn" onclick="toggleHint(10)">ڕاڤەیا بادینی</button>
+    </div>
+    <div id="hint-10" class="hint-box">کارێ (be) بۆ He د دەمێ ڕابردوویی دا چ دگریت؟ was یان were؟</div>
+    <div id="fb-10" class="feedback"></div>
+  </div>
+
+  <div id="final-score"></div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="btn-primary" onclick="gradeQuiz()">تەمامکرن و دیتنا نمرەیا من (١٠٠/١٠٠)</button>
+    <button class="btn-secondary" onclick="resetQuiz()">دووبارە تاقیکرنەوە</button>
+  </div>
+
 </div>
 
 <script>
-// ل ڤێرە پسیار و بەرسڤێن خۆ بنڤیسە برا
-// تێبینی: "correct" ئاماژەیە بۆ ژمارا بەرسڤا ڕاست (0 یان 1 یان 2 یان 3) 
-const quizData = {
-    "2021": {
-        "1": [
-            {
-                question: "باوه ر و ئيسلام وه ك دين مه فيري هندي دكه ن كو نه خوشي بيته ده ليفه بو",
-                options: ["تيگه هشتنه كا زيده تر بو ژياني", "هەلبژارتنا دووێ", "هەلبژارتنا سیێ (ئەڤە یا ڕاستە)", "هەلبژارتنا چوارێ"],
-                correct: 2 // ل ڤێرە 2 واتە هەلبژارتنا سیێ یا ڕاستە چونکی ژ 0 دەستپێدکەت
-            },
-            {
-                question: "پسیارا دووێ ل ڤێرە بنڤیسە؟",
-                options: ["هەلبژارتنا یەکێ (ئەڤە یا ڕاستە)", "هەلبژارتنا دووێ", "هەلبژارتنا سیێ", "هەلبژارتنا چوارێ"],
-                correct: 0 // ل ڤێرە 0 واتە هەلبژارتنا یەکێ یا ڕاستە
-            }
-            // تۆ دشێی پسیارێن 3 تا 10 ب هەمان شێوە ل ڤێرە زێدە بکەی...
-        ],
-        "2": [
-            {
-                question: "پسیارا ئێکێ بۆ سالا 2021 خۆلا 2 چیە؟",
-                options: ["هەلبژارتنا 1", "هەلبژارتنا 2", "هەلبژارتنا 3", "هەلبژارتنا 4 (ئەڤە یا ڕاستە)"],
-                correct: 3
-            }
-        ]
-    },
-    "2022": {
-        "1": [
-            {
-                question: "پسیارا ئێکێ بۆ سالا 2022 خۆلا 1 بنڤیسە؟",
-                options: ["ژڤان", "خەلات", "ڕاست", "کوردستان"],
-                correct: 2
-            }
-        ],
-        "2": []
-    },
-    "2023": { "1": [], "2": [] },
-    "2024": { "1": [], "2": [] },
-    "2025": { "1": [], "2": [] }
-};
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
 
-let currentQuestions = [];
-let currentQuestionIndex = 0;
-let userAnswers = [];
-let score = 0;
+  function toggleHint(id) {
+    var el = document.getElementById('hint-' + id);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
 
-function startQuiz() {
-    const year = document.getElementById('year-select').value;
-    const round = document.getElementById('round-select').value;
-    
-    currentQuestions = quizData[year][round];
-    
-    if(currentQuestions.length === 0) {
-        alert("هیێشتا چ پسیار بۆ ڤێ سالێ و خولێ نەتێنە نڤیسین!");
-        return;
-    }
-    
-    currentQuestionIndex = 0;
-    userAnswers = [];
-    score = 0;
-    
-    document.getElementById('setup-section').classList.remove('active');
-    document.getElementById('quiz-section').classList.add('active');
-    
-    showQuestion();
-}
+  function norm(s) {
+    return (s || '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+  }
 
-function showQuestion() {
-    if(currentQuestionIndex >= currentQuestions.length) {
-        showResults();
-        return;
-    }
-    
-    const progressPercent = (currentQuestionIndex / currentQuestions.length) * 100;
-    document.getElementById('progress').style.width = `${progressPercent}%`;
-    
-    const q = currentQuestions[currentQuestionIndex];
-    const container = document.getElementById('question-container');
-    
-    let optionsHtml = '';
-    q.options.forEach((option, index) => {
-        optionsHtml += `<li class="option-item" onclick="selectOption(${index})" id="opt-${index}">${option}</li>`;
+  function showFb(id, ok, msg) {
+    var fb = document.getElementById('fb-' + id);
+    fb.style.display = 'block';
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    fb.textContent = msg;
+  }
+
+  function gradeQuiz() {
+    var score = 0;
+
+    var mcqs = [
+      { id: 1, ans: 'B', exp: 'دروست (B) go یە! پشتی didn\'t هەردەم کار ب سادەیی (V1) دهێت، نە went.' },
+      { id: 2, ans: 'C', exp: 'دروست (C) were یە! چونکی They کۆمە و last night ڕابردوو یە.' },
+      { id: 3, ans: 'B', exp: 'دروست (B) studied یە! نەبزوێن + y د ڕابردوویی دا دبیتە ied-.' },
+      { id: 4, ans: 'C', exp: 'دروست (C) Quick یە! Fast و Quick هەردوو یانی بلەز.' },
+      { id: 5, ans: 'D', exp: 'دروست (D) Finish یە! Start (دەستپێکرن) دژواتایا وێ Finish (تەمامکرن) یە.' }
+    ];
+
+    mcqs.forEach(function(q) {
+      var sel = document.querySelector('input[name="q' + q.id + '"]:checked');
+      var ok = sel && sel.value === q.ans;
+      if (ok) score += 10;
+      showFb(q.id, ok, (ok ? 'دروستە (+١٠)! ' : 'خەلەتە! ') + q.exp);
     });
-    
-    container.innerHTML = `
-        <div class="question-card">
-            <div class="question-text">پسیارا ${currentQuestionIndex + 1}: ${q.question}</div>
-            <ul class="options-list">${optionsHtml}</ul>
-        </div>
-    `;
-    
-    document.getElementById('next-btn').innerText = (currentQuestionIndex === currentQuestions.length - 1) ? "دوماهی هێنان و دیتنا ئەنجامی" : "پسیارا پاشتر";
-}
 
-let selectedOptionIndex = null;
+    var ok6 = norm(document.getElementById('f6').value) === 'ate';
+    if (ok6) score += 10;
+    showFb(6, ok6, (ok6 ? 'دروستە (+١٠)! ' : 'بەرسڤا دروست (ate) یە! ') + 'eat کارەکێ شازە و د ڕابردوویی دا دبیتە ate.');
 
-function selectOption(index) {
-    selectedOptionIndex = index;
-    const items = document.querySelectorAll('.option-item');
-    items.forEach(item => item.classList.remove('selected'));
-    document.getElementById(`opt-${index}`).classList.add('selected');
-}
+    var v7 = norm(document.getElementById('f7').value);
+    var ok7 = (v7 === 'did not like' || v7 === "didn't like");
+    if (ok7) score += 10;
+    showFb(7, ok7, (ok7 ? 'دروستە (+١٠)! ' : 'بەرسڤا دروست (didn\'t like / did not like) یە! ') + 'د نەرێنی دا didn\'t دئینین و like ب سادەیی دمینیت.');
 
-function nextQuestion() {
-    if (selectedOptionIndex === null) {
-        alert("هیڤییە بەرسڤەکێ هەلبژێره بەری بچی پێش!");
-        return;
-    }
-    
-    userAnswers.push(selectedOptionIndex);
-    if(selectedOptionIndex === currentQuestions[currentQuestionIndex].correct) {
-        score++;
-    }
-    
-    selectedOptionIndex = null;
-    currentQuestionIndex++;
-    showQuestion();
-}
+    var v8a = norm(document.getElementById('f8a').value);
+    var v8b = norm(document.getElementById('f8b').value);
+    var ok8 = (v8a === 'did' && v8b === 'go');
+    if (ok8) score += 10;
+    showFb(8, ok8, (ok8 ? 'دروستە (+١٠)! ' : 'بەرسڤا دروست (did ... go) یە! ') + 'د پسیارێ دا: Where + did + you + go (V1).');
 
-function showResults() {
-    document.getElementById('quiz-section').classList.remove('active');
-    document.getElementById('result-section').classList.add('active');
-    
-    const year = document.getElementById('year-select').value;
-    const round = document.getElementById('round-select').value;
-    
-    document.getElementById('quiz-details-result').innerText = `سالا ${year} - خۆلا  ${round === '1' ? 'ئێکێ' : 'دووێ'}`;
-    document.getElementById('score-display').innerText = `${score} / ${currentQuestions.length}`;
-    
-    let feedback = "";
-    if(score === currentQuestions.length) feedback = "نمرەکا نایابە و تەمامە! دەست خۆش.";
-    else if(score >= currentQuestions.length / 2) feedback = "باشە، بەلێ تۆ دشێی هێشتا باشتر لێ بکەی.";
-    else feedback = "دڤێت هێشتا پتر پێداچوونێ بکەی.";
-    
-    document.getElementById('feedback-message').innerText = feedback;
-    
-    const reviewContainer = document.getElementById('review-container');
-    reviewContainer.innerHTML = '';
-    
-    currentQuestions.forEach((q, index) => {
-        const userAns = userAnswers[index];
-        const isCorrect = (userAns === q.correct);
-        
-        const item = document.createElement('div');
-        item.className = `review-item ${isCorrect ? 'correct' : 'incorrect'}`;
-        
-        item.innerHTML = `
-            <strong>پسیارا ${index + 1}: ${q.question}</strong><br>
-            <span style="color: ${isCorrect ? 'green' : 'red'}">بەرسڤا تە: ${q.options[userAns]}</span><br>
-            ${!isCorrect ? `<span style="color: green; font-weight: bold;">بەرسڤا ڕاست: ${q.options[q.correct]}</span>` : '✔️ بەرسڤا تە یا ڕاستە'}
-        `;
-        reviewContainer.appendChild(item);
+    var ok9 = norm(document.getElementById('f9').value) === 'stopped';
+    if (ok9) score += 10;
+    showFb(9, ok9, (ok9 ? 'دروستە (+١٠)! ' : 'بەرسڤا دروست (stopped) یە! ') + 'چونکی stop کارەکێ کورتێ CVC یە، پیتا p دبیتە دوو (pp) پاشی ed- زێدە دبیت.');
+
+    var ok10 = norm(document.getElementById('f10').value) === 'was';
+    if (ok10) score += 10;
+    showFb(10, ok10, (ok10 ? 'دروستە (+١٠)! ' : 'بەرسڤا دروست (was) یە! ') + 'بۆ He د ڕابردوویی دا was دهێت.');
+
+    var box = document.getElementById('final-score');
+    box.style.display = 'block';
+    box.className = score === 100 ? 'ok' : 'bad';
+    box.textContent = 'ئەنجامێ تە: ' + score + ' / 100 (' + (score / 10) + ' ژ 10 دروستن) — ' +
+      (score === 100 ? 'ئافەرین برا! تە ١٠٠/١٠٠ ئینا!' : 'سەحکە خەلەتیان و دووبارە تاقی بکە هەتا ١٠٠/١٠٠ دئینی!');
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(function(r) { r.checked = false; });
+    ['f6', 'f7', 'f8a', 'f8b', 'f9', 'f10'].forEach(function(id) {
+      document.getElementById(id).value = '';
     });
-}
-
-function restartQuiz() {
-    document.getElementById('result-section').classList.remove('active');
-    document.getElementById('setup-section').classList.add('active');
-}
+    for (var i = 1; i <= 10; i++) {
+      document.getElementById('fb-' + i).style.display = 'none';
+    }
+    document.getElementById('final-score').style.display = 'none';
+  }
 </script>
-
 </body>
 </html>
