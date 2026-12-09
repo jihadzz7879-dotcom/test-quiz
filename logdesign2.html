@@ -1,951 +1,1021 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سمینارا باینەری — سلایدێ ٦ و ٧ ب بادینی</title>
+  <title>C# Programming Report - Jehad Adill</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --ink: #0f172a;
-      --muted: #475569;
-      --navy: #192f4d;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --teal: #0d9488;
-      --teal-bg: #f0fdfa;
-      --teal-border: #99f6e4;
-      --rose: #be123c;
+      --navy: #0F2C59;
+      --navy-light: #1E427E;
+      --accent: #D62849;
+      --slate: #334155;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --soft-bg: #F8FAFC;
+      --white: #FFFFFF;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.75;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #E2E8F0;
+      color: #1E293B;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    /* Header */
-    header {
+    /* Screen-only PDF Export Toolbar */
+    .pdf-toolbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-bar {
+      z-index: 999;
+      background: #0F2C59;
+      color: #FFFFFF;
+      padding: 10px 20px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      min-height: 64px;
-      flex-wrap: wrap;
-      padding: 8px 0;
-    }
-
-    .brand {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--navy);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    /* Hero */
-    .hero {
-      padding: 42px 0 32px;
-    }
-
-    .kicker {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: clamp(26px, 4vw, 38px);
-      line-height: 1.3;
-      margin: 0 0 14px;
-      color: var(--navy);
-    }
-
-    h2 {
-      font-size: 24px;
-      margin: 0 0 10px;
-      color: var(--navy);
-    }
-
-    h3 {
-      font-size: 18px;
-      margin: 0 0 10px;
-      color: var(--ink);
-    }
-
-    .lead {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 760px;
-      margin: 0 0 22px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      padding: 10px 18px;
-      border-radius: 9px;
-      font-size: 14px;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .pdf-toolbar span {
+      font-size: 10pt;
+      font-weight: 500;
+    }
+
+    .pdf-btn {
+      background: #D62849;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 10pt;
       font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
       cursor: pointer;
-      font-family: inherit;
+      transition: background 0.2s;
     }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #fff;
+    .pdf-btn:hover {
+      background: #B91C3B;
     }
 
-    .btn-primary:hover { background: #102138; }
-
-    .btn-teal {
-      background: var(--teal-bg);
-      color: #115e59;
-      border-color: var(--teal-border);
+    .page {
+      width: 210mm;
+      height: 296mm;
+      background: var(--white);
+      margin: 16px auto;
+      padding: 16mm 18mm 14mm 18mm;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(15, 44, 89, 0.12);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
     }
 
-    .btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: #cbd5e1;
+    .page:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
     }
 
-    section {
-      padding: 44px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    section.white-bg { background: var(--surface); }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .card-alt {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .card-easy {
-      background: var(--surface);
-      border: 1px solid var(--teal-border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .box-amber {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 14px 0;
-    }
-
-    .box-teal {
-      background: var(--teal-bg);
-      border: 1px solid var(--teal-border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 14px 0;
-    }
-
-    /* Binary Bits */
-    .ltr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .bits-row {
-      display: inline-flex;
-      gap: 8px;
-      direction: ltr;
-      align-items: center;
-    }
-
-    .bit {
-      width: 44px;
-      height: 44px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .bit-navy { background: var(--navy); }
-    .bit-amber { background: var(--amber); }
-    .bit-teal { background: var(--teal); }
-
-    .weights-row {
-      display: inline-flex;
-      gap: 8px;
-      direction: ltr;
-      margin-bottom: 4px;
-    }
-
-    .weight {
-      width: 44px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
+    /* Running Header (Pages 2-10) */
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--navy);
+      margin-bottom: 18px;
+      font-size: 9.5pt;
+      font-weight: 600;
+      letter-spacing: 0.6px;
       color: var(--muted);
-      font-family: ui-monospace, monospace;
     }
 
-    .rules-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      direction: ltr;
-      margin: 14px 0;
+    .running-header span:last-child {
+      color: var(--navy);
     }
 
-    .rule-cell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+    /* Footer */
+    .page-footer {
+      margin-top: auto;
+      padding-top: 8px;
       text-align: center;
-      font-family: ui-monospace, monospace;
-      font-weight: 700;
-      font-size: 15px;
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--navy);
     }
 
-    /* Tabs */
-    .tabs {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
+    /* Cover Page Styles */
+    .cover-top {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin-top: 6mm;
+    }
+
+    .uni-info {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.7;
+      letter-spacing: 0.3px;
+    }
+
+    .cover-title-block {
+      margin-top: 38mm;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-size: 25pt;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 3.5px solid var(--accent);
+    }
+
+    .cover-subtitle {
+      margin-top: 12px;
+      font-size: 13.5pt;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .cover-box {
+      margin: 28mm auto 0 auto;
+      width: 100%;
+      border: 1.8px solid var(--navy);
+      border-radius: 4px;
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      background: var(--white);
+    }
+
+    .box-col h4 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-bottom: 14px;
+    }
+
+    .box-col p {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .cover-meta {
+      margin-top: auto;
+      text-align: center;
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 12px;
+    }
+
+    /* Typography & Section Headings */
+    .doc-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
       margin-bottom: 20px;
     }
 
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 16px;
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 14px;
+    h2.sec-title {
+      font-size: 14pt;
       font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
+      color: var(--navy);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      margin: 10px 0 10px 0;
     }
 
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    h3.sub-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--navy-light);
+      margin: 10px 0 6px 0;
     }
 
-    /* Solver controls */
-    .controls {
+    p.body-text {
+      font-size: 10pt;
+      color: var(--slate);
+      margin-bottom: 9px;
+      text-align: justify;
+    }
+
+    /* TOC Styles */
+    .toc-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .toc-item {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 9px 0;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 10.8pt;
+      font-weight: 600;
+      color: var(--navy);
     }
 
-    select, input[type="text"] {
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-family: ui-monospace, monospace;
-      font-size: 14px;
+    .toc-item span.pg {
       font-weight: 700;
-      background: #fff;
-      color: var(--ink);
+      color: #0F172A;
     }
 
-    .step-item {
-      background: var(--bg);
+    .overview-card {
+      margin-top: 22px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 14px;
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      background: var(--white);
     }
 
-    .step-item.borrow {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
+    .overview-card h4 {
+      font-size: 10.5pt;
+      color: var(--navy);
+      margin-bottom: 8px;
     }
 
-    .mono-badge {
-      display: inline-block;
-      background: var(--surface-alt);
+    .overview-card ul {
+      padding-left: 18px;
+      font-size: 9.5pt;
+      color: var(--slate);
+    }
+
+    .overview-card li {
+      margin-bottom: 4px;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 12px 0;
+    }
+
+    .card {
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 1px 8px;
-      font-family: ui-monospace, monospace;
-      font-weight: 700;
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-size: 13px;
+      padding: 11px 13px;
+      background: var(--white);
     }
 
-    /* Practice Questions */
-    .q-card {
-      background: var(--bg);
+    .card-accent {
+      border-top: 3px solid var(--navy);
+    }
+
+    .card h4 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 9.2pt;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px 0;
+      font-size: 9.2pt;
+      background: var(--white);
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--slate);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #FAFCFF;
+    }
+
+    /* Code Blocks (Clean White Academic Style) */
+    .code-box {
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
+      border-left: 4px solid var(--navy);
+      border-radius: 5px;
+      background: #FFFFFF;
+      padding: 10px 13px;
+      margin: 8px 0 12px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.4pt;
+      line-height: 1.48;
+      color: #0F172A;
+      white-space: pre;
+      overflow: hidden;
     }
 
-    .q-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .kw { color: #0033B3; font-weight: 600; }
+    .tp { color: #0E7490; font-weight: 600; }
+    .st { color: #B91C1C; }
+    .cm { color: #64748B; font-style: italic; }
 
-    .q-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .q-solution {
-      display: none;
-      margin-top: 16px;
-    }
-
-    .q-solution.open { display: block; }
-
-    .feedback {
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .ok { color: var(--teal); }
-    .err { color: var(--rose); }
-
-    ol, ul {
-      margin: 8px 0 0;
-      padding-right: 20px;
-    }
-
-    li { margin-bottom: 6px; }
-
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      font-size: 13px;
-      color: var(--muted);
+    /* Figure Container */
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0 12px 0;
+      background: var(--white);
       text-align: center;
     }
 
+    .figure-caption {
+      margin-top: 6px;
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Bullet Lists */
+    ul.clean-list {
+      padding-left: 18px;
+      margin: 6px 0 10px 0;
+      font-size: 9.6pt;
+      color: var(--slate);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 5px;
+    }
+
+    .ref-list {
+      padding-left: 18px;
+      font-size: 9.4pt;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    .ref-list li {
+      margin-bottom: 8px;
+    }
+
     @media print {
-      header, .no-print { display: none !important; }
-      .q-solution { display: block !important; }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      .pdf-toolbar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav-bar">
-      <a href="#top" class="brand">سمینارا باینەری</a>
-      <nav class="nav-links">
-        <a href="#story">چیرۆکا سلایدان</a>
-        <a href="#solver">تاقیگەها ٢ ڕێکان</a>
-        <a href="#questions">پسیار و حەلکرن</a>
-        <a href="#script">دەقێ سمینارێ</a>
-      </nav>
+<div class="pdf-toolbar">
+  <span>C# Programming Report (10 Pages) — Choose <strong>Save as PDF</strong> &amp; Margins: <strong>None</strong></span>
+  <button class="pdf-btn" onclick="window.print()">Download / Save as PDF</button>
+</div>
+
+<!-- ==================== PAGE 1: COVER PAGE ==================== -->
+<div class="page">
+  <div class="cover-top">
+    <div class="uni-info">
+      AKRE INSTITUTE FOR APPLIED SCIENCES<br />
+      AKRE TECHNICAL INSTITUTE<br />
+      IT DEPARTMENT<br />
+      STAGE 1
     </div>
-  </header>
+  </div>
 
-  <main id="top">
-    <!-- Hero -->
-    <div class="container hero">
-      <div class="kicker">ئامادەکرنا سمینارا سوباهی · سلایدێ ٦ و سلایدێ ٧ · هەمی ب بادینی</div>
-      <h1>ژێبرنا باینەری و ژمارێن نێگەتیڤ ب ڕێکەکا گەلەک جوان و بساناهی</h1>
-      <p class="lead">
-        ئەڤ هەردوو سلایدە بەحسێ دوو تشتێن گرنگ دکەن: چەوا کۆمپیوتەر ب <strong>قەرزکرنێ (Borrowing)</strong> ژماران ژێک دئینیت، و چەوا ب بێی نیشانا کێم (<span class="ltr">-</span>) فێڵا <strong>Two's Complement</strong> بکاردئینیت دا ژمارێن سالب دروست بکەت. بۆ هەر پسیارەکێ <strong>٢ ڕێک</strong> ل ڤێرێ هەنە: ڕێکەکا گەلەک بساناهی و ڕێکا ئێساسی.
-      </p>
-      <div class="btn-row">
-        <a href="#story" class="btn btn-primary">شڕۆڤەیا هەر دوو سلایدان</a>
-        <a href="#solver" class="btn btn-teal">تاقیگەها ٢ ڕێکان ڤەکە</a>
-        <button type="button" class="btn btn-outline no-print" onclick="window.print()">چاپکرن / PDF</button>
-      </div>
+  <div class="cover-title-block">
+    <div class="cover-title">Modern C# Programming</div>
+    <div class="cover-subtitle">Architecture, Object-Oriented Design &amp; Practical Applications<br /><strong style="color:#0F2C59;">C# Programming Report</strong></div>
+  </div>
+
+  <div class="cover-box">
+    <div class="box-col">
+      <h4>Presented by:</h4>
+      <p>Jehad Adill</p>
     </div>
+    <div class="box-col">
+      <h4>Supervised by:</h4>
+      <p>Mss. Hozan Kareem Saber</p>
+    </div>
+  </div>
 
-    <!-- Section 1: Story of Both Slides -->
-    <section id="story" class="white-bg">
-      <div class="container">
-        <div class="kicker">بەشێ ١ · شڕۆڤەیا بنەڕەتی</div>
-        <h2>چیرۆکا هەر دوو سلایدان چییە؟</h2>
+  <div class="cover-meta">Academic Year 2026-2027</div>
+  <div class="page-footer">1</div>
+</div>
 
-        <div class="grid-2" style="margin-top: 20px;">
-          <!-- Slide 6 -->
-          <div class="card-alt">
-            <h3>سلایدێ ٦: ژێبرنا سادە و قەرزکرن (Simple Subtraction &amp; Borrowing)</h3>
-            <p>د سیستەمێ باینەری دا تەنێ <span class="mono-badge">0</span> و <span class="mono-badge">1</span> هەنە. سێ قانوون گەلەک دئاسانن:</p>
-            <div class="rules-3">
-              <div class="rule-cell">0 - 0 = 0</div>
-              <div class="rule-cell">1 - 0 = 1</div>
-              <div class="rule-cell">1 - 1 = 0</div>
-            </div>
-            <div class="box-amber">
-              <strong>ئەگەر (0 - 1) هات چی دکەین؟</strong>
-              <p style="margin: 6px 0 0; font-size: 14px;">
-                ئەم نەشێین ١ ژ سفرێ ببەین! لەوما ژ جیرانێ چەپێ <strong>١ـەکێ قەرز (Borrow)</strong> دکەین. چونکو سیستەم دوویی یە، ئەو ١ـا قەرزکری ب بھایێ <strong>٢</strong> دهێتە ڤێرێ، و سفر دبیتە <span class="mono-badge">10</span> (کو د باینەری دا یانی ٢!). پاش <span class="mono-badge">10 - 1 = 1</span>.
-              </p>
-            </div>
-            <p style="font-size: 14px; margin-bottom: 10px;"><strong>نموونەیا سلایدی (9 - 3 = 6):</strong></p>
-            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="ltr" style="width:45px; font-weight:700;">9 :</span>
-                <div class="bits-row">
-                  <span class="bit bit-navy">1</span><span class="bit bit-navy">0</span><span class="bit bit-navy">0</span><span class="bit bit-navy">1</span>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="ltr" style="width:45px; font-weight:700;">- 3 :</span>
-                <div class="bits-row">
-                  <span class="bit bit-navy">0</span><span class="bit bit-navy">0</span><span class="bit bit-navy">1</span><span class="bit bit-navy">1</span>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px; padding-top:6px; border-top:2px solid #0f172a;">
-                <span class="ltr" style="width:45px; font-weight:700; color:var(--teal);">= 6 :</span>
-                <div class="bits-row">
-                  <span class="bit bit-teal">0</span><span class="bit bit-teal">1</span><span class="bit bit-teal">1</span><span class="bit bit-teal">0</span>
-                </div>
-              </div>
-            </div>
-          </div>
+<!-- ==================== PAGE 2: TABLE OF CONTENTS ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
 
-          <!-- Slide 7 -->
-          <div class="card-alt">
-            <h3>سلایدێ ٧: ژمارێن نێگەتیڤ ب Two's Complement</h3>
-            <p>د ناڤ چیپێ کۆمپیوتەری دا نیشانا سالب (<span class="mono-badge">-</span>) نینە! تەنێ سویچێن <span class="mono-badge">0</span> و <span class="mono-badge">1</span> هەنە. بۆ نیشاندانا ژمارا سالب (وەک <span class="mono-badge">-5</span> ب ٤ بیت) کۆمپیوتەر ڤێ فێڵێ دکەت:</p>
-            <ol style="font-size: 14px;">
-              <li>ژمارا پۆزەتیڤ ب ٤ بیت بنڤیسە (<span class="mono-badge">+5 = 0101</span>).</li>
-              <li><strong>پێنگاڤا ١ (Flip):</strong> هەمی بیتان پێچەوانە بکە؛ <span class="mono-badge">0</span> دبیتە <span class="mono-badge">1</span> و <span class="mono-badge">1</span> دبیتە <span class="mono-badge">0</span>.</li>
-              <li><strong>پێنگاڤا ٢ (Add 1):</strong> ژمارە <span class="mono-badge">1</span> ل سەر زێدە بکە.</li>
-            </ol>
+  <div class="doc-title">Table of Contents</div>
 
-            <div style="margin: 16px 0; display:flex; flex-direction:column; gap:10px;">
-              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                <span style="font-size:13px; font-weight:700; width:105px;">پۆزەتیڤ (+5):</span>
-                <div class="bits-row">
-                  <span class="bit bit-navy">0</span><span class="bit bit-navy">1</span><span class="bit bit-navy">0</span><span class="bit bit-navy">1</span>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                <span style="font-size:13px; font-weight:700; width:105px; color:var(--amber);">1. Flip (پێچەوانە):</span>
-                <div class="bits-row">
-                  <span class="bit bit-amber">1</span><span class="bit bit-amber">0</span><span class="bit bit-amber">1</span><span class="bit bit-amber">0</span>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                <span style="font-size:13px; font-weight:700; width:105px; color:var(--teal);">2. +1 ← (-5):</span>
-                <div class="bits-row">
-                  <span class="bit bit-teal">1</span><span class="bit bit-teal">0</span><span class="bit bit-teal">1</span><span class="bit bit-teal">1</span>
-                </div>
-              </div>
-            </div>
+  <ul class="toc-list">
+    <li class="toc-item"><span>1. Introduction to C# and the .NET Ecosystem</span><span class="pg">3</span></li>
+    <li class="toc-item"><span>2. C# Program Structure &amp; Execution Flow</span><span class="pg">4</span></li>
+    <li class="toc-item"><span>3. Data Types, Variables, and Memory Management</span><span class="pg">4</span></li>
+    <li class="toc-item"><span>4. Control Flow Statements &amp; Modular Methods</span><span class="pg">5</span></li>
+    <li class="toc-item"><span>5. Object-Oriented Programming: Classes &amp; Objects</span><span class="pg">6</span></li>
+    <li class="toc-item"><span>6. The Four Pillars of OOP in C#</span><span class="pg">7</span></li>
+    <li class="toc-item"><span>7. Collections, Generics, and LINQ Queries</span><span class="pg">8</span></li>
+    <li class="toc-item"><span>8. Exception Handling &amp; Asynchronous Programming</span><span class="pg">9</span></li>
+    <li class="toc-item"><span>9. Real-World Applications &amp; Language Comparison</span><span class="pg">9</span></li>
+    <li class="toc-item"><span>10. Conclusion</span><span class="pg">10</span></li>
+    <li class="toc-item"><span>11. References</span><span class="pg">10</span></li>
+  </ul>
 
-            <div class="box-teal" style="margin-bottom:0;">
-              <strong>قانوونا زێڕین یا سلایدێ ٧:</strong> د ٤ بیتان دا، ئەگەر بیتا ئێکێ ژ چەپێ <span class="mono-badge">1</span> بیت، یانی ئەڤ ژمارە <strong>نێگەتیڤە (سالبە)</strong>!
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="overview-card">
+    <h4>Executive Summary &amp; Report Scope</h4>
+    <ul>
+      <li><strong>Objective:</strong> Provide a structured, practical engineering guide to C# programming on the modern cross-platform .NET runtime.</li>
+      <li><strong>Core Focus:</strong> Memory architecture (Stack vs. Heap), clean Object-Oriented design, type-safe Generics, LINQ data pipelines, and asynchronous execution.</li>
+      <li><strong>IT &amp; Industry Relevance:</strong> Demonstrates how C# powers scalable enterprise APIs, intelligent ML.NET services, and real-time software systems.</li>
+    </ul>
+  </div>
 
-    <!-- Section 2: Interactive Dual-Method Solver -->
-    <section id="solver">
-      <div class="container">
-        <div class="kicker">بەشێ ٢ · تاقیگەها کارلێکی</div>
-        <h2>هەر ژمارەکا تە بڤێت تاقی بکە و ب ٢ ڕێکان حەلکرنێ ببینە</h2>
+  <div class="page-footer">2</div>
+</div>
 
-        <div class="tabs no-print">
-          <button type="button" class="tab-btn active" id="tab-sub" onclick="switchSolverMode('sub')">ژێبرنا باینەری (A - B)</button>
-          <button type="button" class="tab-btn" id="tab-twos" onclick="switchSolverMode('twos')">ژمارێن سالب (-X)</button>
-        </div>
+<!-- ==================== PAGE 3: INTRODUCTION & .NET ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
 
-        <!-- Subtraction Solver -->
-        <div id="solver-sub">
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="controls" style="margin-bottom:0;">
-              <label>ژمارا ئێکێ (A):
-                <select id="sel-a" onchange="renderSubSolver()"></select>
-              </label>
-              <label>ژمارا دووێ (B):
-                <select id="sel-b" onchange="renderSubSolver()"></select>
-              </label>
-              <span id="sub-summary" class="mono-badge" style="font-size:15px; padding:6px 12px; background:var(--teal-bg); border-color:var(--teal-border); color:#115e59;"></span>
-            </div>
-          </div>
+  <h2 class="sec-title">1. Introduction to C# and the .NET Ecosystem</h2>
+  <p class="body-text">
+    <strong>C# (pronounced "C-Sharp")</strong> is a modern, strongly-typed, object-oriented programming language developed by Microsoft under the leadership of Anders Hejlsberg and first released in 2000. Designed to combine the raw architectural power of C++ with the productivity and safety of managed languages, C# has evolved into one of the world's most versatile engineering languages.
+  </p>
+  <p class="body-text">
+    Today, C# runs on the unified, open-source, cross-platform <strong>.NET runtime</strong>, enabling developers to build high-performance applications across Windows, Linux, macOS, mobile devices, cloud servers, and embedded systems from a single codebase.
+  </p>
 
-          <div class="grid-2">
-            <div class="card-easy">
-              <h3 style="color:var(--teal);">١. ڕێکا گەلەک بساناهی (فێڵا تبلێن 8-4-2-1)</h3>
-              <p style="font-size:14px; color:var(--muted);">بێی خۆ ب قەرزکرنێ ب ئێشینی: بھایێن خانەیان (<span class="mono-badge">8, 4, 2, 1</span>) ل سەر ژماران بێخە، بکە ژمارێن ئاسایی، ژێک کێم بکە و بزڤڕینە باینەری:</p>
-              <div id="sub-easy-body"></div>
-            </div>
+  <div class="grid-2">
+    <div class="card card-accent">
+      <h4>1. Type Safety &amp; Reliability</h4>
+      <p>Static compile-time type checking and nullable reference types eliminate entire classes of runtime memory crashes before deployment.</p>
+    </div>
+    <div class="card card-accent">
+      <h4>2. Managed Memory (GC)</h4>
+      <p>Automatic Garbage Collection reclaims unused heap objects safely, removing manual pointer leaks while keeping execution fast.</p>
+    </div>
+    <div class="card card-accent">
+      <h4>3. Cross-Platform Performance</h4>
+      <p>Modern .NET compiles via JIT and Native AOT for near-native throughput in web servers, cloud microservices, and data processing.</p>
+    </div>
+    <div class="card card-accent">
+      <h4>4. Multi-Paradigm Design</h4>
+      <p>Seamlessly blends Object-Oriented Programming (OOP), functional LINQ expressions, pattern matching, and async concurrency.</p>
+    </div>
+  </div>
 
-            <div class="card">
-              <h3 style="color:var(--navy);">٢. ڕێکا ئێساسی / بنەڕەتی (قانوونا قەرزکرنێ)</h3>
-              <p style="font-size:14px; color:var(--muted);">ستوون ب ستوون ژ ڕاستێ بۆ چەپێ حیساب دکەین:</p>
-              <div id="sub-official-body"></div>
-            </div>
-          </div>
-        </div>
+  <div class="figure-box">
+    <svg width="100%" height="135" viewBox="0 0 680 135" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="34" width="122" height="62" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="69" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2C59">C# Source Code</text>
+      <text x="69" y="78" text-anchor="middle" font-size="10" fill="#64748B">Program.cs</text>
+      <line x1="130" y1="65" x2="156" y2="65" stroke="#D62849" stroke-width="2"/>
+      <polygon points="156,60 165,65 156,70" fill="#D62849"/>
+      <rect x="166" y="34" width="122" height="62" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="227" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2C59">Roslyn Compiler</text>
+      <text x="227" y="78" text-anchor="middle" font-size="10" fill="#64748B">csc / Syntax Check</text>
+      <line x1="288" y1="65" x2="314" y2="65" stroke="#D62849" stroke-width="2"/>
+      <polygon points="314,60 323,65 314,70" fill="#D62849"/>
+      <rect x="324" y="34" width="122" height="62" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="385" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2C59">Assembly (.dll)</text>
+      <text x="385" y="78" text-anchor="middle" font-size="10" fill="#64748B">Intermediate (CIL)</text>
+      <line x1="446" y1="65" x2="472" y2="65" stroke="#D62849" stroke-width="2"/>
+      <polygon points="472,60 481,65 472,70" fill="#D62849"/>
+      <rect x="482" y="24" width="188" height="82" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="2"/>
+      <text x="576" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#D62849">.NET CLR &amp; JIT</text>
+      <text x="576" y="69" text-anchor="middle" font-size="10" fill="#334155">Compiles CIL to Native</text>
+      <text x="576" y="85" text-anchor="middle" font-size="10" fill="#64748B">CPU Machine Code</text>
+    </svg>
+    <div class="figure-caption">Figure 1: Two-Stage C# Compilation and .NET Common Language Runtime (CLR) Execution Pipeline.</div>
+  </div>
 
-        <!-- Two's Complement Solver -->
-        <div id="solver-twos" style="display:none;">
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="controls" style="margin-bottom:0;">
-              <label>ژمارا سالب هەلبژێرە (ژ -1 حەتا -7):
-                <select id="sel-neg" onchange="renderTwosSolver()">
-                  <option value="1">-1</option>
-                  <option value="2">-2</option>
-                  <option value="3">-3</option>
-                  <option value="4">-4</option>
-                  <option value="5" selected>-5 (نموونەیا سلایدی)</option>
-                  <option value="6">-6</option>
-                  <option value="7">-7</option>
-                </select>
-              </label>
-              <span id="twos-summary" class="mono-badge" style="font-size:15px; padding:6px 12px; background:var(--teal-bg); border-color:var(--teal-border); color:#115e59;"></span>
-            </div>
-          </div>
+  <p class="body-text">
+    Because C# compiles first into platform-independent <strong>Common Intermediate Language (CIL)</strong> and is then optimized for the host processor by the <strong>Just-In-Time (JIT)</strong> compiler inside the CLR, the same compiled assembly can run seamlessly on diverse hardware architectures without rewriting source code.
+  </p>
 
-          <div class="grid-2">
-            <div class="card-easy">
-              <h3 style="color:var(--teal);">١. ڕێکا گەلەک بساناهی (وەک خۆ حەتا ئێکەمین 1)</h3>
-              <p style="font-size:14px; color:var(--muted);">پێدڤی ب +1 زێدەکرنێ ناکەت! ژ ڕاستێ بۆ چەپێ: هەمی صفران و ئێکەمین (1) وەک خۆ بهێلە، یێن دی هەمی پێچەوانە بکە:</p>
-              <div id="twos-easy-body"></div>
-            </div>
+  <div class="page-footer">3</div>
+</div>
 
-            <div class="card">
-              <h3 style="color:var(--navy);">٢. ڕێکا ئێساسی / بنەڕەتی (Flip + Add 1)</h3>
-              <p style="font-size:14px; color:var(--muted);">ڕێکا فەرمی یا د ناڤ سلایدێ ٧ دا:</p>
-              <div id="twos-official-body"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ==================== PAGE 4: STRUCTURE & MEMORY ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
 
-    <!-- Section 3: Practice Questions (8 Questions, 2 Methods Each) -->
-    <section id="questions" class="white-bg">
-      <div class="container">
-        <div class="kicker">بەشێ ٣ · ڕاهێنان و ئەزموون</div>
-        <h2>٨ پسیارێن حەلکرنێ (هەر پسیارەک ب ٢ ڕێکان)</h2>
-        <p class="lead" style="margin-bottom: 24px;">بەرسڤا خۆ بنڤیسە و پشکنینێ بکە، پاش دوگمەیا «نیشاندانا ٢ ڕێکێن حەلکرنێ» کلیک بکە.</p>
-        <div id="questions-list"></div>
-      </div>
-    </section>
+  <h2 class="sec-title">2. C# Program Structure &amp; Execution Flow</h2>
+  <p class="body-text">
+    A classic C# program organizes code cleanly into <strong>namespaces</strong> (logical containers preventing naming collisions), <strong>classes</strong> (blueprints for data and behavior), and the <strong>Main()</strong> entry-point method where execution starts.
+  </p>
 
-    <!-- Section 4: Ready Seminar Script -->
-    <section id="script">
-      <div class="container">
-        <div class="kicker">بەشێ ٤ · دەقێ سمینارێ</div>
-        <h2>سوباهي ل پۆلێ ڤی دەقی بێژە + بەرسڤا پسیارێن مامۆستایی</h2>
+  <div class="code-box"><span class="kw">using</span> System;
 
-        <div class="grid-2" style="margin-top: 20px;">
-          <div class="card">
-            <h3>دەقێ حازر بۆ گۆتنێ (٣ بۆ ٤ خولەک)</h3>
-            <p><strong>١. دەستپێک:</strong> «سڵاڤ و ڕێز بۆ مامۆستایێ هێژا و هەڤاڵێن خۆشتڤی. ئەڤرۆ دێ بەحسێ دوو بابەتێن گەلەک گرنگ د زمانێ کۆمپیوتەری دا کەین: چەوا کۆمپیوتەر ژمارێن باینەری ژێک دئینیت، و چەوا ب بێی نیشانا کێم (<span class="ltr">-</span>) ژمارێن نێگەتیڤ دروست دکەت.»</p>
-            <p><strong>٢. سلایدێ ٦:</strong> «د سلایدێ شەشێ دا سێ قانوون گەلەک ئاسانن (<span class="mono-badge">0-0=0</span>، <span class="mono-badge">1-0=1</span>، <span class="mono-badge">1-1=0</span>). تەنێ ئاریشە ل <span class="mono-badge">0-1</span> یە. لێرە ١ـەکێ ژ چەپێ قەرز دکەین. چونکو سیستەم دوویی یە، سفر دبیتە <span class="mono-badge">10</span> (کو بھایێ وێ ٢ـە) و <span class="mono-badge">10-1=1</span>. وەک نموونەیا <span class="mono-badge">9 - 3</span> کو دبیتە <span class="mono-badge">0110</span> یانی ٦.»</p>
-            <p><strong>٣. سلایدێ ٧:</strong> «کۆمپیوتەر نیشانا سالب نینە، لەوما فێڵا <strong>Two's Complement</strong> بکاردئینیت: پێنگاڤا ئێکێ هەمی بیتان پێچەوانە بکە (Flip) ئەڤجا <span class="mono-badge">+5 (0101)</span> دبیتە <span class="mono-badge">1010</span>؛ پێنگاڤا دووێ <span class="mono-badge">+1</span> ل سەر زێدە بکە دبیتە <span class="mono-badge">1011 (-5)</span>. و هەر دەمێ بیتا ئێکێ ژ چەپێ <span class="mono-badge">1</span> بوو، ژمارە سالبە.»</p>
-            <p style="margin-bottom:0;"><strong>٤. فێڵا دوماهیێ:</strong> «فێڵا بساناهی بۆ هەوە هەڤاڵان: ژ ڕاستێ هەتا ئێکەمین <span class="mono-badge">1</span> وەک خۆ بنڤیسە، و هەمی یێن مایی ل چەپێ پێچەوانە بکە! زۆر سوپاس.»</p>
-          </div>
-
-          <div class="card">
-            <h3>بەرسڤا پسیارێن چاڤەڕێکری ژ مامۆستایی</h3>
-            <p><strong>پسیار: چما دەمێ ١ قەرز دکەین، 0 دبیتە ٢ (10)؟</strong><br/>
-            بێژە: چونکو د سیستەمێ باینەری دا هەر ستوونەک ٢ جاران مەزنترە ژ یا ڕاستێ وێ (1, 2, 4, 8). لەوما ١ـا قەرزکری ب بھایێ ٢ دهێتە خوارێ، کو ب باینەری <span class="mono-badge">10</span>ـە.</p>
-
-            <p><strong>پسیار: چما 1011 دبیتە -5 و نابیتە 11؟</strong><br/>
-            بێژە: د سیستەمێ نیشاندار (Signed 4-bit) دا بیتا چەپێ بھایێ خۆ <span class="mono-badge">-8</span>ـە! ئەڤجا <span class="mono-badge">-8 + 2 + 1 = -5</span>.</p>
-
-            <p style="margin-bottom:0;"><strong>پسیار: چەوا 0101 + 1011 دبنە صفر؟</strong><br/>
-            بێژە: کۆما وان دبیتە <span class="mono-badge">10000</span>. چونکو کۆمپیوتەر تەنێ ٤ خانەیان هەڵدگریت، بیتا پێنجێ دکەڤیتە دەرڤە و <span class="mono-badge">0000</span> دمینیت!</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    سەرکەفتی بی د سمینارا خۆ یا سوباهی دا · ئامادەکری ب زمانێ کوردی (بادینی)
-  </footer>
-
-  <script>
-    const WEIGHTS = [8, 4, 2, 1];
-    const COL_NAMES = [
-      "ستوونا چارێ (بھایێ 8)",
-      "ستوونا سێیێ (بھایێ 4)",
-      "ستوونا دووێ (بھایێ 2)",
-      "ستوونا ئێکێ ژ ڕاستێ (بھایێ 1)"
-    ];
-
-    function toBits4(n) {
-      const v = ((n % 16) + 16) % 16;
-      return [(v >> 3) & 1, (v >> 2) & 1, (v >> 1) & 1, v & 1];
-    }
-
-    function bitsRowHtml(bits, toneClass, showWeights, signed) {
-      const w = signed ? ["-8", "+4", "+2", "+1"] : ["8", "4", "2", "1"];
-      let html = '<div style="display:inline-flex; flex-direction:column; align-items:center;">';
-      if (showWeights) {
-        html += '<div class="weights-row">' + w.map(x => `<span class="weight">${x}</span>`).join("") + '</div>';
-      }
-      html += '<div class="bits-row">' + bits.map(b => `<span class="bit ${toneClass}">${b}</span>`).join("") + '</div></div>';
-      return html;
-    }
-
-    function weightsText(bits) {
-      const active = WEIGHTS.filter((_, i) => bits[i] === 1);
-      if (!active.length) return "0";
-      return active.join(" + ") + " = " + active.reduce((a, b) => a + b, 0);
-    }
-
-    function switchSolverMode(mode) {
-      document.getElementById("solver-sub").style.display = mode === "sub" ? "block" : "none";
-      document.getElementById("solver-twos").style.display = mode === "twos" ? "block" : "none";
-      document.getElementById("tab-sub").classList.toggle("active", mode === "sub");
-      document.getElementById("tab-twos").classList.toggle("active", mode === "twos");
-    }
-
-    function initSubSelects() {
-      const selA = document.getElementById("sel-a");
-      const selB = document.getElementById("sel-b");
-      for (let i = 0; i <= 15; i++) {
-        const opt = document.createElement("option");
-        opt.value = i;
-        opt.textContent = `${i} (${toBits4(i).join("")})`;
-        if (i === 9) opt.selected = true;
-        selA.appendChild(opt);
-      }
-      updateBOptions(3);
-    }
-
-    function updateBOptions(preferredB) {
-      const a = Number(document.getElementById("sel-a").value);
-      const selB = document.getElementById("sel-b");
-      const current = preferredB !== undefined ? preferredB : Math.min(Number(selB.value || 0), a);
-      selB.innerHTML = "";
-      for (let i = 0; i <= a; i++) {
-        const opt = document.createElement("option");
-        opt.value = i;
-        opt.textContent = `${i} (${toBits4(i).join("")})`;
-        if (i === current) opt.selected = true;
-        selB.appendChild(opt);
-      }
-    }
-
-    document.getElementById("sel-a").addEventListener("change", () => {
-      updateBOptions();
-      renderSubSolver();
-    });
-
-    function renderSubSolver() {
-      const a = Number(document.getElementById("sel-a").value);
-      const b = Number(document.getElementById("sel-b").value);
-      const diff = a - b;
-      const aBits = toBits4(a);
-      const bBits = toBits4(b);
-      const resBits = toBits4(diff);
-
-      document.getElementById("sub-summary").textContent = `${aBits.join("")} - ${bBits.join("")} = ${resBits.join("")} (${diff})`;
-
-      document.getElementById("sub-easy-body").innerHTML = `
-        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-          <div><strong>١. ژمارا ئێکێ:</strong><br><span class="mono-badge">${weightsText(aBits)}</span></div>
-          ${bitsRowHtml(aBits, "bit-navy", true, false)}
-        </div>
-        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-          <div><strong>٢. ژمارا دووێ:</strong><br><span class="mono-badge">${weightsText(bBits)}</span></div>
-          ${bitsRowHtml(bBits, "bit-navy", true, false)}
-        </div>
-        <div class="box-teal" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:0;">
-          <div><strong>٣. ژێک کێم بکە (<span class="ltr">${a} - ${b} = ${diff}</span>):</strong><br><span class="mono-badge">${weightsText(resBits)} ← ${resBits.join("")}</span></div>
-          ${bitsRowHtml(resBits, "bit-teal", true, false)}
-        </div>
-      `;
-
-      const working = [...aBits];
-      let stepsHtml = "";
-      let stepNum = 1;
-      for (let col = 3; col >= 0; col--) {
-        let borrowed = false;
-        let borrowSrc = null;
-        if (working[col] < bBits[col]) {
-          borrowed = true;
-          let j = col - 1;
-          while (j >= 0 && working[j] === 0) j--;
-          borrowSrc = j;
-          if (j >= 0) {
-            working[j] = 0;
-            for (let k = j + 1; k < col; k++) working[k] = 1;
-            working[col] = 2;
-          }
+<span class="kw">namespace</span> AkreIT.CSharpReport
+{
+    <span class="kw">class</span> <span class="tp">Program</span>
+    {
+        <span class="kw">static void</span> Main(<span class="kw">string</span>[] args)
+        {
+            <span class="kw">string</span> student = <span class="st">"Jehad Adill"</span>;
+            Console.WriteLine(<span class="st">$"Welcome to C# Architecture, {student}!"</span>);
         }
-        const effA = working[col];
-        const res = effA - bBits[col];
-        let text = "";
-        if (!borrowed) {
-          text = `قانوونا ئاسایی: <span class="mono-badge">${effA} - ${bBits[col]} = ${res}</span>`;
-        } else if (borrowSrc === col - 1) {
-          text = `0 - 1 نابیت! ژ جیرانێ چەپێ (بھایێ ${WEIGHTS[borrowSrc]}) 1ـەکێ قەرز دکەین ← 0 دبیتە 10 (واتە 2) ← <span class="mono-badge">10 - 1 = 1</span>.`;
-        } else {
-          text = `0 - 1 نابیت و جیرانێ چەپێ 0 بوو! ژ ستوونا بھایێ ${WEIGHTS[borrowSrc]} قەرز دکەین (دبیتە 0، سفرێن ناڤبەرێ دبنە 1) و ئەڤ ستوونە دبیتە 10 ← <span class="mono-badge">10 - 1 = 1</span>.`;
-        }
-        stepsHtml += `
-          <div class="step-item ${borrowed ? "borrow" : ""}">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <strong>${stepNum++}. ${COL_NAMES[col]}</strong>
-              <span class="mono-badge">${effA === 2 ? "10" : effA} - ${bBits[col]} = ${res}</span>
-            </div>
-            <div>${text}</div>
-          </div>
-        `;
-      }
-      stepsHtml += `<div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px;"><strong>ئەنجام:</strong>${bitsRowHtml(resBits, "bit-teal", false, false)}</div>`;
-      document.getElementById("sub-official-body").innerHTML = stepsHtml;
+    }
+}</div>
+
+  <h2 class="sec-title">3. Data Types, Variables, and Memory Management</h2>
+  <p class="body-text">
+    C# partitions all data types into two fundamental categories based on how they are stored in memory: <strong>Value Types</strong> (stored directly on the fast Stack) and <strong>Reference Types</strong> (whose object data resides on the Heap while a pointer/reference lives on the Stack).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Common C# Types</th>
+        <th>Memory Area</th>
+        <th>Assignment Behavior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Value Types</strong></td>
+        <td><code>int</code>, <code>double</code>, <code>bool</code>, <code>char</code>, <code>struct</code></td>
+        <td>Stack (inline)</td>
+        <td>Copies the actual value; changes do not affect original.</td>
+      </tr>
+      <tr>
+        <td><strong>Reference Types</strong></td>
+        <td><code>string</code>, <code>class</code>, <code>array</code>, <code>List&lt;T&gt;</code></td>
+        <td>Managed Heap</td>
+        <td>Copies the memory address; variables point to same object.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure-box">
+    <svg width="100%" height="142" viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="10" width="230" height="122" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <rect x="20" y="10" width="230" height="26" rx="4" fill="#0F2C59"/>
+      <text x="135" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STACK (Fast, Fixed Scope)</text>
+      <rect x="35" y="46" width="200" height="32" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="135" y="66" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F172A">int age = 21;  (Value: 21)</text>
+      <rect x="35" y="88" width="200" height="32" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="135" y="108" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D62849">nameRef  (Addr: 0x4A80)</text>
+
+      <line x1="235" y1="104" x2="385" y2="75" stroke="#D62849" stroke-width="2" stroke-dasharray="5,3"/>
+      <polygon points="383,70 393,73 385,80" fill="#D62849"/>
+
+      <rect x="394" y="10" width="226" height="122" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="1.8"/>
+      <rect x="394" y="10" width="226" height="26" rx="4" fill="#D62849"/>
+      <text x="507" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">MANAGED HEAP (Dynamic)</text>
+      <rect x="412" y="48" width="190" height="68" rx="5" fill="#F8FAFC" stroke="#0F2C59" stroke-width="1.4"/>
+      <text x="507" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#0F2C59">Object @ 0x4A80</text>
+      <text x="507" y="88" text-anchor="middle" font-size="10.5" fill="#334155">string = "Jehad Adill"</text>
+      <text x="507" y="105" text-anchor="middle" font-size="9" fill="#64748B">Managed by Garbage Collector</text>
+    </svg>
+    <div class="figure-caption">Figure 2: Memory Separation between Stack Value Storage and Heap Object References.</div>
+  </div>
+
+  <div class="page-footer">4</div>
+</div>
+
+<!-- ==================== PAGE 5: CONTROL FLOW & METHODS ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
+
+  <h2 class="sec-title">4. Control Flow Statements &amp; Modular Methods</h2>
+  <p class="body-text">
+    Control flow structures allow a C# application to evaluate conditions, branch intelligently, and repeat computational tasks. Combining control flow with <strong>modular methods</strong> eliminates code duplication and makes large software systems easy to test and maintain.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Construct</th>
+        <th>Purpose</th>
+        <th>Ideal Use Case</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>if / else if / else</code></td>
+        <td>Conditional branching</td>
+        <td>Evaluating complex boolean ranges or multi-variable rules.</td>
+      </tr>
+      <tr>
+        <td><code>switch</code> expression</td>
+        <td>Pattern-based selection</td>
+        <td>Cleanly mapping discrete states, grades, or command types.</td>
+      </tr>
+      <tr>
+        <td><code>for</code> loop</td>
+        <td>Counter-controlled iteration</td>
+        <td>Processing indexed arrays or matrices a known number of times.</td>
+      </tr>
+      <tr>
+        <td><code>foreach</code> loop</td>
+        <td>Collection traversal</td>
+        <td>Safely reading every item in a <code>List&lt;T&gt;</code> without index errors.</td>
+      </tr>
+      <tr>
+        <td><code>while / do-while</code></td>
+        <td>Condition-driven repetition</td>
+        <td>Reading user input or streaming data until a stop signal occurs.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-title">Modular Method Design &amp; Overloading</h3>
+  <p class="body-text">
+    A method encapsulates a single logical responsibility with typed parameters and an explicit return type (or <code>void</code>). C# also supports <strong>method overloading</strong>, allowing multiple methods to share the same name when their parameter signatures differ.
+  </p>
+
+  <div class="code-box"><span class="kw">public class</span> <span class="tp">GradeEvaluator</span>
+{
+    <span class="cm">// Calculates average score from an array of exam grades</span>
+    <span class="kw">public static double</span> CalculateAverage(<span class="kw">int</span>[] scores)
+    {
+        <span class="kw">int</span> sum = 0;
+        <span class="kw">foreach</span> (<span class="kw">int</span> s <span class="kw">in</span> scores)
+            sum += s;
+        <span class="kw">return</span> (<span class="kw">double</span>)sum / scores.Length;
     }
 
-    function renderTwosSolver() {
-      const val = Number(document.getElementById("sel-neg").value);
-      const posBits = toBits4(val);
-      const flipped = posBits.map(b => b === 0 ? 1 : 0);
-      const resBits = toBits4(16 - val);
+    <span class="cm">// Modern C# switch expression for clean classification</span>
+    <span class="kw">public static string</span> ClassifyPerformance(<span class="kw">double</span> avg) =&gt; avg <span class="kw">switch</span>
+    {
+        &gt;= 90 =&gt; <span class="st">"Excellent (A)"</span>,
+        &gt;= 80 =&gt; <span class="st">"Very Good (B)"</span>,
+        &gt;= 70 =&gt; <span class="st">"Good (C)"</span>,
+        _     =&gt; <span class="st">"Needs Improvement"</span>
+    };
+}</div>
 
-      let firstOne = 3;
-      for (let i = 3; i >= 0; i--) {
-        if (posBits[i] === 1) { firstOne = i; break; }
-      }
-      const rightKept = posBits.slice(firstOne).join("");
-      const leftOrig = posBits.slice(0, firstOne).join("");
-      const leftFlip = resBits.slice(0, firstOne).join("");
+  <div class="page-footer">5</div>
+</div>
 
-      const signedW = [-8, 4, 2, 1];
-      const eq = resBits.map((b, i) => b === 1 ? (signedW[i] < 0 ? signedW[i] : "+ " + signedW[i]) : null).filter(Boolean).join(" ") + " = -" + val;
+<!-- ==================== PAGE 6: CLASSES & OBJECTS ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
 
-      document.getElementById("twos-summary").textContent = `-${val} = ${resBits.join("")}`;
+  <h2 class="sec-title">5. Object-Oriented Programming: Classes &amp; Objects</h2>
+  <p class="body-text">
+    C# is built from the ground up around <strong>Object-Oriented Programming (OOP)</strong>. A <strong>Class</strong> acts as a logical blueprint defining attributes (properties) and behaviors (methods), while an <strong>Object</strong> is an independent runtime instance created from that blueprint using the <code>new</code> keyword.
+  </p>
 
-      document.getElementById("twos-easy-body").innerHTML = `
-        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div><strong>١. ژمارا پۆزەتیڤ (+${val}):</strong> <span class="mono-badge">${posBits.join("")}</span></div>
-          ${bitsRowHtml(posBits, "bit-navy", false, false)}
-        </div>
-        <div class="box-teal">
-          <strong>٢. ژ ڕاستێ هەتا ئێکەمین (1) وەک خۆ بهێلە:</strong> <span class="mono-badge">${rightKept}</span>
-        </div>
-        <div class="box-amber">
-          <strong>٣. یێن مایی ل چەپێ پێچەوانە بکە:</strong>
-          ${leftOrig ? `<span class="mono-badge">${leftOrig}</span> ← <span class="mono-badge">${leftFlip}</span>` : "چ بیت ل چەپێ نینن"}
-        </div>
-        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0;">
-          <div><strong>ئەنجام و پشکنینا (-8,+4,+2,+1):</strong><br><span class="mono-badge">${eq}</span></div>
-          ${bitsRowHtml(resBits, "bit-teal", true, true)}
-        </div>
-      `;
+  <div class="figure-box">
+    <svg width="100%" height="145" viewBox="0 0 640 145" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="18" width="210" height="108" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="2"/>
+      <rect x="18" y="18" width="210" height="26" rx="4" fill="#0F2C59"/>
+      <text x="123" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Class Blueprint: Student</text>
+      <text x="30" y="62" font-size="10" font-weight="600" fill="#334155">+ Name : string</text>
+      <text x="30" y="79" font-size="10" font-weight="600" fill="#334155">+ Department : string</text>
+      <text x="30" y="96" font-size="10" font-weight="600" fill="#334155">+ GPA : double</text>
+      <line x1="28" y1="104" x2="218" y2="104" stroke="#CBD5E1"/>
+      <text x="30" y="118" font-size="10" font-weight="700" fill="#D62849">+ DisplayProfile() : void</text>
 
-      document.getElementById("twos-official-body").innerHTML = `
-        <div class="step-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div><strong>بنەڕەتی (+${val}):</strong></div>
-          ${bitsRowHtml(posBits, "bit-navy", false, false)}
-        </div>
-        <div class="step-item borrow" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div><strong>پێنگاڤا ١ (Flip):</strong><br><span style="font-size:13px;">0 دبیتە 1، 1 دبیتە 0</span></div>
-          ${bitsRowHtml(flipped, "bit-amber", false, false)}
-        </div>
-        <div class="box-teal" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0;">
-          <div><strong>پێنگاڤا ٢ (+1 زێدە بکە):</strong><br><span style="font-size:13px;">بیتا چەپێ 1ـە ← یانی سالبە (-${val})</span></div>
-          ${bitsRowHtml(resBits, "bit-teal", false, false)}
-        </div>
-      `;
+      <line x1="228" y1="56" x2="345" y2="38" stroke="#0F2C59" stroke-width="1.8"/>
+      <polygon points="342,33 352,37 344,43" fill="#0F2C59"/>
+      <line x1="228" y1="88" x2="345" y2="106" stroke="#0F2C59" stroke-width="1.8"/>
+      <polygon points="344,101 352,107 342,111" fill="#0F2C59"/>
+
+      <rect x="355" y="10" width="265" height="56" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="1.8"/>
+      <text x="487" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D62849">Object 1 (s1)</text>
+      <text x="487" y="45" text-anchor="middle" font-size="10" fill="#334155">Name = "Jehad Adill" | Dept = "IT" | GPA = 3.9</text>
+
+      <rect x="355" y="78" width="265" height="56" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="487" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2C59">Object 2 (s2)</text>
+      <text x="487" y="113" text-anchor="middle" font-size="10" fill="#334155">Name = "Sara Ali" | Dept = "IT" | GPA = 3.7</text>
+    </svg>
+    <div class="figure-caption">Figure 3: Instantiating Multiple Independent Objects from a Single C# Class Blueprint.</div>
+  </div>
+
+  <h3 class="sub-title">Properties, Constructors, and Encapsulated State</h3>
+  <div class="code-box"><span class="kw">public class</span> <span class="tp">Student</span>
+{
+    <span class="kw">public string</span> FullName { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public string</span> Department { <span class="kw">get</span>; <span class="kw">private set</span>; }
+    <span class="kw">public double</span> GPA { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="cm">// Constructor initializes mandatory state upon creation</span>
+    <span class="kw">public</span> Student(<span class="kw">string</span> name, <span class="kw">string</span> dept, <span class="kw">double</span> gpa)
+    {
+        FullName = name;
+        Department = dept;
+        GPA = gpa;
     }
 
-    const QUESTIONS = [
-      {
-        id: "q1", slide: 6, level: "نموونەیا سلایدی",
-        prompt: "ئەنجامێ ژێبرنا باینەری بۆ (9 - 3) یانکو (1001 - 0011) چەندە؟",
-        answer: "0110", answerLabel: "0110 (واتە 6)",
-        easy: ["1001 = 8 + 1 = 9", "0011 = 2 + 1 = 3", "9 - 3 = 6", "6 ب (8-4-2-1) یانکو 4 + 2 ← 0110"],
-        official: ["ستوونا 1: 1 - 1 = 0", "ستوونا 2: 0 - 1 نابیت! ژ بھایێ 8 قەرز دکەین (8 دبیتە 0، 4 دبیتە 1، 2 دبیتە 10) ← 10 - 1 = 1", "ستوونا 3: 1 - 0 = 1", "ستوونا 4: 0 - 0 = 0 ← ئەنجام: 0110"]
-      },
-      {
-        id: "q2", slide: 6, level: "پرسیارا ئەزموونێ",
-        prompt: "ژێبرنا باینەری بۆ (12 - 5) یانکو (1100 - 0101) حیساب بکە.",
-        answer: "0111", answerLabel: "0111 (واتە 7)",
-        easy: ["1100 = 8 + 4 = 12", "0101 = 4 + 1 = 5", "12 - 5 = 7", "7 = 4 + 2 + 1 ← 0111"],
-        official: ["ستوونا 1: 0 - 1 نابیت! ژ 4 قەرز دکەین ← ستوونا 4 دبیتە 0، ستوونا 2 دبیتە 1، ستوونا 1 دبیتە 10 ← 10 - 1 = 1", "ستوونا 2: 1 - 0 = 1", "ستوونا 3: 0 مابوو! ژ 8 قەرز دکەین ← 10 - 1 = 1", "ستوونا 4: 0 - 0 = 0 ← 0111"]
-      },
-      {
-        id: "q3", slide: 6, level: "گرنگ بۆ تێگەهشتنێ",
-        prompt: "ئەنجامێ (8 - 3) یانکو (1000 - 0011) چەندە؟",
-        answer: "0101", answerLabel: "0101 (واتە 5)",
-        easy: ["1000 = 8", "0011 = 2 + 1 = 3", "8 - 3 = 5", "5 = 4 + 1 ← 0101"],
-        official: ["ستوونا 1: ژ بھایێ 8 قەرز دکەین (8 دبیتە 0، 4 و 2 دبنە 1، 1 دبیتە 10) ← 10 - 1 = 1", "ستوونا 2: 1 - 1 = 0", "ستوونا 3: 1 - 0 = 1", "ستوونا 4: 0 - 0 = 0 ← 0101"]
-      },
-      {
-        id: "q4", slide: 6, level: "ئاسان",
-        prompt: "ئەنجامێ (14 - 6) یانکو (1110 - 0110) چەندە؟",
-        answer: "1000", answerLabel: "1000 (واتە 8)",
-        easy: ["1110 = 8 + 4 + 2 = 14", "0110 = 4 + 2 = 6", "14 - 6 = 8", "8 ب باینەری ← 1000"],
-        official: ["ستوونا 1: 0 - 0 = 0", "ستوونا 2: 1 - 1 = 0", "ستوونا 3: 1 - 1 = 0", "ستوونا 4: 1 - 0 = 1 ← 1000"]
-      },
-      {
-        id: "q5", slide: 7, level: "نموونەیا سلایدی",
-        prompt: "ژمارا (-5) د ٤ بیت دا ب Two's Complement چەوا دهێتە نڤیسین؟ (+5 = 0101)",
-        answer: "1011", answerLabel: "1011 (-5)",
-        easy: ["+5 بنڤیسە: 0101", "ژ ڕاستێ ئێکەمین 1 وەک خۆ بهێلە (1)", "یێن مایی ل چەپێ (010) پێچەوانە بکە (101)", "ئەنجامێ ئێکسەر: 1011"],
-        official: ["+5 = 0101", "Flip: 1010", "Add 1: 1010 + 0001 = 1011"]
-      },
-      {
-        id: "q6", slide: 7, level: "پرسیارا ئەزموونێ",
-        prompt: "ژمارا (-6) د ٤ بیت دا ب Two's Complement ببينە (+6 = 0110).",
-        answer: "1010", answerLabel: "1010 (-6)",
-        easy: ["+6 بنڤیسە: 0110", "ژ ڕاستێ (0) و ئێکەمین (1) وەک خۆ بهێلە (10)", "یێن چەپێ (01) پێچەوانە بکە (10)", "ئەنجام: 1010"],
-        official: ["+6 = 0110", "Flip: 1001", "Add 1: 1001 + 0001 = 1010"]
-      },
-      {
-        id: "q7", slide: 7, level: "فێڵا مامۆستایی",
-        prompt: "ژمارا (-4) د ٤ بیت دا ب Two's Complement چەندە؟ (+4 = 0100)",
-        answer: "1100", answerLabel: "1100 (-4)",
-        easy: ["+4 = 0100", "ژ ڕاستێ 0، 0، و ئێکەمین 1 وەک خۆ بهێلە (100)", "تەنێ بیتا چەپێ (0) پێچەوانە بکە (1)", "ئەنجام: 1100"],
-        official: ["+4 = 0100", "Flip: 1011", "Add 1: 1011 + 0001 = 1100"]
-      },
-      {
-        id: "q8", slide: 7, level: "پرسیارا پێچەوانە",
-        prompt: "ئەگەر کۆمپیوتەر ژمارا (1101) ب ٤ بیت Two's Complement نیشان بدەت، ئەڤە چ ژمارەیە؟",
-        answer: "-3", answerLabel: "-3 (سالب سێ)",
-        easy: ["بھایێن ٤-بیت سالب ئەڤەنە: (-8) (+4) (+2) (+1)", "ژمارا 1101 ل سەر بێخە: -8 + 4 + 0 + 1", "ئەنجام: -3!"],
-        official: ["بیتا چەپێ 1ـە ← یانی سالبە (-)", "Flip 1101 ← 0010", "Add 1 ← 0011 (کو 3ـە) ← ئەنجام: -3"]
-      }
-    ];
+    <span class="kw">public void</span> DisplayProfile() =&gt;
+        Console.WriteLine(<span class="st">$"{FullName} | {Department} | GPA: {GPA:F2}"</span>);
+}</div>
 
-    function renderQuestions() {
-      const container = document.getElementById("questions-list");
-      container.innerHTML = QUESTIONS.map((q, idx) => `
-        <article class="q-card">
-          <div class="q-meta">پسیارا ${idx + 1} · سلایدێ ${q.slide} · ${q.level}</div>
-          <h3>${q.prompt}</h3>
-          <div class="q-actions no-print">
-            <input type="text" id="in-${q.id}" placeholder="${q.answer === "-3" ? "-3" : "0110"}" style="width:120px; text-align:center;" />
-            <button type="button" class="btn btn-primary" onclick="checkQ('${q.id}', '${q.answer}', '${q.answerLabel}')">پشکنین</button>
-            <button type="button" class="btn btn-teal" onclick="toggleSol('${q.id}')">نیشاندانا ٢ ڕێکێن حەلکرنێ</button>
-          </div>
-          <div id="fb-${q.id}" class="feedback"></div>
-          <div id="sol-${q.id}" class="q-solution">
-            <p style="font-weight:700; color:var(--teal); margin-bottom:10px;">بەرسڤا دروست: <span class="mono-badge">${q.answerLabel}</span></p>
-            <div class="grid-2">
-              <div class="card-easy">
-                <h4 style="margin:0 0 8px; color:var(--teal);">١. ڕێکا گەلەک بساناهی</h4>
-                <ol>${q.easy.map(s => `<li>${s}</li>`).join("")}</ol>
-              </div>
-              <div class="card">
-                <h4 style="margin:0 0 8px; color:var(--navy);">٢. ڕێکا ئێساسی</h4>
-                <ol>${q.official.map(s => `<li>${s}</li>`).join("")}</ol>
-              </div>
-            </div>
-          </div>
-        </article>
-      `).join("");
+  <div class="page-footer">6</div>
+</div>
+
+<!-- ==================== PAGE 7: FOUR PILLARS OF OOP ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
+
+  <h2 class="sec-title">6. The Four Pillars of OOP in C#</h2>
+  <p class="body-text">
+    Scalable C# software engineering relies on four foundational OOP pillars that keep complex codebases modular, secure, and extensible.
+  </p>
+
+  <div class="figure-box">
+    <svg width="100%" height="122" viewBox="0 0 640 122" xmlns="http://www.w3.org/2000/svg">
+      <rect x="200" y="6" width="240" height="28" rx="5" fill="#0F2C59"/>
+      <text x="320" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">FOUR PILLARS OF C# OOP</text>
+      <line x1="320" y1="34" x2="320" y2="48" stroke="#0F2C59" stroke-width="1.6"/>
+      <line x1="80" y1="48" x2="560" y2="48" stroke="#0F2C59" stroke-width="1.6"/>
+      <line x1="80" y1="48" x2="80" y2="62" stroke="#0F2C59" stroke-width="1.6"/>
+      <line x1="240" y1="48" x2="240" y2="62" stroke="#0F2C59" stroke-width="1.6"/>
+      <line x1="400" y1="48" x2="400" y2="62" stroke="#0F2C59" stroke-width="1.6"/>
+      <line x1="560" y1="48" x2="560" y2="62" stroke="#0F2C59" stroke-width="1.6"/>
+
+      <rect x="10" y="62" width="140" height="52" rx="5" fill="#FFFFFF" stroke="#D62849" stroke-width="1.6"/>
+      <text x="80" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D62849">Encapsulation</text>
+      <text x="80" y="100" text-anchor="middle" font-size="9" fill="#334155">private / get; set;</text>
+
+      <rect x="170" y="62" width="140" height="52" rx="5" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.6"/>
+      <text x="240" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2C59">Abstraction</text>
+      <text x="240" y="100" text-anchor="middle" font-size="9" fill="#334155">abstract / interface</text>
+
+      <rect x="330" y="62" width="140" height="52" rx="5" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.6"/>
+      <text x="400" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2C59">Inheritance</text>
+      <text x="400" y="100" text-anchor="middle" font-size="9" fill="#334155">class Child : Base</text>
+
+      <rect x="490" y="62" width="140" height="52" rx="5" fill="#FFFFFF" stroke="#D62849" stroke-width="1.6"/>
+      <text x="560" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D62849">Polymorphism</text>
+      <text x="560" y="100" text-anchor="middle" font-size="9" fill="#334155">virtual / override</text>
+    </svg>
+    <div class="figure-caption">Figure 4: Core Object-Oriented Design Mechanisms in C#.</div>
+  </div>
+
+  <ul class="clean-list">
+    <li><strong>Encapsulation:</strong> Protects internal state using access modifiers (<code>private</code>, <code>protected</code>, <code>public</code>) and validated properties.</li>
+    <li><strong>Abstraction:</strong> Exposes essential contracts via <code>abstract</code> classes and <code>interface</code> definitions while hiding complex implementation details.</li>
+    <li><strong>Inheritance:</strong> Enables derived classes to reuse and extend fields and methods from a parent class.</li>
+    <li><strong>Polymorphism:</strong> Allows different subclasses to respond uniquely to the same method call via <code>virtual</code> and <code>override</code>.</li>
+  </ul>
+
+  <div class="code-box"><span class="kw">public abstract class</span> <span class="tp">SystemService</span>
+{
+    <span class="kw">public abstract string</span> Process(<span class="kw">string</span> input); <span class="cm">// Abstraction</span>
+}
+
+<span class="kw">public class</span> <span class="tp">DataService</span> : <span class="tp">SystemService</span> <span class="cm">// Inheritance</span>
+{
+    <span class="kw">public override string</span> Process(<span class="kw">string</span> input) =&gt; <span class="cm">// Polymorphism</span>
+        <span class="st">$"Processed '{input}' with 99.4% accuracy."</span>;
+}</div>
+
+  <div class="page-footer">7</div>
+</div>
+
+<!-- ==================== PAGE 8: COLLECTIONS, GENERICS & LINQ ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
+
+  <h2 class="sec-title">7. Collections, Generics, and LINQ Queries</h2>
+  <p class="body-text">
+    While traditional arrays have fixed lengths, real-world software manages dynamic datasets. C# provides <strong>Generic Collections</strong> in <code>System.Collections.Generic</code>—such as <code>List&lt;T&gt;</code> and <code>Dictionary&lt;TKey, TValue&gt;</code>—delivering dynamic resizing alongside strict compile-time type safety with zero boxing overhead.
+  </p>
+
+  <h3 class="sub-title">LINQ: Language Integrated Query</h3>
+  <p class="body-text">
+    <strong>LINQ</strong> is one of C#'s signature innovations. It lets developers filter, sort, group, and transform collections, databases, and JSON datasets using concise, SQL-like functional chains directly inside C#.
+  </p>
+
+  <div class="figure-box">
+    <svg width="100%" height="106" viewBox="0 0 660 106" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="25" width="122" height="54" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="69" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2C59">List&lt;Student&gt;</text>
+      <text x="69" y="65" text-anchor="middle" font-size="9.5" fill="#64748B">Raw Data Source</text>
+
+      <line x1="130" y1="52" x2="158" y2="52" stroke="#D62849" stroke-width="2"/>
+      <polygon points="158,47 167,52 158,57" fill="#D62849"/>
+
+      <rect x="168" y="25" width="132" height="54" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="234" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2C59">.Where(...)</text>
+      <text x="234" y="65" text-anchor="middle" font-size="9.5" fill="#64748B">Filter GPA &gt;= 3.5</text>
+
+      <line x1="300" y1="52" x2="328" y2="52" stroke="#D62849" stroke-width="2"/>
+      <polygon points="328,47 337,52 328,57" fill="#D62849"/>
+
+      <rect x="338" y="25" width="142" height="54" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
+      <text x="409" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2C59">.OrderByDescending</text>
+      <text x="409" y="65" text-anchor="middle" font-size="9.5" fill="#64748B">Sort Highest First</text>
+
+      <line x1="480" y1="52" x2="508" y2="52" stroke="#D62849" stroke-width="2"/>
+      <polygon points="508,47 517,52 508,57" fill="#D62849"/>
+
+      <rect x="518" y="25" width="132" height="54" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="2"/>
+      <text x="584" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D62849">.Select(...)</text>
+      <text x="584" y="65" text-anchor="middle" font-size="9.5" fill="#334155">Projected Output</text>
+    </svg>
+    <div class="figure-caption">Figure 5: Declarative LINQ Query Pipeline for Filtering, Sorting, and Projecting Objects.</div>
+  </div>
+
+  <div class="code-box"><span class="kw">using</span> System.Linq;
+
+<span class="kw">var</span> students = <span class="kw">new</span> <span class="tp">List</span>&lt;<span class="tp">Student</span>&gt; {
+    <span class="kw">new</span>(<span class="st">"Jehad Adill"</span>, <span class="st">"IT"</span>, 3.92),
+    <span class="kw">new</span>(<span class="st">"Zana Omar"</span>, <span class="st">"IT"</span>, 3.40),
+    <span class="kw">new</span>(<span class="st">"Dilan Azad"</span>, <span class="st">"IT"</span>, 3.75)
+};
+
+<span class="kw">var</span> honorRoll = students
+    .Where(s =&gt; s.GPA &gt;= 3.5)
+    .OrderByDescending(s =&gt; s.GPA)
+    .Select(s =&gt; <span class="st">$"{s.FullName} ({s.GPA})"</span>);</div>
+
+  <div class="page-footer">8</div>
+</div>
+
+<!-- ==================== PAGE 9: ASYNC, EXCEPTIONS & COMPARISON ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
+
+  <h2 class="sec-title">8. Exception Handling &amp; Asynchronous Programming</h2>
+  <p class="body-text">
+    Production software must handle unexpected errors gracefully using <code>try-catch-finally</code> blocks and remain responsive during slow network or database operations via <code>async</code> and <code>await</code>.
+  </p>
+
+  <div class="code-box"><span class="kw">public async</span> <span class="tp">Task</span>&lt;<span class="kw">string</span>&gt; FetchDataAsync(<span class="tp">HttpClient</span> client, <span class="kw">string</span> url)
+{
+    <span class="kw">try</span> {
+        <span class="kw">return await</span> client.GetStringAsync(url); <span class="cm">// Non-blocking I/O</span>
     }
-
-    function checkQ(id, ans, label) {
-      const val = document.getElementById("in-" + id).value.trim().replace(/\s+/g, "");
-      const fb = document.getElementById("fb-" + id);
-      if (!val) return;
-      if (val === ans) {
-        fb.className = "feedback ok";
-        fb.textContent = "دەستخۆش! بەرسڤا تە دروستە: " + label;
-        document.getElementById("sol-" + id).classList.add("open");
-      } else {
-        fb.className = "feedback err";
-        fb.textContent = "دروست نینە — دوگمەیا حەلکرنێ کلیک بکە دا هەر ٢ ڕێکان ببینی.";
-      }
+    <span class="kw">catch</span> (<span class="tp">HttpRequestException</span> ex) {
+        <span class="kw">return</span> <span class="st">$"Network Error: {ex.Message}"</span>;
     }
+}</div>
 
-    function toggleSol(id) {
-      document.getElementById("sol-" + id).classList.toggle("open");
-    }
+  <h2 class="sec-title">9. Real-World Applications &amp; Language Comparison</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Web APIs &amp; Cloud (ASP.NET Core)</h4>
+      <p>Powers ultra-fast RESTful APIs, authentication backends, and enterprise cloud microservices.</p>
+    </div>
+    <div class="card">
+      <h4>Artificial Intelligence (ML.NET)</h4>
+      <p>Enables training, evaluating, and deploying machine learning &amp; data-driven apps directly in .NET.</p>
+    </div>
+    <div class="card">
+      <h4>Game Development (Unity 3D)</h4>
+      <p>C# is the primary scripting language behind millions of 2D/3D mobile, PC, and VR games worldwide.</p>
+    </div>
+    <div class="card">
+      <h4>Cross-Platform Apps (.NET MAUI)</h4>
+      <p>Builds native iOS, Android, macOS, and Windows interfaces from a unified C# codebase.</p>
+    </div>
+  </div>
 
-    initSubSelects();
-    renderSubSolver();
-    renderTwosSolver();
-    renderQuestions();
-  </script>
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>C# (.NET)</th>
+        <th>Python</th>
+        <th>C++</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Execution Speed</strong></td>
+        <td>Very High (JIT / AOT)</td>
+        <td>Moderate (Interpreted)</td>
+        <td>Maximum (Native)</td>
+      </tr>
+      <tr>
+        <td><strong>Type System</strong></td>
+        <td>Static &amp; Strong</td>
+        <td>Dynamic</td>
+        <td>Static &amp; Weak/Strong</td>
+      </tr>
+      <tr>
+        <td><strong>Memory Safety</strong></td>
+        <td>Automatic (GC)</td>
+        <td>Automatic (GC)</td>
+        <td>Manual / Smart Pointers</td>
+      </tr>
+      <tr>
+        <td><strong>Primary Domains</strong></td>
+        <td>Enterprise, Web, Unity, IT</td>
+        <td>Data Science, AI Research</td>
+        <td>OS Kernels, Graphics, Embedded</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">9</div>
+</div>
+
+<!-- ==================== PAGE 10: CONCLUSION & REFERENCES ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span>C# PROGRAMMING REPORT</span>
+    <span>AKRE TECHNICAL INSTITUTE</span>
+  </div>
+
+  <h2 class="sec-title">10. Conclusion</h2>
+  <p class="body-text">
+    C# stands as one of the most balanced and future-proof programming languages in modern software engineering. By combining a strict static type system, automated managed memory on the Stack and Heap, and clean Object-Oriented architecture with expressive features such as LINQ and <code>async/await</code>, C# empowers developers to write reliable, readable, and high-performance software.
+  </p>
+  <p class="body-text">
+    For students in Information Technology (IT), mastering C# builds a rock-solid foundation in architectural thinking—bridging low-level computational efficiency with modern cloud APIs, interactive applications, and enterprise software systems.
+  </p>
+
+  <h2 class="sec-title" style="margin-top: 22px;">11. References</h2>
+  <ol class="ref-list">
+    <li>Microsoft Corporation. (2025). <em>C# Language Documentation &amp; .NET Architecture Guides</em>. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/csharp/</li>
+    <li>Price, M. J. (2023). <em>C# 12 and .NET 8 – Modern Cross-Platform Development Fundamentals</em> (8th ed.). Packt Publishing.</li>
+    <li>Troelsen, A., &amp; Japikse, P. (2022). <em>Pro C# 10 with .NET 6: Foundational Principles and Practices in Programming</em> (11th ed.). Apress.</li>
+    <li>Skeet, J. (2019). <em>C# in Depth</em> (4th ed.). Manning Publications.</li>
+    <li>Microsoft Corporation. (2025). <em>Language Integrated Query (LINQ) and Asynchronous Programming Patterns</em>. .NET Core Documentation.</li>
+    <li>Microsoft Corporation. (2025). <em>ML.NET: Open-Source Machine Learning Framework for .NET</em>. https://dotnet.microsoft.com/apps/machinelearning-ai/ml-dotnet</li>
+  </ol>
+
+  <div class="overview-card" style="margin-top: 28px;">
+    <h4>Document Verification</h4>
+    <p style="font-size:9.4pt; color:#334155;">
+      Prepared for the IT Department (Stage 1), Akre Technical Institute, Akre Institute for Applied Sciences. All code samples follow modern C# / .NET standards.
+    </p>
+  </div>
+
+  <div class="page-footer">10</div>
+</div>
+
 </body>
 </html>
