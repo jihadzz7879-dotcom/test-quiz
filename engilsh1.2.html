@@ -1,1037 +1,198 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comments in C# - Report by Jehad Adill</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-    :root {
-      --navy: #0F2C59;
-      --navy-light: #1E427E;
-      --accent: #D62849;
-      --slate: #1E293B;
-      --muted: #64748B;
-      --border: #CBD5E1;
-      --white: #FFFFFF;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #E2E8F0;
-      color: var(--slate);
-      font-size: 12pt;
-      line-height: 1.5;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    /* Screen-only PDF Export Toolbar */
-    .pdf-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: #0F2C59;
-      color: #FFFFFF;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
-    .pdf-toolbar span {
-      font-size: 10.5pt;
-      font-weight: 500;
-    }
-
-    .pdf-btn {
-      background: #D62849;
-      color: #FFFFFF;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 6px;
-      font-size: 10.5pt;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .pdf-btn:hover {
-      background: #B91C3B;
-    }
-
-    .page {
-      width: 210mm;
-      height: 296mm;
-      background: var(--white);
-      margin: 16px auto;
-      padding: 14mm 17mm 12mm 17mm;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(15, 44, 89, 0.12);
-      overflow: hidden;
-      page-break-after: always;
-      break-after: page;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .page:last-of-type {
-      page-break-after: auto;
-      break-after: auto;
-    }
-
-    /* Running Header (Pages 2-10) */
-    .running-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 5px;
-      border-bottom: 1.5px solid var(--navy);
-      margin-bottom: 14px;
-      font-size: 9.5pt;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .running-header span:last-child {
-      color: var(--navy);
-    }
-
-    /* Footer */
-    .page-footer {
-      margin-top: auto;
-      padding-top: 6px;
-      text-align: center;
-      font-size: 10pt;
-      font-weight: 600;
-      color: var(--navy);
-      flex-shrink: 0;
-    }
-
-    /* Cover Page Styles */
-    .cover-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-top: 6mm;
-    }
-
-    .uni-info {
-      font-size: 11.5pt;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.7;
-      letter-spacing: 0.3px;
-    }
-
-    .cover-title-block {
-      margin-top: 38mm;
-      text-align: center;
-    }
-
-    .cover-title {
-      font-size: 28pt;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      display: inline-block;
-      padding-bottom: 8px;
-      border-bottom: 3.5px solid var(--accent);
-    }
-
-    .cover-subtitle {
-      margin-top: 14px;
-      font-size: 13pt;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.3px;
-      line-height: 1.6;
-    }
-
-    .cover-box {
-      margin: 28mm auto 0 auto;
-      width: 100%;
-      border: 1.8px solid var(--navy);
-      border-radius: 4px;
-      padding: 22px 28px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 24px;
-      background: var(--white);
-    }
-
-    .box-col h4 {
-      font-size: 12pt;
-      font-weight: 700;
-      color: var(--navy);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      margin-bottom: 12px;
-    }
-
-    .box-col p {
-      font-size: 12pt;
-      font-weight: 600;
-      color: #0F172A;
-    }
-
-    .cover-meta {
-      margin-top: auto;
-      text-align: center;
-      font-size: 11.5pt;
-      font-weight: 600;
-      color: var(--muted);
-      padding-bottom: 10px;
-    }
-
-    /* Typography & Headings (Font Size 12pt Body) */
-    .doc-title {
-      font-size: 20pt;
-      font-weight: 800;
-      color: var(--navy);
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--navy);
-      margin-bottom: 14px;
-    }
-
-    h2.sec-title {
-      font-size: 14.5pt;
-      font-weight: 700;
-      color: var(--navy);
-      border-left: 4px solid var(--accent);
-      padding-left: 10px;
-      margin: 4px 0 10px 0;
-    }
-
-    h3.sub-title {
-      font-size: 12.5pt;
-      font-weight: 700;
-      color: var(--navy-light);
-      margin: 8px 0 5px 0;
-    }
-
-    p.body-text {
-      font-size: 12pt;
-      color: var(--slate);
-      margin-bottom: 8px;
-      text-align: justify;
-      line-height: 1.48;
-    }
-
-    /* TOC Styles */
-    .toc-list {
-      list-style: none;
-      margin-top: 4px;
-    }
-
-    .toc-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 8px 0;
-      border-bottom: 1px solid #E2E8F0;
-      font-size: 11.5pt;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .toc-item span.pg {
-      font-weight: 700;
-      color: #0F172A;
-    }
-
-    .overview-card {
-      margin-top: 16px;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--navy);
-      border-radius: 6px;
-      padding: 12px 16px;
-      background: var(--white);
-    }
-
-    .overview-card h4 {
-      font-size: 11.5pt;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .overview-card ul {
-      padding-left: 18px;
-      font-size: 10.5pt;
-      color: var(--slate);
-      line-height: 1.45;
-    }
-
-    .overview-card li {
-      margin-bottom: 4px;
-    }
-
-    /* Grid Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 8px 0 10px 0;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      background: var(--white);
-    }
-
-    .card-accent {
-      border-top: 3px solid var(--navy);
-    }
-
-    .card h4 {
-      font-size: 11pt;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 3px;
-    }
-
-    .card p {
-      font-size: 10.5pt;
-      color: var(--slate);
-      line-height: 1.4;
-    }
-
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0 10px 0;
-      font-size: 10.2pt;
-      background: var(--white);
-    }
-
-    th {
-      background: var(--navy);
-      color: var(--white);
-      text-align: left;
-      padding: 7px 10px;
-      font-weight: 600;
-    }
-
-    td {
-      padding: 6.5px 10px;
-      border-bottom: 1px solid var(--border);
-      color: var(--slate);
-      vertical-align: top;
-      line-height: 1.38;
-    }
-
-    tr:nth-child(even) td {
-      background: #FAFCFF;
-    }
-
-    /* Code & Output Boxes */
-    .code-label {
-      font-size: 9.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--navy);
-      margin-top: 4px;
-      margin-bottom: 3px;
-      flex-shrink: 0;
-    }
-
-    .code-box {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: 5px;
-      background: #FFFFFF;
-      padding: 8px 12px;
-      margin-bottom: 7px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8.7pt;
-      line-height: 1.4;
-      color: #0F172A;
-      white-space: pre;
-      flex-shrink: 0;
-    }
-
-    .output-box {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 5px;
-      background: #FFFFFF;
-      padding: 7px 12px;
-      margin-bottom: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9pt;
-      line-height: 1.4;
-      color: #0F172A;
-      white-space: pre;
-      flex-shrink: 0;
-    }
-
-    .kw { color: #0033B3; font-weight: 600; }
-    .tp { color: #0E7490; font-weight: 600; }
-    .st { color: #B91C1C; }
-    .cm { color: #15803D; font-style: italic; }
-
-    /* Step-by-step box */
-    .steps-list {
-      padding-left: 20px;
-      font-size: 11.2pt;
-      color: var(--slate);
-      line-height: 1.42;
-    }
-
-    .steps-list li {
-      margin-bottom: 4px;
-    }
-
-    /* Figure Container */
-    .figure-box {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin: 8px 0 10px 0;
-      background: var(--white);
-      text-align: center;
-    }
-
-    .figure-caption {
-      margin-top: 5px;
-      font-size: 9.2pt;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    /* Bullet & Ref Lists */
-    ul.clean-list {
-      padding-left: 20px;
-      margin: 4px 0 8px 0;
-      font-size: 11.5pt;
-      color: var(--slate);
-      line-height: 1.45;
-    }
-
-    ul.clean-list li {
-      margin-bottom: 4px;
-    }
-
-    .ref-list {
-      padding-left: 20px;
-      font-size: 11pt;
-      color: var(--slate);
-      line-height: 1.5;
-    }
-
-    .ref-list li {
-      margin-bottom: 7px;
-    }
-
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9em;
-      color: #0F2C59;
-      font-weight: 600;
-    }
-
-    @media print {
-      @page {
-        size: A4;
-        margin: 0;
-      }
-      .pdf-toolbar {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF;
-      }
-      .page {
-        margin: 0;
-        box-shadow: none;
-        border: none;
-      }
-    }
-  </style>
-</head>
-<body>
-
-<div class="pdf-toolbar">
-  <span>Comments in C# Report (10 Pages) — Choose <strong>Save as PDF</strong> &amp; Margins: <strong>None</strong></span>
-  <button class="pdf-btn" onclick="window.print()">Download / Save as PDF</button>
-</div>
-
-<!-- ==================== PAGE 1: COVER PAGE ==================== -->
-<div class="page">
-  <div class="cover-top">
-    <div class="uni-info">
-      AKRE INSTITUTE FOR APPLIED SCIENCES<br />
-      AKRE TECHNICAL INSTITUTE<br />
-      IT DEPARTMENT<br />
-      STAGE 1
-    </div>
-    <div>
-      <img
-        src="auas-logo.jpg"
-        alt="AUAS Logo"
-        style="width:104px;height:104px;object-fit:contain;border-radius:50%;display:block;"
-        onerror="
-          var s = parseInt(this.dataset.step || '0', 10);
-          var urls = [
-            'https://auas.edu.krd/en/wp-content/uploads/2024/09/PNG_AUAS-999x1024.png',
-            'https://auas.edu.krd/main/wp-content/uploads/2026/07/LOGO-AUAS-HD-1200x1179-2.jpg',
-            'https://aisdw26.uor.edu.krd/img/logo/auas.jpg'
-          ];
-          if (s < urls.length) {
-            this.dataset.step = String(s + 1);
-            this.src = urls[s];
-          } else {
-            this.onerror = null;
-            this.style.display = 'none';
-            document.getElementById('auas-svg-fallback').style.display = 'block';
-          }
-        "
-      />
-      <svg id="auas-svg-fallback" style="display:none;" width="104" height="104" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="60" r="56" fill="#113C6C" />
-        <circle cx="60" cy="60" r="41" fill="#FFFFFF" />
-        <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(35 60 44)" />
-        <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(-35 60 44)" />
-        <path d="M60 35 C63 39, 64 43, 60 47 C56 43, 57 39, 60 35 Z" fill="#F97316" />
-        <rect x="57" y="47" width="6" height="4" fill="#1E293B" />
-        <text x="60" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D" font-family="Georgia, serif">AUAS</text>
-        <text x="60" y="89" text-anchor="middle" font-size="10" font-weight="600" fill="#17324D" font-family="Georgia, serif">2023</text>
-      </svg>
-    </div>
-  </div>
-
-  <div class="cover-title-block">
-    <div class="cover-title">Comments in C#</div>
-    <div class="cover-subtitle">Single-Line (//), Multi-Line (/* */), Purposes &amp; Best Practices<br /><strong style="color:#0F2C59;">C# Programming Report (Topic 6)</strong></div>
-  </div>
-
-  <div class="cover-box">
-    <div class="box-col">
-      <h4>Presented by:</h4>
-      <p>Jehad Adill</p>
-    </div>
-    <div class="box-col">
-      <h4>Supervised by:</h4>
-      <p>Mr Kazhin Esmail</p>
-    </div>
-  </div>
-
-  <div class="cover-meta">December 10, 2026 &nbsp;|&nbsp; Academic Year 2026-2027</div>
-  <div class="page-footer">1</div>
-</div>
-
-<!-- ==================== PAGE 2: TABLE OF CONTENTS ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <div class="doc-title">Table of Contents</div>
-
-  <ul class="toc-list">
-    <li class="toc-item"><span>1. Introduction: Importance of Comments in C#</span><span class="pg">3</span></li>
-    <li class="toc-item"><span>2. Main Content: Single-Line (//) &amp; Multi-Line (/* */) Comments</span><span class="pg">4</span></li>
-    <li class="toc-item"><span>3. Main Content: Purposes &amp; Best Practices</span><span class="pg">5</span></li>
-    <li class="toc-item"><span>4. C# Code Example 1 &amp; Explanation: Single-Line Comments</span><span class="pg">6</span></li>
-    <li class="toc-item"><span>5. C# Code Example 2 &amp; Explanation: Multi-Line Comments</span><span class="pg">7</span></li>
-    <li class="toc-item"><span>6. C# Code Example 3 &amp; Explanation: Debugging &amp; Best Practices</span><span class="pg">8</span></li>
-    <li class="toc-item"><span>7. C# Code Example 4 &amp; Explanation: XML Documentation Comments</span><span class="pg">9</span></li>
-    <li class="toc-item"><span>8. Conclusion</span><span class="pg">10</span></li>
-    <li class="toc-item"><span>9. References</span><span class="pg">10</span></li>
-  </ul>
-
-  <div class="overview-card">
-    <h4>Report Structure &amp; Topic Overview (Topic 6)</h4>
-    <ul>
-      <li><strong>Assigned Topic:</strong> Single-line (<code>//</code>) and multi-line (<code>/* */</code>) comments in C#, their purposes, and best practices.</li>
-      <li><strong>Code &amp; Outputs:</strong> Includes four complete C# programs, their verified console outputs, and step-by-step line-by-line explanations.</li>
-      <li><strong>Formatting:</strong> 10 pure-white pages, typed in 12pt font, written clearly in original student wording with academic references.</li>
-    </ul>
-  </div>
-
-  <div class="page-footer">2</div>
-</div>
-
-<!-- ==================== PAGE 3: INTRODUCTION ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">1. Introduction: Importance of Comments in C#</h2>
-  <p class="body-text">
-    When writing computer programs in C#, developers write instructions that a machine executes. However, software is also read by human beings—such as teammates, instructors, and even the original programmer weeks or months later. <strong>Comments</strong> are readable notes added directly inside C# source code to explain what the code is doing and why certain decisions were made.
-  </p>
-  <p class="body-text">
-    A key rule of comments is that the <strong>C# compiler completely ignores them</strong>. Comments do not slow down the program, take up memory when running, or change the final output. Instead, they act like road signs inside source files, making complex logic clear and easy to maintain.
-  </p>
-
-  <div class="figure-box">
-    <svg width="100%" height="118" viewBox="0 0 660 118" xmlns="http://www.w3.org/2000/svg">
-      <rect x="10" y="24" width="140" height="66" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
-      <text x="80" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2C59">Source File (.cs)</text>
-      <text x="80" y="68" text-anchor="middle" font-size="9.5" fill="#15803D">Code + // &amp; /* */</text>
-
-      <line x1="150" y1="57" x2="184" y2="57" stroke="#D62849" stroke-width="2"/>
-      <polygon points="184,52 193,57 184,62" fill="#D62849"/>
-
-      <rect x="194" y="24" width="150" height="66" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="1.8"/>
-      <text x="269" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#D62849">C# Lexer / Scanner</text>
-      <text x="269" y="68" text-anchor="middle" font-size="9.5" fill="#334155">Ignores All Comments</text>
-
-      <line x1="344" y1="57" x2="378" y2="57" stroke="#D62849" stroke-width="2"/>
-      <polygon points="378,52 387,57 378,62" fill="#D62849"/>
-
-      <rect x="388" y="24" width="122" height="66" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
-      <text x="449" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2C59">Clean Code</text>
-      <text x="449" y="68" text-anchor="middle" font-size="9.5" fill="#64748B">Tokens Only</text>
-
-      <line x1="510" y1="57" x2="544" y2="57" stroke="#D62849" stroke-width="2"/>
-      <polygon points="544,52 553,57 544,62" fill="#D62849"/>
-
-      <rect x="554" y="24" width="96" height="66" rx="6" fill="#0F2C59"/>
-      <text x="602" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Program</text>
-      <text x="602" y="69" text-anchor="middle" font-size="9.5" fill="#E2E8F0">Output</text>
-    </svg>
-    <div class="figure-caption">Figure 1: How the C# Compiler Strips Comments Before Creating the Executable Program.</div>
-  </div>
-
-  <h3 class="sub-title">Why Are Comments Important in C#?</h3>
-  <div class="grid-2">
-    <div class="card card-accent">
-      <h4>1. Improves Readability</h4>
-      <p>Clear notes help students and engineers quickly understand long methods, formulas, or conditions without guessing.</p>
-    </div>
-    <div class="card card-accent">
-      <h4>2. Supports Teamwork</h4>
-      <p>In group projects, comments allow another programmer to read and safely update your C# files without breaking logic.</p>
-    </div>
-    <div class="card card-accent">
-      <h4>3. Speeds Up Debugging</h4>
-      <p>Developers can temporarily turn off lines of code using comments to test bugs instead of deleting working code.</p>
-    </div>
-    <div class="card card-accent">
-      <h4>4. Zero Performance Cost</h4>
-      <p>Because comments are removed during compilation, adding helpful explanations never reduces C# runtime speed.</p>
-    </div>
-  </div>
-
-  <div class="page-footer">3</div>
-</div>
-
-<!-- ==================== PAGE 4: MAIN CONTENT - TYPES ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">2. Main Content: Types of Comments in C#</h2>
-  <p class="body-text">
-    C# supports two main standard comment styles used in everyday programming—<strong>single-line comments</strong> and <strong>multi-line comments</strong>—plus a third special style called <strong>XML documentation comments</strong> for creating automatic API help text.
-  </p>
-
-  <h3 class="sub-title">2.1 Single-Line Comments (<code>//</code>)</h3>
-  <p class="body-text">
-    A single-line comment starts with two forward slashes (<code>//</code>). Everything written after <code>//</code> on that same line is ignored by the compiler until the end of the line. It can sit on its own line above a statement or at the end of a code line (known as an <em>inline comment</em>).
-  </p>
-
-  <h3 class="sub-title">2.2 Multi-Line Comments (<code>/* ... */</code>)</h3>
-  <p class="body-text">
-    A multi-line comment (also called a <em>delimited comment</em>) begins with <code>/*</code> and ends with <code>*/</code>. Anything placed between those two symbols—whether one word or twenty lines—is ignored. Programmers use this style for file headers, long explanations, or disabling several lines at once. Note that C# does <strong>not</strong> allow nesting one <code>/* ... */</code> block inside another.
-  </p>
-
-  <h3 class="sub-title">2.3 XML Documentation Comments (<code>///</code>)</h3>
-  <p class="body-text">
-    Starting a line with three slashes (<code>///</code>) creates an XML comment above a class or method. Visual Studio displays these tags (such as <code>&lt;summary&gt;</code>) in popup tooltips as you type.
-  </p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Comment Style</th>
-        <th>Syntax</th>
-        <th>Span</th>
-        <th>Most Common Use</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Single-Line</strong></td>
-        <td><code>// text</code></td>
-        <td>One line only</td>
-        <td>Short explanations, variable notes, or disabling one line.</td>
-      </tr>
-      <tr>
-        <td><strong>Multi-Line</strong></td>
-        <td><code>/* text */</code></td>
-        <td>Multiple lines</td>
-        <td>File headers, paragraph descriptions, disabling code blocks.</td>
-      </tr>
-      <tr>
-        <td><strong>XML Doc</strong></td>
-        <td><code>/// &lt;summary&gt;</code></td>
-        <td>Above members</td>
-        <td>Generating IntelliSense tooltips and API documentation.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="figure-box">
-    <svg width="100%" height="108" viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="10" width="295" height="88" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
-      <text x="161" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2C59">Single-Line Syntax ( // )</text>
-      <text x="28" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="#15803D">// Standalone note on one line</text>
-      <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F172A">int x = 10; <tspan fill="#15803D">// Inline note</tspan></text>
-
-      <rect x="330" y="10" width="296" height="88" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="1.8"/>
-      <text x="478" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#D62849">Multi-Line Syntax ( /* ... */ )</text>
-      <text x="344" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#15803D">/* Line 1: Author Jehad</text>
-      <text x="344" y="69" font-family="JetBrains Mono, monospace" font-size="10" fill="#15803D">   Line 2: IT Stage 1 Report */</text>
-      <text x="344" y="86" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F172A">Console.WriteLine("Ready");</text>
-    </svg>
-    <div class="figure-caption">Figure 2: Visual Comparison of Single-Line (//) and Multi-Line (/* */) Syntax in C#.</div>
-  </div>
-
-  <div class="page-footer">4</div>
-</div>
-
-<!-- ==================== PAGE 5: MAIN CONTENT - PURPOSES & BEST PRACTICES ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">3. Main Content: Purposes &amp; Best Practices</h2>
-
-  <h3 class="sub-title">3.1 Main Purposes of Comments</h3>
-  <ul class="clean-list">
-    <li><strong>Explaining Logic &amp; Intent:</strong> Clarifying why a specific formula, constant, or condition was chosen in the solution.</li>
-    <li><strong>Program Identification:</strong> Writing a clean block at the top of a <code>.cs</code> file showing the author's name, date, and file purpose.</li>
-    <li><strong>Temporarily Disabling Code:</strong> Commenting out old statements during testing so errors can be isolated safely.</li>
-    <li><strong>Task Reminders:</strong> Using short tags like <code>// TODO:</code> to mark features that still need improvement later.</li>
-  </ul>
-
-  <h3 class="sub-title">3.2 Best Practices vs. Bad Practices</h3>
-  <p class="body-text">
-    Good comments add real value, whereas careless comments create clutter. The table below summarizes the golden rules followed by professional C# developers.
-  </p>
-
-  <table>
-    <thead>
-      <tr>
-        <th style="width:50%;">Good Practice (Do)</th>
-        <th style="width:50%;">Bad Practice (Avoid)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Explain WHY, not just WHAT:</strong><br /><code>// Apply 10% tax required by local law</code></td>
-        <td><strong>Repeating obvious C# syntax:</strong><br /><code>// Set x equal to 5</code> next to <code>int x = 5;</code></td>
-      </tr>
-      <tr>
-        <td><strong>Keep comments updated:</strong><br />Always edit or delete old comments whenever you change the code underneath.</td>
-        <td><strong>Leaving outdated comments:</strong><br />Comments that contradict the real code confuse every reader.</td>
-      </tr>
-      <tr>
-        <td><strong>Write short, polite, clear English:</strong><br />Use concise phrases with a space after <code>//</code>.</td>
-        <td><strong>Writing messy novels or slang:</strong><br />Long walls of text or angry notes inside code.</td>
-      </tr>
-      <tr>
-        <td><strong>Name variables clearly first:</strong><br />Use <code>studentAge</code> before adding comments.</td>
-        <td><strong>Using comments to excuse bad code:</strong><br />Write clean code first instead of hiding messy names.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="figure-box">
-    <svg width="100%" height="94" viewBox="0 0 640 94" xmlns="http://www.w3.org/2000/svg">
-      <rect x="20" y="14" width="275" height="66" rx="6" fill="#FFFFFF" stroke="#0F2C59" stroke-width="1.8"/>
-      <text x="157" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F2C59">C# Code Explains HOW</text>
-      <text x="157" y="59" text-anchor="middle" font-size="10" fill="#334155">Syntax, loops, variables &amp; methods</text>
-
-      <text x="320" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#D62849">+</text>
-
-      <rect x="345" y="14" width="275" height="66" rx="6" fill="#FFFFFF" stroke="#D62849" stroke-width="1.8"/>
-      <text x="482" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#D62849">Comments Explain WHY</text>
-      <text x="482" y="59" text-anchor="middle" font-size="10" fill="#334155">Reason, business rule &amp; purpose</text>
-    </svg>
-    <div class="figure-caption">Figure 3: The Golden Rule of Clean C# Programming — Code Shows HOW, Comments Explain WHY.</div>
-  </div>
-
-  <div class="page-footer">5</div>
-</div>
-
-<!-- ==================== PAGE 6: CODE EXAMPLE 1 ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">4. C# Code Example 1: Single-Line Comments (<code>//</code>)</h2>
-  <p class="body-text">
-    This first program demonstrates both standalone and inline single-line comments while calculating a student's average exam score and displaying whether the student passed.
-  </p>
-
-  <div class="code-label">C# Program 1 (SingleLineDemo.cs)</div>
-  <div class="code-box"><span class="kw">using</span> System;
-
-<span class="kw">class</span> <span class="tp">SingleLineDemo</span>
-{
-    <span class="kw">static void</span> Main()
-    {
-        <span class="cm">// Store student name and two midterm exam scores</span>
-        <span class="kw">string</span> studentName = <span class="st">"Jehad Adill"</span>;
-        <span class="kw">int</span> exam1 = 85;
-        <span class="kw">int</span> exam2 = 91;
-
-        <span class="kw">double</span> average = (exam1 + exam2) / 2.0; <span class="cm">// Divide by 2.0 to keep decimals</span>
-
-        <span class="cm">// Check if average meets the 50-point passing grade</span>
-        <span class="kw">string</span> status = (average &gt;= 50) ? <span class="st">"Passed"</span> : <span class="st">"Failed"</span>;
-
-        Console.WriteLine(<span class="st">$"Student: {studentName}"</span>);
-        Console.WriteLine(<span class="st">$"Average Score: {average:F2}"</span>);
-        Console.WriteLine(<span class="st">$"Status: {status}"</span>);
-    }
-}</div>
-
-  <div class="code-label">Program 1 Output</div>
-  <div class="output-box">Student: Jehad Adill
-Average Score: 88.00
-Status: Passed</div>
-
-  <h3 class="sub-title">Step-by-Step Explanation of Program 1</h3>
-  <ol class="steps-list">
-    <li><strong>Step 1 (Header &amp; Entry):</strong> <code>using System;</code> imports basic console tools, and execution begins inside <code>Main()</code>.</li>
-    <li><strong>Step 2 (Standalone Comment):</strong> The compiler skips the first <code>//</code> comment line and stores <code>"Jehad Adill"</code>, <code>85</code>, and <code>91</code> into three variables.</li>
-    <li><strong>Step 3 (Inline Comment):</strong> The expression <code>(85 + 91) / 2.0</code> calculates <code>88.0</code>. The inline <code>//</code> note explains <em>why</em> <code>2.0</code> (a double) is used instead of integer <code>2</code>.</li>
-    <li><strong>Step 4 (Pass/Fail Check):</strong> Because <code>88.0 &gt;= 50</code> is true, <code>status</code> receives the value <code>"Passed"</code>.</li>
-    <li><strong>Step 5 (Console Output):</strong> Three <code>Console.WriteLine</code> calls print the name, formatted average (<code>88.00</code>), and status cleanly.</li>
-  </ol>
-
-  <div class="page-footer">6</div>
-</div>
-
-<!-- ==================== PAGE 7: CODE EXAMPLE 2 ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">5. C# Code Example 2: Multi-Line Comments (<code>/* */</code>)</h2>
-  <p class="body-text">
-    This second program illustrates how multi-line comments create a clean header block at the top of a file and document a multi-step discount formula inside the code.
-  </p>
-
-  <div class="code-label">C# Program 2 (MultiLineDemo.cs)</div>
-  <div class="code-box"><span class="kw">using</span> System;
-
-<span class="cm">/*
-   Program: Bookstore Student Discount Calculator
-   Author:  Jehad Adill (IT Department - Stage 1)
-   Purpose: Shows multi-line header and block comments in C#.
-*/</span>
-<span class="kw">class</span> <span class="tp">MultiLineDemo</span>
-{
-    <span class="kw">static void</span> Main()
-    {
-        <span class="kw">double</span> price = 120.00;
-        <span class="kw">double</span> discountRate = 0.15;
-
-        <span class="cm">/* Calculate the 15% student discount first,
-           then subtract it from the original book price. */</span>
-        <span class="kw">double</span> discount = price * discountRate;
-        <span class="kw">double</span> finalPrice = price - discount;
-
-        Console.WriteLine(<span class="st">$"Original Price: ${price:F2}"</span>);
-        Console.WriteLine(<span class="st">$"Discount (15%): ${discount:F2}"</span>);
-        Console.WriteLine(<span class="st">$"Final Price:    ${finalPrice:F2}"</span>);
-    }
-}</div>
-
-  <div class="code-label">Program 2 Output</div>
-  <div class="output-box">Original Price: $120.00
-Discount (15%): $18.00
-Final Price:    $102.00</div>
-
-  <h3 class="sub-title">Step-by-Step Explanation of Program 2</h3>
-  <ol class="steps-list">
-    <li><strong>Step 1 (File Header Block):</strong> Lines between the opening <code>/*</code> and closing <code>*/</code> give the program name, author, and goal across multiple lines, ignored by C#.</li>
-    <li><strong>Step 2 (Input Variables):</strong> Inside <code>Main()</code>, <code>price</code> is set to <code>120.00</code> and <code>discountRate</code> to <code>0.15</code> (15%).</li>
-    <li><strong>Step 3 (Formula Explanation):</strong> A second multi-line comment clarifies the two-step calculation before it happens.</li>
-    <li><strong>Step 4 (Computation):</strong> <code>discount</code> computes <code>120.00 * 0.15 = 18.00</code>, and <code>finalPrice</code> subtracts <code>18.00</code> from <code>120.00</code> to get <code>102.00</code>.</li>
-    <li><strong>Step 5 (Formatted Printing):</strong> Each result is printed with two decimal places using <code>:F2</code>.</li>
-  </ol>
-
-  <div class="page-footer">7</div>
-</div>
-
-<!-- ==================== PAGE 8: CODE EXAMPLE 3 ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">6. C# Code Example 3: Debugging &amp; Best Practices</h2>
-  <p class="body-text">
-    This third example demonstrates a practical debugging use of <code>/* ... */</code> to temporarily disable an older rule while running a newer, well-commented loop.
-  </p>
-
-  <div class="code-label">C# Program 3 (DebuggingDemo.cs)</div>
-  <div class="code-box"><span class="kw">using</span> System;
-
-<span class="kw">class</span> <span class="tp">DebuggingDemo</span>
-{
-    <span class="kw">static void</span> Main()
-    {
-        <span class="kw">int</span>[] scores = { 72, 88, 95 };
-        <span class="kw">int</span> highScoreCount = 0;
-
-        <span class="cm">/* Old logic disabled during testing:
-        if (scores[0] &gt; 90) Console.WriteLine("Only checked first item."); */</span>
-
-        <span class="cm">// Loop through all scores to count honors (&gt;= 80)</span>
-        <span class="kw">foreach</span> (<span class="kw">int</span> s <span class="kw">in</span> scores)
-        {
-            <span class="kw">if</span> (s &gt;= 80) {
-                highScoreCount++;
-                Console.WriteLine(<span class="st">$"Checking score: {s} -&gt; High Score!"</span>);
-            } <span class="kw">else</span> {
-                Console.WriteLine(<span class="st">$"Checking score: {s}"</span>);
-            }
-        }
-        Console.WriteLine(<span class="st">$"Total High Scores: {highScoreCount}"</span>);
-    }
-}</div>
-
-  <div class="code-label">Program 3 Output</div>
-  <div class="output-box">Checking score: 72
-Checking score: 88 -> High Score!
-Checking score: 95 -> High Score!
-Total High Scores: 2</div>
-
-  <h3 class="sub-title">Step-by-Step Explanation of Program 3</h3>
-  <ol class="steps-list">
-    <li><strong>Step 1 (Array Setup):</strong> An integer array <code>scores</code> holds three values (<code>72, 88, 95</code>), and <code>highScoreCount</code> starts at <code>0</code>.</li>
-    <li><strong>Step 2 (Disabled Code Block):</strong> The old <code>if</code> statement inside <code>/* ... */</code> is completely skipped by C#, proving how developers test changes safely without deleting old code.</li>
-    <li><strong>Step 3 (Meaningful Comment):</strong> A single-line comment explains the rule (<code>&gt;= 80</code> means honors).</li>
-    <li><strong>Step 4 (Loop Execution):</strong> The <code>foreach</code> loop inspects <code>72</code> (not high), then <code>88</code> and <code>95</code> (both high, increasing counter to <code>2</code>).</li>
-    <li><strong>Step 5 (Final Summary):</strong> After the loop ends, the program prints <code>Total High Scores: 2</code>.</li>
-  </ol>
-
-  <div class="page-footer">8</div>
-</div>
-
-<!-- ==================== PAGE 9: CODE EXAMPLE 4 ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">7. C# Code Example 4: XML Documentation Comments (<code>///</code>)</h2>
-  <p class="body-text">
-    In larger C# projects, developers pair triple-slash XML comments (<code>///</code>) above methods with single-line comments inside methods so that code editors display helpful parameter hints automatically.
-  </p>
-
-  <div class="code-label">C# Program 4 (XmlDocDemo.cs)</div>
-  <div class="code-box"><span class="kw">using</span> System;
-
-<span class="kw">class</span> <span class="tp">XmlDocDemo</span>
-{
-    <span class="cm">/// &lt;summary&gt;Calculates the area of a rectangle.&lt;/summary&gt;</span>
-    <span class="cm">/// &lt;param name="width"&gt;Rectangle width in meters.&lt;/param&gt;</span>
-    <span class="cm">/// &lt;param name="height"&gt;Rectangle height in meters.&lt;/param&gt;</span>
-    <span class="cm">/// &lt;returns&gt;The total area as an integer.&lt;/returns&gt;</span>
-    <span class="kw">static int</span> CalculateRectangleArea(<span class="kw">int</span> width, <span class="kw">int</span> height)
-    {
-        <span class="kw">return</span> width * height; <span class="cm">// Standard geometry formula: A = w * h</span>
-    }
-
-    <span class="kw">static void</span> Main()
-    {
-        <span class="kw">int</span> w = 8;
-        <span class="kw">int</span> h = 5;
-        <span class="kw">int</span> area = CalculateRectangleArea(w, h);
-
-        Console.WriteLine(<span class="st">$"Width: {w}, Height: {h}"</span>);
-        Console.WriteLine(<span class="st">$"Calculated Area: {area}"</span>);
-    }
-}</div>
-
-  <div class="code-label">Program 4 Output</div>
-  <div class="output-box">Width: 8, Height: 5
-Calculated Area: 40</div>
-
-  <h3 class="sub-title">Step-by-Step Explanation of Program 4</h3>
-  <ol class="steps-list">
-    <li><strong>Step 1 (XML Documentation):</strong> Four <code>///</code> lines describe the method summary, both parameters (<code>width</code>, <code>height</code>), and return value for IDE tooltips.</li>
-    <li><strong>Step 2 (Method Body):</strong> <code>CalculateRectangleArea</code> multiplies <code>width * height</code>, with an inline <code>//</code> note showing the mathematical formula.</li>
-    <li><strong>Step 3 (Method Call in Main):</strong> <code>Main()</code> initializes <code>w = 8</code> and <code>h = 5</code> and sends them into <code>CalculateRectangleArea(8, 5)</code>.</li>
-    <li><strong>Step 4 (Return Value):</strong> The method computes <code>8 * 5 = 40</code> and stores <code>40</code> inside <code>area</code>.</li>
-    <li><strong>Step 5 (Console Output):</strong> Two <code>Console.WriteLine</code> lines display the dimensions and final calculated area (<code>40</code>).</li>
-  </ol>
-
-  <div class="page-footer">9</div>
-</div>
-
-<!-- ==================== PAGE 10: CONCLUSION & REFERENCES ==================== -->
-<div class="page">
-  <div class="running-header">
-    <span>C# PROGRAMMING REPORT — COMMENTS IN C#</span>
-    <span>AKRE TECHNICAL INSTITUTE</span>
-  </div>
-
-  <h2 class="sec-title">8. Conclusion</h2>
-  <p class="body-text">
-    Comments are a vital part of writing clean, professional, and human-friendly C# programs. Even though the C# compiler ignores comments during execution, well-written notes save hours of confusion for students, teammates, and software maintainers.
-  </p>
-  <p class="body-text">
-    In this report, we studied how <strong>single-line comments (<code>//</code>)</strong> document short notes, how <strong>multi-line comments (<code>/* */</code>)</strong> create file headers and disable code blocks during debugging, and how <strong>XML comments (<code>///</code>)</strong> power built-in documentation. Above all, following best practices—explaining <em>why</em> code exists rather than repeating obvious syntax, and keeping comments updated—turns ordinary C# code into high-quality engineering work.
-  </p>
-
-  <h2 class="sec-title" style="margin-top: 16px;">9. References</h2>
-  <ol class="ref-list">
-    <li><strong>Lecture Notes:</strong> Esmail, K. (2026). <em>C# Programming Fundamentals – Lecture Notes (Topic 6: Comments in C#)</em>. IT Department, Stage 1, Akre Technical Institute.</li>
-    <li><strong>Website:</strong> Microsoft Corporation. (2026). <em>C# Coding Conventions &amp; XML Documentation Comments</em>. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/csharp/</li>
-    <li><strong>Website:</strong> W3Schools. (2026). <em>C# Comments Tutorial</em>. https://www.w3schools.com/cs/cs_comments.php</li>
-    <li><strong>Book:</strong> Price, M. J. (2023). <em>C# 12 and .NET 8 – Modern Cross-Platform Development Fundamentals</em> (8th ed.). Packt Publishing.</li>
-    <li><strong>Book:</strong> Martin, R. C. (2008). <em>Clean Code: A Handbook of Agile Software Craftsmanship</em> (Chapter 4: Comments). Prentice Hall.</li>
-    <li><strong>Book:</strong> Albahari, J. (2024). <em>C# 12 in a Nutshell: The Definitive Reference</em>. O'Reilly Media.</li>
-  </ol>
-
-  <div class="overview-card" style="margin-top: 18px;">
-    <h4>Document Verification</h4>
-    <p style="font-size:10.5pt; color:#334155;">
-      Prepared by <strong>Jehad Adill</strong> for <strong>IT Department (Stage 1)</strong>, Akre Technical Institute, Akre Institute for Applied Sciences. Supervised by <strong>Mr Kazhin Esmail</strong>.
-    </p>
-  </div>
-
-  <div class="page-footer">10</div>
-</div>
-
-</body>
-</html>
+# 🇬🇧 فێربوونا زمانێ ئینگلیزی ژ سفرێ - ئاستێ ئێکێ (Level 1: A1)
+
+بخێربێی بۆ پرۆگرامێ فێربوونا ئینگلیزی ب شێوازەکێ ڕێکوپێک و سەردەم!
+- **ئارمانج:** فێربوونا **٥٠٠ پەیڤێن** هەرە گرنگ د **١٥ ڕۆژان** دا دگەل ڕستە و ڕاهێنانان.
+- **دابەشکرنا ڕۆژانە:** ڕۆژێن ١ تا ١٠ (هەر ڕۆژەکێ **٣٣ پەیڤ**) | ڕۆژێن ١١ تا ١٥ (هەر ڕۆژەکێ **٣٤ پەیڤ**) = **٥٠٠ پەیڤ**.
+- **سیستەمێ خواندنێ:** هەر ڕۆژەکێ پەیڤان ب دەنگێ بلند بخوینە، ڕستەیان ٣ جاران دوبارە بکە، و ل دوماهیێ **١٠ پرسیارێن** خۆ تاقی بکە.
+
+### 🔊 کلیلێ دەنگان (دا ب دروستی بخوینی):
+* **ث (th):** وەک پیتا (ث) یا عەرەبی د پەیڤا *Thank* دا (سەرێ ئەزمانێ خۆ بێخە ناڤبەرا ددانێن سەری و بنێ).
+* **ذ (th):** وەک پیتا (ذ) یا عەرەبی د پەیڤا *They* و *Mother* دا.
+* **ڤ (v):** لێڤا بنێ ب ددانێن سەری ڤە بگرە و دەنگی دەربێخە، وەک *Love*.
+
+---
+
+## 📅 خشتەیێ ١٥ ڕۆژان یێ ئاستێ ئێکێ
+| ڕۆژ | بابەت | ژمارا پەیڤان | ڕەوش |
+| :--- | :--- | :---: | :---: |
+| ڕۆژا ١ | سڵاڤکرن، ڕێزگرتن، جێناڤ و خێزان | ٣٣ پەیڤ | ✅ بەرهەڤە |
+| ڕۆژا ٢ | هەژمار، ڕەنگ، ساخلەت و دەم | ٣٣ پەیڤ | ✅ بەرهەڤە |
+| ڕۆژا ٣ | کارێن سەرەکی و پەیڤێن پرسیارێ | ٣٣ پەیڤ | ✅ بەرهەڤە |
+| ڕۆژا ٤ - ١٥ | خوارن، ماڵ، بازار، ساخلەمی، کار، سروشت و هتد | ٤٠١ پەیڤ | ⏳ ل پشکێن دی |
+
+---
+
+## 📖 ڕۆژا ١: سڵاڤکرن، جێناڤ و خێزان (٣٣ پەیڤ)
+
+| # | پەیڤ (English) | چاوا دهێتە خواندن | واتا (بادینی) | ڕستە و شروڤە |
+| :-: | :--- | :--- | :--- | :--- |
+| ١ | **Hello** | هێلۆ | سڵاڤ | "Hello, my friend!" — سڵاڤ، هەڤالێ من! |
+| ٢ | **Hi** | های | سڵاڤ (یا سادە) | "Hi, how are you?" — سڵاڤ، تو چەوانی؟ |
+| ٣ | **Good morning** | گود مۆرنینگ | سپێدە باش | "Good morning, brother!" — سپێدە باش، برا! |
+| ٤ | **Good afternoon** | گود ئافتەرنوون | نیڤرۆ باش / ئێڤار باش | "Good afternoon, everyone." — نیڤرۆیا هەوە هەمیان باش. |
+| ٥ | **Good evening** | گود ئیڤنینگ | شەڤ باش (دەستپێکا شەڤێ) | "Good evening, sir." — ئێڤار/شەڤ باش، بەرێز. |
+| ٦ | **Good night** | گود نایت | شەڤ خۆش (بۆ نڤستنێ) | "Good night, sleep well." — شەڤ خۆش، باش بنڤە. |
+| ٧ | **Goodbye** | گودبای | بخاترا تە | "Goodbye, see you tomorrow." — بخاترا تە، سوبە دێ تە بینم. |
+| ٨ | **See you later** | سی یوو لێتەر | پاشی دێ تە بینم | "I am going now, see you later." — ئەز نوکە دچم، پاشی دێ تە بینم. |
+| ٩ | **Please** | پلیز | ب زەحمەت / تکایە | "Help me, please." — ب زەحمەت هاریکاریا من بکە. |
+| ١٠ | **Thank you** | ثێنک یوو | سوپاس بۆ تە | "Thank you very much!" — گەلەک سوپاس بۆ تە! |
+| ١١ | **You are welcome** | یوو ئار وێلکەم | سەر چاڤان / پێدڤی ناکەت | "You are welcome anytime." — هەر دەمێ بیت ل سەر چاڤان. |
+| ١٢ | **Sorry** | سۆری | ببوورە / ل من ببوورە | "I am sorry, I am late." — ل من ببوورە، ئەز گیرو بووم. |
+| ١٣ | **Excuse me** | ئێکسکیووز می | ب ئەرک نەبیت / ببوورە | "Excuse me, where is the door?" — ب ئەرک نەبیت، دەرگەهـ ل کیڤەیە؟ |
+| ١٤ | **Yes** | یێس | بەلێ | "Yes, I understand." — بەلێ، ئەز تێدگەهم. |
+| ١٥ | **No** | نۆ | نەخێر | "No, thank you." — نەخێر، سوپاس. |
+| ١٦ | **Maybe** | مەیبی | دبیت / بەلکی | "Maybe I will come today." — دبیت ئەڤرۆ بهێم. |
+| ١٧ | **Okay** | ئۆکەی | باشە / تەمام | "Okay, let us start!" — باشە، دا دەستپێ بکەین! |
+| ١٨ | **I** | ئای | ئەز | "I am a student." — ئەز قوتابی مە. |
+| ١٩ | **You** | یوو | تو / هوین | "You are a good friend." — تو هەڤالەکێ باشی. |
+| ٢٠ | **He** | هی | ئەو (بۆ نێر) | "He is my brother." — ئەو برایێ منە. |
+| ٢١ | **She** | شی | ئەو (بۆ مێ) | "She is my sister." — ئەو خووشکا منە. |
+| ٢٢ | **It** | ئیت | ئەو (بۆ تشت و گیانەوەران) | "It is a nice book." — ئەو پەرتووکەکا جوانە. |
+| ٢٣ | **We** | وی | ئەم | "We are ready." — ئەم د ئامادەینە. |
+| ٢٤ | **They** | ذەی | ئەو (کۆم / گەلەک کەس) | "They are from Kurdistan." — ئەو خەلکێ کوردستانێ نە. |
+| ٢٥ | **My** | مای | یێ من / یا من | "My name is Azad." — ناڤێ من ئازادە. |
+| ٢٦ | **Your** | یۆر | یێ تە / یێ هەوە | "What is your name?" — ناڤێ تە چییە؟ |
+| ٢٧ | **Name** | نەیم | ناڤ | "Write your name here." — ناڤێ خۆ ل ڤێرێ بنڤیسە. |
+| ٢٨ | **Friend** | فرێند | هەڤال | "He is my best friend." — ئەو باشترین هەڤالێ منە. |
+| ٢٩ | **Brother** | برەذەر | برا | "My brother works hard." — برایێ من گەلەک کار دکەت. |
+| ٣٠ | **Sister** | سیستەر | خووشک | "My sister likes reading." — خووشکا من حەز ژ خواندنێ دکەت. |
+| ٣١ | **Mother** | مەذەر | دایک | "I love my mother." — ئەز حەز ژ دایکا خۆ دکەم. |
+| ٣٢ | **Father** | فاذەر | باب | "My father is at home." — بابێ من ل مالە. |
+| ٣٣ | **Family** | فەمیلی | خێزان | "I love my family." — ئەز حەز ژ خێزانا خۆ دکەم. |
+
+### 📝 تاقیکرنا ڕۆژا ١ (١٠ پرسیار)
+١. بۆ "سپێدە باش" چ دبێژن؟ *(A: Good night | B: Good morning | C: Goodbye)*
+٢. کێمترین جوداهی: واتایا پەیڤا **Thank you** چییە؟ *(A: ببوورە | B: بخاترا تە | C: سوپاس بۆ تە)*
+٣. جێناڤێ **She** بۆ کێ دهێتە بکارئینان؟ *(A: بۆ نێر | B: بۆ مێ | C: بۆ کۆم)*
+٤. پەیڤا **Brother** چاوا دهێتە خواندن و ڕامانا وێ چییە؟ *(A: برەذەر - برا | B: سیستەر - خووشک | C: فاذەر - باب)*
+٥. چاوا ب ئینگلیزی دبێژین "ناڤێ من..."؟ *(A: Your name is | B: My name is | C: His name is)*
+٦. ئەگەر کەسەکی سوپاسیا تە کر، دێ چ بێژی؟ *(A: Sorry | B: You are welcome | C: Maybe)*
+٧. ڕامانا ڕستەیا `"We are ready"` چییە؟ *(A: ئەم د ئامادەینە | B: ئەو د ئامادەنە | C: ئەز ئامادەمە)*
+٨. پەیڤا **Excuse me** کەنگی دهێتە گۆتن؟ *(A: دەما دچین بنڤین | B: دەما داخازا پرسیارەکێ ژ کەسەکی دکەین ب ڕێز | C: دەما دبێژین نەخێر)*
+٩. پەیڤا **Family** ب کوردی چییە؟ *(A: هەڤال | B: ناڤ | C: خێزان)*
+١٠. بەرسڤا دروست دانە: `"___ is my father."` *(A: She | B: He | C: It)*
+
+<details>
+<summary>✅ کلیک بکە دا بەرسڤێن ڕۆژا ١ ببینی</summary>
+
+١. B (Good morning) | ٢. C (سوپاس بۆ تە) | ٣. B (بۆ مێ) | ٤. A (برەذەر - برا) | ٥. B (My name is) | ٦. B (You are welcome) | ٧. A (ئەم د ئامادەینە) | ٨. B | ٩. C (خێزان) | ١٠. B (He)
+
+</details>
+
+---
+
+## 📖 ڕۆژا ٢: هەژمار، ڕەنگ، ساخلەت و دەم (٣٣ پەیڤ)
+
+| # | پەیڤ (English) | چاوا دهێتە خواندن | واتا (بادینی) | ڕستە و شروڤە |
+| :-: | :--- | :--- | :--- | :--- |
+| ٣٤ | **Zero** | زیرۆ | سفر (٠) | "Start from zero." — ژ سفرێ دەستپێ بکە. |
+| ٣٥ | **One** | وەن | ئێک (١) | "I have one brother." — من ئێک برا هەیە. |
+| ٣٦ | **Two** | توو | دوو (٢) | "Give me two cups of tea." — دوو پیالێن چایێ بدە من. |
+| ٣٧ | **Three** | ثری | سێ (٣) | "I have three books." — من سێ پەرتووک هەنە. |
+| ٣٨ | **Four** | فۆر | چار (٤) | "There are four chairs." — چار کورسی ل وێرێ نە. |
+| ٣٩ | **Five** | فایڤ | پێنج (٥) | "Wait five minutes." — پێنج دەقیقان چاڤەرێ بە. |
+| ٤٠ | **Six** | سیکس | شەش (٦) | "I wake up at six." — ئەز ل دەمژمێر شەش هشیار دبم. |
+| ٤١ | **Seven** | سێڤن | حەفت (٧) | "Seven days in a week." — حەفت ڕۆژ د حەفتییەکێ دا نە. |
+| ٤٢ | **Eight** | ئێت | هەشت (٨) | "He is eight years old." — ژیێ وی هەشت سالە. |
+| ٤٣ | **Nine** | ناین | نەهـ (٩) | "The shop opens at nine." — دکان ل دەمژمێر نەهـ ڤەدبیت. |
+| ٤٤ | **Ten** | تێن | دەهـ (١٠) | "Count from one to ten." — ژ ئێکێ هەتا دەهـ بژمێرە. |
+| ٤٥ | **Hundred** | هەندرێد | سەد (١٠٠) | "One hundred percent!" — سەد ژ سەدێ! |
+| ٤٦ | **Red** | ڕێد | سۆر | "I like the red car." — ئەز حەز ژ ترۆمبێلا سۆر دکەم. |
+| ٤٧ | **Blue** | بلوو | شین | "The sky is blue." — ئەسمان یێ شینە. |
+| ٤٨ | **Green** | گرین | کەسک | "The grass is green." — گیا یێ کەسکە. |
+| ٤٩ | **Yellow** | یێلۆ | زەر | "The sun is yellow." — ڕۆژ یا زەرە. |
+| ٥٠ | **Black** | بلەک | ڕەش | "I have a black pen." — من پێنوسەکێ ڕەش هەیە. |
+| ٥١ | **White** | وایت | سپی | "Snow is white." — بەفر یا سپییە. |
+| ٥٢ | **Big** | بیگ | مەزن | "This is a big house." — ئەڤە خانییەکێ مەزنە. |
+| ٥٣ | **Small** | سمۆڵ | بچووک | "It is a small phone." — ئەو تەلەفۆنەکا بچووکە. |
+| ٥٤ | **Good** | گود | باش | "English is very good." — ئینگلیزی گەلەک باشە. |
+| ٥٥ | **Bad** | بەد | خراب / نەباش | "That is a bad idea." — ئەو هزرەکا خرابە. |
+| ٥٦ | **New** | نیوو | نوی | "I bought a new phone." — من تەلەفۆنەکا نوی کڕی. |
+| ٥٧ | **Old** | ئۆڵد | کەڤن / پیر | "This is an old city." — ئەڤە باژێڕەکێ کەڤنە. |
+| ٥٨ | **Hot** | هۆت | گەرم | "The tea is hot." — چا یا گەرمە. |
+| ٥٩ | **Cold** | کۆڵد | سار | "The weather is cold today." — سەقا ئەڤرۆ یێ سارە. |
+| ٦٠ | **Today** | تودەی | ئەڤرۆ | "Today is a good day." — ئەڤرۆ ڕۆژەکا باشە. |
+| ٦١ | **Tomorrow** | تومۆرۆ | سوبە | "See you tomorrow." — سوبە دێ تە بینم. |
+| ٦٢ | **Yesterday** | یێستەردەی | دهی | "Yesterday was cold." — دهی سار بوو. |
+| ٦٣ | **Now** | ناو | نوکە | "I am studying now." — ئەز نوکە دخوینم. |
+| ٦٤ | **Day** | دەی | ڕۆژ | "Have a nice day!" — ڕۆژەکا خۆش بۆ تە! |
+| ٦٥ | **Night** | نایت | شەڤ | "He works at night." — ئەو ب شەڤێ کار دکەت. |
+| ٦٦ | **Week** | ویک | حەفتی | "Next week I will travel." — حەفتیا بهێت دێ گەشتێ کەم. |
+
+### 📝 تاقیکرنا ڕۆژا ٢ (١٠ پرسیار)
+١. پەیڤا **Hundred** ڕامانا چ هەژمارێ ددەت؟ *(A: ١٠ | B: ١٠٠ | C: ٥٠)*
+٢. ب ئینگلیزی ڕەنگێ "کەسک" چییە؟ *(A: Red | B: Blue | C: Green)*
+٣. دژی (عەکسێ) پەیڤا **Big** چییە؟ *(A: Small | B: New | C: Hot)*
+٤. ڕامانا `"Today is cold"` چییە؟ *(A: سوبە گەرمە | B: ئەڤرۆ سارە | C: دهی سار بوو)*
+٥. پەیڤا **White** چاوا دهێتە خواندن؟ *(A: وایت | B: یێلۆ | C: بلەک)*
+٦. "دهی" ب ئینگلیزی چییە؟ *(A: Tomorrow | B: Now | C: Yesterday)*
+٧. هەژمارا **Eight** کیژکە؟ *(A: ٧ | B: ٨ | C: ٩)*
+٨. ڕامانا پەیڤا **New** چییە؟ *(A: کەڤن | B: نوی | C: باش)*
+٩. ڕستەیا تەمام بکە: `"Seven days in a ___."` *(A: night | B: week | C: day)*
+١٠. واتایا `"I am studying now"` چییە؟ *(A: ئەز سوبە دێ خوینم | B: ئەز نوکە دخوینم | C: ئەز دهی دخواندم)*
+
+<details>
+<summary>✅ کلیک بکە دا بەرسڤێن ڕۆژا ٢ ببینی</summary>
+
+١. B (١٠٠) | ٢. C (Green) | ٣. A (Small) | ٤. B (ئەڤرۆ سارە) | ٥. A (وایت) | ٦. C (Yesterday) | ٧. B (٨) | ٨. B (نوی) | ٩. B (week) | ١٠. B (ئەز نوکە دخوینم)
+
+</details>
+
+---
+
+## 📖 ڕۆژا ٣: کارێن سەرەکی و پەیڤێن پرسیارێ (٣٣ پەیڤ)
+
+| # | پەیڤ (English) | چاوا دهێتە خواندن | واتا (بادینی) | ڕستە و شروڤە |
+| :-: | :--- | :--- | :--- | :--- |
+| ٦٧ | **Be** | بی | بوون (am / is / are) | "I want to be happy." — من دڤێت دلخۆش بم. |
+| ٦٨ | **Have** | هەڤ | هەبوون | "I have a dream." — من خەونەک هەیە. |
+| ٦٩ | **Do** | دوو | کرن / ئەنجامدان | "Do your homework." — ئەرکێ خۆ یێ مالێ بکە. |
+| ٧٠ | **Go** | گۆ | چوون | "Let us go home." — دا بچینە مال. |
+| ٧١ | **Come** | کەم | هاتن | "Come here, please." — ب زەحمەت وەرە ڤێرێ. |
+| ٧٢ | **Eat** | ئیت | خوارن | "I eat breakfast at eight." — ئەز ل دەمژمێر هەشت تێشتێ دخۆم. |
+| ٧٣ | **Drink** | درینک | ڤەخوارن | "Drink more water." — ئاڤا زێدەتر ڤەخۆ. |
+| ٧٤ | **Sleep** | سلیپ | نڤستن | "I need to sleep early." — پێدڤییە ئەز زوو بنڤم. |
+| ٧٥ | **Wake up** | وەیک ئەپ | هشیاربوون | "Wake up, it is morning!" — هشیار ببە، سپێدەیە! |
+| ٧٦ | **Read** | ڕید | خواندن | "I read one page every day." — ئەز هەر ڕۆژ لاپەڕەکێ دخوینم. |
+| ٧٧ | **Write** | ڕایت | نڤیسین | "Write the new words." — پەیڤێن نوی بنڤیسە. |
+| ٧٨ | **Speak** | سپیک | ئاخفتن | "I want to speak English." — من دڤێت ب ئینگلیزی باخڤم. |
+| ٧٩ | **Listen** | لیسن | گوهداریکرن *(پیتا t ناخوینیت)* | "Listen to the teacher." — گوهداریا مامۆستای بکە. |
+| ٨٠ | **Look** | لوک | سەحکرن / بەرێخۆدان | "Look at this picture." — سەحکە ڤێ وێنەی. |
+| ٨١ | **See** | سی | دیتن | "I see a bird." — ئەز چویچکەکێ دبینم. |
+| ٨٢ | **Know** | نۆ | زانین *(پیتا k ناخوینیت)* | "I know the answer." — ئەز بەرسڤێ دزانم. |
+| ٨٣ | **Understand** | ئەندەرستاند | تێگەهشتن | "Do you understand me?" — تو د من دگەهی؟ |
+| ٨٤ | **Want** | وۆنت | خواستن / دڤێت | "I want to learn fast." — من دڤێت ب لەز فێرببم. |
+| ٨٥ | **Need** | نید | پێدڤیبوون | "I need your help." — ئەز پێدڤی ب هاریکاریا تە مە. |
+| ٨٦ | **Like** | لایک | حەز ژێ کرن / پێخۆشبوون | "I like learning languages." — ئەز حەز ژ فێربوونا زمانان دکەم. |
+| ٨٧ | **Love** | لەڤ | حەز ژێ کرن (ئەڤین) | "I love my country." — ئەز حەز ژ وەڵاتێ خۆ دکەم. |
+| ٨٨ | **Work** | وۆرک | کارکرن / کار | "I work from home." — ئەز ژ مالێ کار دکەم. |
+| ٨٩ | **Study** | ستەدی | خواندن (وانەخواندن) | "I study English every night." — ئەز هەر شەڤ ئینگلیزیێ دخوینم. |
+| ٩٠ | **Learn** | لێرن | فێربوون | "We learn something new." — ئەم فێری تشتەکێ نوی دبین. |
+| ٩١ | **Help** | هێڵپ | هاریکاریکرن | "Can you help me?" — تو دشێی هاریکاریا من بکەی؟ |
+| ٩٢ | **Give** | گیڤ | دان | "Give me the book." — پەرتووکێ بدە من. |
+| ٩٣ | **Take** | تەیک | وەرگرتن / برن | "Take your time." — دەمێ خۆ وەربگرە (ب لەز نەبە). |
+| ٩٤ | **What** | وۆت | چ / چییە | "What is this?" — ئەڤە چییە؟ |
+| ٩٥ | **Who** | هوو | کێ / کی | "Who is that man?" — ئەو زەلامە کێ یە؟ |
+| ٩٦ | **Where** | وێر | کیڤە / ل کیڤە | "Where are you from?" — تو خەلکێ کیڤەی؟ |
+| ٩٧ | **When** | وێن | کەنگی | "When do we start?" — ئەم کەنگی دەستپێ دکەین؟ |
+| ٩٨ | **Why** | وای | بۆچی | "Why are you happy?" — بۆچی تو یێ دلخۆشی؟ |
+| ٩٩ | **How** | هاو | چاوا / چەند | "How are you today?" — تو ئەڤرۆ چەوانی؟ |
+
+### 📝 تاقیکرنا ڕۆژا ٣ (١٠ پرسیار)
+١. پەیڤا **Listen** چاوا دهێتە خواندن؟ *(A: لیستەن | B: لیسن | C: لیسێن)*
+٢. بۆ پرسیارا "کیڤە / ل کیڤە" کیژ پەیڤ دهێتە بکارئینان؟ *(A: When | B: Why | C: Where)*
+٣. د پەیڤا **Know** دا، کیژ پیت ناهێتە خواندن؟ *(A: k | B: n | C: o)*
+٤. ڕامانا پەیڤا **Learn** چییە؟ *(A: ئاخفتن | B: فێربوون | C: نڤستن)*
+٥. دژی (عەکسێ) پەیڤا **Give** چییە؟ *(A: Take | B: Come | C: Look)*
+٦. واتایا `"Do you understand me?"` چییە؟ *(A: تو من دناسی؟ | B: تو د من دگەهی؟ | C: تو چ دکەی؟)*
+٧. "من پێدڤی ب هاریکاریا تە مە" چەوا دهێتە گۆتن؟ *(A: I like your help | B: I need your help | C: I have your help)*
+٨. پەیڤا **Why** بۆ چ پرسیار دهێت؟ *(A: کێ | B: کەنگی | C: بۆچی)*
+٩. واتایا کارێ **Wake up** چییە؟ *(A: هشیاربوون | B: نڤستن | C: چوون)*
+١٠. ڕستەیا تەمام بکە: `"___ is your name?"` *(A: Who | B: What | C: Where)*
+
+<details>
+<summary>✅ کلیک بکە دا بەرسڤێن ڕۆژا ٣ ببینی</summary>
+
+١. B (لیسن) | ٢. C (Where) | ٣. A (k) | ٤. B (فێربوون) | ٥. A (Take) | ٦. B (تو د من دگەهی؟) | ٧. B (I need your help) | ٨. C (بۆچی) | ٩. A (هشیاربوون) | ١٠. B (What)
+
+</details>
