@@ -3,601 +3,2395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کوردۆلۆجی | پوختە و پرسیار (سلاید ١ تا ١٩)</title>
+  <title>فێربوونا C# Conditions ب بادینی | AUAS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9; --card: #ffffff; --alt: #f8fafc; --txt: #0f172a; --muted: #475569;
-      --pri: #0f766e; --pri-d: #115e59; --pri-l: #ccfbf1;
-      --acc: #b45309; --acc-bg: #fef3c7; --bdr: #cbd5e1;
-      --ok: #15803d; --ok-bg: #dcfce7; --err: #b91c1c; --err-bg: #fee2e2;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
-    body.dark {
-      --bg: #0f172a; --card: #1e293b; --alt: #0f172a; --txt: #f1f5f9; --muted: #94a3b8;
-      --pri: #14b8a6; --pri-d: #2dd4bf; --pri-l: rgba(20,184,166,0.16);
-      --acc: #fbbf24; --acc-bg: rgba(251,191,36,0.15); --bdr: #334155;
-      --ok: #4ade80; --ok-bg: rgba(74,222,128,0.15); --err: #f87171; --err-bg: rgba(248,113,113,0.15);
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #293548;
+      --primary: #38bdf8;
+      --primary-light: #0c4a6e;
+      --accent: #0ea5e9;
+      --success: #4ade80;
+      --success-bg: #052e16;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --warn: #fbbf24;
+      --warn-bg: #451a03;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.75; padding-bottom: 50px; }
-    header { background: linear-gradient(135deg, #0f766e, #064e3b); color: #fff; padding: 18px 14px; text-align: center; }
-    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    header p { font-size: 0.88rem; opacity: 0.92; }
-    .top-bar { max-width: 980px; margin: 12px auto; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
-    .btn { background: var(--card); color: var(--txt); border: 1px solid var(--bdr); padding: 6px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 700; font-family: inherit; }
-    .btn.pri { background: var(--pri); color: #fff; border-color: var(--pri); }
-    .score { background: var(--acc-bg); color: var(--acc); border: 1px solid var(--acc); padding: 5px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
-    .nav-wrap { max-width: 980px; margin: 10px auto; padding: 0 12px; }
-    .search { width: 100%; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--bdr); background: var(--card); color: var(--txt); font-family: inherit; margin-bottom: 8px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
-    .pills a { text-decoration: none; background: var(--card); color: var(--txt); border: 1px solid var(--bdr); padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
-    .pills a:hover { background: var(--pri); color: #fff; }
-    main { max-width: 980px; margin: 14px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 18px; }
-    .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 14px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.05); }
-    .card-h { background: var(--pri-l); border-bottom: 2px solid var(--pri); padding: 11px 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .s-num { background: var(--pri); color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
-    .s-title { font-size: 1.05rem; font-weight: 800; color: var(--pri-d); }
-    .card-b { padding: 14px; }
-    .sum-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .sum-list li { background: var(--alt); border-right: 4px solid var(--pri); padding: 8px 11px; border-radius: 7px; font-size: 0.92rem; }
-    .sum-list strong { color: var(--pri-d); }
-    .note { margin-top: 11px; background: var(--acc-bg); border: 1px solid var(--acc); border-right: 5px solid var(--acc); padding: 9px 12px; border-radius: 9px; font-size: 0.88rem; }
-    .quiz { margin-top: 15px; padding-top: 13px; border-top: 2px dashed var(--bdr); }
-    .quiz h4 { font-size: 0.95rem; margin-bottom: 10px; color: var(--pri-d); }
-    .q { background: var(--alt); border: 1px solid var(--bdr); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; }
-    .q-t { font-weight: 700; font-size: 0.9rem; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px; }
-    .tag { font-size: 0.72rem; background: var(--pri-l); color: var(--pri-d); padding: 2px 7px; border-radius: 999px; white-space: nowrap; height: fit-content; }
-    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; }
-    .opt { text-align: right; background: var(--card); color: var(--txt); border: 1px solid var(--bdr); padding: 7px 10px; border-radius: 7px; cursor: pointer; font-family: inherit; font-size: 0.86rem; }
-    .opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
-    .opt.err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
-    details.ans { margin-top: 7px; }
-    details.ans summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--pri-d); }
-    .ans-txt { margin-top: 4px; padding: 5px 9px; background: var(--ok-bg); color: var(--ok); border-radius: 6px; font-size: 0.85rem; font-weight: 700; }
-    body.hide-sum .sum-wrap { display: none; }
-    body.hide-quiz .quiz { display: none; }
-    @media print { .top-bar, .nav-wrap { display: none; } details.ans { display: block; } }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 76, 129, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    [data-theme="dark"] .topbar {
+      background: rgba(17, 24, 39, 0.95);
+      border-bottom-color: var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+      direction: ltr;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.78rem; opacity: 0.85; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      transition: transform 0.15s, opacity 0.15s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-light { background: #fff; color: #0f4c81; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-warn { background: #d97706; color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+
+    /* Layout */
+    .layout {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+    }
+    .sidebar h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .nav-link:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-badge {
+      font-size: 0.72rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .hero p { margin: 0; opacity: 0.95; font-size: 0.98rem; }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Slide Card */
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+    }
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .slide-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .en-sub {
+      direction: ltr;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .section-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .section-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border-right: 4px solid var(--warn);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+
+    /* Code blocks */
+    pre.code-view {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 11px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin: 10px 0;
+      border: 1px solid #1e293b;
+    }
+
+    code.inline {
+      direction: ltr;
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .example-item {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface);
+    }
+    .example-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    /* Questions */
+    .questions-wrap {
+      margin-top: 20px;
+      border-top: 2px dashed var(--border);
+      padding-top: 16px;
+    }
+    .questions-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .q-tag.hard {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .q-text {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+    }
+
+    .mcq-options {
+      display: grid;
+      gap: 8px;
+    }
+    .mcq-btn {
+      text-align: right;
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mcq-btn:hover { border-color: var(--accent); }
+    .mcq-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .mcq-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .q-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { background: var(--success-bg); color: var(--success); }
+    .q-feedback.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Interactive C# Editor */
+    .editor-box {
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-top: 10px;
+    }
+    .editor-toolbar {
+      background: #1e293b;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      direction: ltr;
+    }
+    .editor-label {
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .editor-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    textarea.code-input {
+      width: 100%;
+      min-height: 155px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: none;
+      outline: none;
+      padding: 14px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+      tab-size: 2;
+    }
+    .console-out {
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      padding: 10px 14px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      min-height: 44px;
+      white-space: pre-wrap;
+      color: #4ade80;
+    }
+    .console-out.is-error { color: #f87171; }
+    .console-out.is-empty { color: #64748b; font-style: italic; }
+
+    .solution-box {
+      margin-top: 10px;
+      display: none;
+    }
+    .solution-box.show { display: block; }
+
+    /* Hard section banner */
+    .hard-banner {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+      color: #fff;
+      padding: 22px;
+      border-radius: var(--radius);
+      margin: 28px 0 20px;
+      box-shadow: var(--shadow);
+    }
+    .hard-banner h2 { margin: 0 0 6px; }
+    .hard-banner p { margin: 0; opacity: 0.92; }
+
+    /* Playground banner */
+    .playground-banner {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #fff;
+      padding: 22px;
+      border-radius: var(--radius);
+      margin: 28px 0 18px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>پوختەیا کوردۆلۆجی (سلاید ١ تا ١٩ بتنێ)</h1>
-  <p>هەمی زانیاریێن گرنگ ١٠٠٪ + تێبینی + ٩٥ پرسیار (بۆ هەر سلایدەکێ ٥ پرسیار)</p>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">C#</div>
+    <div>
+      <div class="brand-title">فێربوونا مەرجان د C# دا (C# Conditions)</div>
+      <div class="brand-sub">زانکۆیا ئاکرێ بۆ زانستێن کرداری (AUAS) • شلوڤەکرنا تەمام ب بادینی</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="score-pill" id="scorePill">خاڵێن تە: 0 / 0</div>
+    <a href="#playground" class="btn btn-light btn-sm">💻 نڤیسینا کۆدی</a>
+    <button class="btn btn-light btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 شەڤ</button>
+  </div>
 </header>
 
-<div class="top-bar">
-  <button class="btn pri" onclick="setMode('both')">هەمی</button>
-  <button class="btn" onclick="setMode('sum')">پوختە بتنێ</button>
-  <button class="btn" onclick="setMode('quiz')">پرسیار بتنێ</button>
-  <button class="btn" onclick="toggleAllAns()">نیشاندان/ڤەشارتنا بەرسڤان</button>
-  <span class="score" id="scoreBox">خال: 0 / 95</span>
-  <button class="btn" onclick="document.body.classList.toggle('dark')">🌙 شەڤ</button>
-  <button class="btn" onclick="window.print()">🖨️ چاپ</button>
+<div class="layout">
+  <aside class="sidebar">
+    <h3>📑 ڕێبەرێ سلایدان</h3>
+    <ul class="nav-list" id="sidebarNav"></ul>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <h1>سڵاڤ برایێ من! هەمی بابەتێ مەرجان (C# Conditions) ب بادینی</h1>
+      <p>
+        ئەڤ پەرتووکە هەر <strong>١٧ سلایدێن</strong> مەلزەما تە یا زانکۆیا ئاکرێ ب شێوەیەکێ ١٠٠٪ ڕاست و سادە شلوڤە دکەت.
+        د ناڤ هەر سلایدەکی دا: <strong>شلوڤەکرن ب بادینی + نموونەیێن زێدەتر + ٢ پرسیار + جهێ نڤیسین و تاقیکرنا کۆدی</strong> هەیە، و ل دویماهیێ ژی <strong>پرسیارێن زەحمەت</strong> و <strong>کۆمپایلەرێ ئازاد</strong> یێن هەین!
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">✅ ١٧ سلاید ب تمامی</span>
+        <span class="hero-tag">✅ ٣٤ پرسیارێن سلایدان</span>
+        <span class="hero-tag">🔥 ٦ پرسیارێن زەحمەت</span>
+        <span class="hero-tag">💻 C# Compiler د ناڤ براوزەری دا</span>
+      </div>
+    </section>
+
+    <div id="slidesContainer"></div>
+
+    <div class="hard-banner" id="hard-section">
+      <h2>🔥 بەشێ پرسیارێن زەحمەت و زیرەکیێ (Hard Challenges)</h2>
+      <p>ئەڤ ٦ پرسیارە بۆ تاقیکرنا تێگەهشتنا تە یا قووڵ و ئەزموونێن زانکۆیێ نە. کۆدی ب خۆ د ناڤ بۆکسێ دا بنڤیسە و Run بکە!</p>
+    </div>
+    <div id="hardContainer"></div>
+
+    <div class="playground-banner" id="playground">
+      <h2>💻 گۆڕەپانا ئازاد یا کۆدێ C# (Free Code Playground)</h2>
+      <p>ل ڤێرە هەر کۆدەکی تە بڤێت بنڤیسە (<code class="inline">if</code>, <code class="inline">else if</code>, <code class="inline">else</code>, <code class="inline">switch</code>, <code class="inline">?:</code>) و ئێکسەر ئەنجامی ببینە!</p>
+    </div>
+    <div class="slide-card" id="playgroundCard"></div>
+
+    <footer>
+      ب هیڤیا سەرکەفتنێ برایێ من 🎓 • هاتیە بەرهەڤکرن ل سەر مەلزەما C# (AUAS - 2024/2025) • ١٠٠٪ کار دکەت ل سەر GitHub Pages
+    </footer>
+  </main>
 </div>
 
-<div class="nav-wrap">
-  <input class="search" id="srch" type="text" placeholder="🔍 ل هەر پەیڤەکێ یان سالەکێ بگەرە..." oninput="doSearch()" />
-  <div class="pills">
-    <a href="#s1">١</a><a href="#s2">٢</a><a href="#s3">٣</a><a href="#s4">٤</a><a href="#s5">٥</a>
-    <a href="#s6">٦</a><a href="#s7">٧</a><a href="#s8">٨</a><a href="#s9">٩</a><a href="#s10">١٠</a>
-    <a href="#s11">١١</a><a href="#s12">١٢</a><a href="#s13">١٣</a><a href="#s14">١٤</a><a href="#s15">١٥</a>
-    <a href="#s16">١٦</a><a href="#s17">١٧</a><a href="#s18">١٨</a><a href="#s19">١٩</a>
-  </div>
-</div>
+<script>
+// ============================================================================
+// 1. REALISTIC CLIENT-SIDE C# CONDITIONS INTERPRETER (ZERO DEPENDENCY)
+// ============================================================================
+function runCSharp(sourceCode) {
+  const output = [];
+  const lines = sourceCode.replace(/\r\n/g, '\n');
 
-<main id="mainList">
+  // --- Tokenizer ---
+  function tokenize(src) {
+    const tokens = [];
+    let i = 0, line = 1;
+    const isAlpha = c => /[A-Za-z_]/.test(c);
+    const isAlnum = c => /[A-Za-z0-9_]/.test(c);
+    const isDigit = c => /[0-9]/.test(c);
 
-<!-- SLIDE 1 -->
-<section class="card" id="s1">
-  <div class="card-h"><span class="s-num">سلاید ١</span><h2 class="s-title">دەرازینک (کوردۆلۆجی - وەرزێ یەکەم)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>بڕیارا خواندنێ:</strong> پشتی راپەڕینا گەلێ کورد ل سالا <strong>١٩٩١</strong> و هەلبژارتنا پەرلەمان و دامەزراندنا یەکەم کابینەیا حکومەتا کوردستانێ، بریار هاتە دان بابەتێ (کوردۆلۆجی) ل هەمی زانکۆ و پەیمانگەهان ل <strong>قۆناغا یەکەم</strong> بهێتە خواندن.</li>
-        <li><strong>کوردۆلۆجی یان کوردناسی:</strong> ژ <strong>مێژوو، زمان، ئەدەب، جوگرافیا، ئەتنۆگرافیا و کەلتورێ</strong> مللەتێ کورد دکۆڵیتەڤە.</li>
-        <li><strong>دەستپێکرن:</strong> کوردناسێن بیانی پێش کوردان دەست ب لێکۆڵینێ کر، دواتر کوردناسێن کورد هاتن.</li>
-        <li><strong>خزمەت و زیان:</strong> بیانیان خزمەتا فۆلکلۆر و زمانی کریە و بەلگەنامەیا مێژوویینە، بەلێ گەلەک جاران زیان گەهاندیە و بێ بەلگە و بێ بنەما لسەر نەژاد و نەتەوەیێ کورد گۆتینە؛ لەوما پێدڤییە کورد ب عەقلانە و رەخنەیەکا بابەتیانە پێداچوونێ بکەن.</li>
+    while (i < src.length) {
+      const c = src[i];
+      if (c === '\n') { line++; i++; continue; }
+      if (/\s/.test(c)) { i++; continue; }
+
+      // Single-line comment
+      if (c === '/' && src[i + 1] === '/') {
+        while (i < src.length && src[i] !== '\n') i++;
+        continue;
+      }
+      // Multi-line comment
+      if (c === '/' && src[i + 1] === '*') {
+        i += 2;
+        while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) {
+          if (src[i] === '\n') line++;
+          i++;
+        }
+        if (i >= src.length) throw new Error(`ڕێزا ${line}: کۆمێنتا /* نەهاتیە گرتن ب */`);
+        i += 2;
+        continue;
+      }
+
+      // Interpolated string $"..."
+      if (c === '$' && src[i + 1] === '"') {
+        i += 2;
+        let str = '';
+        while (i < src.length && src[i] !== '"') {
+          if (src[i] === '\n') throw new Error(`ڕێزا ${line}: String نەهاتیە گرتن ب "`);
+          if (src[i] === '\\' && i + 1 < src.length) {
+            const nxt = src[i + 1];
+            str += nxt === 'n' ? '\n' : nxt === 't' ? '\t' : nxt;
+            i += 2;
+          } else {
+            str += src[i++];
+          }
+        }
+        if (i >= src.length) throw new Error(`ڕێزا ${line}: String نەهاتیە گرتن`);
+        i++;
+        tokens.push({ type: 'interp_string', value: str, line });
+        continue;
+      }
+
+      // String literal "..."
+      if (c === '"') {
+        i++;
+        let str = '';
+        while (i < src.length && src[i] !== '"') {
+          if (src[i] === '\n') throw new Error(`ڕێزا ${line}: String نەهاتیە گرتن ب "`);
+          if (src[i] === '\\' && i + 1 < src.length) {
+            const nxt = src[i + 1];
+            str += nxt === 'n' ? '\n' : nxt === 't' ? '\t' : nxt;
+            i += 2;
+          } else {
+            str += src[i++];
+          }
+        }
+        if (i >= src.length) throw new Error(`ڕێزا ${line}: String نەهاتیە گرتن ب "`);
+        i++;
+        tokens.push({ type: 'string', value: str, line });
+        continue;
+      }
+
+      // Char literal 'a'
+      if (c === "'") {
+        i++;
+        let ch = '';
+        if (src[i] === '\\' && i + 1 < src.length) {
+          const nxt = src[i + 1];
+          ch = nxt === 'n' ? '\n' : nxt === 't' ? '\t' : nxt;
+          i += 2;
+        } else {
+          ch = src[i++] || '';
+        }
+        if (src[i] !== "'") throw new Error(`ڕێزا ${line}: پیتا char پێدڤیە ب ' بهێتە گرتن`);
+        i++;
+        tokens.push({ type: 'char', value: ch, line });
+        continue;
+      }
+
+      // Number
+      if (isDigit(c)) {
+        let num = '';
+        let isFloat = false;
+        while (i < src.length && (isDigit(src[i]) || (src[i] === '.' && !isFloat && isDigit(src[i + 1] || '')))) {
+          if (src[i] === '.') isFloat = true;
+          num += src[i++];
+        }
+        if (src[i] === 'f' || src[i] === 'd' || src[i] === 'm') i++;
+        tokens.push({ type: 'number', value: Number(num), isInt: !isFloat, line });
+        continue;
+      }
+
+      // Two-char operators
+      const two = src.slice(i, i + 2);
+      if (['<=', '>=', '==', '!=', '&&', '||', '++', '--', '+=', '-=', '*=', '/='].includes(two)) {
+        tokens.push({ type: 'op', value: two, line });
+        i += 2;
+        continue;
+      }
+
+      // Single-char operators & punct
+      if ('{}();:?<>=+-*/%!,.' .includes(c)) {
+        tokens.push({ type: 'op', value: c, line });
+        i++;
+        continue;
+      }
+
+      // Identifiers / Keywords
+      if (isAlpha(c)) {
+        let id = '';
+        while (i < src.length && isAlnum(src[i])) id += src[i++];
+        tokens.push({ type: 'id', value: id, line });
+        continue;
+      }
+
+      throw new Error(`ڕێزا ${line}: پیت یان هێمایەکێ نەنیاس '${c}'`);
+    }
+    return tokens;
+  }
+
+  let tokens = tokenize(lines);
+
+  // Strip optional C# boilerplate (using System; class Program { static void Main(...) { ... } })
+  function unwrapBoilerplate(toks) {
+    let idx = 0;
+    while (idx < toks.length && toks[idx].type === 'id' && toks[idx].value === 'using') {
+      while (idx < toks.length && toks[idx].value !== ';') idx++;
+      idx++;
+    }
+    toks = toks.slice(idx);
+
+    function extractBlockAfter(startToks, keyword) {
+      if (startToks[0]?.type === 'id' && startToks[0].value === keyword) {
+        const braceStart = startToks.findIndex(t => t.value === '{');
+        if (braceStart !== -1) {
+          let depth = 0, end = -1;
+          for (let k = braceStart; k < startToks.length; k++) {
+            if (startToks[k].value === '{') depth++;
+            else if (startToks[k].value === '}') {
+              depth--;
+              if (depth === 0) { end = k; break; }
+            }
+          }
+          if (end !== -1) return startToks.slice(braceStart + 1, end);
+        }
+      }
+      return startToks;
+    }
+
+    toks = extractBlockAfter(toks, 'namespace');
+    if (toks[0]?.value === 'public' || toks[0]?.value === 'internal') toks = toks.slice(1);
+    toks = extractBlockAfter(toks, 'class');
+
+    // Find static void Main(...) { ... }
+    const mainIdx = toks.findIndex(t => t.type === 'id' && t.value === 'Main');
+    if (mainIdx !== -1) {
+      const braceStart = toks.findIndex((t, k) => k > mainIdx && t.value === '{');
+      if (braceStart !== -1) {
+        let depth = 0, end = -1;
+        for (let k = braceStart; k < toks.length; k++) {
+          if (toks[k].value === '{') depth++;
+          else if (toks[k].value === '}') {
+            depth--;
+            if (depth === 0) { end = k; break; }
+          }
+        }
+        if (end !== -1) return toks.slice(braceStart + 1, end);
+      }
+    }
+    return toks;
+  }
+
+  tokens = unwrapBoilerplate(tokens);
+
+  // --- Parser ---
+  let pos = 0;
+  const peek = (offset = 0) => tokens[pos + offset];
+  const next = () => tokens[pos++];
+  const check = (val) => peek() && peek().value === val;
+  const expect = (val, msg) => {
+    const t = peek();
+    if (!t || t.value !== val) {
+      const ln = t ? t.line : (tokens[tokens.length - 1]?.line || 1);
+      throw new Error(msg || `ڕێزا ${ln}: پێدڤی ب '${val}' هەیە، بەلێ '${t ? t.value : 'دویماهیا کۆدی'}' هاتیە دیتن!`);
+    }
+    return next();
+  };
+
+  const TYPES = new Set(['int', 'double', 'float', 'string', 'bool', 'char', 'var']);
+  const BAD_CASE_KEYWORDS = {
+    'If': 'if', 'IF': 'if', 'Else': 'else', 'ELSE': 'else',
+    'Switch': 'switch', 'SWITCH': 'switch', 'Case': 'case',
+    'Break': 'break', 'Default': 'default'
+  };
+
+  function parseProgram() {
+    const stmts = [];
+    while (pos < tokens.length) stmts.push(parseStmt());
+    return stmts;
+  }
+
+  function parseBlock() {
+    expect('{');
+    const stmts = [];
+    while (pos < tokens.length && !check('}')) stmts.push(parseStmt());
+    expect('}', `پێدڤیە بلۆک ب '}' بهێتە گرتن!`);
+    return { type: 'block', stmts };
+  }
+
+  function parseStmt() {
+    const t = peek();
+    if (!t) throw new Error('دویماهیا کۆدی یا نەچاڤەرێکری!');
+
+    if (t.type === 'id' && BAD_CASE_KEYWORDS[t.value]) {
+      const right = BAD_CASE_KEYWORDS[t.value];
+      throw new Error(`خەلەتی د ڕێزا ${t.line}: د C# دا کلیلا '${t.value}' خەلەتە! پێدڤیە ب پیتێن بچویک '${right}' بهێتە نڤیسین (C# Case-Sensitiveە).`);
+    }
+
+    if (check('{')) return parseBlock();
+
+    if (t.type === 'id' && t.value === 'if') {
+      next();
+      expect('(', `ڕێزا ${t.line}: پێدڤیە پشتی 'if' کەوانا '(' هەبیت.`);
+      const cond = parseExpr();
+      expect(')', `ڕێزا ${t.line}: پێدڤیە مەرج ب ')' بهێتە گرتن.`);
+      const thenBranch = parseStmt();
+      let elseBranch = null;
+      if (peek()?.type === 'id' && (peek().value === 'Else' || peek().value === 'ELSE')) {
+        throw new Error(`خەلەتی د ڕێزا ${peek().line}: پێدڤیە 'else' ب پیتێن بچویک بهێتە نڤیسین!`);
+      }
+      if (peek()?.type === 'id' && peek().value === 'else') {
+        next();
+        elseBranch = parseStmt();
+      }
+      return { type: 'if', cond, thenBranch, elseBranch, line: t.line };
+    }
+
+    if (t.type === 'id' && t.value === 'else') {
+      throw new Error(`خەلەتی د ڕێزا ${t.line}: 'else' بێی 'if' ناهێتە نڤیسین!`);
+    }
+
+    if (t.type === 'id' && t.value === 'switch') {
+      next();
+      expect('(', `ڕێزا ${t.line}: پێدڤیە پشتی 'switch' کەوانا '(' هەبیت.`);
+      const expr = parseExpr();
+      expect(')', `ڕێزا ${t.line}: پێدڤیە ')' هەبیت.`);
+      expect('{', `ڕێزا ${t.line}: پێدڤیە بلۆکێ switch ب '{' دەستپێبکەت.`);
+      const sections = [];
+      while (pos < tokens.length && !check('}')) {
+        const labels = [];
+        while (peek()?.type === 'id' && (peek().value === 'case' || peek().value === 'default')) {
+          const kw = next();
+          if (kw.value === 'case') {
+            const caseExpr = parseExpr();
+            expect(':', `ڕێزا ${kw.line}: پێدڤیە پشتی case نیشانا ':' هەبیت.`);
+            labels.push({ isDefault: false, expr: caseExpr });
+          } else {
+            expect(':', `ڕێزا ${kw.line}: پێدڤیە پشتی default نیشانا ':' هەبیت.`);
+            labels.push({ isDefault: true });
+          }
+        }
+        if (labels.length === 0) {
+          throw new Error(`خەلەتی د ڕێزا ${peek().line}: د ناڤ switch دا پێدڤیە 'case' یان 'default' هەبیت.`);
+        }
+        const body = [];
+        while (pos < tokens.length && !check('}') && !(peek()?.type === 'id' && (peek().value === 'case' || peek().value === 'default'))) {
+          body.push(parseStmt());
+        }
+        // C# strict rule: non-empty switch section must end with break
+        if (body.length > 0) {
+          const last = body[body.length - 1];
+          if (last.type !== 'break') {
+            throw new Error(`خەلەتی د کۆمپایلەرێ C# دا (ڕێزا ${t.line}): نابیت د switch دا caseەکا پڕ بیێ 'break;' دەرباز بیت بۆ یا دی! 'break;' ژبیر نەکە.`);
+          }
+        } else {
+          throw new Error(`خەلەتی د switch دا (ڕێزا ${t.line}): case نەشێت بێی break; بهێتە هێلان.`);
+        }
+        sections.push({ labels, body });
+      }
+      expect('}', `ڕێزا ${t.line}: پێدڤیە switch ب '}' بهێتە گرتن.`);
+      return { type: 'switch', expr, sections, line: t.line };
+    }
+
+    if (t.type === 'id' && t.value === 'break') {
+      next();
+      expect(';', `ڕێزا ${t.line}: پێدڤیە پشتی 'break' نیشانا ';' هەبیت!`);
+      return { type: 'break', line: t.line };
+    }
+
+    if (t.type === 'id' && TYPES.has(t.value)) {
+      const varType = next().value;
+      const decls = [];
+      do {
+        const nameTok = peek();
+        if (!nameTok || nameTok.type !== 'id') throw new Error(`ڕێزا ${t.line}: ناڤێ گۆڕاوی (variable) خەلەتە!`);
+        next();
+        let init = null;
+        if (check('=')) {
+          next();
+          init = parseExpr();
+        }
+        decls.push({ name: nameTok.value, init });
+        if (check(',')) { next(); continue; }
+        break;
+      } while (true);
+      expect(';', `ڕێزا ${t.line}: پێدڤیە ';' ل دویماهیا ڕێزێ هەبیت!`);
+      return { type: 'vardecl', varType, decls, line: t.line };
+    }
+
+    // Expression statement
+    const expr = parseExpr();
+    expect(';', `ڕێزا ${t.line}: خەلەتی! تە ';' ل دویماهیا ڕێزێ ژبیرکریە.`);
+    return { type: 'exprstmt', expr, line: t.line };
+  }
+
+  function parseExpr() { return parseAssign(); }
+
+  function parseAssign() {
+    const left = parseTernary();
+    const t = peek();
+    if (t && ['=', '+=', '-=', '*=', '/='].includes(t.value)) {
+      if (left.type !== 'var') throw new Error(`ڕێزا ${t.line}: نەشێی بەهایی بدەیە ڤێ ڕستەیێ!`);
+      const op = next().value;
+      const right = parseAssign();
+      return { type: 'assign', op, name: left.name, right, line: t.line };
+    }
+    return left;
+  }
+
+  function parseTernary() {
+    const cond = parseOr();
+    if (check('?')) {
+      const qTok = next();
+      const tExpr = parseExpr();
+      expect(':', `ڕێزا ${qTok.line}: د Ternary operator دا پێدڤیە ':' هەبیت.`);
+      const fExpr = parseTernary();
+      return { type: 'ternary', cond, tExpr, fExpr, line: qTok.line };
+    }
+    return cond;
+  }
+
+  function parseOr() {
+    let left = parseAnd();
+    while (check('||')) { const op = next().value; left = { type: 'bin', op, left, right: parseAnd() }; }
+    return left;
+  }
+
+  function parseAnd() {
+    let left = parseEq();
+    while (check('&&')) { const op = next().value; left = { type: 'bin', op, left, right: parseEq() }; }
+    return left;
+  }
+
+  function parseEq() {
+    let left = parseRel();
+    while (check('==') || check('!=')) { const op = next().value; left = { type: 'bin', op, left, right: parseRel() }; }
+    return left;
+  }
+
+  function parseRel() {
+    let left = parseAdd();
+    while (check('<') || check('<=') || check('>') || check('>=')) {
+      const op = next().value; left = { type: 'bin', op, left, right: parseAdd() };
+    }
+    return left;
+  }
+
+  function parseAdd() {
+    let left = parseMul();
+    while (check('+') || check('-')) { const op = next().value; left = { type: 'bin', op, left, right: parseMul() }; }
+    return left;
+  }
+
+  function parseMul() {
+    let left = parseUnary();
+    while (check('*') || check('/') || check('%')) { const op = next().value; left = { type: 'bin', op, left, right: parseUnary() }; }
+    return left;
+  }
+
+  function parseUnary() {
+    if (check('!') || check('-') || check('+')) {
+      const opTok = next();
+      return { type: 'unary', op: opTok.value, arg: parseUnary(), line: opTok.line };
+    }
+    return parsePostfix();
+  }
+
+  function parsePostfix() {
+    let expr = parsePrimary();
+    while (true) {
+      if (check('.')) {
+        next();
+        const prop = peek();
+        if (!prop || prop.type !== 'id') throw new Error('ناڤێ مێسۆدێ پشتی خالێ "." خەلەتە!');
+        next();
+        if (check('(')) {
+          next();
+          const args = [];
+          if (!check(')')) {
+            args.push(parseExpr());
+            while (check(',')) { next(); args.push(parseExpr()); }
+          }
+          expect(')');
+          expr = { type: 'call', obj: expr, method: prop.value, args, line: prop.line };
+        } else {
+          expr = { type: 'member', obj: expr, prop: prop.value, line: prop.line };
+        }
+      } else if (check('++') || check('--')) {
+        const opTok = next();
+        if (expr.type !== 'var') throw new Error(`ڕێزا ${opTok.line}: نەشێی ${opTok.value} ل ڤێرە بکاربینی!`);
+        expr = { type: 'postfix', op: opTok.value, name: expr.name, line: opTok.line };
+      } else {
+        break;
+      }
+    }
+    return expr;
+  }
+
+  function parsePrimary() {
+    const t = peek();
+    if (!t) throw new Error('ڕستە یا بێ تەمامە!');
+    if (t.type === 'number') { next(); return { type: 'lit', value: t.value, isInt: t.isInt }; }
+    if (t.type === 'string') { next(); return { type: 'lit', value: t.value, isString: true }; }
+    if (t.type === 'char') { next(); return { type: 'lit', value: t.value, isChar: true }; }
+    if (t.type === 'interp_string') { next(); return { type: 'interp', raw: t.value, line: t.line }; }
+    if (t.type === 'id') {
+      next();
+      if (t.value === 'true') return { type: 'lit', value: true };
+      if (t.value === 'false') return { type: 'lit', value: false };
+      return { type: 'var', name: t.value, line: t.line };
+    }
+    if (check('(')) {
+      next();
+      const e = parseExpr();
+      expect(')');
+      return e;
+    }
+    throw new Error(`خەلەتی د ڕێزا ${t.line}: پەیڤ یان هێمایێ نەچاڤەرێکری '${t.value}'`);
+  }
+
+  const ast = parseProgram();
+
+  // --- Evaluator ---
+  function csFormat(val) {
+    if (typeof val === 'boolean') return val ? 'True' : 'False';
+    if (val === null || val === undefined) return '';
+    return String(val);
+  }
+
+  function createEnv(parent = null) {
+    return { vars: Object.create(null), types: Object.create(null), parent };
+  }
+  function findEnv(env, name) {
+    let cur = env;
+    while (cur) {
+      if (Object.prototype.hasOwnProperty.call(cur.vars, name)) return cur;
+      cur = cur.parent;
+    }
+    return null;
+  }
+
+  let steps = 0;
+  function guard() { if (++steps > 5000) throw new Error('کۆد گەلەک درێژ بوو!'); }
+
+  function evalStmt(node, env) {
+    guard();
+    if (node.type === 'block') {
+      const local = createEnv(env);
+      for (const s of node.stmts) {
+        const res = evalStmt(s, local);
+        if (res && res.signal === 'break') return res;
+      }
+      return null;
+    }
+    if (node.type === 'vardecl') {
+      for (const d of node.decls) {
+        if (Object.prototype.hasOwnProperty.call(env.vars, d.name)) {
+          throw new Error(`خەلەتی د ڕێزا ${node.line}: گۆڕاوێ '${d.name}' پێشتر هاتیە ناساندن!`);
+        }
+        let val = d.init ? evalExpr(d.init, env) : (node.varType === 'string' ? '' : node.varType === 'bool' ? false : 0);
+        if (node.varType === 'int' && typeof val === 'number') val = Math.trunc(val);
+        env.vars[d.name] = val;
+        env.types[d.name] = node.varType;
+      }
+      return null;
+    }
+    if (node.type === 'if') {
+      const cond = evalExpr(node.cond, env);
+      if (typeof cond !== 'boolean') {
+        throw new Error(`خەلەتی د ڕێزا ${node.line}: د ناڤ مەرجێ if دا پێدڤیە ئەنجام Boolean (true/false) بیت! دبیت تە '=' بکارئینابیت ل شوینا '=='!`);
+      }
+      if (cond) return evalStmt(node.thenBranch, env);
+      else if (node.elseBranch) return evalStmt(node.elseBranch, env);
+      return null;
+    }
+    if (node.type === 'switch') {
+      const val = evalExpr(node.expr, env);
+      let matchedSection = null;
+      let defaultSection = null;
+      for (const sec of node.sections) {
+        for (const lbl of sec.labels) {
+          if (lbl.isDefault) defaultSection = sec;
+          else if (evalExpr(lbl.expr, env) === val) { matchedSection = sec; break; }
+        }
+        if (matchedSection) break;
+      }
+      const target = matchedSection || defaultSection;
+      if (target) {
+        const local = createEnv(env);
+        for (const s of target.body) {
+          const res = evalStmt(s, local);
+          if (res && res.signal === 'break') break;
+        }
+      }
+      return null;
+    }
+    if (node.type === 'break') return { signal: 'break' };
+    if (node.type === 'exprstmt') { evalExpr(node.expr, env); return null; }
+  }
+
+  function evalExpr(node, env) {
+    guard();
+    if (node.type === 'lit') return node.value;
+    if (node.type === 'interp') {
+      return node.raw.replace(/\{([^}]+)\}/g, (_, exprStr) => {
+        const subEnv = findEnv(env, exprStr.trim());
+        if (subEnv) return csFormat(subEnv.vars[exprStr.trim()]);
+        // Simple fallback evaluation inside {}
+        return exprStr;
+      });
+    }
+    if (node.type === 'var') {
+      const e = findEnv(env, node.name);
+      if (!e) throw new Error(`خەلەتی د ڕێزا ${node.line}: گۆڕاوێ '${node.name}' نەهاتیە ناساندن!`);
+      return e.vars[node.name];
+    }
+    if (node.type === 'assign') {
+      const e = findEnv(env, node.name);
+      if (!e) throw new Error(`خەلەتی د ڕێزا ${node.line}: گۆڕاوێ '${node.name}' نەهاتیە ناساندن!`);
+      const rhs = evalExpr(node.right, env);
+      if (node.op === '=') e.vars[node.name] = rhs;
+      else if (node.op === '+=') e.vars[node.name] += rhs;
+      else if (node.op === '-=') e.vars[node.name] -= rhs;
+      else if (node.op === '*=') e.vars[node.name] *= rhs;
+      else if (node.op === '/=') e.vars[node.name] /= rhs;
+      if (e.types[node.name] === 'int') e.vars[node.name] = Math.trunc(e.vars[node.name]);
+      return e.vars[node.name];
+    }
+    if (node.type === 'postfix') {
+      const e = findEnv(env, node.name);
+      if (!e) throw new Error(`خەلەتی د ڕێزا ${node.line}: گۆڕاوێ '${node.name}' نەهاتیە ناساندن!`);
+      const old = e.vars[node.name];
+      e.vars[node.name] = node.op === '++' ? old + 1 : old - 1;
+      return old;
+    }
+    if (node.type === 'ternary') {
+      const c = evalExpr(node.cond, env);
+      if (typeof c !== 'boolean') throw new Error(`خەلەتی د ڕێزا ${node.line}: مەرجێ Ternary پێدڤیە true یان false بیت!`);
+      return c ? evalExpr(node.tExpr, env) : evalExpr(node.fExpr, env);
+    }
+    if (node.type === 'unary') {
+      const v = evalExpr(node.arg, env);
+      if (node.op === '!') return !v;
+      if (node.op === '-') return -v;
+      if (node.op === '+') return +v;
+    }
+    if (node.type === 'bin') {
+      if (node.op === '&&') return Boolean(evalExpr(node.left, env)) && Boolean(evalExpr(node.right, env));
+      if (node.op === '||') return Boolean(evalExpr(node.left, env)) || Boolean(evalExpr(node.right, env));
+      const l = evalExpr(node.left, env);
+      const r = evalExpr(node.right, env);
+      switch (node.op) {
+        case '+':
+          if (typeof l === 'string' || typeof r === 'string') return csFormat(l) + csFormat(r);
+          return l + r;
+        case '-': return l - r;
+        case '*': return l * r;
+        case '/':
+          if (r === 0) throw new Error('خەلەتی: نەشێی ژمارەی دابەش بکەی ل سەر سفرێ (DivideByZeroException)!');
+          if (Number.isInteger(l) && Number.isInteger(r)) return Math.trunc(l / r);
+          return l / r;
+        case '%': return l % r;
+        case '<': return l < r;
+        case '<=': return l <= r;
+        case '>': return l > r;
+        case '>=': return l >= r;
+        case '==': return l === r;
+        case '!=': return l !== r;
+      }
+    }
+    if (node.type === 'call') {
+      if (node.obj.type === 'var' && node.obj.name === 'Console') {
+        const vals = node.args.map(a => evalExpr(a, env));
+        if (node.method === 'WriteLine') {
+          output.push(vals.length ? csFormat(vals[0]) : '');
+          output.push('\n');
+          return null;
+        }
+        if (node.method === 'Write') {
+          output.push(vals.length ? csFormat(vals[0]) : '');
+          return null;
+        }
+        throw new Error(`خەلەتی د ڕێزا ${node.line}: Console.${node.method} خەلەتە! ل شوینا وێ WriteLine یان Write بکاربینە (ب پیتا گر).`);
+      }
+      if (node.obj.type === 'var' && node.obj.name === 'console') {
+        throw new Error(`خەلەتی د ڕێزا ${node.line}: پێدڤیە 'Console' ب پیتا C یا گر بهێتە نڤیسین!`);
+      }
+      throw new Error(`خەلەتی د ڕێزا ${node.line}: فەنکشنێ نەنیاس '${node.method}'`);
+    }
+    if (node.type === 'member' && node.obj.type === 'var' && node.prop === 'Length') {
+      const e = findEnv(env, node.obj.name);
+      if (e && typeof e.vars[node.obj.name] === 'string') return e.vars[node.obj.name].length;
+    }
+    throw new Error('خەلەتی د شلوڤەکرنا ڕستەیێ دا!');
+  }
+
+  const globalEnv = createEnv(null);
+  for (const s of ast) {
+    const res = evalStmt(s, globalEnv);
+    if (res && res.signal === 'break') throw new Error("نابیت 'break' ژ دەرڤەی switch بهێتە بکارئینان!");
+  }
+  return output.join('').replace(/\n$/, '');
+}
+
+// ============================================================================
+// 2. ALL 17 SLIDES DATA (100% MATCH TO PDF + BADINI + EXTRA + 2 Qs EACH)
+// ============================================================================
+const slidesData = [
+  {
+    num: 1,
+    en: "Fundamentals of Programming by C# (Intro)",
+    kuTitle: "دەستپێک و ناساندنا مەلزەمێ",
+    slideCode: `// Akre University for Applied Science (AUAS)
+// Akre Technical Institute - IT Department
+// Course: Fundamentals of Programming by C#
+// Lecturer: Kazheen Isamel Taher (2024 - 2025)`,
+    explain: `
+      <p>سلایدێ ئێکێ بەرپەڕێ سەرەکی یێ مەلزەما مەیە ژ <strong>زانکۆیا ئاکرێ بۆ زانستێن کرداری (AUAS) / پەیمانگەها تەکنیکی یا ئاکرێ - بەشێ IT</strong>.</p>
+      <p>ئەڤ بابەتە یێ گرێدایە ب چاوانیا <strong>بڕیاردانێ (Decision Making / Conditions)</strong> د ناڤ زمانێ پرۆگرامسازیا <strong>C#</strong> دا. د پرۆگرامسازیێ دا، بەرنامە هەمی جاران ڕێز ب ڕێز وەک ئێک کار ناکەت؛ گەلەک جاران پێدڤیە بەرنامە پشکنینێ بکەت و ل دویڤ مەرجان بڕیارێ بدەت کا کیژ کۆد جێبەجێ ببیت!</p>
+    `,
+    examples: [
+      {
+        title: "نموونا سادە یا چاپکرنێ د C# دا",
+        code: `string university = "AUAS - Akre";\nint year = 2025;\nConsole.WriteLine("Welcome to " + university);\nConsole.WriteLine("Year: " + year);`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "مەبەست ژ بابەتێ (C# Conditions) د پرۆگرامسازیێ دا چییە؟",
+        options: [
+          "دا بەرنامە بشێت ل دویڤ مەرجان بڕیارێ بدەت و ڕێڕەوا جێبەجێکرنێ بگوهۆڕیت",
+          "تەنێ بۆ ڕەنگکرنا پەیڤان د شاشێ دا",
+          "بۆ ژێبرنا فایڵێن کۆمپیوتەری",
+          "چ گرنگی نینە و هەمی ڕێز ب زۆری کار دکەن"
+        ],
+        answer: 0,
+        why: "ڕاستە! مەرج (Conditions) د زمانێ C# دا بۆ وێ چەندێ نە دا بەرنامە پشکنینێ بکەت و ل دویڤ ڕاست یان خەلەتبوونا مەرجی بڕیارا جێبەجێکرنا کۆدی بدەت."
+      },
+      {
+        type: "code",
+        q: "کۆدەکێ C# بنڤیسە کو گۆڕاوەکێ string ب ناڤێ dept بەهایێ \"IT Department\" تێدا بیت، و ب Console.WriteLine ل سەر شاشێ چاپ بکەت.",
+        starter: `// کۆدێ خۆ ل ڤێرە بنڤیسە\n`,
+        solution: `string dept = "IT Department";\nConsole.WriteLine(dept);`
+      }
+    ]
+  },
+  {
+    num: 2,
+    en: "C# Conditions & Comparison Operators",
+    kuTitle: "مەرجێن ماتماتیکی و بەراوردکرن د C# دا",
+    slideCode: `a < b   // کێمتر ژ (Less than)
+a <= b  // کێمتر یان یەکسان (Less than or equal to)
+a > b   // مەزنتر ژ (Greater than)
+a >= b  // مەزنتر یان یەکسان (Greater than or equal to)
+a == b  // یەکسانە ب (Equal to)
+a != b  // یەکسان نینە ب (Not Equal to)`,
+    explain: `
+      <p>د سلایدێ دووێ دا دبێژیت: C# پشتەڤانیێ ل هەمان نیشانێن بەراوردکرنا بیرکاریێ (ماتماتیکێ) دکەت دا بڕیارێ بدەت کا دوو تشت چاوانە ل گەل ئێک. ئەنجامێ هەر ئێک ژ ڤان نیشانان هەردەم یان <code class="inline">true</code> (ڕاستە) یان <code class="inline">false</code> (خەلەتە).</p>
+      <div class="note-box">
+        <strong>⚠️ تێبینیەکا زێڕین:</strong> د C# دا، ئێک نیشانا <code class="inline">=</code> ڕامانا وێ <strong>دانانە</strong> (بۆ نموونە <code class="inline">x = 5</code>)، بەلێ دوو نیشانێن <code class="inline">==</code> بۆ <strong>پشکنینا یەکسانیێ</strong> دهێتە بکارئینان (ئایا <code class="inline">x == 5</code> یە؟).
+      </div>
+    `,
+    examples: [
+      {
+        title: "نموونا هەمی نیشانێن بەراوردکرنێ",
+        code: `int a = 10;\nint b = 20;\nConsole.WriteLine(a < b);   // True\nConsole.WriteLine(a >= b);  // False\nConsole.WriteLine(a == 10); // True\nConsole.WriteLine(a != b);  // True`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "ئەگەر a = 15 و b = 15 بن، ئەنجامێ (a != b) چییە؟",
+        options: ["True", "False", "15", "Error"],
+        answer: 1,
+        why: "چونکی != ڕامانا وێ 'یەکسان نینە'، و 15 یەکسانە ب 15، لەوڕا ئەنجام Falseە."
+      },
+      {
+        type: "code",
+        q: "دوو گۆڕاوان دروست بکە: int x = 25; و int y = 25; و ب Console.WriteLine ئەنجامێ (x >= y) و (x == y) چاپ بکە.",
+        starter: `int x = 25;\nint y = 25;\n// دەرئەنجامان چاپ بکە\n`,
+        solution: `int x = 25;\nint y = 25;\nConsole.WriteLine(x >= y);\nConsole.WriteLine(x == y);`
+      }
+    ]
+  },
+  {
+    num: 3,
+    en: "Types of Conditional Statements",
+    kuTitle: "جۆرێن ڕستێن مەرجی د C# دا",
+    slideCode: `// C# has the following conditional statements:
+1. if statement
+2. else statement
+3. else if statement
+4. switch case statement
+5. Nested if statement`,
+    explain: `
+      <p>سلایدێ سێیێ هەمی ئامرازێن بڕیاردانێ د C# دا بۆ مە ڕێز دکەت کو د سلایدێن بهێن دا ئێک ب ئێک دێ وان خوینین:</p>
+      <ul>
+        <li><strong>if statement:</strong> ئەگەر مەرج ڕاست بوو، ڤی کۆدی جێبەجێ بکە.</li>
+        <li><strong>else statement:</strong> ئەگەر مەرج خەلەت بوو، ڤی کۆدێ دی جێبەجێ بکە.</li>
+        <li><strong>else if statement:</strong> ئەگەر مەرجێ ئێکێ خەلەت بوو، مەرجەکێ نووی تاقی بکە.</li>
+        <li><strong>switch case statement:</strong> هەلبژارتنا بلۆکەکێ ژ ناڤ گەلەک حالەتان دا (بۆ بەهایێن دیارکری).</li>
+        <li><strong>Nested if statement:</strong> مەرجەکێ <code class="inline">if</code> د ناڤ <code class="inline">if</code> یان <code class="inline">else</code>ەکێ دی دا.</li>
       </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> کوردناسێن <strong>بیانی</strong> پێش کوردان دەست پێ کر. سالا راپەڕینێ <strong>١٩٩١</strong> و قۆناغا خواندنێ <strong>قۆناغا یەکەم</strong>ە.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١</h4>
-      <div class="q"><div class="q-t"><span>١. بابەتێ کوردۆلۆجی ل زانکۆ و پەیمانگەهێن کوردستانێ بۆ کیژ قۆناغێ هاتە بڕیاردان؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) قۆناغا یەکەم</button><button class="opt" onclick="ans(this,0)">ب) قۆناغا دووەم</button><button class="opt" onclick="ans(this,0)">ج) قۆناغا سێیەم</button><button class="opt" onclick="ans(this,0)">د) قۆناغا چوارەم</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) قۆناغا یەکەم</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. کوردۆلۆجی ژ کیژ ژ ئەڤان بابەتان دکۆڵیتەڤە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) مێژوو و زمان و ئەدەب بتنێ</button><button class="opt" onclick="ans(this,0)">ب) جوگرافیا و ئەتنۆگرافیا بتنێ</button><button class="opt" onclick="ans(this,0)">ج) کەلتور بتنێ</button><button class="opt" onclick="ans(this,1)">د) هەمی پێکڤە راستن</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ د) هەمی پێکڤە راستن</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. کوردناسێن کورد بەری کوردناسێن بیانی دەست ب لێکۆڵینێ لسەر کوردان کر.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — بیانی بەری کوردان بوون.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. هەولێن کوردناسێن بیانی هەمی دەمێ بێ زیان بوون و ب بەلگە لسەر نەژادێ کورد گۆتینە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — گەلەک جاران بێ بەلگە و بێ بنەما گۆتینە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. بڕیارا خواندنا کوردۆلۆجی پشتی راپەڕینا گەلێ کورد ل سالا _____ هاتە دان.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ ١٩٩١</div></details></div>
-    </div>
-  </div>
-</section>
+    `,
+    examples: [
+      {
+        title: "بەراوردەکا ب لەز: ئێک مەرج vs گەلەک مەرج",
+        code: `int battery = 15;\nif (battery < 20) {\n  Console.WriteLine("Low Battery!");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "کیژ ژ ڤان نە ژ ڕستێن مەرجی (Conditional Statements) یە د سلایدێ ٣ دا؟",
+        options: ["if statement", "switch case statement", "for loop statement", "Nested if statement"],
+        answer: 2,
+        why: "for loop بۆ دووبارەکرنێ (Loops) دهێتە بکارئینان، نەک وەک ڕستەیا مەرجی د سلایدێ ٣ دا."
+      },
+      {
+        type: "code",
+        q: "بۆ ڤێ نموونێ، تەنێ بکارئینانا 'if' کۆدەکی بنڤیسە: ئەگەر int speed = 130; مەزنتر بیت ژ 120، بنڤیسە \"Slow down!\".",
+        starter: `int speed = 130;\n// مەرجی بنڤیسە\n`,
+        solution: `int speed = 130;\nif (speed > 120) {\n  Console.WriteLine("Slow down!");\n}`
+      }
+    ]
+  },
+  {
+    num: 4,
+    en: "C# if Statement",
+    kuTitle: "ڕستەیا if د C# دا (پیتا بچویک!)",
+    slideCode: `if (condition) {
+  // block of code to be executed if the condition is True
+}
 
-<!-- SLIDE 2 -->
-<section class="card" id="s2">
-  <div class="card-h"><span class="s-num">سلاید ٢</span><h2 class="s-title">زاراڤ و مێژوویا کوردستانێ</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>زاراڤ:</strong> پەیڤەکا دارێتی یە ژ (<strong>کورد + ستان</strong>) = جهێ/ئاخا کوردان ب زاراڤێ (جوگرافی و نەتەوەیی). بۆچوونەکا دی: وشەکا فارسی یە ب مانا وەلاتێ کوردان.</li>
-        <li><strong>ناڤێن کەڤن و مانا وشێ:</strong> د کەڤندا (<strong>عیلام، سوپارتو، کوتی، میدی، وەلاتێ دناڤبەرا هەردوو رووباران</strong>). مانا وشا کوردستان: (<strong>چەلەنگ، زیرەک، سەگڤان</strong>).</li>
-        <li><strong>ئاڤەدانی و ئایین:</strong> ژ <strong>٤٠ تا ٦٠ هزار سالان بەری زایینی</strong> مرۆڤ لسەر هەبوو. لدویڤ (تەورات، ئینجیل، قورئان) <strong>لاندکا مرۆڤان</strong> بوویە (ئادەم و حەوا، نوح، ئیبراهیم).</li>
-        <li><strong>دەولەت و میرگەهـ:</strong> دەولەتێن کەڤن (گوتی، لولوی، سوپارتی، میدی، کاشی). میرگەهـ (هەموزانی، دوستەکی، بوتان، هەکاری، بەهدینان، سوران، بابان، ئەردەلان، بەدلیسی).</li>
-        <li><strong>سەردەمێ ئیسلامی:</strong> کەڤنترین ژێدەر بۆ پەیڤا (کوردستان): <strong>(نزهة القلوب)</strong> یا <strong>(حەمدولڵا موستەوفی)</strong>. کەڤنترین نڤیسینا فەرمی بۆ ناڤێ کوردان: نامەیا <strong>(ئیمام عەلی)</strong> بۆ <strong>(زیادێ کورێ ئەبیهـ)</strong>.</li>
-        <li><strong>رەگەز و زمان:</strong> ژ لایێ رەگەزی <strong>ئاری</strong> نە، زمان <strong>هند و ئەورۆپی</strong> یە، لدویڤ شەرەفخانێ بەدلیسی ٤ دیالێکتن: <strong>کرمانجی، لوری، کەهلوری، گورانی</strong>. کوردناسی ل ئەورۆپا (ئیتالیا، فەرەنسا، ئەلمانیا، بەریتانیا) و روسیا و سۆڤێتی گەشە کر.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> نزهة القلوب (حەمدولڵا موستەوفی) = پەیڤا کوردستان؛ ناما ئیمام عەلی بۆ زیادێ کورێ ئەبیهـ = ناڤێ کوردان.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٢</h4>
-      <div class="q"><div class="q-t"><span>١. کەڤنترین ژێدەرێ موسلمانان کو پەیڤا (کوردستان) تێدا هاتی کیژە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) شەرەفنامە</button><button class="opt" onclick="ans(this,1)">ب) نزهة القلوب یا حەمدولڵا موستەوفی</button><button class="opt" onclick="ans(this,0)">ج) معجم البلدان</button><button class="opt" onclick="ans(this,0)">د) صورة الارض</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) نزهة القلوب یا حەمدولڵا موستەوفی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. لدویڤ شەرەفخانێ بەدلیسی، ٤ دیالێکتێن سەرەکی یێن کوردی کیژن؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) کرمانجی، لوری، کەهلوری، گورانی</button><button class="opt" onclick="ans(this,0)">ب) سۆرانی، بادینی، زازاکی، فارسی</button><button class="opt" onclick="ans(this,0)">ج) میدی، کوتی، لولوی، گورانی</button><button class="opt" onclick="ans(this,0)">د) هەورامی، لوری، عیلامی، کرمانجی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) کرمانجی، لوری، کەهلوری، گورانی</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. کەڤنترین نڤیسینا فەرمی یا ناڤێ کوردان نامەیا ئیمام عەلی بوو بۆ زیادێ کورێ ئەبیهـ.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. ژ لایێ رەگەزی ڤە مللەتێ کورد دگەل مللەتێن سامی دهێتە هژمارتن.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — دگەل مللەتێن ئاری دهێتە هژمارتن و زمان هند و ئەورۆپی یە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. مانا وشا کوردستان ب _____، _____، _____ دهێتە نیاسین.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ چەلەنگ، زیرەک، سەگڤان</div></details></div>
-    </div>
-  </div>
-</section>
+// Example from slide:
+if (20 > 18) {
+  Console.WriteLine("20 is greater than 18");
+}`,
+    explain: `
+      <p>ڕستەیا <code class="inline">if</code> بۆ دیارکرنا بلۆکەکێ کۆدی دهێتە بکارئینان کو دێ جێبەجێ بیت <strong>تەنێ ئەگەر مەرج یێ ڕاست (True) بیت</strong>.</p>
+      <div class="note-box">
+        <strong>🔥 تێبینیا سلایدێ ٤ (زۆر گرنگە بۆ ئەزموونێ!):</strong> پەیڤا <code class="inline">if</code> پێدڤیە ب <strong>پیتێن بچویک (lowercase)</strong> بهێتە نڤیسین. ئەگەر تۆ ب پیتێن گر بنڤیسی وەک <code class="inline">If</code> یان <code class="inline">IF</code> دێ <strong>Error</strong> چێبیت!
+      </div>
+    `,
+    examples: [
+      {
+        title: "نموونا پشکنینا تەمەنی",
+        code: `int age = 21;\nif (age >= 18) {\n  Console.WriteLine("Welcome, you are an adult.");\n}`
+      },
+      {
+        title: "تێست: ئەگەر مەرج خەلەت بیت چ چاپ نابیت",
+        code: `int price = 40;\nif (price > 100) {\n  Console.WriteLine("Expensive!");\n}\nConsole.WriteLine("End of program.");`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "ئەگەر د C# دا بنڤیسین: If (10 > 5) { Console.WriteLine(\"Yes\"); } دێ چ ڕوودەت؟",
+        options: [
+          "دێ Yes چاپ بیت",
+          "دێ چ تشت چاپ نەبیت",
+          "دێ خەلەتی (Compile Error) چێبیت چونکی If ب پیتا گر هاتیە نڤیسین",
+          "دێ No چاپ بیت"
+        ],
+        answer: 2,
+        why: "زمانێ C# یێ هەستیارە بەرامبەر پیتێن گر و بچویک (Case-Sensitive). پێدڤیە هەردەم 'if' ب پیتێن بچویک بهێتە نڤیسین."
+      },
+      {
+        type: "code",
+        q: "بەرنامەکی بنڤیسە: گۆڕاوەکێ int temp = 38; دروست بکە. ئەگەر temp > 30 بیت، بنڤیسە \"It is hot today\".",
+        starter: `int temp = 38;\n`,
+        solution: `int temp = 38;\nif (temp > 30) {\n  Console.WriteLine("It is hot today");\n}`
+      }
+    ]
+  },
+  {
+    num: 5,
+    en: "Single-line vs Multiple-line if",
+    kuTitle: "ڕستەیا ئێک دێڕی (بێی { }) vs فرە دێڕی (ب { })",
+    slideCode: `// Single line statement (no braces {}):
+int x = 10;
+int y = 5;
+if (x > y)
+  Console.WriteLine("x is greater than y");
+Console.WriteLine("Single line statement example");
 
-<!-- SLIDE 3 -->
-<section class="card" id="s3">
-  <div class="card-h"><span class="s-num">سلاید ٣</span><h2 class="s-title">ئەگەرێن درەنگ بکارئینانا زاراڤێ کوردستان</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>١- نەجێگیریا سیاسی:</strong> وەلاتێ کوردان ژ لایێ سەقامگیریێ ڤە جێگیر نەبوو؛ دەستهەلات ژ لایێ عەشیرەت و هۆزان دهاتە برێڤەبرن، لەوما هەر هەرێمەک ب ناڤێ هۆزەکێ دهاتە ناڤکرن.</li>
-        <li><strong>٢- گوهۆرینا زمانی:</strong> زاراڤێ کوردستانێ زاراڤەکێ نوی یە بەراورد دگەل مێژوویا وەلاتێ کوردان، چونکی زمان بەردەوام د گوهۆرینێ دایە (پەیڤێن نوی دهێن و یێن کەڤن دهێنە ژدەستدان).</li>
-        <li><strong>٣- کێمیا هەستا نەتەوەیی:</strong> خەلکێ خۆجهـ ناڤێ وەلاتێ خۆ نەدانا، دگۆت (باژێرێ من، گوندێ مە)، ئانکو هەستا نەتەوەیی یا کێم بوو.</li>
+// Multiple lines statements (with braces {}):
+if (x > y) {
+  Console.WriteLine("x is greater than y");
+  Console.WriteLine("The value of x is:" + x);
+}
+Console.WriteLine("Multi line statements example");`,
+    explain: `
+      <p>سلایدێ ٥ جیاوازیەکا گەلەک گرنگ نیشا مە ددەت:</p>
+      <ul>
+        <li><strong>ئێک دێڕی (بێی کەوانێن <code class="inline">{ }</code>):</strong> ئەگەر تۆ <code class="inline">{ }</code> نەنڤیسی، هینگێ <strong>تەنێ ئێک ڕێز</strong> یا ئێکسەر پشتی <code class="inline">if</code> سەر ب مەرجی ڤەیە! ڕێزا دووێ (<code class="inline">Single line statement example</code>) چ پەیوەندی ب <code class="inline">if</code>ێ ڤە نینە و د هەمی حالەتان دا دێ چاپ بیت (هەتا ئەگەر <code class="inline">x > y</code> خەلەت ژی بیت!).</li>
+        <li><strong>فرە دێڕی (ب <code class="inline">{ }</code>):</strong> ئەگەر تە بڤێت دوو ڕێز یان پتر د ناڤ مەرجی دا بن، مەجبووری ب <code class="inline">{ }</code> کۆم بکەی.</li>
       </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> سێ ئەگەرێن سەرەکی نە: هەرێم ب ناڤێ هۆزان بوون + گوهۆرینا زمانی + کێمیا هەستا نەتەوەیی.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٣</h4>
-      <div class="q"><div class="q-t"><span>١. ژ بەر دەستهەلاتا عەشیرەت و هۆزان، هەر هەرێمەک ب چ ناڤ دهاتە ناڤکرن؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) کوردستان</button><button class="opt" onclick="ans(this,1)">ب) ناڤێ هۆزەکێ</button><button class="opt" onclick="ans(this,0)">ج) ناڤێ شاهەکی</button><button class="opt" onclick="ans(this,0)">د) ناڤێ چیایەکی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) ناڤێ هۆزەکێ</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. گۆتنا خەلکێ خۆجهـ ب شێوێ (باژێرێ من، گوندێ مە) نیشانا چ بوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) بەرفرەهبوونا ئابووری</button><button class="opt" onclick="ans(this,1)">ب) کێمبوونا هەستا نەتەوەیی</button><button class="opt" onclick="ans(this,0)">ج) هەبوونا دەولەتەکێ</button><button class="opt" onclick="ans(this,0)">د) تێکەلیا بازرگانی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) کێمبوونا هەستا نەتەوەیی</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. زاراڤێ کوردستانێ زاراڤەکێ کەڤنترە ژ مێژوویا وەلاتێ کوردان.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — زاراڤەکێ نوی یە بەراورد دگەل مێژوویا وەلاتێ کوردان.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. ژ بەر گوهۆرینا زمانی، هندەک پەیڤێن نوی دهێن و یێن کەڤن دهێنە ژدەستدان.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. د کەڤندا دەستهەلاتا دەڤەرا کوردستانێ ژ لایێ _____ و هۆزان ڤە دهاتە برێڤەبرن.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ عەشیرەت</div></details></div>
-    </div>
-  </div>
-</section>
+    `,
+    examples: [
+      {
+        title: "تەلهـ: ببینە دەمێ x بچویکترە ژ y چ چاپ دبیت!",
+        code: `int x = 2;\nint y = 5;\nif (x > y)\n  Console.WriteLine("x is greater than y"); // ناچاپبیت\nConsole.WriteLine("Single line statement example"); // ئەڤە هەر دێ چاپ بیت!`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د کۆدێ Single-line یێ سلایدێ ٥ دا، ئەگەر x = 3 و y = 5 بن، دێ چ چاپ بیت؟",
+        options: [
+          "چ تشت چاپ نابیت",
+          "تەنێ \"x is greater than y\" چاپ دبیت",
+          "تەنێ \"Single line statement example\" چاپ دبیت",
+          "هەردوو ڕێز چاپ دبن"
+        ],
+        answer: 2,
+        why: "ژبەر نەبوونا { }، تەنێ ڕێزا ئێکێ گرێدای مەرجێ (x > y) یە کو خەلەتە، بەلێ ڕێزا دووێ ژ دەرڤەی ifە و هەردەم چاپ دبیت!"
+      },
+      {
+        type: "code",
+        q: "کۆدەکی بنڤیسە: int score = 90; ئەگەر score >= 50 بیت، د ناڤ { } دا دوو ڕێزان چاپ بکە: \"Passed\" و \"Score: \" + score.",
+        starter: `int score = 90;\n`,
+        solution: `int score = 90;\nif (score >= 50) {\n  Console.WriteLine("Passed");\n  Console.WriteLine("Score: " + score);\n}`
+      }
+    ]
+  },
+  {
+    num: 6,
+    en: "C# else Statement",
+    kuTitle: "ڕستەیا else (ئەگەر نە...)",
+    slideCode: `if (condition) {
+  // block of code to be executed if the condition is True
+} else {
+  // block of code to be executed if the condition is False
+}`,
+    explain: `
+      <p>ڕستەیا <code class="inline">else</code> بۆ وێ چەندێ دهێتە بکارئینان کو کۆدەک بهێتە جێبەجێکرن <strong>ئەگەر مەرجێ د ناڤ <code class="inline">if</code> دا خەلەت (False) دەرکەفت</strong>.</p>
+      <p>واتە بەرنامە دوو ڕێیان ددەتە تە: یان ڕێیا <code class="inline">if</code> (دەمێ ڕاستە) یان ڕێیا <code class="inline">else</code> (دەمێ خەلەتە). هەردەم تەنێ ئێک ژ وان کار دکەت!</p>
+    `,
+    examples: [
+      {
+        title: "پشکنینا ژمارا جووت (Even) یان تاک (Odd)",
+        code: `int num = 11;\nif (num % 2 == 0) {\n  Console.WriteLine("Even number (جووت)");\n} else {\n  Console.WriteLine("Odd number (تاک)");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "کەنگی کۆدێ د ناڤ بلۆکێ 'else' دا جێبەجێ دبیت؟",
+        options: [
+          "دەمێ مەرجێ 'if' یێ True بیت",
+          "دەمێ مەرجێ 'if' یێ False بیت",
+          "هەردەم پێکڤە ل گەل 'if' جێبەجێ دبیت",
+          "تەنێ د ناڤ switch دا"
+        ],
+        answer: 1,
+        why: "کۆدێ د ناڤ else دا تەنێ وەختێ جێبەجێ دبیت کو مەرجێ if یێ False (خەلەت) بیت."
+      },
+      {
+        type: "code",
+        q: "بەرنامەکی بنڤیسە: int number = 14; ئەگەر number % 2 == 0 بیت بنڤیسە \"Even\"، ئەگەر نە بنڤیسە \"Odd\".",
+        starter: `int number = 14;\n`,
+        solution: `int number = 14;\nif (number % 2 == 0) {\n  Console.WriteLine("Even");\n} else {\n  Console.WriteLine("Odd");\n}`
+      }
+    ]
+  },
+  {
+    num: 7,
+    en: "C# else Example",
+    kuTitle: "نموونا پراکتیکی یا else (دەرچوون یان کەفتن)",
+    slideCode: `int csharp = 70;
+if (csharp >= 50)
+{
+  Console.WriteLine("Congratulations, you passed");
+}
+else
+{
+  Console.WriteLine("Sorry, you failed");
+}
+// Outputs: Congratulations, you passed`,
+    explain: `
+      <p>د سلایدێ ٧ دا، نمرەیا قوتابی د ماددێ C# دا <code class="inline">70</code> یە. پشکنینێ دکەت کا <code class="inline">csharp >= 50</code> یە. ژبەر کو <code class="inline">70 >= 50</code> ڕاستە (<code class="inline">True</code>)، دێ پەیاما دەرچوونێ چاپ کەت و بلۆکێ <code class="inline">else</code> پشتگوهـ دەت.</p>
+      <p>ئەگەر نمرە بۆ نموونە <code class="inline">49</code> با، مەرج خەلەت دبوو و دێ چووبا ناڤ <code class="inline">else</code> و نڤیسیبا <code class="inline">"Sorry, you failed"</code>.</p>
+    `,
+    examples: [
+      {
+        title: "نموونا کەفتنێ (نمرە ٤٥)",
+        code: `int csharp = 45;\nif (csharp >= 50) {\n  Console.WriteLine("Congratulations, you passed");\n} else {\n  Console.WriteLine("Sorry, you failed");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د نموونا سلایدێ ٧ دا، ئەگەر نمرە csharp = 50 بیت، دێ چ چاپ بیت؟",
+        options: [
+          "Sorry, you failed",
+          "Congratulations, you passed",
+          "چ تشت چاپ نابیت",
+          "هەردوو پەیام چاپ دبن"
+        ],
+        answer: 1,
+        why: "چونکی نیشانا >= هاتیە بکارئینان (مەزنتر یان یەکسان)، و 50 یەکسانە ب 50، ئەنجام Trueە و پاس دبیت!"
+      },
+      {
+        type: "code",
+        q: "بەرنامەکی بنڤیسە: int balance = 300; ئەگەر balance >= 500 بیت بنڤیسە \"You can buy the phone\"، ئەگەر نە بنڤیسە \"Not enough money\".",
+        starter: `int balance = 300;\n`,
+        solution: `int balance = 300;\nif (balance >= 500) {\n  Console.WriteLine("You can buy the phone");\n} else {\n  Console.WriteLine("Not enough money");\n}`
+      }
+    ]
+  },
+  {
+    num: 8,
+    en: "C# else if Statement",
+    kuTitle: "ڕستەیا else if (پتر ژ دوو ئەگەران)",
+    slideCode: `if (condition1) {
+  // block of code if condition1 is True
+} else if (condition2) {
+  // block of code if condition1 is false and condition2 is True
+} else {
+  // block of code if condition1 is false and condition2 is False
+}`,
+    explain: `
+      <p>وەختێ مە پتر ژ دوو ئەگەران هەبن، <code class="inline">else if</code> بکاردهێت! ڕامانا وێ ئەوە: «ئەگەر مەرجێ ئێکێ خەلەت بوو، وەرە ڤی مەرجێ دی تاقی بکە».</p>
+      <p><strong>تێبینی:</strong> د زنجیرەکا <code class="inline">if ... else if ... else</code> دا، C# ژ سەری دێ دەست ب پشکنینێ کەت؛ هەر دەمێ <strong>ئێکەم</strong> مەرج ڕاست دەرکەفت، کۆدێ وێ جێبەجێ دکەت و ژ هەمی زنجیرێ دەردکەڤیت!</p>
+    `,
+    examples: [
+      {
+        title: "پشکنینا ژمارێ: پۆزەتیڤ، نێگەتیڤ، یان سفر",
+        code: `int n = -8;\nif (n > 0) {\n  Console.WriteLine("Positive");\n} else if (n < 0) {\n  Console.WriteLine("Negative");\n} else {\n  Console.WriteLine("Zero");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د زنجیرەکا (if -> else if -> else) دا، ئەگەر هەم condition1 و هەم condition2 د ڕاست بن، کیژ دێ کار کەت؟",
+        options: [
+          "هەردوو پێکڤە دێ کار کەن",
+          "تەنێ بلۆکێ condition1 (یێ ئێکێ) دێ کار کەت",
+          "تەنێ بلۆکێ condition2 دێ کار کەت",
+          "بلۆکێ else دێ کار کەت"
+        ],
+        answer: 1,
+        why: "چونکی C# ل سەری دەست پێدکەت و پشتی دەرکەفتنا ئێکەم True، مەرجێن بنێ خۆ پشکنین ناکەت."
+      },
+      {
+        type: "code",
+        q: "بەرنامەکی بنڤیسە: int time = 15; ئەگەر time < 12 بنڤیسە \"Good morning\"، else if time < 18 بنڤیسە \"Good afternoon\"، else بنڤیسە \"Good evening\".",
+        starter: `int time = 15;\n`,
+        solution: `int time = 15;\nif (time < 12) {\n  Console.WriteLine("Good morning");\n} else if (time < 18) {\n  Console.WriteLine("Good afternoon");\n} else {\n  Console.WriteLine("Good evening");\n}`
+      }
+    ]
+  },
+  {
+    num: 9,
+    en: "C# else if Example",
+    kuTitle: "نموونا بەراوردکرنا دوو ژماران ب else if",
+    slideCode: `int i = 50;
+int j = 70;
+if (i > j)
+{
+  Console.WriteLine("i is greater than j");
+}
+else if (i < j)
+{
+  Console.WriteLine("j is greater than i");
+}
+else
+{
+  Console.WriteLine("i is equal to j");
+}`,
+    explain: `
+      <p>د سلایدێ ٩ دا، <code class="inline">i = 50</code> و <code class="inline">j = 70</code>:</p>
+      <ol>
+        <li>ئێکەم پشکنین <code class="inline">50 > 70</code> ← خەلەتە (False).</li>
+        <li>دووەم پشکنین <code class="inline">50 < 70</code> ← ڕاستە (True)! لەوڕا دێ <code class="inline">"j is greater than i"</code> چاپ کەت.</li>
+        <li>بلۆکێ <code class="inline">else</code> ناهێتە جێبەجێکرن.</li>
+      </ol>
+    `,
+    examples: [
+      {
+        title: "نموونا پلەیێن نمران (A, B, C, F)",
+        code: `int mark = 84;\nif (mark >= 90) {\n  Console.WriteLine("Grade: A");\n} else if (mark >= 75) {\n  Console.WriteLine("Grade: B");\n} else if (mark >= 50) {\n  Console.WriteLine("Grade: C");\n} else {\n  Console.WriteLine("Grade: Fail");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د نموونا سلایدێ ٩ دا، ئەگەر i = 70 و j = 70 بن، دێ کیژ پەیام دەرکەڤیت؟",
+        options: [
+          "i is greater than j",
+          "j is greater than i",
+          "i is equal to j",
+          "چ پەیام دەرناکەڤیت"
+        ],
+        answer: 2,
+        why: "چونکی 70 > 70 خەلەتە، و 70 < 70 ژی خەلەتە، لەوڕا دێ چیتە ناڤ else و 'i is equal to j' چاپ کەت."
+      },
+      {
+        type: "code",
+        q: "سیستەمێ نمران بنڤیسە بۆ int mark = 62; ئەگەر >= 85 بنڤیسە \"Excellent\"، ئەگەر >= 50 بنڤیسە \"Pass\"، ئەگەر نە بنڤیسە \"Fail\".",
+        starter: `int mark = 62;\n`,
+        solution: `int mark = 62;\nif (mark >= 85) {\n  Console.WriteLine("Excellent");\n} else if (mark >= 50) {\n  Console.WriteLine("Pass");\n} else {\n  Console.WriteLine("Fail");\n}`
+      }
+    ]
+  },
+  {
+    num: 10,
+    en: "C# Ternary Operator (? :)",
+    kuTitle: "ئۆپەرەیتەرێ سێیانی (Ternary Operator) — کورتکرنا if/else",
+    slideCode: `// Syntax:
+variable = (condition) ? expressionTrue : expressionFalse;
 
-<!-- SLIDE 4 -->
-<section class="card" id="s4">
-  <div class="card-h"><span class="s-num">سلاید ٤</span><h2 class="s-title">کوردۆلۆجی (کوردناسی) و دیرۆکا وێ</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>پێناسە:</strong> ئەو زانستە کو خۆ بۆ ناساندنا نەتەوەیێ کورد و دیارکرنا ناسنامەیا نەتەوی دکەت ژ لایێ نەژاد، دیرۆک، زمان، دیالێکت، فۆلکلۆر، ئەتنۆگرافیا تیتالان، نیشتمان، هونەر، ئاین و ئاینزایان.</li>
-        <li><strong>بنیاتێ پەیڤێ:</strong> پەیڤەکا لێکدایە ژ دوو پەیڤێن سادە: <strong>کورد</strong> (نەتەوە/مللەتێ کورد) + <strong>لۆجی - لۆجیا</strong> (زانست و نیاسین) = زانستێ کوردناسیێ.</li>
-        <li><strong>دیرۆکا کوردۆلۆجی:</strong> لقەکە ژ <strong>رۆژهەلاتناسیێ</strong> و د ناڤ چەرگەیا رۆژهەلاتناسیێ ژ دایک بوویە. کوردناسێن بیانی بەری کوردان دەست پێ کر؛ جاران بابەتیانە و زانستیانە، جاران بێ بنەما یان بۆ بەرژەوەندی و مەرامێ سیاسی و ئابووری.</li>
+// Example from slide:
+int csharp = 70;
+string result = (csharp >= 50) ? "Congratulations, you passed" : "Sorry, you failed";
+Console.WriteLine(result);`,
+    explain: `
+      <p>سلایدێ ١٠ فێری تە دکەت چاوا <code class="inline">if ... else</code>ەکا سادە کورت بکەیە د ناڤ <strong>ئێک ڕێز</strong> دا ب هاریکاریا <code class="inline">? :</code> (Ternary Operator):</p>
+      <ul>
+        <li>ل دەستپێکێ مەرجێ خۆ دناڤ <code class="inline">( )</code> دا دنڤیسی.</li>
+        <li>پشتی نیشانا پرسیارێ <code class="inline">?</code>، ئەنجامێ دەمێ <strong>True</strong> دنڤیسی.</li>
+        <li>پشتی دوو خالان <code class="inline">:</code>، ئەنجامێ دەمێ <strong>False</strong> دنڤیسی.</li>
       </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> کوردۆلۆجی د ناڤ چەرگەیا <strong>رۆژهەلاتناسیێ</strong> ژ دایک بوویە. لۆجی = زانست و نیاسین.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٤</h4>
-      <div class="q"><div class="q-t"><span>١. کوردۆلۆجی لقەکە ژ کیژ زانستی و د ناڤ چەرگەیا وێ دا ژ دایک بوویە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) جڤاکناسی</button><button class="opt" onclick="ans(this,1)">ب) رۆژهەلاتناسی</button><button class="opt" onclick="ans(this,0)">ج) فەلسەفە</button><button class="opt" onclick="ans(this,0)">د) ئابووریناسی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) رۆژهەلاتناسی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. د پەیڤا (کورد + لۆجی) دا، پەیڤا (لۆجی - لۆجیا) ب چ رامان دهێت؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) نیشتمان</button><button class="opt" onclick="ans(this,0)">ب) دیرۆک</button><button class="opt" onclick="ans(this,1)">ج) زانست و نیاسین</button><button class="opt" onclick="ans(this,0)">د) فۆلکلۆر</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ج) زانست و نیاسین</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. کوردناسێن بیانی بەری کوردناسێن کورد دەست ب ڤەکۆلینێ کرینە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. هەمی ڤەکۆلینێن کوردناسێن بیانی بێ چ مەرامێ سیاسی و ئابووری هاتینە ئەنجامدان.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — جاران بۆ بەرژەوەندی و مەرامێ سیاسی و ئابووری بووینە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. کوردۆلۆجی پەیڤەکا لێکدایە ژ دوو پەیڤێن سادە پێکهاتییە کو _____ و _____ نە.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ کورد ، لۆجی (لۆجیا)</div></details></div>
-    </div>
-  </div>
-</section>
+    `,
+    examples: [
+      {
+        title: "دیتنا مەزنترین ژمارە د ئێک ڕێز دا",
+        code: `int a = 12, b = 25;\nint max = (a > b) ? a : b;\nConsole.WriteLine("Max is: " + max);`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "ئەنجامێ ڤێ ڕستێ چییە: int x = 5; string s = (x > 10) ? \"Big\" : \"Small\";",
+        options: ["Big", "Small", "True", "Error"],
+        answer: 1,
+        why: "چونکی 5 > 10 یێ Falseە، بەهایێ پشتی ':' دهێتە هەلبژارتن کو \"Small\"ە."
+      },
+      {
+        type: "code",
+        q: "بکارئینانا Ternary Operator، بۆ int age = 19; گۆڕاوەکێ string status دروست بکە کو ئەگەر age >= 18 ببیتە \"Adult\"، ئەگەر نە \"Minor\"، و چاپ بکە.",
+        starter: `int age = 19;\n// ل ڤێرە Ternary بنڤیسە\n`,
+        solution: `int age = 19;\nstring status = (age >= 18) ? "Adult" : "Minor";\nConsole.WriteLine(status);`
+      }
+    ]
+  },
+  {
+    num: 11,
+    en: "C# Nested if Statement",
+    kuTitle: "ڕستەیا Nested if (مەرج د ناڤ مەرجی دا)",
+    slideCode: `if (expression)
+{
+  if (expression)
+  {
+    statement;
+  }
+  else
+  {
+    statement;
+  }
+}
+else
+  statement;`,
+    explain: `
+      <p><strong>Nested if</strong> ڕامانا وێ ئەوە کو تۆ ڕستەیا <code class="inline">if</code> یان <code class="inline">if-else</code> د ناڤ <code class="inline">if</code> یان <code class="inline">else</code>ەکێ دی دا بکاربینی (وەک سندۆقەک د ناڤ سندۆقەکێ دی دا).</p>
+      <div class="note-box">
+        <strong>📌 یاسا زێڕین یا سلایدێ ١١:</strong> <em>"Every else corresponds to its closest preceding if"</em> — واتە هەر <code class="inline">else</code>ەک سەر ب <strong>نێزیکترین <code class="inline">if</code></strong> ڤەیە یا بەری خۆ! (بۆ ڕێگرتن ل تێکەلبوونێ، هەردەم <code class="inline">{ }</code> بکاربینە).
+      </div>
+    `,
+    examples: [
+      {
+        title: "نموونە: پشکنینا تەمەنی و هەبوونا دەستویرێ شوفێریێ",
+        code: `int age = 22;\nbool hasLicense = false;\nif (age >= 18) {\n  if (hasLicense) {\n    Console.WriteLine("You can drive!");\n  } else {\n    Console.WriteLine("You are 18+, but you need a license.");\n  }\n} else {\n  Console.WriteLine("You are under 18.");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "ب گۆرەی سلایدێ ١١، ئەگەر چەند 'if' بێی کەوانێن { } ل دویڤ ئێک هاتبن، 'else' دێ سەر ب کیژ 'if' ڤە بیت؟",
+        options: [
+          "سەر ب یا ئێکێ یا ژ دەرڤە ڤە",
+          "سەر ب نێزیکترین 'if' یا ڕاستەوخۆ بەری خۆ ڤە",
+          "سەر ب هەردووان ڤە",
+          "چ گرنگی نینە"
+        ],
+        answer: 1,
+        why: "ڕاستە! هەر elseەک گرێدای نێزیکترین ifە یا بەری خۆ (Closest preceding if)."
+      },
+      {
+        type: "code",
+        q: "ب Nested if بنڤیسە: bool hasTicket = true; int age = 15; ئەگەر hasTicket ڕاست بیت، پاشی پشکنینێ بکە کا age >= 18 بیت بنڤیسە \"VIP\" ئەگەر نە \"Normal\"؛ و ئەگەر تکت نەبیت بنڤیسە \"No Entry\".",
+        starter: `bool hasTicket = true;\nint age = 15;\n`,
+        solution: `bool hasTicket = true;\nint age = 15;\nif (hasTicket) {\n  if (age >= 18) {\n    Console.WriteLine("VIP");\n  } else {\n    Console.WriteLine("Normal");\n  }\n} else {\n  Console.WriteLine("No Entry");\n}`
+      }
+    ]
+  },
+  {
+    num: 12,
+    en: "C# Nested if Example",
+    kuTitle: "نموونا سلایدێ ١٢ ل سەر Nested if",
+    slideCode: `int first = 50;
+int second = 70;
+if (first == second)
+{
+  Console.WriteLine("The two numbers are equal");
+}
+else
+{
+  if (first > second)
+  {
+    Console.WriteLine("The first number is greater");
+  }
+  else
+  {
+    Console.WriteLine("The second number is greater");
+  }
+}`,
+    explain: `
+      <p>د سلایدێ ١٢ دا، هەمان کارێ سلایدێ ٩ (بەراوردکرنا دوو ژماران) ب ڕێیا <strong>Nested if</strong> هاتیە کرن:</p>
+      <ol>
+        <li>ل دەستپێکێ پشکنین دکەت: ئایا <code class="inline">50 == 70</code>؟ خەلەتە!</li>
+        <li>فڕێدکەتە ناڤ <code class="inline">else</code>. د ناڤ <code class="inline">else</code> دا، <code class="inline">if</code>ەکا دی یا هەی: ئایا <code class="inline">50 > 70</code>؟ دیسان خەلەتە!</li>
+        <li>لەوڕا دچیتە ناڤ <code class="inline">else</code> یا ناڤخۆیی و <code class="inline">"The second number is greater"</code> چاپ دکەت.</li>
+      </ol>
+    `,
+    examples: [
+      {
+        title: "نموونا Login: ناڤێ بکارهێنەری + پاسۆرد",
+        code: `string user = "akre";\nstring pass = "2025";\nif (user == "akre") {\n  if (pass == "2025") {\n    Console.WriteLine("Login Successful!");\n  } else {\n    Console.WriteLine("Wrong Password!");\n  }\n} else {\n  Console.WriteLine("User not found!");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د نموونا سلایدێ ١٢ دا، ئەگەر first = 100 و second = 100 بن، ئایا مەرجێ (first > second) دهێتە پشکنین؟",
+        options: [
+          "بەلێ، هەردەم دهێتە پشکنین",
+          "نەخێر، چونکی مەرجێ ئێکێ (first == second) ڕاست بوو و هەر نەچوو ناڤ else",
+          "تەنێ ئەگەر second مەزنتر بیت",
+          "دێ Error دەرکەڤیت"
+        ],
+        answer: 1,
+        why: "چونکی مەرجێ ژ دەرڤە (100 == 100) ڕاستە، کۆد ناچیتە ناڤ بلۆکێ else و مەرجێ ناڤخۆیی قەت ناهێتە پشکنین."
+      },
+      {
+        type: "code",
+        q: "ب Nested if پشکنینا ژمارەکێ بکە (int n = -12;): ئەگەر n != 0 بیت، د ناڤ دا پشکنین بکە کا n > 0 بنڤیسە \"Positive\" ئەگەر نە \"Negative\"؛ و د else یا ژ دەرڤە دا بنڤیسە \"Zero\".",
+        starter: `int n = -12;\n`,
+        solution: `int n = -12;\nif (n != 0) {\n  if (n > 0) {\n    Console.WriteLine("Positive");\n  } else {\n    Console.WriteLine("Negative");\n  }\n} else {\n  Console.WriteLine("Zero");\n}`
+      }
+    ]
+  },
+  {
+    num: 13,
+    en: "C# Switch Statement",
+    kuTitle: "ڕستەیا switch (هەلبژارتن ژ ناڤ گەلەک حالەتان)",
+    slideCode: `switch(expression)
+{
+  case x:
+    // code block
+    break;
+  case y:
+    // code block
+    break;
+  default:
+    // code block
+    break;
+}`,
+    explain: `
+      <p>سلایدێ ١٣ <code class="inline">switch</code> نیشا مە ددەت. ل شوینا وێ چەندێ تۆ ١٠ جاران <code class="inline">else if (x == 1) ... else if (x == 2)</code> بنڤیسی، <code class="inline">switch</code> کۆدێ تە زۆر جوان و ڕێکوپێک دکەت!</p>
+      <p>چاوا کار دکەت؟</p>
+      <ul>
+        <li>بەهایێ د ناڤ <code class="inline">switch(expression)</code> دا ئێک جار دهێتە هەژمارتن.</li>
+        <li>پاشان ل گەل هەر <code class="inline">case</code>ەکێ دهێتە بەراوردکرن (وەک <code class="inline">==</code>).</li>
+        <li>دەمێ وەک ئێک دەرکەفتن، کۆدێ وێ جێبەجێ دبیت هەتا دگەهیتە <code class="inline">break;</code>.</li>
+      </ul>
+    `,
+    examples: [
+      {
+        title: "نموونا مەنهویا خارنگەهێ ب switch",
+        code: `int choice = 2;\nswitch (choice) {\n  case 1:\n    Console.WriteLine("Pizza");\n    break;\n  case 2:\n    Console.WriteLine("Burger");\n    break;\n  case 3:\n    Console.WriteLine("Salad");\n    break;\n  default:\n    Console.WriteLine("Invalid choice");\n    break;\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "ڕستەیا switch چاوا بەراوردکرنێ د ناڤبەرا expression و case دا دکەت؟",
+        options: [
+          "ب یەکسانی (==)",
+          "ب مەزنتر (>)",
+          "ب بچویکتر (<)",
+          "تەنێ ل گەل ژمارێن نێگەتیڤ"
+        ],
+        answer: 0,
+        why: "switch پشکنینا یەکسانیێ دکەت کا بەهایێ د ناڤ switch دا یەکسانە ب بەهایێ د ناڤ case دا یان نە."
+      },
+      {
+        type: "code",
+        q: "switchەکی بنڤیسە بۆ int level = 3; کو 1 -> \"Easy\"، 2 -> \"Medium\"، 3 -> \"Hard\"، و default -> \"Unknown\" چاپ بکەت.",
+        starter: `int level = 3;\n`,
+        solution: `int level = 3;\nswitch (level) {\n  case 1:\n    Console.WriteLine("Easy");\n    break;\n  case 2:\n    Console.WriteLine("Medium");\n    break;\n  case 3:\n    Console.WriteLine("Hard");\n    break;\n  default:\n    Console.WriteLine("Unknown");\n    break;\n}`
+      }
+    ]
+  },
+  {
+    num: 14,
+    en: "C# Switch Example (Days of the Week)",
+    kuTitle: "نموونا سلایدێ ١٤ (ڕۆژێن حەفتیێ)",
+    slideCode: `int day = 6;
+switch (day) {
+  case 1:
+    Console.WriteLine("Saturday");
+    break;
+  case 2:
+    Console.WriteLine("Sunday");
+    break;
+  case 3:
+    Console.WriteLine("Monday");
+    break;
+  case 4:
+    Console.WriteLine("Tuesday");
+    break;
+  case 5:
+    Console.WriteLine("Wednesday");
+    break;
+  case 6:
+    Console.WriteLine("Thursday");
+    break;
+  case 7:
+    Console.WriteLine("Friday");
+    break;
+} // Outputs "Thursday" (day 6)`,
+    explain: `
+      <p>د ڤێ نموونێ دا، <code class="inline">day = 6</code> یە. بەرنامە پشکنینا <code class="inline">case 1</code> هەتا <code class="inline">case 5</code> دکەت (هیچ ژ وان 6 نینە). دەمێ دگەهیتە <code class="inline">case 6</code>، ڕاست دەرکەڤیت و <code class="inline">"Thursday"</code> چاپ دکەت و ب <code class="inline">break;</code> دەردکەڤیت.</p>
+      <p><strong>سەرنج بدە:</strong> د ڤێ نموونا سلایدێ دا <code class="inline">default</code> تێدا نینە! ئەگەر <code class="inline">day = 9</code> بیت، چ تشت ل سەر شاشێ چاپ نابیت.</p>
+    `,
+    examples: [
+      {
+        title: "switch ل گەل string (ڕەنگێن ترافیکێ)",
+        code: `string light = "Green";\nswitch (light) {\n  case "Red":\n    Console.WriteLine("Stop!");\n    break;\n  case "Yellow":\n    Console.WriteLine("Get Ready!");\n    break;\n  case "Green":\n    Console.WriteLine("Go!");\n    break;\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د کۆدێ سلایدێ ١٤ دا (بێی default)، ئەگەر int day = 10; بیت، دێ چ چاپ بیت؟",
+        options: [
+          "Saturday",
+          "Friday",
+          "Error",
+          "چ تشت چاپ نابیت (Empty)"
+        ],
+        answer: 3,
+        why: "چونکی چ case یەکسان نینن ب 10 و default ژی نەهاتیە نڤیسین، لەوڕا هیچ کۆد جێبەجێ نابیت و خەلەتی ژی چێنابیت."
+      },
+      {
+        type: "code",
+        q: "switchەکی بنڤیسە بۆ string lang = \"ku\"; کو \"en\" -> \"Hello\"، \"ar\" -> \"مرحبا\"، \"ku\" -> \"Slav\"، و default -> \"Hi\" چاپ بکەت.",
+        starter: `string lang = "ku";\n`,
+        solution: `string lang = "ku";\nswitch (lang) {\n  case "en":\n    Console.WriteLine("Hello");\n    break;\n  case "ar":\n    Console.WriteLine("مرحبا");\n    break;\n  case "ku":\n    Console.WriteLine("Slav");\n    break;\n  default:\n    Console.WriteLine("Hi");\n    break;\n}`
+      }
+    ]
+  },
+  {
+    num: 15,
+    en: "The break Keyword in Switch",
+    kuTitle: "کلیلا break د switch دا (راوەستاندن)",
+    slideCode: `// break Keyword:
+// 1. When C# reaches a break keyword, it breaks out of the switch block.
+// 2. This will stop the execution of more code and case testing inside the block.
+// 3. When a match is found, and the job is done, it's time for a break.`,
+    explain: `
+      <p>سلایدێ ١٥ کارێ <code class="inline">break;</code> بۆ مە شلوڤە دکەت: هەر دەمێ C# گەهشتە <code class="inline">break;</code>، ئێکسەر ژ بلۆکێ <code class="inline">switch</code> دەردکەڤیت و ئەڤە وەختی ژی پاشەکەوت دکەت چونکی پێدڤی ناکەت caseێن دی پشکنین بکەت.</p>
+      <div class="note-box">
+        <strong>⚠️ جیاوازیا گرنگ یا C# ل گەل C/C++:</strong> د زمانێ C# دا، نڤیسینا <code class="inline">break;</code> د بنێ هەر caseەکا پڕ دا <strong>مەجبوورییە (Mandatory)</strong>! ئەگەر تۆ <code class="inline">break;</code> ژبیر بکەی، کۆمپایلەر دێ <strong>Compile Error</strong> دەتە تە! (وەختێ د کۆمپایلەرێ مە دا تاقی بکەی، دێ ئێکسەر وێ خەلەتیێ بینی!).
+      </div>
+    `,
+    examples: [
+      {
+        title: "نموونا دروست ل گەل break",
+        code: `int num = 1;\nswitch (num) {\n  case 1:\n    Console.WriteLine("One");\n    break;\n  case 2:\n    Console.WriteLine("Two");\n    break;\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "د C# دا، ئەگەر د ناڤ case 1: دا کۆد هەبیت و تۆ break; ژبیر بکەی، دێ چ ڕوودەت؟",
+        options: [
+          "دێ چیتە ناڤ case 2 ژی و چاپ کەت",
+          "دێ Compile Error چێبیت (کۆد کار ناکەت)",
+          "خۆکارانە دێ ڕاوستیت بێی خەلەتی",
+          "تەنێ ئاگەهداریەکا بچویکە"
+        ],
+        answer: 1,
+        why: "ڕاستە! د زمانێ C# دا fall-through ژ caseەکا پڕ بۆ یا دی بێی break; قەدەغەیە و Compile Error دروست دکەت."
+      },
+      {
+        type: "code",
+        q: "ئەڤ کۆدێ خوارێ خەلەتیا تێدایە (break; ژبیرکریە). ڕاستڤە بکە و Run بکە دا دروست کار بکەت!",
+        starter: `int op = 1;\nswitch (op) {\n  case 1:\n    Console.WriteLine("Start");\n  case 2:\n    Console.WriteLine("Stop");\n    break;\n}`,
+        solution: `int op = 1;\nswitch (op) {\n  case 1:\n    Console.WriteLine("Start");\n    break;\n  case 2:\n    Console.WriteLine("Stop");\n    break;\n}`
+      }
+    ]
+  },
+  {
+    num: 16,
+    en: "The default Keyword in Switch",
+    kuTitle: "کلیلا default د switch دا (هەلبژاردێ یەدەگ)",
+    slideCode: `int day = 4;
+switch (day) {
+  case 6:
+    Console.WriteLine("Today is Thursday.");
+    break;
+  case 7:
+    Console.WriteLine("Today is Friday.");
+    break;
+  default:
+    Console.WriteLine("Looking forward to the Weekend.");
+    break;
+}
+// Outputs "Looking forward to the Weekend."`,
+    explain: `
+      <p>سلایدێ ١٦ دبێژیت: کلیلا <code class="inline">default</code> یا <strong>ئیختیارییە (Optional)</strong> و ئەو کۆدێ تێدایە تەنێ وەختێ کار دکەت ئەگەر چ ژ <code class="inline">case</code>ێن سەری یەکسان نەبن.</p>
+      <p>د نموونێ دا، <code class="inline">day = 4</code> یە، و د ناڤ <code class="inline">switch</code> دا تەنێ <code class="inline">case 6</code> و <code class="inline">case 7</code> هەنە. ژبەر کو 4 نە 6ە و نە 7ە، ئێکسەر دچیتە ناڤ <code class="inline">default</code> و <code class="inline">"Looking forward to the Weekend."</code> چاپ دکەت.</p>
+    `,
+    examples: [
+      {
+        title: "نموونا پشکنینا پیتێن (char) ب default",
+        code: `char grade = 'D';\nswitch (grade) {\n  case 'A':\n    Console.WriteLine("Excellent!");\n    break;\n  case 'B':\n    Console.WriteLine("Good!");\n    break;\n  default:\n    Console.WriteLine("Keep trying!");\n    break;\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "کەنگی بلۆکێ 'default' د ناڤ switch دا جێبەجێ دبیت؟",
+        options: [
+          "هەردەم ل دویماهیێ جێبەجێ دبیت خۆ ئەگەر caseەک ڕاست ژی بیت",
+          "تەنێ دەمێ چ ژ caseێن دی یەکسان نەبن (No case match)",
+          "تەنێ دەمێ expression یێ یەکسان بیت ب سفرێ",
+          "تەنێ ل دەستپێکا بەرنامەی"
+        ],
+        answer: 1,
+        why: "default وەک 'else' یا دویماهیێ یە بۆ switch؛ تەنێ وەختێ کار دکەت ئەگەر چ caseێن دی نەهاتنە دیتن."
+      },
+      {
+        type: "code",
+        q: "switchەکی بنڤیسە بۆ char size = 'X'; کو 'S' -> \"Small\"، 'M' -> \"Medium\"، 'L' -> \"Large\"، و default -> \"Unknown Size\" چاپ بکەت.",
+        starter: `char size = 'X';\n`,
+        solution: `char size = 'X';\nswitch (size) {\n  case 'S':\n    Console.WriteLine("Small");\n    break;\n  case 'M':\n    Console.WriteLine("Medium");\n    break;\n  case 'L':\n    Console.WriteLine("Large");\n    break;\n  default:\n    Console.WriteLine("Unknown Size");\n    break;\n}`
+      }
+    ]
+  },
+  {
+    num: 17,
+    en: "Summary & Review (Thanks for Listening)",
+    kuTitle: "پوختە و پێداچوونا گشتی (سلایدێ ١٧)",
+    slideCode: `// پوختا هەمی مەرجێن C# ب ئێک چاڤپێخشاندن:
+// 1. if (cond) { ... }
+// 2. if (cond) { ... } else { ... }
+// 3. if (c1) { ... } else if (c2) { ... } else { ... }
+// 4. var res = (cond) ? trueVal : falseVal;
+// 5. Nested if: if inside if/else
+// 6. switch (val) { case x: ... break; default: ... break; }`,
+    explain: `
+      <p>پیرۆزە برایێ من! تۆ گەهشتیە سلایدێ دویماهیێ (١٧). ئەڤە ڕێبەرێ ب لەزە بۆ وێ چەندێ بزانین کەنگی کیژێ بکاربینین:</p>
+      <ul>
+        <li>ئەگەر مەودا هەبیت (وەک <code class="inline">score >= 50 && score <= 100</code>) ← <strong>if / else if</strong> بکاربینە.</li>
+        <li>ئەگەر تەنێ دوو بژاردە بن بۆ بەهایەکی ← <strong>Ternary (? :)</strong> زۆر کورت و جوانە.</li>
+        <li>ئەگەر تشتەک یەکسان بیت ب گەلەک بەهایێن جێگیر (وەک ڕۆژێن حەفتیێ، مەهان، مەنهویێن ژمارەیی) ← <strong>switch</strong> باشترینە.</li>
+        <li>ئەگەر مەرجەک گرێدای ب مەرجەکێ دی بیت ← <strong>Nested if</strong> بکاربینە.</li>
+      </ul>
+    `,
+    examples: [
+      {
+        title: "نموونەکا کۆمکری: if-else + Ternary پێکڤە",
+        code: `int age = 20;\nbool isStudent = true;\nif (age >= 18) {\n  string ticket = isStudent ? "Student Discount: $5" : "Normal Ticket: $10";\n  Console.WriteLine(ticket);\n} else {\n  Console.WriteLine("Child Ticket: $3");\n}`
+      }
+    ],
+    questions: [
+      {
+        type: "mcq",
+        q: "بۆ پشکنینا مەرجەکی کو مەودا (Range) تێدابیت وەک (n >= 10 && n <= 50)، کیژ ڕێک باشترە؟",
+        options: [
+          "switch یا سادە ب case 10: case 11: ...",
+          "if / else if",
+          "break keyword",
+          "چ ڕێک نینن"
+        ],
+        answer: 1,
+        why: "چونکی switch یا سادە تەنێ بۆ بەهایێن دیارکری (==) کار دکەت، بەلێ if / else if بشێوەیەکێ ئاسان < و > و && و || قەبویل دکەت."
+      },
+      {
+        type: "code",
+        q: "بەرنامەکی بنڤیسە بۆ پۆلینکرنا تەمەنی (int age = 22;): ئەگەر age < 13 بنڤیسە \"Child\"، ئەگەر age <= 19 بنڤیسە \"Teenager\"، ئەگەر نە بنڤیسە \"Adult\".",
+        starter: `int age = 22;\n`,
+        solution: `int age = 22;\nif (age < 13) {\n  Console.WriteLine("Child");\n} else if (age <= 19) {\n  Console.WriteLine("Teenager");\n} else {\n  Console.WriteLine("Adult");\n}`
+      }
+    ]
+  }
+];
 
-<!-- SLIDE 5 -->
-<section class="card" id="s5">
-  <div class="card-h"><span class="s-num">سلاید ٥</span><h2 class="s-title">دابەشکرنا کوردناسان و کوردناسێن رۆژئاڤایی</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>دوو دەستەیێن کوردناسان:</strong> ١- <strong>کوردناسێن بیانی</strong> (a- رۆژئاڤایی/ئەورۆپی، b- رۆژهەلاتی/موسلمان) ٢- <strong>کوردناسێن کورد</strong>.</li>
-        <li><strong>ئێکەم ڤەکۆلینا ئەورۆپیان:</strong> ل سەدێ <strong>١٨ (هەژدێ)</strong> ژ لایێ قەشە <strong>(مۆریزیۆ گارزۆنی)</strong> یێ ئیتالی. بۆ کارێ شێوەرمەندیێ ل دەڤەرا <strong>(ئامێدیێ)</strong> بۆ ماوێ <strong>١٨ سالان</strong> ئاکنجی بوو، پەرتووکەک لسەر <strong>(رێزمانێ کوردی)</strong> ژ <strong>٢٢٠ لاپەران</strong> دگەل فەرهەنگەکا <strong>(ئیتالی - کوردی)</strong> دانا.</li>
-        <li><strong>وەلاتێن رۆژئاڤایی:</strong> رووسی، فەرەنسی، ئیتالی، بەریتانی، ئەلمانی، ئەرمەنی... (ب سەدان ئەرشیفێن دیکۆمێنتێن کوردی تێدا هەنە).</li>
-        <li><strong>زەینەفوون و خاچ پەرستان:</strong> <strong>(زەینەفوون)</strong> ئێکەم رۆژئاڤاییە ل پشتی <strong>(هیرۆدۆتس)</strong>ی دەربارەی کوردان نڤیسی. ل سەردەمێ شەرێ <strong>(خاچ پەرستان)</strong> پەیوەندی د ناڤبەرا ئەورۆپا و کوردان دا هەبوو.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> قەشە مۆریزیۆ گارزۆنی: سەدێ ١٨، ل ئامێدیێ، ١٨ سالان، ٢٢٠ لاپەر، فەرهەنگا ئیتالی-کوردی!</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٥</h4>
-      <div class="q"><div class="q-t"><span>١. ئێکەم ڤەکۆلینا کوردناسیێ ژ لایێ ئەورۆپیان ل سەدێ ١٨ ژ لایێ کێ هاتە ئەنجامدان؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) مارکۆ پۆلۆ</button><button class="opt" onclick="ans(this,1)">ب) قەشە مۆریزیۆ گارزۆنی</button><button class="opt" onclick="ans(this,0)">ج) مینۆرسکی</button><button class="opt" onclick="ans(this,0)">د) لێرخ</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) قەشە مۆریزیۆ گارزۆنی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. قەشە گارزۆنی ل کیژ دەڤەرێ بۆ ماوێ ١٨ سالان ئاکنجی بوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) ئامێدیێ</button><button class="opt" onclick="ans(this,0)">ب) سلێمانیێ</button><button class="opt" onclick="ans(this,0)">ج) هەولێرێ</button><button class="opt" onclick="ans(this,0)">د) مێردینێ</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) ئامێدیێ</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. زەینەفوون ئێکەم رۆژئاڤاییە ل پشتی هیرۆدۆتسێ دیرۆکنڤیس دەربارەی کوردان نڤیسی.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. پەرتووکا رێزمانێ کوردی یا قەشە گارزۆنی ژ ٢٢٠ لاپەران پێکدهات و فەرهەنگا (ئینگلیزی - کوردی) تێدا بوو.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — فەرهەنگا (ئیتالی - کوردی) تێدا بوو.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. ڤەکۆلەرێن کوردناس دابەشی دوو دەستەیان دبن: کوردناسێن _____ و کوردناسێن _____.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ بیانی ، کورد</div></details></div>
-    </div>
-  </div>
-</section>
+// ============================================================================
+// 3. HARD CHALLENGES (6 TOUGH / EXAM TRAP QUESTIONS)
+// ============================================================================
+const hardQuestions = [
+  {
+    id: "h1",
+    title: "پرسیارا زەحمەت ١: تەلها Dangling Else و نەبوونا { } (فێلا ئەزموونان!)",
+    desc: "سەحکە ڤی کۆدێ خوارێ. بەری تۆ Run بکەی، هزر بکە کا دێ چ چاپ بیت؟ (پاشان کۆدی ڕاستڤە بکە دا 'else' سەر ب 'if' یا ئێکێ ڤە بیت!).",
+    type: "mcq-plus-code",
+    codePreview: `int a = 5, b = 10;
+if (a > 10)
+  if (b > 5)
+    Console.WriteLine("A");
+else
+  Console.WriteLine("B");`,
+    q: "ئەگەر ئەم ڤی کۆدی ڕاستەوخۆ Run بکەین، دێ چ چاپ بیت؟",
+    options: [
+      "دێ B چاپ بیت",
+      "دێ A چاپ بیت",
+      "چ تشت چاپ نابیت! (Nothing)",
+      "دێ Error دەرکەڤیت"
+    ],
+    answer: 2,
+    why: "ئەڤە تەلها سلایدێ ١١یە! هەرچەندە 'else' ل ژێر 'if (a > 10)' هاتیە نڤیسین، بەلێ بێی { } ئەو 'else' سەر ب نێزیکترین ifە کو 'if (b > 5)'ە! ژبەر کو (5 > 10) خەلەتە، ناچیتە ناڤ چ ئێک ژ وان و چ تشت چاپ نابیت!",
+    starter: `int a = 5, b = 10;\n// { } ل جهێ دروست زێدە بکە دا ئەڤ كۆدە \"B\" چاپ بکەت!\nif (a > 10)\n  if (b > 5)\n    Console.WriteLine("A");\nelse\n  Console.WriteLine("B");`,
+    solution: `int a = 5, b = 10;\nif (a > 10) {\n  if (b > 5)\n    Console.WriteLine("A");\n} else {\n  Console.WriteLine("B");\n}`
+  },
+  {
+    id: "h2",
+    title: "پرسیارا زەحمەت ٢: مەزنترین ژمارە د ناڤبەرا ٣ ژماران دا (ب Nested if ب تەنێ!)",
+    desc: "بێی بکارئینانا && یان ||، تەنێ ب Nested if مەزنترین ژمارە د ناڤبەرا a = 45, b = 82, c = 67 دا ببینە و چاپ بکە.",
+    type: "code",
+    starter: `int a = 45, b = 82, c = 67;\n// تەنێ Nested if بکاربینە (بێی &&)\n`,
+    solution: `int a = 45, b = 82, c = 67;\nif (a >= b) {\n  if (a >= c) {\n    Console.WriteLine("Max is: " + a);\n  } else {\n    Console.WriteLine("Max is: " + c);\n  }\n} else {\n  if (b >= c) {\n    Console.WriteLine("Max is: " + b);\n  } else {\n    Console.WriteLine("Max is: " + c);\n  }\n}`
+  },
+  {
+    id: "h3",
+    title: "پرسیارا زەحمەت ٣: حاسیبە (Calculator) ب switch + پاراستن ژ سفرێ!",
+    desc: "بەرنامەکێ حاسیبێ بنڤیسە بۆ دوو ژماران (double n1 = 10; double n2 = 0; char op = '/';) ب کارئینانا switch. ئەگەر op == '/' و n2 == 0 بیت، پەیاما \"Cannot divide by zero!\" چاپ بکە دا بەرنامە نەشکێت.",
+    type: "code",
+    starter: `double n1 = 10;\ndouble n2 = 0;\nchar op = '/';\n// switch بۆ '+', '-', '*', '/' بنڤیسە\n`,
+    solution: `double n1 = 10;\ndouble n2 = 0;\nchar op = '/';\nswitch (op) {\n  case '+':\n    Console.WriteLine(n1 + n2);\n    break;\n  case '-':\n    Console.WriteLine(n1 - n2);\n    break;\n  case '*':\n    Console.WriteLine(n1 * n2);\n    break;\n  case '/':\n    if (n2 == 0) {\n      Console.WriteLine("Cannot divide by zero!");\n    } else {\n      Console.WriteLine(n1 / n2);\n    }\n    break;\n  default:\n    Console.WriteLine("Unknown operator");\n    break;\n}`
+  },
+  {
+    id: "h4",
+    title: "پرسیارا زەحمەت ٤: تەلها ڕێزبەندیێ د else if دا (Order Bug)",
+    desc: "د کۆدێ خوارێ دا نمرەیا قوتابی 95ە، بەلێ ب خەلەتی دبێژیت \"Grade: C\"! خەلەتیێ ببینە و ڕاستڤە بکە.",
+    type: "code",
+    starter: `int score = 95;\nif (score >= 50) {\n  Console.WriteLine("Grade: C");\n} else if (score >= 75) {\n  Console.WriteLine("Grade: B");\n} else if (score >= 90) {\n  Console.WriteLine("Grade: A");\n} else {\n  Console.WriteLine("Fail");\n}`,
+    solution: `int score = 95;\n// پێدڤیە ژ مەزنترین مەرج (90) دەست پێبکەین!\nif (score >= 90) {\n  Console.WriteLine("Grade: A");\n} else if (score >= 75) {\n  Console.WriteLine("Grade: B");\n} else if (score >= 50) {\n  Console.WriteLine("Grade: C");\n} else {\n  Console.WriteLine("Fail");\n}`
+  },
+  {
+    id: "h5",
+    title: "پرسیارا زەحمەت ٥: پشکنینا سالا کبیسە (Leap Year)",
+    desc: "سالەک دێ بیتە کبیسە (Leap Year - ٣٦٦ ڕۆژ) ئەگەر: دابەش بیت ل سەر 400، یان (دابەش بیت ل سەر 4 و دابەش نەبیت ل سەر 100). بۆ سالا int year = 2024; (و 1900 تاقی بکە!) بەرنامەکی بنڤیسە.",
+    type: "code",
+    starter: `int year = 1900;\n// 1900 نە کبیسەیە، 2000 کبیسەیە، 2024 کبیسەیە!\n`,
+    solution: `int year = 1900;\nif ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {\n  Console.WriteLine(year + " is a Leap Year");\n} else {\n  Console.WriteLine(year + " is NOT a Leap Year");\n}`
+  },
+  {
+    id: "h6",
+    title: "پرسیارا زەحمەت ٦: چالێنجا FizzBuzz د ناڤ ئێک ژمارە دا + Nested Ternary",
+    desc: "ژمارەک هەیە int n = 15; ئەگەر دابەشی هەردوو 3 و 5 ببیت بنڤیسە \"FizzBuzz\"، ئەگەر تەنێ ل سەر 3 \"Fizz\"، ئەگەر تەنێ ل سەر 5 \"Buzz\"، ئەگەر نە ژمارێ بخۆ چاپ بکە.",
+    type: "code",
+    starter: `int n = 15;\n// هشیار بە: پێدڤیە پشکنینا (3 و 5 پێکڤە) ل دەستپێکێ بیت!\n`,
+    solution: `int n = 15;\nif (n % 3 == 0 && n % 5 == 0) {\n  Console.WriteLine("FizzBuzz");\n} else if (n % 3 == 0) {\n  Console.WriteLine("Fizz");\n} else if (n % 5 == 0) {\n  Console.WriteLine("Buzz");\n} else {\n  Console.WriteLine(n);\n}`
+  }
+];
 
-<!-- SLIDE 6 -->
-<section class="card" id="s6">
-  <div class="card-h"><span class="s-num">سلاید ٦</span><h2 class="s-title">شەرێ خاچپەرستان و کوردناسێن رۆژئاڤایی (١ تا ٦)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>شەرێ خاچپەرستان:</strong> ژ بەر (سەلاحەدینێ ئەیوبی + پرانیا شەرکەران کورد بوون) پەیوەندی هەبوو، بەلێ د بیاڤێ کوردناسیێ دا <strong>ناهێنە هژمارتن</strong> چونکی ب ئەگەرێ شەری بوون نە زانستیانە.</li>
-        <li><strong>١- مارکۆ پۆلۆ (١٢٥٤-١٣٢٤):</strong> جوگرافیناس و گەرۆکێ ئیتالی؛ <strong>ئێکەم رۆژئاڤاییە ناڤێ (کوردستان) بکارئینای</strong>.</li>
-        <li><strong>٢- کریستین بنور:</strong> گەشتەک بۆ کوردستانێ کر و ل سالا <strong>١٧٦٦ز</strong> چاپکر.</li>
-        <li><strong>٣- قەشە مۆریزیۆ گارزۆنی:</strong> ل <strong>١٧٨٧</strong> پەرتووکا (رێزمانا دانەپەیڤا زمانێ کوردی) بەلاڤکر.</li>
-        <li><strong>٤- مێریلا گالیتی:</strong> پەرتووکا <strong>(کەلتورێ کوردی د نڤیسینێن ئیتالیاندا)</strong>.</li>
-        <li><strong>٥- لێرخ:</strong> کوردناسێ رووسی، <strong>٣ کتیب</strong> لسەر کوردێن رۆژهەلات نڤیسینە.</li>
-        <li><strong>٦- ئەلەکسەندەر ژاپا (١٨٠٣-١٨٩٤):</strong> رووسی، دۆستێ <strong>مەلا مەحمود بایەزیدی (١٧٩٩-١٨٦٠)</strong>؛ نڤیسینێن ژاپا و بایەزیدی ب دەستپێکا <strong>پەخشانا کوردی</strong> دهێنە زانین.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> ئێکەم رۆژئاڤایی ناڤێ کوردستان بکارئینای = <strong>مارکۆ پۆلۆ</strong>. دەستپێکا پەخشانا کوردی = <strong>ژاپا و بایەزیدی</strong>.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٦</h4>
-      <div class="q"><div class="q-t"><span>١. ئێکەم رۆژئاڤایی کو ناڤێ (کوردستان) بکارئینای کی بوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) مارکۆ پۆلۆ</button><button class="opt" onclick="ans(this,0)">ب) کریستین بنور</button><button class="opt" onclick="ans(this,0)">ج) لێرخ</button><button class="opt" onclick="ans(this,0)">د) مێریلا گالیتی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) مارکۆ پۆلۆ</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. نڤیسینێن کێ ب دەستپێکا سەرهلدانا پەخشانا کوردی دهێنە زانین؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) لێرخ و گارزۆنی</button><button class="opt" onclick="ans(this,1)">ب) ئەلەکسەندەر ژاپا و مەلا مەحمود بایەزیدی</button><button class="opt" onclick="ans(this,0)">ج) مارکۆ پۆلۆ و بنور</button><button class="opt" onclick="ans(this,0)">د) گالیتی و زەینەفوون</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) ئەلەکسەندەر ژاپا و مەلا مەحمود بایەزیدی</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. پەیوەندیێن سەردەمێ شەرێ خاچپەرستان د بیاڤێ کوردناسیێ دا دهێنە هژمارتن.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — ناهێنە هژمارتن چونکی ب ئەگەرێ شەری بوون نە زانستیانە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. کوردناسێ رووسی (لێرخ) سێ کتیب لسەر کوردێن رۆژهەلات نڤیسینە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. مێریلا گالیتی پەرتووکەک لسەر کوردان نڤیسیە ب ناڤێ _____.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ کەلتورێ کوردی د نڤیسینێن ئیتالیاندا</div></details></div>
-    </div>
-  </div>
-</section>
+// ============================================================================
+// 4. UI RENDERING & STATE MANAGEMENT
+// ============================================================================
+let totalMcq = 0;
+let correctMcq = 0;
+const answeredSet = new Set();
 
-<!-- SLIDE 7 -->
-<section class="card" id="s7">
-  <div class="card-h"><span class="s-num">سلاید ٧</span><h2 class="s-title">مینۆرسکی، کۆچێرا، پەرتووکێن ئەورۆپی و کوردناسێن موسلمان</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>٧- ڤلادیمێر مینۆرسکی (١٨٧٧-١٩٦٦):</strong> لسەر زمان، نەژاد و کەلتور نڤیسیە و دبێژیت: <strong>(کورد نەڤیێن میدیانن)</strong>.</li>
-        <li><strong>٨- کرێس کۆچێرا:</strong> کتیبا <strong>(بزاڤا نەتەوەیا کورد و هیڤیا سەرخوەبونێ)</strong>.</li>
-        <li><strong>٥ پەرتووکێن ئەورۆپی:</strong> ١- دەیڤد ئادەمسۆن: شەرێ کورد (لەندەن ١٩٦٤). ٢- بێنیگسۆن: کورد و کوردۆلۆجی ل ئێکەتیا سۆڤیەتا بەرێ (پاریس ١٩٦٠). ٣- دێرک کینان: کورد و کوردستان (لەندەن ١٩٦٤). ٤- فردریک باريس: بنەمایێن رێکخستنا جڤاکی ل باشورێ کوردستانێ (ئۆسلۆ ١٩٥٣). ٥- جۆیس بلۆ: فەرهەنگا کوردی-فەرەنسی-ئینگلیزی (پاریس ١٩٦٥).</li>
-        <li><strong>ب- کوردناسێن موسلمان - رۆژهەلاتی:</strong> نڤیسینێن دیرۆکنڤیس و جوگرافیناسێن موسلمان <strong>جهێ باوەریێ بوون</strong> چونکی ل وی سەردەمی چ ململانێیێن نەتەوەیی، ئۆلی و مەزهەبی نەبوون.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> مینۆرسکی = (کورد نەڤیێن میدیانن). نڤیسینێن موسلمانان جهێ باوەریێ بوون ژ بەر نەبوونا ململانێیێن نەتەوەیی، ئۆلی و مەزهەبی.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٧</h4>
-      <div class="q"><div class="q-t"><span>١. کیژ کوردناس دبێژیت (کورد نەڤیێن میدیانن)؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) کرێس کۆچێرا</button><button class="opt" onclick="ans(this,1)">ب) ڤلادیمێر مینۆرسکی</button><button class="opt" onclick="ans(this,0)">ج) جۆیس بلۆ</button><button class="opt" onclick="ans(this,0)">د) دێرک کینان</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) ڤلادیمێر مینۆرسکی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. کتیبا (بزاڤا نەتەوەیا کورد و هیڤیا سەرخوەبونێ) بەرهەمێ کێ یە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) کرێس کۆچێرا</button><button class="opt" onclick="ans(this,0)">ب) دەیڤد ئادەمسۆن</button><button class="opt" onclick="ans(this,0)">ج) فردریک باريس</button><button class="opt" onclick="ans(this,0)">د) بێنیگسۆن</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) کرێس کۆچێرا</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. فەرهەنگا کوردی – فەرەنسی – ئینگلیزی (پاریس ١٩٦٥) ژ لایێ جۆیس بلۆ ڤە هاتیە نڤیسین.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. نڤیسینێن موسلمانان جهێ باوەریێ نەبوون ژ بەر ململانێیا مەزهەبی ل وی سەردەمی.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — جهێ باوەریێ بوون چونکی ململانێ نەبوون.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. کتیبا (کورد و کوردۆلۆجی ل ئێکەتیا سۆڤیەتا بەرێ) سالا ١٩٦٠ ژ لایێ _____ ڤە هاتە نڤیسین.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ بێنیگسۆن</div></details></div>
-    </div>
-  </div>
-</section>
+function updateScore() {
+  document.getElementById('scorePill').textContent = `خاڵێن تە: ${correctMcq} / ${totalMcq}`;
+}
 
-<!-- SLIDE 8 -->
-<section class="card" id="s8">
-  <div class="card-h"><span class="s-num">سلاید ٨</span><h2 class="s-title">کوردناسێن موسلمان - رۆژهەلاتی (١ تا ٦)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>١- محەمەدێ کورێ جەریرێ تەبەری (٨٣٩-٩٢٣ز):</strong> <strong>(تاريخ الامم والملوك)</strong> تا سالا ٩١٥ز.</li>
-        <li><strong>٢- ئەبی حەسەن عەلی شەیبانی (مری ٦٣٠ مشەختی):</strong> <strong>(الكامل في التاريخ)</strong> درێژەپێدانا تەبەری، بەحسێ بزاڤێن کوردی ل سەدێ <strong>٩ و ١٠</strong> دکەت.</li>
-        <li><strong>٣- حافز عیمادەدین ئەبو فیدا ئیسماعیل ئیبن کەسیر دیمەشقی (مری ٧٧٤ مشەختی):</strong> <strong>(البداية والنهاية)</strong>.</li>
-        <li><strong>٤- ئیبن حەوقەل (مری ٩٧٧ز):</strong> <strong>(صورة الارض)</strong>، نەخشێ کوردستانێ کێشایە و <strong>(جیبال) و (جەزیرە)</strong> دیارکرینە.</li>
-        <li><strong>٥- ئەلمەقدیسی (مری ٩٨٥ز):</strong> <strong>(أحسن التقاسيم في معرفة الاقاليم)</strong>، کوردستان وەک <strong>هەرێمەکا سەربەخۆ</strong> دانایە.</li>
-        <li><strong>٦- یاقوت حەمەوی (١١٧٠-١٢٢٩ز):</strong> <strong>(معجم البلدان)</strong>. ژ سەدێ <strong>سێیێ مشەختی</strong> پرانیا جوگرافیناسان نەخشێ کوردستانێ کێشایە.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> ئیبن حەوقەل (صورة الارض + جیبال و جەزیرە)، مەقدیسی (أحسن التقاسيم + هەرێما سەربەخۆ)، یاقوت حەمەوی (معجم البلدان).</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٨</h4>
-      <div class="q"><div class="q-t"><span>١. کیژ جوگرافیناسی د (صورة الارض) دا نەخشێ کوردستانێ کێشایە و (جیبال) و (جەزیرە) دیارکرینە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) یاقوت حەمەوی</button><button class="opt" onclick="ans(this,1)">ب) ئیبن حەوقەل</button><button class="opt" onclick="ans(this,0)">ج) مەقدیسی</button><button class="opt" onclick="ans(this,0)">د) تەبەری</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) ئیبن حەوقەل</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. کتیبا (الكامل في التاريخ) یا شەیبانی درێژەپێدانا کیژ پەرتووکێ یە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) تاريخ الامم والملوك (تەبەری)</button><button class="opt" onclick="ans(this,0)">ب) البداية والنهاية</button><button class="opt" onclick="ans(this,0)">ج) معجم البلدان</button><button class="opt" onclick="ans(this,0)">د) أحسن التقاسيم</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) تاريخ الامم والملوك (تەبەری)</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. ئەلمەقدیسی د پەرتووکا (أحسن التقاسيم) دا کوردستان وەک هەرێمەکا سەربەخۆ دانایە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. پەرتووکا (البداية والنهاية) بەرهەمێ یاقوت حەمەوی یە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — یا ئیبن کەسیرێ دیمەشقی یە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. هەر ژ سەدێ _____ مشەختی، موسلمانان نەخشێ کوردستانێ ژی کێشایە.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ سێیێ (٣)</div></details></div>
-    </div>
-  </div>
-</section>
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
-<!-- SLIDE 9 -->
-<section class="card" id="s9">
-  <div class="card-h"><span class="s-num">سلاید ٩</span><h2 class="s-title">٢- کوردناسێن کورد</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>دیرۆکنڤیس:</strong> ١- <strong>شەرەفخانێ بەدلیسی:</strong> (شەرەفنامە) سالا <strong>١٥٩٦ز</strong>. ٢- <strong>محەمەد عەلی عەونی</strong>. ٣- <strong>محەمەد ئەمین زەکی:</strong> (خلاصة تاريخ الكورد).</li>
-        <li><strong>ئێکەم کەسێن پەیڤا (کوردناسی) بکارئینای:</strong> ١- <strong>دکتۆر عەبدولڵا جەودەت</strong> (<strong>١٩١٣ز</strong>). ٢- <strong>جەلادەت بەدرخان</strong> (<strong>١٩٣٤ز</strong>) د گوتارا (کورد و کوردستان ب چاڤێ بیانیان).</li>
-        <li><strong>پێشەنگێن زمانناسی و رێنڤیسێ:</strong> سەعید سدقی کابان، تۆفیق وەهبی، جەلادەت بەدرخان، کامەران بەدرخان، مەسعود محەمەد، مەلای گەورە، سادق بەهائەدین...</li>
-        <li><strong>ئەدەب و تۆرەڤان:</strong> ئەمینێ عەبدال، حاجی جندی، عەرەب شەمۆ، ئیبراهیم ئەحمەد، سەدیق بۆرەکەیی، عزەدین مستەفا رەسول، مارف خەزنەدار. <strong>عەلائەدین سەجادی</strong> ئێکەم نڤیسکارە لسەر <strong>(دیرۆکا ئەدەبێ کوردی)</strong> سالا <strong>١٩٥٦ز</strong> نڤیسی.</li>
-        <li><strong>دیرۆک:</strong> <strong>د. کەمال مەزهەر</strong> مژارێن ڤەشارتی ب نەتەوەیێن دی داینە ناسکرن.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> شەرەفنامە (١٥٩٦) | عەبدولڵا جەودەت / کوردناسی (١٩١٣) | جەلادەت بەدرخان (١٩٣٤) | سەجادی / دیرۆکا ئەدەبێ کوردی (١٩٥٦).</div>
+function createEditorWidget(id, initialCode, solutionCode = null) {
+  const wrap = document.createElement('div');
+  wrap.className = 'editor-box';
+  wrap.innerHTML = `
+    <div class="editor-toolbar">
+      <span class="editor-label">C# Interactive Editor • ${id}</span>
+      <div class="editor-btns">
+        <button type="button" class="btn btn-success btn-sm" data-action="run">▶ Run Code</button>
+        <button type="button" class="btn btn-outline btn-sm" style="color:#cbd5e1;border-color:#475569" data-action="reset">↺ Reset</button>
+        ${solutionCode ? `<button type="button" class="btn btn-warn btn-sm" data-action="toggle-sol">💡 بەرسڤا دروست</button>` : ''}
+      </div>
     </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ٩</h4>
-      <div class="q"><div class="q-t"><span>١. ئێکەم کەس ژ کوردناسێن کورد کو پەیڤا (کوردناسی) بکارئینابیت کی بوو و ل کیژ سالێ؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) د. عەبدولڵا جەودەت - ١٩١٣ز</button><button class="opt" onclick="ans(this,0)">ب) جەلادەت بەدرخان - ١٩٣٤ز</button><button class="opt" onclick="ans(this,0)">ج) شەرەفخان - ١٥٩٦ز</button><button class="opt" onclick="ans(this,0)">د) سەجادی - ١٩٥٦ز</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) د. عەبدولڵا جەودەت - ١٩١٣ز</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. ئێکەم نڤیسکار کو پەرتووکەک لسەر (دیرۆکا ئەدەبێ کوردی) ل سالا ١٩٥٦ز نڤیسی کی بوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) مارف خەزنەدار</button><button class="opt" onclick="ans(this,1)">ب) عەلائەدین سەجادی</button><button class="opt" onclick="ans(this,0)">ج) د. کەمال مەزهەر</button><button class="opt" onclick="ans(this,0)">د) تۆفیق وەهبی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) عەلائەدین سەجادی</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. شەرەفخانێ بەدلیسی پەرتووکا (شەرەفنامە) ل سالا ١٥٩٦ز نڤیسیە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. پەرتووکا (خلاصة تاريخ الكورد) ژ لایێ محەمەد عەلی عەونی ڤە هاتیە نڤیسین.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — یا محەمەد ئەمین زەکی یە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. جەلادەت بەدرخان ل سالا ١٩٣٤ز پەیڤا کوردناسی د گوتارا خۆدا ب ناڤێ _____ بکارئینا.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ کورد و کوردستان ب چاڤێ بیانیان</div></details></div>
-    </div>
-  </div>
-</section>
+    <textarea class="code-input" spellcheck="false"></textarea>
+    <div class="console-out is-empty">// دوگمەیا "Run Code ▶" داگرە دا ئەنجامی ببینی...</div>
+  `;
 
-<!-- SLIDE 10 -->
-<section class="card" id="s10">
-  <div class="card-h"><span class="s-num">سلاید ١٠</span><h2 class="s-title">ئەگەرێن درەنگبوونا کوردان + دەستپێشخەریا بیانیان</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>٤ هۆکارێن درەنگ دەستپێکرنا کوردۆلۆجی ژ لایێ کوردان ڤە:</strong> ١- دابەشکرنا کوردستانێ د ناڤبەرا ئیمپراتۆریەتێن <strong>سەفەوی و عوسمانی</strong> (بێ دەستهەلات و ژێردەست). ٢- <strong>قەدەغەکرنا خواندن و نڤیسینێ</strong> ب زمانێ کوردی. ٣- <strong>داننەنان ب کوردان</strong> مینا نەتەوە. ٤- دووبارە دابەشکرن بۆ <strong>چوار-پێنج پارچان</strong> (تورکیا، ئیران، عێراق، سوریا، ئێکەتیا سۆڤیەتا جاران).</li>
-        <li><strong>٣ هۆکارێن دەستپێکرنا رۆژهەلاتناسێن ئەورۆپی بەری کوردان:</strong> ١- جێبەجێکرنا مەبەست و مەرامێ <strong>سیاسی</strong> و بەرژەوەندیێن خۆ. ٢- بەرژەوەندیێن <strong>ئابووری</strong> یێن وەلاتێن خۆ. ٣- نیاسینا جڤاکێ کورد بۆ رێکخۆشکرن و جێبەجێکرنا هەردوو خالێن سیاسی و ئابووری.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> ئیمپراتۆریەتێن ئێکێ = <strong>سەفەوی و عوسمانی</strong>؛ ئەورۆپیان ژ بەر مەرامێن <strong>سیاسی و ئابووری</strong> دەست پێ کر.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١٠</h4>
-      <div class="q"><div class="q-t"><span>١. بەرێ دابەشکرنا نوکە، کوردستان د ناڤبەرا کیژ هەردوو ئیمپراتۆریەتان دا دابەشکرابوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) سەفەوی و عوسمانی</button><button class="opt" onclick="ans(this,0)">ب) ئاشووری و بابلی</button><button class="opt" onclick="ans(this,0)">ج) رووسی و بەریتانی</button><button class="opt" onclick="ans(this,0)">د) میدی و فارسی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) سەفەوی و عوسمانی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. مەبەستا سەرەکی یا ئەورۆپیان ژ ڤەکۆلینێن کوردۆلۆجی بەری کوردان چ بوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) خزمەتا ئەدەبێ کوردی بتنێ</button><button class="opt" onclick="ans(this,1)">ب) مەرامێ سیاسی، بەرژەوەندیا ئابووری و نیاسینا جڤاکی</button><button class="opt" onclick="ans(this,0)">ج) دامەزراندنا دەولەتا کوردی</button><button class="opt" onclick="ans(this,0)">د) بەلاڤکرنا ئاینێ ئیسلامێ</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) مەرامێ سیاسی، بەرژەوەندیا ئابووری و نیاسینا جڤاکی</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. قەدەغەکرنا خواندن و نڤیسینێ ب کوردی ئێک ژ ئەگەرێن درەنگ دەستپێکرنا کوردان بوو.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. کوردستان دووبارە ب تنێ بۆ دوو پارچان بسەر وەلاتێن ئێقلیمی دا هاتە دابەشکرن.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — بۆ چوار-پێنج پارچان (تورکیا، ئیران، عێراق، سوریا، سۆڤیەتا جاران).</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. ئێک ژ هۆکارێن درەنگبوونا کوردان _____ ب کوردان مینا نەتەوە بوو.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ داننەنان</div></details></div>
-    </div>
-  </div>
-</section>
+  const ta = wrap.querySelector('textarea');
+  const out = wrap.querySelector('.console-out');
+  ta.value = initialCode;
 
-<!-- SLIDE 11 -->
-<section class="card" id="s11">
-  <div class="card-h"><span class="s-num">سلاید ١١</span><h2 class="s-title">زمــــان (پەیڤ، پێناسە و گرنگی)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>بنیاتێ پەیڤا زمان (Language):</strong> ژ پەیڤا <strong>(Logos)</strong> یا <strong>گریکی</strong> دهێت ب رامانا <strong>(پەیڤ یان ئاخفتن)</strong>؛ د زمانێ <strong>لاتینی</strong> دا ب رامانا <strong>(دەستەلات، حیکمەت، هزرکرن)</strong> دهێت.</li>
-        <li><strong>پێناسێن زمانی:</strong> ١- باشترین رێکا پەیوەندیکرنێ یە بۆ دەربڕینا هزر و مەبەستان و برێڤەبرنا ژیانێ. ٢- <strong>کارۆل</strong> دبێژیت: زمان کۆمەکا <strong>رەمزێن دەنگی</strong>نە بۆ تێگەهشتن و پۆلێنکرنا تشتان و رویدانێن دەورووبەر.</li>
-        <li><strong>گرنگیا زمانی (٥ خال):</strong> ١- پاراستنا کەلتوور و شارستانییا مللەتان. ٢- برێڤەبرنا کاروبارێن کەسی د ناڤ جڤاکیدا. ٣- باشترین دیمەنە بۆ هەبوونا جڤاکان و تاکان دگەهینیتە ئێک. ٤- سیمبولە بۆ جڤاکی و پێشکەفتنێ دیاردکەت. ٥- پاراستنا ئێکگرتنا سیاسی و جڤاکی.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> Logos د گریکی دا = پەیڤ یان ئاخفتن؛ د لاتینی دا = دەستەلات، حیکمەت، هزرکرن. کارۆل = رەمزێن دەنگی.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١١</h4>
-      <div class="q"><div class="q-t"><span>١. پەیڤا (Language) ژ پەیڤا (Logos) یا کیژ زمانی دهێت ب رامانا (پەیڤ یان ئاخفتن)؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) لاتینی</button><button class="opt" onclick="ans(this,1)">ب) گریکی</button><button class="opt" onclick="ans(this,0)">ج) ئنگلیزی</button><button class="opt" onclick="ans(this,0)">د) ئەلمانی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) گریکی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. لدویڤ پێناسا (کارۆل)، زمان کۆمەکا _____ یە بۆ تێگەهشتن و پۆلێنکرنا تشتان.</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) رەمزێن دەنگی</button><button class="opt" onclick="ans(this,0)">ب) ئاخفتنێن نڤیسکی</button><button class="opt" onclick="ans(this,0)">ج) یاسایێن جڤاکی</button><button class="opt" onclick="ans(this,0)">د) رەوشتێن باش</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) رەمزێن دەنگی</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. پەیڤا (Logos) د زمانێ لاتینی دا ب رامانا دەستەلات یان حیکمەت یان هزرکرن دهێت.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. زمان چ رۆل د پاراستنا ئێکگرتنا سیاسی و جڤاکی دا نینە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — دبیتە ئەگەرێ پاراستنا ئێکگرتنا سیاسی و جڤاکی.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. ئێک ژ گرنگیێن زمانی پاراستنا _____ و _____ مللەتانە.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ کەلتوور ، شارستانییا</div></details></div>
-    </div>
-  </div>
-</section>
+  // Support Tab key inside textarea
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      ta.value = ta.value.substring(0, start) + '  ' + ta.value.substring(end);
+      ta.selectionStart = ta.selectionEnd = start + 2;
+    }
+  });
 
-<!-- SLIDE 12 -->
-<section class="card" id="s12">
-  <div class="card-h"><span class="s-num">سلاید ١٢</span><h2 class="s-title">بنچینەیا پەیدابوونا زمانی (ئێکەم زمان و ٦٠٠٠ زمان)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>وەرار و گوهۆرین:</strong> زمان دیاردەیەکا جڤاکی یە و بەردەوام دهێتە گوهۆرین (نەمەرجە هەمی زمان ب وەکهەڤی بهێنە گوهۆرین).</li>
-        <li><strong>ئێکەم زمان کیژ بوو؟</strong> ئەو بوو دەمێ خودێ دگەل <strong>(ئادەم)</strong>ی ئاخفتی؛ جوهی دبێژن <strong>(عبری)</strong> و هندەک عەرەب دبێژن <strong>(عەرەبی)</strong>، بەلێ نە د قورئانێ و نە د ئنجیل دا نەهاتیە دیارکرن.</li>
-        <li><strong>چەوا ژ زمانەکی (٦٠٠٠) زمان چێبووینە؟</strong> سەرەتا ئێک زمان هەبوو، پشتی زێدەبوونا هژمارا ئاخفتنکەران ژ بەر دوو ئەگەران کۆچکرن: ١- <strong>نەبوونا جهی</strong> ٢- <strong>نەبوونا خوارنێ و کێماتیا دەرامەتی (ئەرزاقی)</strong>.</li>
-        <li>پشتی بۆرینا <strong>(٥-٦) چەرخان</strong> گوهۆرینێن رەھ و ریشالی ب سەر زمانیدا هاتن؛ دەستپێکێ بوونە <strong>دیالێکت</strong> و پاشی بوونە <strong>زمانێن سەربەخۆ</strong> (نوکە نێزیکی <strong>٦٠٠٠ زمانان</strong> هەنە).</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> ٥-٦ چەرخان -> دیالێکت -> زمانێن سەربەخۆ -> نێزیکی ٦٠٠٠ زمانان.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١٢</h4>
-      <div class="q"><div class="q-t"><span>١. نوکە ل جیهانێ نێزیکی چەند زمانان پەیدابووینە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) ٦٠٠ زمان</button><button class="opt" onclick="ans(this,0)">ب) ١٥٠٠ زمان</button><button class="opt" onclick="ans(this,1)">ج) ٦٠٠٠ زمان</button><button class="opt" onclick="ans(this,0)">د) ٩٠٠٠ زمان</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ج) ٦٠٠٠ زمان</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. پشتی بۆرینا چەند چەرخان گوهۆرینێن رەھ و ریشالی ب سەر زمانێ ئێکێ دا هاتن؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) ١-٢ چەرخان</button><button class="opt" onclick="ans(this,1)">ب) ٥-٦ چەرخان</button><button class="opt" onclick="ans(this,0)">ج) ١٠-١٢ چەرخان</button><button class="opt" onclick="ans(this,0)">د) ٢٠ چەرخان</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) ٥-٦ چەرخان</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. د قورئانا پیرۆز و ئنجیل دا ب روونی هاتیە گۆتن کا ئێکەم زمان کیژ زمان بوو.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — نە د قورئانێ و نە د ئنجیل دا نەهاتیە گۆتن.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. نەمەرجە گوهۆرین د تەڤ زماناندا ب وەکهەڤی و یەک ئاوایی بهێتە گوهۆرین.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. دوو ئەگەرێن کۆچکرنا ئاخفتنکەرێن زمانێ ئێکێ _____ و _____ بوون.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ نەبوونا جهی ، نەبوونا خوارنێ و کێماتیا دەرامەتی</div></details></div>
-    </div>
-  </div>
-</section>
+  const runNow = () => {
+    try {
+      const res = runCSharp(ta.value);
+      out.classList.remove('is-error', 'is-empty');
+      out.textContent = res === '' ? '(بەرنامە ب سەرکەفتی کار کر، بەلێ چ تشت چاپ نەبوو)' : res;
+    } catch (err) {
+      out.classList.remove('is-empty');
+      out.classList.add('is-error');
+      out.textContent = '❌ ' + err.message;
+    }
+  };
 
-<!-- SLIDE 13 -->
-<section class="card" id="s13">
-  <div class="card-h"><span class="s-num">سلاید ١٣</span><h2 class="s-title">بنیاتێ زمانی (بۆچوونا ئۆلی و گریمانا دەنگێن سروشتی)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>دوو بۆچوون هەنە:</strong> ١- بۆچوونێن گرتی (ئۆلی-باوەری) ٢- مگرتێن ڤەکری (مرۆڤی).</li>
-        <li><strong>بۆچوونا ئێکێ (ئۆلی-باوەری):</strong> پشت ب (تەورات، ئینجیل، قورئان) دبەستیت. زمان خەلاتا خودێ یە بۆ مرۆڤی و خودێ <strong>(ئادەم)</strong> فێری زمانی کر. <strong>ئەفلاتۆن</strong> ل سەدێ <strong>٥ێ ب.ز</strong> گۆت دیاردەکا خوەزایی یە و مرۆڤان پەیوەندی نینە. زانایێن ئیسلامی (ئەشعەری، ئیبن فارس، <strong>ئیبن عەباس</strong> ئایەتا <em>وعلم آدم الأسماء كلها</em> دکەتە بەلگە).</li>
-        <li><strong>بۆچوونا دوویێ (مرۆڤی) - ١- گریمانا دەنگێن سروشتی:</strong> سەدێ <strong>(٤-٥) ب.ز</strong> (دیموکراتیس، ئەرستۆ، ئەفلاتۆن)؛ سەدێ <strong>(١٧-١٨)</strong> (لایبنیز)؛ سەدێ <strong>١٩</strong> (یسپرسن، عەلی عەبدولواحد الوافی، تینی). ژ لاسایکرنا دەنگێن سروشتی (شرشرا ئاڤێ، گرگرا عەوران، چرچرا چویچکان، قدقدا مریشکێ) پەیدابوویە.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> ئایەتا <em>(وعلم آدم الأسماء كلها)</em> = <strong>ئیبن عەباس</strong>. گریمانا دەنگێن سروشتی = لاسایکرنا شرشرا ئاڤێ و گرگرا عەوران.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١٣</h4>
-      <div class="q"><div class="q-t"><span>١. کیژ زانایێ ئیسلامی ئایەتا (وعلم آدم الأسماء كلها) دکەتە بەلگە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) تەبەری</button><button class="opt" onclick="ans(this,1)">ب) ئیبن عەباس</button><button class="opt" onclick="ans(this,0)">ج) مەقدیسی</button><button class="opt" onclick="ans(this,0)">د) یاقوت حەمەوی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) ئیبن عەباس</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. گریمانا دەنگێن سروشتی ل سەدێ (١٧-١٨) ژ لایێ کێ ڤە هاتیە بەحسکرن؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) لایبنیز</button><button class="opt" onclick="ans(this,0)">ب) داروین</button><button class="opt" onclick="ans(this,0)">ج) رڤیز</button><button class="opt" onclick="ans(this,0)">د) چیجر</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) لایبنیز</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. ئەفلاتۆن ل سەدێ پێنجێ ب.ز دگۆت زمان دیاردەکا خوەزایی یە و مرۆڤان پەیوەندی ب ئافراندنا وێ نینە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. گریمانا دەنگێن سروشتی دبێژیت زمان ژ کەنی و گری و ئاخ و ئۆف پەیدابوویە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — ژ لاسایکرنا دەنگێن سروشتی (شرشرا ئاڤێ، گرگرا عەوران...).</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. د بۆچوونا ئۆلی دا، خودێ _____ فێری زمانی کریە و پاشی بۆ کور و نەڤیان ڤەگۆهاست.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ ئادەم</div></details></div>
-    </div>
-  </div>
-</section>
+  wrap.querySelector('[data-action="run"]').addEventListener('click', runNow);
+  wrap.querySelector('[data-action="reset"]').addEventListener('click', () => {
+    ta.value = initialCode;
+    out.className = 'console-out is-empty';
+    out.textContent = '// دوگمەیا "Run Code ▶" داگرە دا ئەنجامی ببینی...';
+  });
 
-<!-- SLIDE 14 -->
-<section class="card" id="s14">
-  <div class="card-h"><span class="s-num">سلاید ١٤</span><h2 class="s-title">گریمانێن مرۆڤی (گازی/قیژی، پەیوەندیکرن، رێکەفتن)</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>٢- گریمانا گازی و قیژیێن هەست دەربڕ:</strong> سەدێ <strong>١٧ز</strong> ژ لایێ زانایێ ئەلمانی <strong>(شتانیشتال)</strong> و زانایێن سەدێ ١٩. زمان ژ دەنگێن زگماکی (کەنی، گری، ئاخ و ئۆف) پەیدابوویە. پشتەڤان: <strong>داروین</strong> (د تیۆرا گەشەکرنا بوونەوەرێن زیندی دا)، <strong>ماکس مولەر، ئارنست رینان</strong>.</li>
-        <li><strong>٣- گریمانا پەیوەندیکرنێ (رڤیز):</strong> ب سێ قۆناغان دەربازبوویە: أ- <strong>قیژیان</strong> (بێ ئارمانجا تێگەهشتنێ) ب- <strong>گازیکرنێ</strong> (ب جهئینانا حەز و ئارەزوویان) ت- <strong>پەیڤی</strong> (دەنگ وەک هێما). ئێکەم گۆتن ب شێوێ <strong>فەرمان</strong> بوویە پاشی راگەهاندن و پرسیارکرن.</li>
-        <li><strong>٤- گریمانا رێکەفتنێ:</strong> زانایێ ئەلمانی <strong>(چیجر / گیگەر)</strong>؛ ل دەمێ ئەنجامدانا کارەکی ب هەڤکاری ناڤ لسەر تشتان رێککەفتن و دانان.</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> شتانیشتال + داروین = گازی و قیژی | رڤیز (فەرمان) = پەیوەندیکرن | چیجر = رێکەفتن.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١٤</h4>
-      <div class="q"><div class="q-t"><span>١. خودانێ (گریمانا رێکەفتنێ) کیژ زانایێ ئەلمانی بوو؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) شتانیشتال</button><button class="opt" onclick="ans(this,1)">ب) چیجر (گیگەر)</button><button class="opt" onclick="ans(this,0)">ج) رڤیز</button><button class="opt" onclick="ans(this,0)">د) داروین</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ب) چیجر (گیگەر)</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. ب باوەریا (رڤیزی)، ئێکەم گۆتن ل دەڤ مرۆڤان ب چ شێوەی بوویە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) پرسیارکرن</button><button class="opt" onclick="ans(this,0)">ب) راگەهاندن</button><button class="opt" onclick="ans(this,1)">ج) فەرمان</button><button class="opt" onclick="ans(this,0)">د) ستران</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ج) فەرمان</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. داروین د تیۆرا (گەشەکرنا بوونەوەرێن زیندی) دا پشتەڤانیا گریمانا گازی و قیژیێن هەست دەربڕ کریە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. د قۆناغا قیژیان یا رڤیزی دا، ئارمانج ژ دەنگان تێگەهشتنا مرۆڤان بوویە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — ئارمانج ژێ تێگەهشتن نەبوویە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. گریمانا گازی و قیژیێن هەست دەربڕ ل سەدێ ١٧ ژ لایێ زانایێ ئەلمانی _____ ڤە هاتیە.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ شتانیشتال (شتاینتال)</div></details></div>
-    </div>
-  </div>
-</section>
+  let solDiv = null;
+  if (solutionCode) {
+    solDiv = document.createElement('div');
+    solDiv.className = 'solution-box';
+    solDiv.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong style="color:var(--success);font-size:0.88rem;">✅ نموونا بەرسڤا دروست:</strong>
+        <button type="button" class="btn btn-primary btn-sm" data-action="load-sol">بکە د ناڤ ئێدیتەری دا ⬆</button>
+      </div>
+      <pre class="code-view">${escapeHtml(solutionCode)}</pre>
+    `;
+    solDiv.querySelector('[data-action="load-sol"]').addEventListener('click', () => {
+      ta.value = solutionCode;
+      runNow();
+    });
 
-<!-- SLIDE 15 -->
-<section class="card" id="s15">
-  <div class="card-h"><span class="s-num">سلاید ١٥</span><h2 class="s-title">خێزانا زمانێن جیهانی</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>چوار خێزانێن زمانێن جیهانی:</strong> ١- <strong>هندو ئەورۆپی</strong>، ٢- <strong>سامی</strong>، ٣- <strong>ئۆرالی و ئالتیکی</strong>، ٤- <strong>چینی تبتی</strong>.</li>
-        <li><strong>خێزانا هندو ئەورۆپی:</strong> مەزنترین خێزانا زمانییە (ژ ناڤەراستا ئاسیا تا رۆژئاڤایێ ئەورۆپا)؛ دابەشی <strong>٤ ژێر خێزانان</strong> دبیت:</li>
-        <li><strong>أ- زمانێ ئیرانی:</strong> I. کەڤن (ماد، ئاڤێستا) | II. ناڤەراست (پەهلەوی، پەهلەوییا باشور، دەری) | III. نوی (<strong>کوردی</strong>، فارسی، پەشتو، بەلوجی).</li>
-        <li><strong>ب- زمانێ هندی:</strong> (سانسکریتی، هندی، نیپالی، کشمیری).</li>
-        <li><strong>ج- زمانێ ئەورۆپی:</strong> (ئەلمانی، ئنگلیزی، یۆنانی، لاتینی).</li>
-        <li><strong>د- زمانێ هندو هیتی:</strong> (هیتی، ئەرمەنی، ئەناتۆلی).</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> زمانێ کوردی = هندو ئەورۆپی -> ئیرانی -> <strong>ئیرانیێن نوی</strong>. ئەرمەنی = <strong>هندو هیتی</strong>.</div>
-    </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١٥</h4>
-      <div class="q"><div class="q-t"><span>١. زمانێ کوردی د ناڤ کیژ پشکا خێزانا زمانێ ئیرانی دایە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">أ) ئیرانیێن کەڤن</button><button class="opt" onclick="ans(this,0)">ب) ئیرانیێن ناڤەراست</button><button class="opt" onclick="ans(this,1)">ج) ئیرانیێن نوی</button><button class="opt" onclick="ans(this,0)">د) هندو هیتی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ ج) ئیرانیێن نوی</div></details></div>
-      <div class="q"><div class="q-t"><span>٢. زمانێ (ماد و ئاڤێستا) سەر ب کیژ قۆناغا زمانێن ئیرانی ڤەنە؟</span><span class="tag">هەلبژارتن</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">أ) ئیرانیێن کەڤن</button><button class="opt" onclick="ans(this,0)">ب) ئیرانیێن ناڤەراست</button><button class="opt" onclick="ans(this,0)">ج) ئیرانیێن نوی</button><button class="opt" onclick="ans(this,0)">د) زمانێ هندی</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ أ) ئیرانیێن کەڤن</div></details></div>
-      <div class="q"><div class="q-t"><span>٣. خێزانا زمانێن هندو ئەورۆپی مەزنترین خێزانا زمانییە ل جیهانێ.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,1)">✔️ راست</button><button class="opt" onclick="ans(this,0)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ راستە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٤. زمانێ ئەرمەنی سەر ب خێزانا زمانێن ئیرانی یە.</span><span class="tag">راست/خەلەت</span></div>
-        <div class="opts"><button class="opt" onclick="ans(this,0)">✔️ راست</button><button class="opt" onclick="ans(this,1)">✖️ خەلەت</button></div>
-        <details class="ans"><summary>بەرسڤ</summary><div class="ans-txt">✅ خەلەت — سەر ب خێزانا زمانێ هندو هیتی یە.</div></details></div>
-      <div class="q"><div class="q-t"><span>٥. زمانناسان زمانێن جیهانی ب سەر _____ خێزانێن زمانی دابەشکرینە.</span><span class="tag">بۆشایی</span></div>
-        <details class="ans"><summary>نیشاندانا بەرسڤێ</summary><div class="ans-txt">✅ چوار (٤)</div></details></div>
-    </div>
-  </div>
-</section>
+    wrap.querySelector('[data-action="toggle-sol"]').addEventListener('click', () => {
+      solDiv.classList.toggle('show');
+    });
+  }
 
-<!-- SLIDE 16 -->
-<section class="card" id="s16">
-  <div class="card-h"><span class="s-num">سلاید ١٦</span><h2 class="s-title">مێژوویا زمانێ کوردی + دیالێکت - زاراڤ - لەهجە</h2></div>
-  <div class="card-b">
-    <div class="sum-wrap">
-      <ul class="sum-list">
-        <li><strong>مێژوویا زمانێ کوردی:</strong> ل سەدێ <strong>٦ ب.ز</strong> هەبوویە و ژ چیایێن زاگرۆس هاتینە؛ هەمی زانا د وێ باوەرێدانە زمانێ کوردی ژ زمانێ <strong>(ماد - ئاڤێستا)</strong> هاتیە و ب هەمی دیالێکتان ڤە دزڤریتەڤە بۆ زمانێ <strong>(ماد)</strong>.</li>
-        <li><strong>کەڤنترین سەرچاوە:</strong> سەرچاوەیێ یۆنانی <strong>(زەینەفۆن)</strong>؛ دگەل دەھ هزار سەربازان د ناڤ کوردستانێ دا دەرباز بوو و ناڤێ وان ب <strong>(کارۆخی)</strong> دانا (ل سەدێ <strong>٦٥٠ ب.ز</strong> کۆچکرینە ڤێ ناوچێ).</li>
-        <li><strong>کەڤنترین دەق ب زمانێ کوردی:</strong> ١- پەرتووکا <strong>ئاڤێستا</strong> یا زەردەشتییان (سەدێ <strong>٧ ب.ز</strong>). ٢- بەرهەمێن <strong>بابە تاهیرێ هەمەدانی</strong> (نێزیک سالێن <strong>٩٣٧ز</strong>).</li>
-        <li><strong>دیالێکت - زاراڤ - لەهجە:</strong> رێکا ئاخفتنا خەلکی یە د زمانەکیدا ژ ئەگەرێ جوگرافی، جڤاکی یان رەوشەنبیری. د کوردیدا زاراڤێن <strong>(زار، لەهجە، شێوە، گۆڤەر)</strong> بکارتێن. زاراڤێ دیالێکت د بنەرەتدا <strong>لاتینی</strong> یە (جیاوازیا رێزمانی، پێکهاتنا پەیڤێ و دەربڕینێ د ناڤ ئێک زمانیدا).</li>
-      </ul>
-      <div class="note"><strong>⭐ تێبینی گرنگ:</strong> ئاڤێستا (سەدێ ٧ ب.ز) | بابە تاهیر (٩٣٧ز) | زەینەفوون = کارۆخی (٦٥٠ ب.ز) | زاراڤێ دیالێکت = <strong>لاتینی</strong> یە.</div>
+  const container = document.createElement('div');
+  container.appendChild(wrap);
+  if (solDiv) container.appendChild(solDiv);
+  return { container, ta, runNow };
+}
+
+function renderMcqQuestion(qId, qObj, badgeText, isHard = false) {
+  totalMcq++;
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.innerHTML = `
+    <div class="q-head">
+      <span class="q-tag ${isHard ? 'hard' : ''}">${badgeText}</span>
+      <span style="font-size:0.8rem;color:var(--text-muted)">پرسیارا هەلبژارتنێ</span>
     </div>
-    <div class="quiz">
-      <h4>📝 ٥ پرسیارێن سلاید ١٦</h4>
-      <div class="q"><div class="q-t"><span>١. زەینەفوون د ڤەگەریانا خۆ دا د ناڤ کوردستانێ دا خەلکێ وێ ناوچێ ب چ ناڤ دکر؟</span><span class="tag">هەلبژارتن<
+    <p class="q-text">${escapeHtml(qObj.q)}</p>
+    ${qObj.codePreview ? `<pre class="code-view">${escapeHtml(qObj.codePreview)}</pre>` : ''}
+    <div class="mcq-options"></div>
+    <div class="q-feedback"></div>
+  `;
+  const optsDiv = card.querySelector('.mcq-options');
+  const fb = card.querySelector('.q-feedback');
+
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mcq-btn';
+    btn.textContent = `${['أ', 'ب', 'ج', 'د'][idx]}) ${opt}`;
+    btn.addEventListener('click', () => {
+      const allBtns = optsDiv.querySelectorAll('.mcq-btn');
+      allBtns.forEach(b => b.disabled = true);
+      if (idx === qObj.answer) {
+        btn.classList.add('correct');
+        fb.className = 'q-feedback show ok';
+        fb.innerHTML = `🎉 <strong>ئافەرین!</strong> ${escapeHtml(qObj.why)}`;
+        if (!answeredSet.has(qId)) {
+          answeredSet.add(qId);
+          correctMcq++;
+          updateScore();
+        }
+      } else {
+        btn.classList.add('wrong');
+        allBtns[qObj.answer].classList.add('correct');
+        fb.className = 'q-feedback show err';
+        fb.innerHTML = `❌ <strong>نەخێر!</strong> ${escapeHtml(qObj.why)}`;
+        answeredSet.add(qId);
+      }
+    });
+    optsDiv.appendChild(btn);
+  });
+  return card;
+}
+
+function renderAll() {
+  const nav = document.getElementById('sidebarNav');
+  const container = document.getElementById('slidesContainer');
+
+  slidesData.forEach((s) => {
+    // Sidebar Link
+    const li = document.createElement('li');
+    li.innerHTML = `<a class="nav-link" href="#slide-${s.num}"><span>${s.num}. ${s.kuTitle}</span><span class="nav-badge">S${s.num}</span></a>`;
+    nav.appendChild(li);
+
+    // Slide Card
+    const card = document.createElement('article');
+    card.className = 'slide-card';
+    card.id = `slide-${s.num}`;
+    card.innerHTML = `
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">${s.kuTitle}</h2>
+          <span class="en-sub">${escapeHtml(s.en)}</span>
+        </div>
+        <span class="slide-num">سلایدێ ${s.num} / 17</span>
+      </div>
+
+      <div class="section-box">
+        <h4>📄 کۆد و ناڤەڕۆکا سلایدا فەرمی</h4>
+        <pre class="code-view">${escapeHtml(s.slideCode)}</pre>
+      </div>
+
+      <div class="section-box">
+        <h4>💡 شلوڤەکرنا تەمام ب بادینی</h4>
+        <div>${s.explain}</div>
+      </div>
+
+      <div class="section-box">
+        <h4>🧪 نموونەیێن زێدەتر (دشێی ئێکسەر تاقی بکەی!)</h4>
+        <div class="example-grid"></div>
+      </div>
+
+      <div class="questions-wrap">
+        <h3 class="questions-title">📝 ٢ پرسیارێن سلایدێ ${s.num}</h3>
+        <div class="q-list"></div>
+      </div>
+    `;
+
+    // Render Extra Examples with interactive Run buttons
+    const exGrid = card.querySelector('.example-grid');
+    s.examples.forEach((ex, idx) => {
+      const exDiv = document.createElement('div');
+      exDiv.className = 'example-item';
+      exDiv.innerHTML = `
+        <div class="example-header">
+          <strong>${escapeHtml(ex.title)}</strong>
+        </div>
+      `;
+      const ed = createEditorWidget(`Slide${s.num}-Ex${idx + 1}`, ex.code);
+      exDiv.appendChild(ed.container);
+      exGrid.appendChild(exDiv);
+    });
+
+    // Render 2 Questions per slide
+    const qList = card.querySelector('.q-list');
+    s.questions.forEach((q, qi) => {
+      const qId = `s${s.num}-q${qi + 1}`;
+      if (q.type === 'mcq') {
+        qList.appendChild(renderMcqQuestion(qId, q, `پرسیارا ${qi + 1}`));
+      } else {
+        const qCard = document.createElement('div');
+        qCard.className = 'q-card';
+        qCard.innerHTML = `
+          <div class="q-head">
+            <span class="q-tag">پرسیارا ${qi + 1} (نڤیسینا کۆدی)</span>
+            <span style="font-size:0.8rem;color:var(--text-muted)">کۆدی بنڤیسە و Run بکە</span>
+          </div>
+          <p class="q-text">${escapeHtml(q.q)}</p>
+        `;
+        const ed = createEditorWidget(`S${s.num}-Q${qi + 1}`, q.starter, q.solution);
+        qCard.appendChild(ed.container);
+        qList.appendChild(qCard);
+      }
+    });
+
+    container.appendChild(card);
+  });
+
+  // Sidebar links for Hard & Playground
+  const liHard = document.createElement('li');
+  liHard.innerHTML = `<a class="nav-link" href="#hard-section" style="color:var(--danger)"><span>🔥 پرسیارێن زەحمەت (٦)</span><span class="nav-badge">Hard</span></a>`;
+  nav.appendChild(liHard);
+
+  const liPlay = document.createElement('li');
+  liPlay.innerHTML = `<a class="nav-link" href="#playground" style="color:var(--success)"><span>💻 گۆڕەپانا کۆدی</span><span class="nav-badge">IDE</span></a>`;
+  nav.appendChild(liPlay);
+
+  // Render Hard Questions
+  const hardWrap = document.getElementById('hardContainer');
+  hardQuestions.forEach((hq, i) => {
+    const card = document.createElement('article');
+    card.className = 'slide-card';
+    card.innerHTML = `
+      <div class="slide-header">
+        <h3 class="slide-title" style="color:var(--danger)">${escapeHtml(hq.title)}</h3>
+        <span class="q-tag hard">زەحمەت #${i + 1}</span>
+      </div>
+      <p>${escapeHtml(hq.desc)}</p>
+    `;
+    if (hq.type === 'mcq-plus-code') {
+      card.appendChild(renderMcqQuestion(hq.id, hq, 'بەشێ ١: پێشبینی', true));
+      const p2 = document.createElement('div');
+      p2.innerHTML = `<p style="font-weight:700;margin-top:12px;">بەشێ ٢: نوكە کۆدی ڕاستڤە بکە و Run بکە:</p>`;
+      card.appendChild(p2);
+    }
+    const ed = createEditorWidget(`Hard-${i + 1}`, hq.starter, hq.solution);
+    card.appendChild(ed.container);
+    hardWrap.appendChild(card);
+  });
+
+  // Render Free Playground
+  const pgCard = document.getElementById('playgroundCard');
+  const starterPlayground = `// گۆڕەپانا ئازاد: هەر کۆدەکێ C# ل ڤێرە تاقی بکە!
+int grade = 88;
+string name = "Akre Student";
+
+if (grade >= 90) {
+  Console.WriteLine(name + ": Grade A");
+} else if (grade >= 75) {
+  Console.WriteLine(name + ": Grade B");
+} else if (grade >= 50) {
+  Console.WriteLine(name + ": Passed");
+} else {
+  Console.WriteLine(name + ": Failed");
+}
+
+// نموونا Ternary:
+string status = (grade >= 50) ? "Success" : "Retry";
+Console.WriteLine("Status: " + status);`;
+  const pgEd = createEditorWidget('Free-Playground', starterPlayground);
+  pgCard.appendChild(pgEd.container);
+  pgEd.runNow();
+
+  updateScore();
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.removeAttribute('data-theme');
+    btn.textContent = '🌙 شەڤ';
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀️ ڕۆژ';
+  }
+}
+
+renderAll();
+</script>
+</body>
+</html>
