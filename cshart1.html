@@ -1,1101 +1,370 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karnaugh Maps and Logic Circuit Simplification - Jehad Adill</title>
+  <title>سمینار: مێژوویا جەژنا نەورۆزێ</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
     :root {
-      --navy: #1B365D;
-      --heading-blue: #1F4E79;
-      --subheading-blue: #2E6DA4;
-      --border-blue: #4A6FA5;
-      --text: #111827;
-      --muted: #4B5563;
-      --code-bg: #F2F2F2;
-      --table-border: #BFBFBF;
-      --white: #FFFFFF;
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --primary: #c0392b;
+      --accent: #e67e22;
+      --green: #27ae60;
+      --text: #2c3e50;
+      --muted: #5d6d7e;
+      --border: #f0e6d6;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: 'Calibri', 'Segoe UI', 'Inter', Arial, sans-serif;
-      background-color: #E2E8F0;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-size: 12pt;
-      line-height: 1.45;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    /* Screen-only PDF Toolbar */
-    .pdf-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: #1B365D;
-      color: #FFFFFF;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-    }
-
-    .pdf-toolbar span {
-      font-size: 10.5pt;
-      font-weight: 500;
-    }
-
-    .pdf-btn {
-      background: #D62849;
-      color: #FFFFFF;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 5px;
-      font-size: 10.5pt;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pdf-btn:hover {
-      background: #B91C3B;
-    }
-
-    /* A4 Page with Classic Word Double Black Border */
-    .page {
-      width: 210mm;
-      height: 296mm;
-      background: var(--white);
-      margin: 16px auto;
-      padding: 10mm;
-      position: relative;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-      overflow: hidden;
-      page-break-after: always;
-      break-after: page;
-    }
-
-    .page:last-of-type {
-      page-break-after: auto;
-      break-after: auto;
-    }
-
-    .page-frame {
-      width: 100%;
-      height: 100%;
-      border: 2.2px solid #000000;
-      padding: 3px;
-    }
-
-    .page-inner {
-      width: 100%;
-      height: 100%;
-      border: 0.9px solid #000000;
-      padding: 13mm 15mm 9mm 15mm;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* Cover Page (Word Serif Style) */
-    .cover-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-top: 2mm;
-    }
-
-    .uni-info {
-      font-family: 'Cambria', 'Georgia', 'Times New Roman', serif;
-      font-size: 12pt;
-      font-weight: 700;
-      color: #0B2545;
-      line-height: 1.55;
-    }
-
-    .cover-box {
-      margin: 24mm auto 0 auto;
-      width: 94%;
-      border: 1.2px solid var(--border-blue);
-      padding: 22px 24px;
-      text-align: center;
-      background: var(--white);
-    }
-
-    .cover-title {
-      font-family: 'Cambria', 'Georgia', 'Times New Roman', serif;
-      font-size: 24pt;
-      font-weight: 700;
-      color: #0B2545;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .cover-symbols {
-      font-family: 'Consolas', 'JetBrains Mono', monospace;
-      font-size: 11.5pt;
-      color: #5C7699;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-    }
-
-    .cover-subtitle {
-      font-family: 'Cambria', 'Georgia', 'Times New Roman', serif;
-      font-style: italic;
-      font-size: 11.5pt;
-      color: #1F2937;
-    }
-
-    .cover-meta-block {
-      margin-top: 22mm;
-      text-align: center;
-      font-family: 'Cambria', 'Georgia', 'Times New Roman', serif;
-      font-size: 12pt;
       line-height: 1.9;
-      color: #0B2545;
     }
 
-    .cover-meta-block strong {
-      font-weight: 700;
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
     }
 
-    .cover-date {
-      color: #374151;
-      font-weight: 400;
-    }
-
-    /* Page Number Footer */
-    .page-num {
-      margin-top: auto;
-      padding-top: 6px;
+    header {
+      background: linear-gradient(135deg, #c0392b, #e67e22, #27ae60);
+      color: #fff;
+      padding: 32px 24px;
+      border-radius: 18px;
       text-align: center;
-      font-size: 10.5pt;
-      color: #111827;
-      flex-shrink: 0;
+      box-shadow: 0 10px 25px rgba(192, 57, 43, 0.2);
+      margin-bottom: 24px;
     }
 
-    /* Word Headings */
-    h2.plain-heading {
-      font-size: 16pt;
-      font-weight: 700;
-      color: var(--heading-blue);
-      margin-bottom: 8px;
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
     }
 
-    h2.sec-heading {
-      font-size: 16pt;
-      font-weight: 700;
-      color: var(--heading-blue);
-      border-bottom: 1.5px solid var(--subheading-blue);
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+    header p {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
     }
 
-    h3.sub-heading {
-      font-size: 12.5pt;
-      font-weight: 700;
-      color: var(--subheading-blue);
-      margin: 9px 0 5px 0;
+    .tips-box {
+      background: #fff8e7;
+      border: 2px solid #f5cba7;
+      border-right: 6px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
     }
 
-    p.body-p {
-      font-size: 12pt;
-      color: var(--text);
-      margin-bottom: 8px;
-      line-height: 1.44;
+    .tips-box h2 {
+      margin-top: 0;
+      color: #b94a00;
+      font-size: 1.25rem;
     }
 
-    /* Dotted Leader Table of Contents */
-    .toc-list {
-      list-style: none;
-      margin-top: 4px;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
-    .toc-row {
+    .card-header {
       display: flex;
-      align-items: baseline;
-      margin-bottom: 6px;
-      font-size: 11.5pt;
-      color: #111827;
-    }
-
-    .toc-row .toc-title {
-      white-space: nowrap;
-    }
-
-    .toc-row .toc-dots {
-      flex: 1;
-      border-bottom: 1.5px dotted #374151;
-      margin: 0 5px;
-      position: relative;
-      top: -3px;
-    }
-
-    .toc-row .toc-pg {
-      white-space: nowrap;
-    }
-
-    /* Lists */
-    ul.word-list {
-      padding-left: 22px;
-      margin: 4px 0 8px 0;
-      font-size: 11.8pt;
-      line-height: 1.43;
-    }
-
-    ul.word-list li {
-      margin-bottom: 4px;
-    }
-
-    ol.word-steps {
-      padding-left: 22px;
-      margin: 4px 0 6px 0;
-      font-size: 11.5pt;
-      line-height: 1.42;
-    }
-
-    ol.word-steps li {
-      margin-bottom: 4px;
-    }
-
-    /* Word Tables */
-    table.word-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0 4px 0;
-      font-size: 10.5pt;
-    }
-
-    table.word-table th {
-      background: var(--heading-blue);
-      color: #FFFFFF;
-      font-weight: 700;
-      padding: 6px 9px;
-      border: 1px solid var(--table-border);
-      text-align: left;
-    }
-
-    table.word-table td {
-      padding: 5.5px 9px;
-      border: 1px solid var(--table-border);
-      vertical-align: top;
-      line-height: 1.38;
-    }
-
-    table.word-table tr:nth-child(even) td {
-      background: #F9FAFB;
-    }
-
-    .table-caption {
-      text-align: center;
-      font-style: italic;
-      font-size: 10pt;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    /* Shaded Worked / Formula Block */
-    .work-block {
-      background: var(--code-bg);
-      padding: 8px 12px;
-      margin: 5px 0 8px 0;
-      font-family: 'Consolas', 'JetBrains Mono', monospace;
-      font-size: 9.2pt;
-      line-height: 1.42;
-      color: #111827;
-      white-space: pre;
-      flex-shrink: 0;
-    }
-
-    .figure-wrap {
-      text-align: center;
-      margin: 6px 0 6px 0;
-      flex-shrink: 0;
-    }
-
-    .kmap-row-2 {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin: 6px 0;
-      flex-shrink: 0;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
     }
 
-    .ref-item {
-      font-size: 11.2pt;
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .explain-box {
+      background: #eefaf3;
+      border-right: 4px solid var(--green);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    .explain-box strong {
+      color: #1e8449;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    ul {
+      padding-right: 22px;
+      margin: 10px 0;
+    }
+
+    li {
       margin-bottom: 8px;
-      line-height: 1.45;
     }
 
-    .ov {
-      text-decoration: overline;
+    .highlight {
+      background: #fdebd0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: bold;
+      color: #935116;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    .summary-table th {
+      background: #fbeee6;
+      color: var(--primary);
+    }
+
+    .closing {
+      background: linear-gradient(135deg, #27ae60, #1e8449);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .closing h3 {
+      margin-top: 0;
+      font-size: 1.35rem;
+    }
+
+    .btn-print {
+      display: inline-block;
+      margin-top: 12px;
+      background: #fff;
+      color: #c0392b;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
 
     @media print {
-      @page {
-        size: A4;
-        margin: 0;
-      }
-      .pdf-toolbar {
-        display: none !important;
+      .btn-print {
+        display: none;
       }
       body {
-        background: #FFFFFF;
+        background: #fff;
       }
-      .page {
-        margin: 0;
+      .card {
         box-shadow: none;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>🔥 مێژوویا جەژنا نەورۆزێ 🔥</h1>
+      <p>سمینارا تە ب بادینییەکا پاقژ، خۆش و ب سەناهی دا بێ ئەزبەرکرن ب جوانی تێبگەهی</p>
+      <button class="btn-print" onclick="window.print()">🖨️ چاپکرن یان کرنە PDF</button>
+    </header>
 
-<div class="pdf-toolbar">
-  <span>Logic Design Report — Karnaugh Maps (10 Pages) | Choose <strong>Save as PDF</strong> &amp; Margins: <strong>None</strong></span>
-  <button class="pdf-btn" onclick="window.print()">Download / Save as PDF</button>
-</div>
-
-<!-- ==================== PAGE 1: COVER PAGE ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <div class="cover-top">
-        <div class="uni-info">
-          AKRE INSTITUTE FOR APPLIED SCIENCES<br />
-          AKRE TECHNICAL INSTITUTE<br />
-          IT DEPARTMENT<br />
-          STAGE 1
-        </div>
-        <div>
-          <img
-            src="auas-logo.jpg"
-            alt="AUAS Logo"
-            style="width:102px;height:102px;object-fit:contain;border-radius:50%;display:block;"
-            onerror="
-              var s = parseInt(this.dataset.step || '0', 10);
-              var urls = [
-                'https://auas.edu.krd/en/wp-content/uploads/2024/09/PNG_AUAS-999x1024.png',
-                'https://auas.edu.krd/main/wp-content/uploads/2026/07/LOGO-AUAS-HD-1200x1179-2.jpg',
-                'https://aisdw26.uor.edu.krd/img/logo/auas.jpg'
-              ];
-              if (s < urls.length) {
-                this.dataset.step = String(s + 1);
-                this.src = urls[s];
-              } else {
-                this.onerror = null;
-                this.style.display = 'none';
-                document.getElementById('auas-svg-fallback').style.display = 'block';
-              }
-            "
-          />
-          <svg id="auas-svg-fallback" style="display:none;" width="102" height="102" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="56" fill="#113C6C" />
-            <circle cx="60" cy="60" r="41" fill="#FFFFFF" />
-            <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(35 60 44)" />
-            <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(-35 60 44)" />
-            <path d="M60 35 C63 39, 64 43, 60 47 C56 43, 57 39, 60 35 Z" fill="#F97316" />
-            <rect x="57" y="47" width="6" height="4" fill="#1E293B" />
-            <text x="60" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D" font-family="Georgia, serif">AUAS</text>
-            <text x="60" y="89" text-anchor="middle" font-size="10" font-weight="600" fill="#17324D" font-family="Georgia, serif">2023</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="cover-box">
-        <div class="cover-title">Karnaugh Maps and<br />Logic Circuit Simplification</div>
-        <div class="cover-symbols">SOP &nbsp;&bull;&nbsp; POS &nbsp;&bull;&nbsp; Gray Code &nbsp;&bull;&nbsp; Gate Reduction</div>
-        <div class="cover-subtitle">Subject: Logic Design &mdash; Visual Boolean minimization with worked circuit examples</div>
-      </div>
-
-      <div class="cover-meta-block">
-        <div><strong>Prepared by: Jehad Adill</strong></div>
-        <div><strong>Supervised by: Mr Redeer</strong></div>
-        <div class="cover-date">December 2026</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 2: ABSTRACT & TABLE OF CONTENTS ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="plain-heading">Abstract</h2>
-      <p class="body-p">
-        In digital logic design, simplifying Boolean expressions is essential for building fast, low-cost, and power-efficient hardware circuits. While Boolean algebra theorems can reduce expressions, algebraic simplification becomes slow and error-prone as the number of input variables grows. The <strong>Karnaugh Map (K-Map)</strong>, introduced by Maurice Karnaugh in 1953, provides a visual grid method based on Gray code adjacency to simplify Boolean functions directly from truth tables. This report explains K-map structure for 2, 3, and 4 variables, grouping rules, Sum-of-Products (SOP) and Product-of-Sums (POS) minimization, don't-care conditions, and converting simplified expressions into minimal logic gate circuits.
+    <!-- رێنمایی بۆ پێشکێشکرنا سمیناری -->
+    <div class="tips-box">
+      <h2>💡 چاوا د سمینارێ دا بێژی کو ئەزبەر نەکەی؟</h2>
+      <p>
+        برا هەردەم هزرا خۆ د <strong>چیرۆکەکێ</strong> دا بکە، نەک رستەیان ئەزبەر بکەی! سمینارا خۆ بکە ٤ پشک:
       </p>
-
-      <h2 class="plain-heading" style="margin-top: 12px;">Table of Contents</h2>
-      <ul class="toc-list">
-        <li class="toc-row"><span class="toc-title">Abstract</span><span class="toc-dots"></span><span class="toc-pg">2</span></li>
-        <li class="toc-row"><span class="toc-title">Table of Contents</span><span class="toc-dots"></span><span class="toc-pg">2</span></li>
-        <li class="toc-row"><span class="toc-title">1. Introduction to Logic Simplification</span><span class="toc-dots"></span><span class="toc-pg">3</span></li>
-        <li class="toc-row"><span class="toc-title">2. Gray Code and Structure of Karnaugh Maps</span><span class="toc-dots"></span><span class="toc-pg">4</span></li>
-        <li class="toc-row"><span class="toc-title">3. Rules for Grouping Cells in K-Maps</span><span class="toc-dots"></span><span class="toc-pg">5</span></li>
-        <li class="toc-row"><span class="toc-title">4. Worked Examples: 2-Variable and 3-Variable K-Maps</span><span class="toc-dots"></span><span class="toc-pg">6</span></li>
-        <li class="toc-row"><span class="toc-title">5. 4-Variable K-Map Simplification (SOP)</span><span class="toc-dots"></span><span class="toc-pg">7</span></li>
-        <li class="toc-row"><span class="toc-title">6. Product-of-Sums (POS) and Don't-Care Conditions</span><span class="toc-dots"></span><span class="toc-pg">8</span></li>
-        <li class="toc-row"><span class="toc-title">7. From K-Map to Simplified Logic Gate Circuit</span><span class="toc-dots"></span><span class="toc-pg">9</span></li>
-        <li class="toc-row"><span class="toc-title">8. Conclusion</span><span class="toc-dots"></span><span class="toc-pg">10</span></li>
-        <li class="toc-row"><span class="toc-title">9. References</span><span class="toc-dots"></span><span class="toc-pg">10</span></li>
+      <ul>
+        <li><strong>١. دەستپێک:</strong> ناڤێ نەورۆزێ ژ چ هاتییە؟ (رۆژا نووی).</li>
+        <li><strong>٢. مێژوویا کەڤن و ئایین:</strong> کەیومەرس، بابلی، زەردەشت، ئافراندن د ٦ رۆژان دا، و جەم (جەمشید).</li>
+        <li><strong>٣. نەورۆز ل جیهانێ:</strong> ١٢ وەلات، رێکخراوا نەتەوەیێن ئێکگرتی (٢٠١٠)، یونسکۆ (٢٠١٦)، و گرێدانا فارسان ب کوروشێ دوویێ ڤە.</li>
+        <li><strong>٤. کاوە و زوحاک:</strong> ئەفسانەیا کوردی چ دبێژیت؟ و د مێژووێ دا کا چەند راستە یان نە؟</li>
       </ul>
-
-      <div class="page-num">2</div>
     </div>
-  </div>
-</div>
 
-<!-- ==================== PAGE 3: 1. INTRODUCTION ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">1. Introduction to Logic Simplification</h2>
-      <p class="body-p">
-        Every combinational digital system—from simple adders to modern microprocessors—implements Boolean functions using physical logic gates (AND, OR, NOT, NAND, NOR). Directly translating a truth table into a canonical Sum-of-Products (SOP) expression often produces a circuit with too many gates and long wiring paths.
+    <!-- بەشێ ئێکێ -->
+    <div class="card">
+      <div class="card-header">
+        <span class="badge">بەشێ ١</span>
+        <h3>رامانا پەیڤا (نەورۆز) چییە؟</h3>
+      </div>
+      <p>
+        پەیڤا <span class="highlight">نەورۆز</span> پەیڤەکا لێکدایە (ژ دوو پشکان پێک دهێت):
       </p>
-      <p class="body-p">
-        <strong>Logic circuit simplification</strong> reduces a Boolean expression to its simplest equivalent form without changing its truth table output. Minimizing a logic circuit provides four major engineering benefits:
-      </p>
-
-      <ul class="word-list">
-        <li><strong>Lower hardware cost:</strong> Fewer logic gates and integrated circuits (ICs) are required.</li>
-        <li><strong>Reduced power consumption:</strong> Fewer switching transistors consume less electrical power and generate less heat.</li>
-        <li><strong>Faster signal speed:</strong> Shorter paths with fewer gate levels decrease propagation delay.</li>
-        <li><strong>Higher reliability:</strong> Simpler wiring reduces physical connections that could fail.</li>
+      <ul>
+        <li><strong>نەو (نوێ):</strong> ئانکو <span class="highlight">نووی</span>.</li>
+        <li><strong>رۆز (رۆژ):</strong> ئانکو <span class="highlight">رۆژ</span>.</li>
+        <li>هەردوو پێکڤە دبنە: <strong>«رۆژا نووی»</strong>.</li>
       </ul>
+      <div class="explain-box">
+        <strong>🎯 ب کورتی بۆ سمینارێ (تێگەهشتن):</strong>
+        دێ بێژی: "بەرێزان، دەستپێکێ پەیڤا نەورۆز ب خۆ گەلەک ب سەناهییە؛ ژ دوو پەیڤان چێبوویە (نەو) ئانکو نووی و (رۆز) ئانکو رۆژ، ئانکو دەستپێکا رۆژەکا نووی و ژیانەکا نووی ل دەستپێکا بهارێ."
+      </div>
+    </div>
 
-      <h3 class="sub-heading">1.1 Boolean Algebra vs. Karnaugh Maps</h3>
-      <p class="body-p">
-        Although Boolean algebra identities (such as <em>AB + AB' = A</em>) can simplify expressions, choosing which theorem to apply next requires guesswork. A <strong>Karnaugh Map (K-Map)</strong> turns those algebraic steps into a visual pattern-recognition process.
+    <!-- بەشێ دوویێ -->
+    <div class="card">
+      <div class="card-header">
+        <span class="badge">بەشێ ٢</span>
+        <h3>مێژوو و سەرچاوێن کەڤن ل سەر نەورۆزێ</h3>
+      </div>
+      <p>زانایێن مێژووێ و پەرتووکێن کەڤن ب چەندین رێکان بەحسێ دەستپێکا نەورۆزێ دکەن:</p>
+      <ul>
+        <li>
+          <strong>کەیومەرس:</strong> د هندەک ژێدەرێن کەڤن دا وەک <span class="highlight">شانامەیا فیردەوسی</span> و <span class="highlight">مێژوویا تەبەری</span> دا، کەسەک ب ناڤێ <strong>کەیومەرس</strong> وەک دامەزرێنەرێ نەورۆزێ دهێتە ناسین.
+        </li>
+        <li>
+          <strong>بابلی:</strong> هندەک گێڕانێن دی یێن مێژوویی نەورۆزێ ددەنە پال <strong>بابلییان</strong> (دبێژن ژ سەردەمێ وان مایە).
+        </li>
+        <li>
+          <strong>پێغەمبەر زەردەشت:</strong> هندەکێن دی دبێژن نەورۆز بۆ زەردەشتی دزڤڕیت؛ چنکو ل ئێکەم شەمبیا سالا <span class="highlight">١٧٦٧ بەری زایینێ (پ.ز)</span> ژ دایک بوویە، لەوما زەردەشتییان ئەو رۆژە ب نەورۆز ناڤکریە.
+        </li>
+        <li>
+          <strong>ئافراندنا دونیایێ و گەلێن ئاریایی:</strong> د پەرتووکێن ئەسمانی دا (وەک قورئان، تەورات، و ئاڤێستا) هاتییە کو خودێ (یەزدان) دونیا د <span class="highlight">٦ رۆژان</span> دا دروست کریە. گەلێن ئاریایی باوەری هەبوو کو ئەڤ ئافراندنە ل رۆژا ئێکێ یا وێ مەهێ بوویە؛ لەوما د ڤان رۆژان دا خەلکی <strong>مالێن خۆ پاقژ دکرن، جلکێن نووی دکرنە بەر خۆ، و مالێن خۆ ب گول و کەسکاهیێ دخەملاندن.</strong>
+        </li>
+        <li>
+          <strong>چیرۆکا (جەم) د پەرتووکا ئاڤێستا دا:</strong> د پەرتووکا پیروزا زەردەشتییان دا (ئاڤێستا) ناڤێ نەورۆزێ ب خۆ نەهاتییە، بەلێ بەحسێ <span class="highlight">جەم (جەمشید)</span> هاتییە کرن کو ب فەرمانا <strong>ئاهورامەزدا</strong> ل گەل <strong>ئەهریمەنی</strong> شەڕ کریە و ژ ناڤ بریە. پشتی هنگێ کەسکاهی بۆ سروشتی زڤڕییە و رۆژەکا نووی دەستپێکریە کو گۆتینێ نەورۆز.
+        </li>
+        <li>
+          <strong>ئافراندنا مرۆڤی:</strong> هەروەسا هندەک دبینن کو خودێ ل رۆژا ئێکێ یا بهارێ <strong>مرۆڤ ئافراندیە</strong>، لەوما وەک سوپاسگوزاری بۆ ئافرێنەرێ خۆ ئەڤ رۆژە کرینە جەژن.
+        </li>
+      </ul>
+      <div class="explain-box">
+        <strong>🎯 ب کورتی بۆ سمینارێ (تێگەهشتن):</strong>
+        بێژە: "مێژووناسان ل سەر ئێک سەرچاوە رێک نەکەفتینە؛ هندەک دزڤڕینن بۆ کەیومەرسی و بابلیان، هندەک دبێژن رۆژبوونا زەردەشتی یە (١٧٦٧ پ.ز). ل گەل وێ ژی، پەیوەندییا خۆ ب ئافراندنا دونیایێ و مرۆڤی و سەرکەفتنا خێرێ ب سەر شەڕی دا هەیە (وەک چیرۆکا جەمی ل دژی ئەهریمەنی)، لەوما خەلکی مال پاقژ دکرن و جلکێن نووی دکرنە بەر خۆ."
+      </div>
+    </div>
+
+    <!-- بەشێ سێیێ -->
+    <div class="card">
+      <div class="card-header">
+        <span class="badge">بەشێ ٣</span>
+        <h3>نەورۆز و مللەتێن جیهانێ</h3>
+      </div>
+      <ul>
+        <li>
+          <strong>١٢ وەلات:</strong> نوکە ژبلی کوردان، <span class="highlight">١٢ وەلاتێن جیهانێ</span> نەورۆزێ وەک جەژن و کەلتوورەکێ هەڤپشک و میراتێ نەتەوەیێ خۆ دبینن.
+        </li>
+        <li>
+          <strong>رێکخراوا نەتەوەیێن ئێکگرتی (UN):</strong> ل سالا <span class="highlight">٢٠١٠</span> نەورۆز وەک رۆژەکا جیهانی ناساند.
+        </li>
+        <li>
+          <strong>رێکخراوا یونسکۆ (UNESCO):</strong> ل رۆژا <span class="highlight">٣٠/١١/٢٠١٦</span> نەورۆز وەک <strong>کەڤنترین جەژنا دێرین ل جیهانێ</strong> ناساند.
+        </li>
+        <li>
+          <strong>کورد و فارس:</strong> هەرچەندە ئەڤ جەژنە ل دەستپێکێ وەک جەژنەکا مللی د ناڤ وەلاتێ کوردەواریێ دا سەرهەلدایە، بەلێ پاشی فارسان کرە هێمایەک بۆ خۆ، کو نیشانا سەرکەفتنا <span class="highlight">کوروشێ دوویێ</span> بوو ب سەر <strong>ئیمپراتۆریەتا مادان</strong> دا.
+        </li>
+      </ul>
+      <div class="explain-box">
+        <strong>🎯 ب کورتی بۆ سمینارێ (تێگەهشتن):</strong>
+        بێژە: "نەورۆز نە تەنێ جەژنا مەیە، ١٢ وەلاتێن دی ژی دگێڕن، د سالا ٢٠١٠ دا نەتەوەیێن ئێکگرتی و د ٢٠١٦ دا یونسکۆ وەک کەڤنترین جەژنا جیهانێ تۆمار کر. ئەڤ جەژنە ل کوردستانێ سەرهەلدایە، بەلێ فارسان پاشی بۆ سەرکەفتنا کوروشی ب سەر مادان دا ب کارئینا."
+      </div>
+    </div>
+
+    <!-- بەشێ چارێ -->
+    <div class="card">
+      <div class="card-header">
+        <span class="badge">بەشێ ٤</span>
+        <h3>چیرۆکا کاوەیێ ئاسنگەر و زوحاکی (ئەفسانە یان مێژوو؟)</h3>
+      </div>
+      <p>
+        <strong>١. ئەفسانەیا کوردی چ دبێژیت؟</strong><br />
+        د ئەفسانەیا کوردی دا، <span class="highlight">زوحاک</span> پاشایەکێ گەلەک زۆردار بوو، تێر نەدبوو هەتا ب خوینا گەنجێن کورد برسییا خۆ نەشکاندبا. <span class="highlight">کاوەیێ ئاسنگەر</span> بۆ دوماهیک ئینانا ڤێ خوینرێژیێ و زۆرداریێ بڕیار ددەت هێرشێ بکەتە سەر زوحاکی و دکوژیت.
       </p>
+      <p>
+        <strong>٢. پسیارەکا گرنگ و رەخنەیا مێژوویی:</strong><br />
+        ئەرێ د مێژوویا کەڤن یا ئیرانێ دا براستی پاشایەک ب ناڤێ زوحاک هەبوویە حوکم کربیت و ل جەژنا نەورۆزێ هاتبیتە کوشتن؟<br />
+        ل گۆر <strong>شانامەیا فیردەوسی</strong>، بۆ مە دیار دبیت کو کاوە هەڤڕک و دوژمنێ زوحاکی بوویە و هەول دایە دەستهەلاتا زوحاکی داگیر بکەت و خۆ بکەتە مەزنێ وەلاتێ ماد؛ بەلێ د گێڕانا فیردەوسی دا <span class="highlight">دیار نینە کی کورد بوویە و کی فارس بوویە!</span>
+      </p>
+      <p>
+        <strong>٣. دەرئەنجام:</strong><br />
+        روودان هەر چاوا بن، نوکە پشکەک ژ وێ ئەفسانەیێ بوویە دەستپێکەک دا بهێتە گۆتن کاوەیێ ئاسنگەر زۆرداریێن زوحاکی قەبیل نەکرن و ژ ناڤ برن. ئەڤ روودانە ب رۆژا ئێکێ یا بهارێ ڤە هاتییە گرێدان و هەمی سالان ب <span class="highlight">هەلکرنا ئاگری</span> دهێتە گێڕان و ناڤکرن ب جەژنا نەورۆزێ.
+      </p>
+      <div class="explain-box">
+        <strong>🎯 ب کورتی بۆ سمینارێ (تێگەهشتن):</strong>
+        ئەڤە خالا هەرە جوانە بۆ سمینارێ! بێژە: "هەمی نەورۆزێ ب کاوەیێ ئاسنگەر و زوحاکی دزانن، کو کاوەی زۆرداری قەبیل نەکر و زوحاک کوشت. بەلێ ژ لایێ مێژوویی ڤە و د شانامەیا فیردەوسی دا ب دروستی دیار نینە کا کی کورد بوو و کی فارس بوو، یان کا براستی پاشایەک ب ناڤێ زوحاک ل وێ رۆژێ هاتییە کوشتن یان نە؛ لێ یا گرنگ ئەوە ئەڤ چیرۆکە بوویە هێمایێ ئازادیێ و دژی زۆرداریێ، و ب هەلکرنا ئاگری ل رۆژا ئێکێ یا بهارێ دهێتە ساخکرن."
+      </div>
+    </div>
 
-      <table class="word-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>Boolean Algebra Method</th>
-            <th>Karnaugh Map (K-Map) Method</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Approach</strong></td>
-            <td>Step-by-step symbolic laws</td>
-            <td>Visual grid grouping of adjacent cells</td>
-          </tr>
-          <tr>
-            <td><strong>Ease of Use</strong></td>
-            <td>Harder as variables increase</td>
-            <td>Fast and clear for 2 to 4 (or 5) variables</td>
-          </tr>
-          <tr>
-            <td><strong>Optimality</strong></td>
-            <td>Easy to miss further reductions</td>
-            <td>Systematically guarantees minimal SOP/POS</td>
-          </tr>
-          <tr>
-            <td><strong>Error Rate</strong></td>
-            <td>Prone to manual algebra mistakes</td>
-            <td>Very low when grouping rules are followed</td>
-          </tr>
-        </tbody>
+    <!-- خشتێ کورتیا سمیناری (مێژوو و ژمارە) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="badge">پوختە</span>
+        <h3>ژمارە و ناڤێن گرنگ دا ل بیرا تە بن</h3>
+      </div>
+      <table class="summary-table">
+        <tr>
+          <th>بابەت / ژمارە</th>
+          <th>رامانا وێ ب کورتی</th>
+        </tr>
+        <tr>
+          <td>نەو + رۆز</td>
+          <td>رۆژا نووی</td>
+        </tr>
+        <tr>
+          <td>١٧٦٧ پ.ز</td>
+          <td>ژ دایکبوونا پێغەمبەر زەردەشتی (ئێکەم شەمبیا سالێ)</td>
+        </tr>
+        <tr>
+          <td>٦ رۆژ</td>
+          <td>دروستکرنا دونیایێ د قورئان و تەورات و ئاڤێستا دا</td>
+        </tr>
+        <tr>
+          <td>١٢ وەلات</td>
+          <td>ژبلی کوردان، ١٢ وەلات نەورۆزێ دگێڕن</td>
+        </tr>
+        <tr>
+          <td>سالا ٢٠١٠</td>
+          <td>نەتەوەیێن ئێکگرتی نەورۆز کرە رۆژەکا جیهانی</td>
+        </tr>
+        <tr>
+          <td>٣٠/١١/٢٠١٦</td>
+          <td>یونسکۆ نەورۆز وەک کەڤنترین جەژنا جیهانێ ناساند</td>
+        </tr>
       </table>
-      <div class="table-caption">Table 1: Comparison between Boolean algebra and Karnaugh map simplification</div>
+    </div>
 
-      <div class="page-num">3</div>
+    <!-- دوماهیک -->
+    <div class="closing">
+      <h3>✨ گۆتنا دوماهیکێ بۆ سمینارا تە ✨</h3>
+      <p>
+        "ب هەبوونا هەمی نەریت و چیرۆکێن جوان یێن نەورۆزێ، نەورۆز رۆژا نوویبوونێ، کەسکاهیێ، و رابوونێ یە دژی زۆرداریێ. لەوما جەژنا نەورۆزێ ل هەمووان پیروز بیت و گەلەک سوپاس بۆ گوهداریا هەوە!"
+      </p>
     </div>
   </div>
-</div>
-
-<!-- ==================== PAGE 4: 2. GRAY CODE & K-MAP STRUCTURE ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">2. Gray Code and Structure of Karnaugh Maps</h2>
-      <p class="body-p">
-        A Karnaugh Map rearranges a truth table into a 2-dimensional grid where each cell represents one unique minterm. For visual grouping to cancel out variables automatically, any two horizontally or vertically neighboring cells—including opposite edges—must differ by <strong>exactly one bit</strong>.
-      </p>
-
-      <h3 class="sub-heading">2.1 Why Gray Code Order Is Used</h3>
-      <p class="body-p">
-        In standard 2-bit binary counting (<code>00, 01, 10, 11</code>), moving from <code>01</code> to <code>10</code> flips two bits at the same time. Therefore, K-maps label rows and columns using <strong>Gray code</strong> (<code>00, 01, 11, 10</code>), where every adjacent pair changes by only a single bit. This ensures adjacent cells satisfy the Boolean identity <em>XY + XY' = X</em>.
-      </p>
-
-      <table class="word-table">
-        <thead>
-          <tr>
-            <th>Variables (n)</th>
-            <th>Total Cells (2<sup>n</sup>)</th>
-            <th>Grid Dimensions</th>
-            <th>Row / Column Labeling</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>2 Variables (A, B)</strong></td>
-            <td>4 cells</td>
-            <td>2 &times; 2</td>
-            <td>A: 0, 1 &nbsp;|&nbsp; B: 0, 1</td>
-          </tr>
-          <tr>
-            <td><strong>3 Variables (A, B, C)</strong></td>
-            <td>8 cells</td>
-            <td>2 &times; 4</td>
-            <td>A: 0, 1 &nbsp;|&nbsp; BC: 00, 01, 11, 10</td>
-          </tr>
-          <tr>
-            <td><strong>4 Variables (A, B, C, D)</strong></td>
-            <td>16 cells</td>
-            <td>4 &times; 4</td>
-            <td>AB: 00, 01, 11, 10 &nbsp;|&nbsp; CD: 00, 01, 11, 10</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="table-caption">Table 2: K-Map sizes and Gray code axis labels</div>
-
-      <div class="figure-wrap">
-        <svg width="100%" height="155" viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg">
-          <!-- 2-Var K-Map -->
-          <text x="115" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F4E79">2-Variable K-Map</text>
-          <line x1="25" y1="26" x2="55" y2="48" stroke="#1F4E79" stroke-width="1.3"/>
-          <text x="27" y="45" font-size="10" font-weight="700" fill="#111827">A</text>
-          <text x="45" y="34" font-size="10" font-weight="700" fill="#111827">B</text>
-          <text x="85" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">0</text>
-          <text x="145" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">1</text>
-          <text x="40" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">0</text>
-          <text x="40" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">1</text>
-
-          <rect x="55" y="48" width="120" height="80" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-          <line x1="115" y1="48" x2="115" y2="128" stroke="#111827" stroke-width="1.2"/>
-          <line x1="55" y1="88" x2="175" y2="88" stroke="#111827" stroke-width="1.2"/>
-          <text x="85" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m0 (A'B')</text>
-          <text x="145" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m1 (A'B)</text>
-          <text x="85" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m2 (AB')</text>
-          <text x="145" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m3 (AB)</text>
-
-          <!-- 3-Var K-Map -->
-          <text x="425" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F4E79">3-Variable K-Map (Gray Code)</text>
-          <line x1="255" y1="26" x2="290" y2="48" stroke="#1F4E79" stroke-width="1.3"/>
-          <text x="256" y="45" font-size="10" font-weight="700" fill="#111827">A</text>
-          <text x="275" y="34" font-size="10" font-weight="700" fill="#111827">BC</text>
-          <text x="325" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">00</text>
-          <text x="395" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">01</text>
-          <text x="465" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D62849">11</text>
-          <text x="535" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D62849">10</text>
-          <text x="272" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">0</text>
-          <text x="272" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">1</text>
-
-          <rect x="290" y="48" width="280" height="80" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-          <line x1="360" y1="48" x2="360" y2="128" stroke="#111827" stroke-width="1.2"/>
-          <line x1="430" y1="48" x2="430" y2="128" stroke="#111827" stroke-width="1.2"/>
-          <line x1="500" y1="48" x2="500" y2="128" stroke="#111827" stroke-width="1.2"/>
-          <line x1="290" y1="88" x2="570" y2="88" stroke="#111827" stroke-width="1.2"/>
-
-          <text x="325" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m0</text>
-          <text x="395" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m1</text>
-          <text x="465" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m3</text>
-          <text x="535" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m2</text>
-
-          <text x="325" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m4</text>
-          <text x="395" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m5</text>
-          <text x="465" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m7</text>
-          <text x="535" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">m6</text>
-        </svg>
-      </div>
-      <div class="table-caption">Figure 1: Minterm placement and Gray code sequence (00, 01, 11, 10) in 2- and 3-variable K-maps</div>
-
-      <p class="body-p">
-        Notice that columns <code>00</code> and <code>10</code> on opposite sides of the map also differ by only one bit (the first bit changes from <code>0</code> to <code>1</code> while the second stays <code>0</code>), which allows <strong>wrap-around grouping</strong> across outer edges.
-      </p>
-
-      <div class="page-num">4</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 5: 3. GROUPING RULES ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">3. Rules for Grouping Cells in K-Maps</h2>
-      <p class="body-p">
-        To obtain the minimum Sum-of-Products (SOP) expression from a K-map, place <code>1</code> in every minterm cell where the output is 1 and <code>0</code> elsewhere, then loop adjacent <code>1</code>s according to six strict rules:
-      </p>
-
-      <ol class="word-steps">
-        <li><strong>Power-of-Two Group Sizes Only:</strong> Each group must contain 1, 2, 4, 8, or 16 cells (2<sup>k</sup>). Groups of 3, 5, 6, or 7 are invalid.</li>
-        <li><strong>Rectangular Shapes Only:</strong> Groups must be horizontal or vertical rectangles (or squares). Diagonal grouping is never allowed because diagonal cells differ by two bits.</li>
-        <li><strong>Make Groups as Large as Possible:</strong> Larger groups eliminate more variables and yield simpler product terms.</li>
-        <li><strong>Wrap-Around Adjacency Is Allowed:</strong> The left edge touches the right edge, the top edge touches the bottom edge, and all four corners of a 4&times;4 map form a valid quad.</li>
-        <li><strong>Overlapping Is Allowed:</strong> A cell containing <code>1</code> may belong to more than one group if doing so makes another group larger, provided no group is completely redundant.</li>
-        <li><strong>Cover Every <code>1</code> with the Fewest Groups:</strong> Every <code>1</code> must be inside at least one group, and no <code>0</code> may be included in an SOP group.</li>
-      </ol>
-
-      <h3 class="sub-heading">3.1 How Group Size Reduces Variables</h3>
-      <p class="body-p">
-        For any group of size 2<sup>k</sup>, exactly <em>k</em> variables change their value inside the group and are eliminated, leaving only the variables that remain constant across all cells of that group:
-      </p>
-
-      <table class="word-table">
-        <thead>
-          <tr>
-            <th>Group Size (2<sup>k</sup>)</th>
-            <th>Variables Eliminated (k)</th>
-            <th>Literals Remaining (4-Var Map)</th>
-            <th>Example Term</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1 cell (Single)</strong></td>
-            <td>0 variables eliminated</td>
-            <td>4 literals</td>
-            <td><code>A'BC'D</code></td>
-          </tr>
-          <tr>
-            <td><strong>2 cells (Pair)</strong></td>
-            <td>1 variable eliminated</td>
-            <td>3 literals</td>
-            <td><code>A'C'D</code></td>
-          </tr>
-          <tr>
-            <td><strong>4 cells (Quad)</strong></td>
-            <td>2 variables eliminated</td>
-            <td>2 literals</td>
-            <td><code>B'D'</code></td>
-          </tr>
-          <tr>
-            <td><strong>8 cells (Octet)</strong></td>
-            <td>3 variables eliminated</td>
-            <td>1 literal</td>
-            <td><code>A</code></td>
-          </tr>
-          <tr>
-            <td><strong>16 cells (Full Map)</strong></td>
-            <td>4 variables eliminated</td>
-            <td>0 literals (Constant 1)</td>
-            <td><code>F = 1</code></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="table-caption">Table 3: Number of literals remaining by K-map group size in a 4-variable map</div>
-
-      <div class="page-num">5</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 6: 4. 2-VAR & 3-VAR EXAMPLES ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">4. Worked Examples: 2-Variable and 3-Variable K-Maps</h2>
-
-      <h3 class="sub-heading">4.1 Example 1 (2-Variable K-Map): F(A, B) = &Sigma;m(1, 2, 3)</h3>
-      <p class="body-p">
-        Place <code>1</code> in minterms <code>m1</code>, <code>m2</code>, and <code>m3</code>, and <code>0</code> in <code>m0</code>. Two overlapping pairs cover all three <code>1</code>s:
-      </p>
-
-      <div class="kmap-row-2">
-        <svg width="210" height="130" viewBox="0 0 210 130" xmlns="http://www.w3.org/2000/svg">
-          <text x="35" y="34" font-size="10" font-weight="700">A</text>
-          <text x="53" y="23" font-size="10" font-weight="700">B</text>
-          <line x1="34" y1="16" x2="64" y2="36" stroke="#1F4E79" stroke-width="1.2"/>
-          <text x="94" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">0</text>
-          <text x="154" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">1</text>
-          <text x="48" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">0</text>
-          <text x="48" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">1</text>
-
-          <rect x="64" y="36" width="120" height="80" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-          <line x1="124" y1="36" x2="124" y2="116" stroke="#111827" stroke-width="1.2"/>
-          <line x1="64" y1="76" x2="184" y2="76" stroke="#111827" stroke-width="1.2"/>
-
-          <!-- Loops -->
-          <rect x="129" y="40" width="50" height="72" rx="10" fill="none" stroke="#1F4E79" stroke-width="2"/>
-          <rect x="69" y="80" width="110" height="32" rx="10" fill="none" stroke="#D62849" stroke-width="2"/>
-
-          <text x="94" y="61" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="154" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">1</text>
-          <text x="94" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">1</text>
-          <text x="154" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">1</text>
-        </svg>
-
-        <div class="work-block" style="flex:1; margin:0;">Group 1 (Red, m2 &amp; m3): A = 1 stays fixed, B changes -&gt; A
-Group 2 (Blue, m1 &amp; m3): B = 1 stays fixed, A changes -&gt; B
-
-Minimal SOP:  F(A, B) = A + B</div>
-      </div>
-
-      <h3 class="sub-heading">4.2 Example 2 (3-Variable K-Map): F(A, B, C) = &Sigma;m(0, 2, 4, 5, 6)</h3>
-      <p class="body-p">
-        Plotting the five minterms reveals a 4-cell <strong>wrap-around quad</strong> across the left and right edges (<code>m0, m2, m4, m6</code>) plus a 2-cell pair (<code>m4, m5</code>):
-      </p>
-
-      <div class="figure-wrap">
-        <svg width="100%" height="134" viewBox="0 0 560 134" xmlns="http://www.w3.org/2000/svg">
-          <text x="32" y="34" font-size="10" font-weight="700">A</text>
-          <text x="50" y="23" font-size="10" font-weight="700">BC</text>
-          <line x1="30" y1="16" x2="64" y2="36" stroke="#1F4E79" stroke-width="1.2"/>
-          <text x="99" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">00</text>
-          <text x="169" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">01</text>
-          <text x="239" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">11</text>
-          <text x="309" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">10</text>
-          <text x="48" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">0</text>
-          <text x="48" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">1</text>
-
-          <rect x="64" y="36" width="280" height="80" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-          <line x1="134" y1="36" x2="134" y2="116" stroke="#111827" stroke-width="1.2"/>
-          <line x1="204" y1="36" x2="204" y2="116" stroke="#111827" stroke-width="1.2"/>
-          <line x1="274" y1="36" x2="274" y2="116" stroke="#111827" stroke-width="1.2"/>
-          <line x1="64" y1="76" x2="344" y2="76" stroke="#111827" stroke-width="1.2"/>
-
-          <!-- Wrap-around Quad (Blue) -->
-          <rect x="67" y="40" width="63" height="72" rx="8" fill="none" stroke="#1F4E79" stroke-width="2" stroke-dasharray="5,3"/>
-          <rect x="278" y="40" width="63" height="72" rx="8" fill="none" stroke="#1F4E79" stroke-width="2" stroke-dasharray="5,3"/>
-          <!-- Pair (Red) -->
-          <rect x="72" y="81" width="126" height="30" rx="8" fill="none" stroke="#D62849" stroke-width="2"/>
-
-          <text x="99" y="61" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="169" y="61" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="239" y="61" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="309" y="61" text-anchor="middle" font-size="12" font-weight="700">1</text>
-
-          <text x="99" y="101" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="169" y="101" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="239" y="101" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="309" y="101" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="309" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">1</text>
-
-          <!-- Legend -->
-          <rect x="370" y="42" width="180" height="70" fill="#F9FAFB" stroke="#CBD5E1"/>
-          <text x="382" y="64" font-size="10.5" font-weight="700" fill="#1F4E79">Blue Quad (m0,m2,m4,m6):</text>
-          <text x="382" y="79" font-size="10.5" fill="#111827">Only C = 0 is fixed -&gt; C'</text>
-          <text x="382" y="99" font-size="10.5" font-weight="700" fill="#D62849">Red Pair (m4,m5): A=1, B=0 -&gt; AB'</text>
-        </svg>
-      </div>
-
-      <div class="work-block">Result for Example 2:  F(A, B, C) = C' + AB'   (Reduced from 5 minterms to 2 simple terms)</div>
-
-      <div class="page-num">6</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 7: 5. 4-VARIABLE K-MAP ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">5. 4-Variable K-Map Simplification (SOP)</h2>
-      <p class="body-p">
-        A 4-variable K-map has 16 cells labeled in Gray code on both axes (<code>00, 01, 11, 10</code>). Consider simplifying the Boolean function:
-      </p>
-      <div class="work-block">F(A, B, C, D) = &Sigma;m(0, 1, 2, 5, 8, 9, 10)</div>
-
-      <div class="figure-wrap">
-        <svg width="100%" height="205" viewBox="0 0 560 205" xmlns="http://www.w3.org/2000/svg">
-          <!-- Axis -->
-          <line x1="34" y1="14" x2="72" y2="36" stroke="#1F4E79" stroke-width="1.3"/>
-          <text x="34" y="34" font-size="10" font-weight="700">AB</text>
-          <text x="56" y="22" font-size="10" font-weight="700">CD</text>
-          <text x="106" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">00</text>
-          <text x="174" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">01</text>
-          <text x="242" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">11</text>
-          <text x="310" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">10</text>
-
-          <text x="52" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">00</text>
-          <text x="52" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">01</text>
-          <text x="52" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">11</text>
-          <text x="52" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F4E79">10</text>
-
-          <!-- 4x4 Grid -->
-          <rect x="72" y="36" width="272" height="152" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-          <line x1="140" y1="36" x2="140" y2="188" stroke="#111827" stroke-width="1.2"/>
-          <line x1="208" y1="36" x2="208" y2="188" stroke="#111827" stroke-width="1.2"/>
-          <line x1="276" y1="36" x2="276" y2="188" stroke="#111827" stroke-width="1.2"/>
-          <line x1="72" y1="74" x2="344" y2="74" stroke="#111827" stroke-width="1.2"/>
-          <line x1="72" y1="112" x2="344" y2="112" stroke="#111827" stroke-width="1.2"/>
-          <line x1="72" y1="150" x2="344" y2="150" stroke="#111827" stroke-width="1.2"/>
-
-          <!-- Group 1: Top-Bottom Wrap Quad (Blue) m0,m1,m8,m9 -->
-          <rect x="76" y="40" width="128" height="30" rx="7" fill="none" stroke="#1F4E79" stroke-width="2"/>
-          <rect x="76" y="154" width="128" height="30" rx="7" fill="none" stroke="#1F4E79" stroke-width="2"/>
-
-          <!-- Group 2: 4-Corner Quad (Red Dashed) m0,m2,m8,m10 -->
-          <rect x="74" y="38" width="63" height="34" rx="6" fill="none" stroke="#D62849" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <rect x="279" y="38" width="63" height="34" rx="6" fill="none" stroke="#D62849" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <rect x="74" y="152" width="63" height="34" rx="6" fill="none" stroke="#D62849" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <rect x="279" y="152" width="63" height="34" rx="6" fill="none" stroke="#D62849" stroke-width="1.8" stroke-dasharray="4,2"/>
-
-          <!-- Group 3: Vertical Pair (Green) m1,m5 -->
-          <rect x="148" y="42" width="52" height="66" rx="8" fill="none" stroke="#15803D" stroke-width="2"/>
-
-          <!-- Values Row 00 -->
-          <text x="106" y="60" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="174" y="60" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="242" y="60" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="310" y="60" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <!-- Row 01 -->
-          <text x="106" y="98" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="174" y="98" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="242" y="98" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="310" y="98" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <!-- Row 11 -->
-          <text x="106" y="136" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="174" y="136" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="242" y="136" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="310" y="136" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <!-- Row 10 -->
-          <text x="106" y="174" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="174" y="174" text-anchor="middle" font-size="12" font-weight="700">1</text>
-          <text x="242" y="174" text-anchor="middle" font-size="12" fill="#6B7280">0</text>
-          <text x="310" y="174" text-anchor="middle" font-size="12" font-weight="700">1</text>
-
-          <!-- Legend Box -->
-          <rect x="364" y="42" width="188" height="140" fill="#F9FAFB" stroke="#CBD5E1"/>
-          <text x="376" y="64" font-size="10.5" font-weight="700" fill="#D62849">1. Four Corners (Red):</text>
-          <text x="376" y="80" font-size="10" fill="#111827">m0, m2, m8, m10 -&gt; B'D'</text>
-          <text x="376" y="104" font-size="10.5" font-weight="700" fill="#1F4E79">2. Top-Bottom Quad (Blue):</text>
-          <text x="376" y="120" font-size="10" fill="#111827">m0, m1, m8, m9 -&gt; B'C'</text>
-          <text x="376" y="144" font-size="10.5" font-weight="700" fill="#15803D">3. Vertical Pair (Green):</text>
-          <text x="376" y="160" font-size="10" fill="#111827">m1, m5 -&gt; A'C'D</text>
-        </svg>
-      </div>
-      <div class="table-caption">Figure 2: 4-variable K-map showing corner quad, wrap-around quad, and vertical pair</div>
-
-      <h3 class="sub-heading">5.1 Step-by-Step Derivation</h3>
-      <ol class="word-steps">
-        <li><strong>Four Corners (m0, m2, m8, m10):</strong> <code>B = 0</code> and <code>D = 0</code> remain constant while <code>A</code> and <code>C</code> change, giving <code>B'D'</code>.</li>
-        <li><strong>Wrap-Around Quad (m0, m1, m8, m9):</strong> <code>B = 0</code> and <code>C = 0</code> remain constant, giving <code>B'C'</code>.</li>
-        <li><strong>Vertical Pair (m1, m5):</strong> Covering the remaining <code>1</code> at <code>m5</code> pairs it with <code>m1</code> where <code>A=0, C=0, D=1</code> stay fixed, giving <code>A'C'D</code>.</li>
-      </ol>
-      <div class="work-block">Simplified SOP Result:   F(A, B, C, D) = B'D' + B'C' + A'C'D</div>
-
-      <div class="page-num">7</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 8: 6. POS & DON'T CARE ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">6. Product-of-Sums (POS) and Don't-Care Conditions</h2>
-
-      <h3 class="sub-heading">6.1 Product-of-Sums (POS) Minimization</h3>
-      <p class="body-p">
-        To find the minimal <strong>POS</strong> expression, group the <code>0</code>s in the K-map instead of the <code>1</code>s. For each group of <code>0</code>s, write a sum term (maxterm) using the opposite rule of SOP: a fixed <code>0</code> gives an uncomplemented variable (<code>A</code>), and a fixed <code>1</code> gives a complemented variable (<code>A'</code>). For example, for <code>F(A,B,C) = &Pi;M(0, 2, 4)</code>:
-      </p>
-      <div class="work-block">Group 1 (0s at m0, m2): A = 0, C = 0 stay fixed -&gt; Sum term (A + C)
-Group 2 (0s at m0, m4): B = 0, C = 0 stay fixed -&gt; Sum term (B + C)
-Minimal POS Result:    F(A, B, C) = (A + C)(B + C)</div>
-
-      <h3 class="sub-heading">6.2 Don't-Care Conditions ( X )</h3>
-      <p class="body-p">
-        In many real circuits, certain input combinations never occur—such as codes <code>10</code> through <code>15</code> (<code>1010</code>–<code>1111</code>) in Binary-Coded Decimal (BCD). These unused cells are marked <code>X</code> (don't-care). An <code>X</code> may be treated as <code>1</code> if it enlarges a group of <code>1</code>s, or as <code>0</code> if not needed. Never build a group containing only <code>X</code>s.
-      </p>
-
-      <h3 class="sub-heading">6.3 Practical BCD Example: Detect BCD Digit &gt; 4</h3>
-      <p class="body-p">
-        Output <code>F = 1</code> for BCD digits <code>5–9</code>, <code>F = 0</code> for <code>0–4</code>, and <code>X</code> for unused codes <code>10–15</code>:
-      </p>
-
-      <div class="figure-wrap">
-        <svg width="100%" height="174" viewBox="0 0 560 174" xmlns="http://www.w3.org/2000/svg">
-          <line x1="34" y1="8" x2="72" y2="28" stroke="#1F4E79" stroke-width="1.2"/>
-          <text x="34" y="26" font-size="9.5" font-weight="700">AB</text>
-          <text x="56" y="16" font-size="9.5" font-weight="700">CD</text>
-          <text x="106" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">00</text>
-          <text x="174" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">01</text>
-          <text x="242" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">11</text>
-          <text x="310" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">10</text>
-
-          <text x="52" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">00</text>
-          <text x="52" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">01</text>
-          <text x="52" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">11</text>
-          <text x="52" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">10</text>
-
-          <rect x="72" y="28" width="272" height="132" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
-          <line x1="140" y1="28" x2="140" y2="160" stroke="#111827" stroke-width="1.1"/>
-          <line x1="208" y1="28" x2="208" y2="160" stroke="#111827" stroke-width="1.1"/>
-          <line x1="276" y1="28" x2="276" y2="160" stroke="#111827" stroke-width="1.1"/>
-          <line x1="72" y1="61" x2="344" y2="61" stroke="#111827" stroke-width="1.1"/>
-          <line x1="72" y1="94" x2="344" y2="94" stroke="#111827" stroke-width="1.1"/>
-          <line x1="72" y1="127" x2="344" y2="127" stroke="#111827" stroke-width="1.1"/>
-
-          <!-- Octet (Blue) rows 11 & 10 -->
-          <rect x="76" y="98" width="264" height="58" rx="7" fill="none" stroke="#1F4E79" stroke-width="2"/>
-          <!-- Quad BD (Red) cols 01,11 rows 01,11 -->
-          <rect x="145" y="65" width="126" height="58" rx="7" fill="none" stroke="#D62849" stroke-width="2"/>
-          <!-- Quad BC (Green) cols 11,10 rows 01,11 -->
-          <rect x="213" y="65" width="126" height="58" rx="7" fill="none" stroke="#15803D" stroke-width="1.8" stroke-dasharray="4,2"/>
-
-          <!-- Values -->
-          <text x="106" y="49" text-anchor="middle" font-size="11" fill="#6B7280">0</text>
-          <text x="174" y="49" text-anchor="middle" font-size="11" fill="#6B7280">0</text>
-          <text x="242" y="49" text-anchor="middle" font-size="11" fill="#6B7280">0</text>
-          <text x="310" y="49" text-anchor="middle" font-size="11" fill="#6B7280">0</text>
-
-          <text x="106" y="82" text-anchor="middle" font-size="11" fill="#6B7280">0</text>
-          <text x="174" y="82" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
-          <text x="242" y="82" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
-          <text x="310" y="82" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
-
-          <text x="106" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">X</text>
-          <text x="174" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">X</text>
-          <text x="242" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">X</text>
-          <text x="310" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">X</text>
-
-          <text x="106" y="148" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
-          <text x="174" y="148" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
-          <text x="242" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">X</text>
-          <text x="310" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">X</text>
-
-          <rect x="364" y="34" width="188" height="118" fill="#F9FAFB" stroke="#CBD5E1"/>
-          <text x="376" y="56" font-size="10.5" font-weight="700" fill="#1F4E79">Octet (Blue): A</text>
-          <text x="376" y="78" font-size="10.5" font-weight="700" fill="#D62849">Quad (Red): BD</text>
-          <text x="376" y="100" font-size="10.5" font-weight="700" fill="#15803D">Quad (Green): BC</text>
-          <text x="376" y="128" font-size="10.5" font-weight="700" fill="#111827">F = A + BD + BC</text>
-          <text x="376" y="143" font-size="10" fill="#374151">  = A + B(C + D)</text>
-        </svg>
-      </div>
-      <div class="table-caption">Figure 3: Using don't-care (X) cells to enlarge groups into an octet and two quads</div>
-
-      <div class="page-num">8</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 9: 7. LOGIC GATE CIRCUIT ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">7. From K-Map to Simplified Logic Gate Circuit</h2>
-      <p class="body-p">
-        Once a K-map produces the minimal SOP equation, each product term maps directly to an <strong>AND</strong> gate (plus <strong>NOT</strong> gates for complemented inputs), and all product terms combine through a final <strong>OR</strong> gate.
-      </p>
-
-      <h3 class="sub-heading">7.1 Circuit Implementation of Example 2: F(A, B, C) = C' + AB'</h3>
-      <p class="body-p">
-        Without K-map simplification, <code>&Sigma;m(0, 2, 4, 5, 6)</code> requires five 3-input AND terms summed by a 5-input OR gate. After K-map reduction to <code>F = C' + AB'</code>, the entire circuit needs only two NOT gates, one 2-input AND gate, and one 2-input OR gate:
-      </p>
-
-      <div class="figure-wrap" style="margin: 10px 0;">
-        <svg width="100%" height="150" viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg">
-          <!-- Inputs -->
-          <text x="20" y="34" font-size="12" font-weight="700" fill="#1F4E79">A</text>
-          <text x="20" y="74" font-size="12" font-weight="700" fill="#1F4E79">B</text>
-          <text x="20" y="122" font-size="12" font-weight="700" fill="#1F4E79">C</text>
-
-          <!-- Wires from A, B -->
-          <line x1="40" y1="30" x2="220" y2="30" stroke="#111827" stroke-width="1.8"/>
-          <line x1="220" y1="30" x2="220" y2="42" stroke="#111827" stroke-width="1.8"/>
-          <line x1="220" y1="42" x2="245" y2="42" stroke="#111827" stroke-width="1.8"/>
-
-          <line x1="40" y1="70" x2="105" y2="70" stroke="#111827" stroke-width="1.8"/>
-          <!-- NOT Gate B -->
-          <polygon points="105,57 105,83 132,70" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.8"/>
-          <circle cx="137" cy="70" r="4.5" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.8"/>
-          <line x1="142" y1="70" x2="245" y2="70" stroke="#111827" stroke-width="1.8"/>
-          <text x="180" y="64" font-size="10" font-weight="600" fill="#4B5563">B'</text>
-
-          <!-- AND Gate (AB') -->
-          <path d="M 245,32 L 280,32 A 24,24 0 0,1 280,80 L 245,80 Z" fill="#F9FAFB" stroke="#1F4E79" stroke-width="2"/>
-          <text x="272" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4E79">AND</text>
-
-          <!-- Wire from C -->
-          <line x1="40" y1="118" x2="105" y2="118" stroke="#111827" stroke-width="1.8"/>
-          <!-- NOT Gate C -->
-          <polygon points="105,105 105,131 132,118" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.8"/>
-          <circle cx="137" cy="118" r="4.5" fill="#FFFFFF" stroke="#1F4E79" stroke-width="1.8"/>
-          <line x1="142" y1="118" x2="365" y2="118" stroke="#111827" stroke-width="1.8"/>
-          <line x1="365" y1="118" x2="365" y2="96" stroke="#111827" stroke-width="1.8"/>
-          <line x1="365" y1="96" x2="386" y2="96" stroke="#111827" stroke-width="1.8"/>
-          <text x="255" y="112" font-size="10" font-weight="600" fill="#4B5563">C'</text>
-
-          <!-- Wire AND output to OR -->
-          <line x1="304" y1="56" x2="355" y2="56" stroke="#111827" stroke-width="1.8"/>
-          <line x1="355" y1="56" x2="355" y2="70" stroke="#111827" stroke-width="1.8"/>
-          <line x1="355" y1="70" x2="386" y2="70" stroke="#111827" stroke-width="1.8"/>
-          <text x="328" y="49" font-size="10" font-weight="600" fill="#4B5563">AB'</text>
-
-          <!-- OR Gate -->
-          <path d="M 380,58 Q 395,83 380,108 L 418,108 Q 445,108 458,83 Q 445,58 418,58 Z" fill="#F9FAFB" stroke="#D62849" stroke-width="2"/>
-          <text x="418" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#D62849">OR</text>
-
-          <!-- Output F -->
-          <line x1="458" y1="83" x2="495" y2="83" stroke="#111827" stroke-width="2"/>
-          <text x="502" y="87" font-size="11.5" font-weight="700" fill="#111827">F = C' + AB'</text>
-        </svg>
-      </div>
-      <div class="table-caption">Figure 4: Simplified logic gate schematic implementing F(A, B, C) = C' + AB'</div>
-
-      <h3 class="sub-heading">7.2 Hardware Gate Reduction Summary</h3>
-      <table class="word-table">
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>Before K-Map (Canonical SOP)</th>
-            <th>After K-Map (Simplified)</th>
-            <th>Savings</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Total Logic Gates</strong></td>
-            <td>9 gates (3 NOT, 5 AND, 1 OR)</td>
-            <td>4 gates (2 NOT, 1 AND, 1 OR)</td>
-            <td><strong>55.6% fewer gates</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Total Gate Inputs</strong></td>
-            <td>23 gate inputs</td>
-            <td>6 gate inputs</td>
-            <td><strong>73.9% fewer inputs</strong></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="table-caption">Table 4: Hardware complexity before and after Karnaugh map simplification</div>
-
-      <div class="page-num">9</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 10: 8. CONCLUSION & 9. REFERENCES ==================== -->
-<div class="page">
-  <div class="page-frame">
-    <div class="page-inner">
-      <h2 class="sec-heading">8. Conclusion</h2>
-      <p class="body-p">
-        Karnaugh Maps are one of the most practical and reliable visual techniques in Logic Design for simplifying Boolean functions and minimizing digital circuits. By arranging truth-table values in <strong>Gray code</strong> order so that neighboring and wrap-around cells differ by only one bit, K-maps allow engineers to eliminate redundant variables systematically through power-of-two grouping.
-      </p>
-      <p class="body-p">
-        In this report, we covered the structure of 2-, 3-, and 4-variable K-maps, the six core grouping rules, both <strong>Sum-of-Products (SOP)</strong> and <strong>Product-of-Sums (POS)</strong> forms, and the smart use of <strong>don't-care (X)</strong> conditions in BCD systems. As demonstrated in Section 7, translating a simplified K-map expression into a hardware schematic drastically cuts gate count, wiring complexity, power draw, and signal delay.
-      </p>
-
-      <h2 class="sec-heading" style="margin-top: 14px;">9. References</h2>
-      <p class="ref-item">[1] Mano, M. M., &amp; Ciletti, M. D. (2018). <em>Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog</em> (6th ed.). Pearson. (Chapter 3, Gate-Level Minimization.)</p>
-      <p class="ref-item">[2] Floyd, T. L. (2015). <em>Digital Fundamentals</em> (11th ed.). Pearson Education. (Chapter 4, Boolean Algebra and Logic Simplification.)</p>
-      <p class="ref-item">[3] Roth, C. H., &amp; Kinney, L. L. (2020). <em>Fundamentals of Logic Design</em> (7th ed.). Cengage Learning. (Unit 5, Karnaugh Maps.)</p>
-      <p class="ref-item">[4] Karnaugh, M. (1953). The map method for synthesis of combinational logic circuits. <em>Transactions of the American Institute of Electrical Engineers</em>, 72(9), 593&ndash;599.</p>
-      <p class="ref-item">[5] Redeer. (2026). <em>Logic Design – Lecture Notes: Karnaugh Maps and Boolean Minimization</em>. Department of IT, Stage 1, Akre Technical Institute.</p>
-      <p class="ref-item">[6] All About Circuits. (2026). <em>Karnaugh Maps, Truth Tables, and Boolean Expressions</em>. https://www.allaboutcircuits.com/textbook/digital/chpt-8/karnaugh-maps/</p>
-
-      <div class="page-num">10</div>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
