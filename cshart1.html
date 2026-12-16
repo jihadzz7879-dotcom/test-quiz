@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کورتکرنا کویزێ - Storage Devices (ئینگلیزی و بادینی)</title>
+  <title>کورتکرنا کویزێ - Storage Devices</title>
   <style>
     :root {
       --primary: #1e3a8a;
       --primary-light: #3b82f6;
       --accent: #0f766e;
+      --download: #7c3aed;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
@@ -36,25 +37,25 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #ffffff;
-      padding: 28px 16px;
+      padding: 26px 16px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     header h1 {
       margin: 0 0 8px;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
     }
 
     header p {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       opacity: 0.95;
     }
 
     .toolbar {
       max-width: 960px;
-      margin: 20px auto 0;
+      margin: 18px auto 0;
       padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
@@ -62,31 +63,41 @@
       justify-content: center;
     }
 
-    .btn-main {
-      background-color: var(--primary);
+    .btn-main,
+    .btn-secondary,
+    .btn-download,
+    .btn-print {
       color: #ffffff;
       border: none;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: background-color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .btn-main:hover {
-      background-color: #1d4ed8;
+    .btn-main {
+      background-color: var(--primary);
     }
 
     .btn-secondary {
       background-color: var(--accent);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 600;
+    }
+
+    .btn-download {
+      background-color: var(--download);
+    }
+
+    .btn-print {
+      background-color: #b45309;
+    }
+
+    .btn-main:hover,
+    .btn-secondary:hover,
+    .btn-download:hover,
+    .btn-print:hover {
+      opacity: 0.9;
     }
 
     .container {
@@ -99,9 +110,10 @@
       background-color: var(--card);
       border-radius: 14px;
       padding: 22px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       border: 1px solid var(--border);
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+      page-break-inside: avoid;
     }
 
     .slide-header {
@@ -124,9 +136,13 @@
       font-weight: 700;
     }
 
+    .slide-badge.short {
+      background-color: var(--accent);
+    }
+
     .slide-title {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--primary);
     }
 
@@ -188,7 +204,7 @@
     }
 
     .quiz-section-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--primary);
       margin: 18px 0 12px;
       padding-bottom: 6px;
@@ -324,8 +340,21 @@
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin-top: 30px;
+    }
+
+    @media print {
+      .toolbar,
+      .btn-answer {
+        display: none !important;
+      }
+      .answer-box {
+        display: block !important;
+      }
+      body {
+        background-color: #ffffff;
+      }
     }
   </style>
 </head>
@@ -333,12 +362,15 @@
 
   <header>
     <h1>کورتکرنا کویزێ سوبەهی — Storage Devices</h1>
-    <p>هەمی ٨ سلاید ب ئینگلیزیەکا گەلەک کورت بۆ ئەزموونێ + ڕوونکرن ب بادینی + ٤٠ پسیار و بەرسڤ</p>
+    <p>سلایدێن ١-٤ ب تەمامی + سلایدێن ٥-٨ ب کورتترین شێواز بۆ ژبەرکرنا ب ساناهی + داونلۆد</p>
   </header>
 
   <div class="toolbar">
     <button class="btn-main" onclick="toggleAllAnswers(true)">دیارکرنا هەمی بەرسڤان</button>
     <button class="btn-secondary" onclick="toggleAllAnswers(false)">ڤەشارتنا هەمی بەرسڤان</button>
+    <button class="btn-download" onclick="downloadHtmlFile()">داونلۆدکرنا فایلی (HTML)</button>
+    <button class="btn-download" onclick="downloadTextNotes()">داونلۆدکرنا کورتیێ (TXT)</button>
+    <button class="btn-print" onclick="printAsPdf()">پاشکەفتکرن وەک PDF</button>
   </div>
 
   <main class="container">
@@ -347,40 +379,39 @@
     <section class="slide-card">
       <div class="slide-header">
         <span class="slide-badge">سلایدێ ١ (Slide 1)</span>
-        <h2 class="slide-title">Storage Device &amp; Types (ئامێرێن خەزنکرنێ و جورێن وان)</h2>
+        <h2 class="slide-title">Storage Device &amp; Types (ئامێرێن خەزنکرنێ)</h2>
       </div>
 
       <div class="summary-grid">
         <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
+          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
           <ul>
-            <li><strong>Storage Device:</strong> Computing hardware used to store data.</li>
-            <li><strong>1. Primary Storage:</strong> RAM &amp; ROM.</li>
-            <li><strong>2. Magnetic Storage:</strong> Floppy Disk &amp; Hard Disk.</li>
+            <li><strong>Storage Device:</strong> Hardware used to store data.</li>
+            <li><strong>1. Primary:</strong> RAM &amp; ROM.</li>
+            <li><strong>2. Magnetic:</strong> Floppy Disk &amp; Hard Disk.</li>
             <li><strong>3. Flash Memory:</strong> SSD &amp; Memory Card.</li>
-            <li><strong>4. Optical Storage:</strong> CD/DVD &amp; Cloud/Virtual Devices.</li>
+            <li><strong>4. Optical:</strong> CD/DVD &amp; Cloud/Virtual Devices.</li>
           </ul>
         </div>
 
         <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
+          <span class="box-title">ڕامان ب بادینی:</span>
           <ul>
-            <li><strong>ئامێرێ خەزنکرنێ (Storage Device):</strong> ئەو هاردوێرێ کۆمپیوتەری یە یێ بۆ خەزنکرنا داتا و فایلان دهێتە بکارئینان.</li>
-            <li><strong>١. خەزنکرنا سەرەکی (Primary):</strong> RAM و ROM.</li>
-            <li><strong>٢. خەزنکرنا موگناتیسی (Magnetic):</strong> Floppy Disk و Hard Disk.</li>
-            <li><strong>٣. فلاش میمۆری (Flash Memory):</strong> SSD و Memory Card.</li>
-            <li><strong>٤. خەزنکرنا تیشکی/ئۆپتیکال (Optical):</strong> CD/DVD و ئامێرێن Cloud/Virtual.</li>
+            <li><strong>ئامێرێ خەزنکرنێ:</strong> هاردوێرەکە بۆ خەزنکرنا داتایان.</li>
+            <li><strong>١. سەرەکی (Primary):</strong> RAM و ROM.</li>
+            <li><strong>٢. موگناتیسی (Magnetic):</strong> Floppy Disk و Hard Disk.</li>
+            <li><strong>٣. فلاش میمۆری (Flash):</strong> SSD و Memory Card.</li>
+            <li><strong>٤. ئۆپتیکال (Optical):</strong> CD/DVD و Cloud/Virtual.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ١ (ب ئینگلیزی + ڕامانا بادینی)</h3>
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ١</h3>
 
-      <!-- Q1 MCQ -->
       <div class="question-card">
         <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
         <p class="q-en">Which of the following is a Flash Memory device?</p>
-        <p class="q-ku">کیش ژ ڤان ئامێران دکەڤیتە د بن جورێ Flash Memory دا؟</p>
+        <p class="q-ku">کیش ژ ڤان ئامێرێ Flash Memory یە؟</p>
         <ul class="options-list">
           <li>A) RAM</li>
           <li>B) Floppy Disk</li>
@@ -390,55 +421,51 @@
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: C) SSD</p>
-          <p class="ans-ku">ڕامان: SSD و Memory Card هەردوو سەر ب Flash Memory نە.</p>
+          <p class="ans-ku">ڕامان: SSD و Memory Card فلاش میمۆری نە.</p>
         </div>
       </div>
 
-      <!-- Q2 Fill in the blank -->
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
         <p class="q-en">RAM and ROM are examples of __________ storage devices.</p>
-        <p class="q-ku">RAM و ROM نموونێن ئامێرێن خەزنکرنا __________ نە.</p>
+        <p class="q-ku">RAM و ROM نموونێن خەزنکرنا __________ نە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: Primary</p>
-          <p class="ans-ku">ڕامان: خەزنکرنا سەرەکی (Primary).</p>
+          <p class="ans-ku">ڕامان: خەزنکرنا سەرەکی.</p>
         </div>
       </div>
 
-      <!-- Q3 True / False -->
       <div class="question-card">
         <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
         <p class="q-en">Floppy Disk and Hard Disk are Optical Storage Devices. (True / False)</p>
-        <p class="q-ku">فلۆپی دیسک و هارد دیسک ئامێرێن خەزنکرنا ئۆپتیکال (تیشکی) نە. (ڕاست یان خەلەت)</p>
+        <p class="q-ku">فلۆپی دیسک و هارد دیسک ئامێرێن ئۆپتیکال نە. (ڕاست یان خەلەت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: False (They are Magnetic Storage Devices)</p>
-          <p class="ans-ku">ڕامان: خەلەتە، چونکی ئەو Magnetic Storage (خەزنکرنا موگناتیسی) نە.</p>
+          <p class="ans-en">Answer: False (Magnetic Storage Devices)</p>
+          <p class="ans-ku">ڕامان: خەلەتە، ئەو Magnetic نە.</p>
         </div>
       </div>
 
-      <!-- Q4 Writing -->
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
-        <p class="q-en">List the four main types of storage devices.</p>
-        <p class="q-ku">هەر چوار جورێن سەرەکی یێن ئامێرێن خەزنکرنێ بنڤێسە.</p>
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
+        <p class="q-en">List the four types of storage devices.</p>
+        <p class="q-ku">چوار جورێن ئامێرێن خەزنکرنێ بنڤێسە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: 1. Primary Storage, 2. Magnetic Storage, 3. Flash Memory, 4. Optical Storage.</p>
-          <p class="ans-ku">ڕامان: سەرەکی، موگناتیسی، فلاش میمۆری، و ئۆپتیکال.</p>
+          <p class="ans-en">Answer: Primary, Magnetic, Flash Memory, Optical.</p>
+          <p class="ans-ku">ڕامان: سەرەکی، موگناتیسی، فلاش میمۆری، ئۆپتیکال.</p>
         </div>
       </div>
 
-      <!-- Q5 Extra -->
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Examples Question (نموونە)</span></div>
-        <p class="q-en">Give two examples of Optical Storage Devices mentioned in the slide.</p>
-        <p class="q-ku">دوو نموونێن Optical Storage Devices بدە یێن د سلایدێ دا هاتین.</p>
+        <div class="q-meta"><span class="q-type">5. Extra (نموونە)</span></div>
+        <p class="q-en">Give two examples of Optical Storage Devices.</p>
+        <p class="q-ku">دوو نموونێن Optical Storage بدە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: CD/DVD and Cloud/Virtual Devices.</p>
-          <p class="ans-ku">ڕامان: ل دویڤ سلایدێ، CD/DVD و Cloud/Virtual Devices ل بن ڤی جوری هاتینە نڤێسین.</p>
+          <p class="ans-ku">ڕامان: CD/DVD و ئامێرێن Cloud/Virtual.</p>
         </div>
       </div>
     </section>
@@ -452,86 +479,84 @@
 
       <div class="summary-grid">
         <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
+          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
           <ul>
             <li><strong>RAM:</strong> Random Access Memory.</li>
-            <li>Accesses <strong>temporary data</strong> and gets <strong>intermediate results</strong>.</li>
-            <li>Known as <strong>temporary memory</strong> (volatile).</li>
-            <li>Data stays only while the computer is <strong>ON</strong>; when turned <strong>OFF</strong>, data is <strong>lost</strong>.</li>
+            <li>Accesses <strong>temporary data</strong> &amp; intermediate results.</li>
+            <li><strong>Temporary memory:</strong> Data lost when computer is <strong>OFF</strong>.</li>
           </ul>
         </div>
 
         <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
+          <span class="box-title">ڕامان ب بادینی:</span>
           <ul>
-            <li><strong>RAM:</strong> کورتکرنا (Random Access Memory) یە.</li>
-            <li>بۆ دیتنا داتایێن کاتکی (بەروەخت) و وەرگرتنا ئەنجامێن ناڤەندی دهێتە بکارئینان.</li>
-            <li>پێ دهێتە گۆتن <strong>میمۆریا کاتکی</strong> (temporary memory).</li>
-            <li>داتا بتنێ هەتا کۆمپیوتەر یێ <strong>کارکری (ON)</strong> دمینن؛ ئەگەر هاتە <strong>ڤەمراندن (OFF)</strong>، هەمی داتا دێ بەرزە بن!</li>
+            <li><strong>RAM:</strong> میمۆریا گەهشتنا هەرەمەکی.</li>
+            <li>بۆ داتایێن کاتکی و ئەنجامێن ناڤەندی یە.</li>
+            <li><strong>میمۆریا کاتکی:</strong> دەمێ کۆمپیوتەر دهێتە ڤەمراندن، داتا بەرزە دبن.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٢ (ب ئینگلیزی + ڕامانا بادینی)</h3>
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٢</h3>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">What happens to the data in RAM when the computer is turned off?</p>
-        <p class="q-ku">دەمێ کۆمپیوتەر دهێتە ڤەمراندن، چ ب سەرێ داتایێن د ناڤ RAM دا دهێت؟</p>
+        <p class="q-en">What happens to RAM data when the computer is turned off?</p>
+        <p class="q-ku">دەمێ کۆمپیوتەر دهێتە ڤەمراندن چ ب سەرێ داتایێن RAM دهێت؟</p>
         <ul class="options-list">
-          <li>A) It is saved permanently</li>
-          <li>B) It is lost</li>
-          <li>C) It moves to ROM</li>
-          <li>D) Nothing happens</li>
+          <li>A) Saved forever</li>
+          <li>B) Lost</li>
+          <li>C) Copied to CD</li>
+          <li>D) Nothing</li>
         </ul>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: B) It is lost</p>
-          <p class="ans-ku">ڕامان: داتا دێ بەرزە بن چونکی RAM میمۆریەکا کاتکی یە.</p>
+          <p class="ans-en">Answer: B) Lost</p>
+          <p class="ans-ku">ڕامان: بەرزە دبن.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
         <p class="q-en">RAM stands for ________________________.</p>
         <p class="q-ku">RAM کورتکرنا ____________ یە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: Random Access Memory</p>
-          <p class="ans-ku">ڕامان: میمۆریا گەهشتنا هەرەمەکی.</p>
+          <p class="ans-ku">ڕامان: Random Access Memory.</p>
         </div>
       </div>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">RAM is also known as permanent memory. (True / False)</p>
-        <p class="q-ku">RAM ب میمۆریا هەردەمی دهێتە نیاسین. (ڕاست یان خەلەت)</p>
+        <p class="q-en">RAM is permanent memory. (True / False)</p>
+        <p class="q-ku">RAM میمۆریەکا هەردەمی یە. (ڕاست یان خەلەت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: False (It is known as temporary memory)</p>
-          <p class="ans-ku">ڕامان: خەلەتە، ئەو ب میمۆریا کاتکی (temporary memory) دهێتە نیاسین.</p>
+          <p class="ans-en">Answer: False (Temporary memory)</p>
+          <p class="ans-ku">ڕامان: خەلەتە، کاتکی یە.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
         <p class="q-en">Why is RAM called temporary memory?</p>
-        <p class="q-ku">بۆچی ب RAM دهێتە گۆتن میمۆریا کاتکی؟</p>
+        <p class="q-ku">بۆچی RAM میمۆریا کاتکی یە؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: Because data is stored only while the computer is ON, and lost when turned OFF.</p>
-          <p class="ans-ku">ڕامان: چونکی داتا بتنێ هەتا کۆمپیوتەر یێ هلکری تێدا دمینن و ب ڤەمراندنێ ژ ناڤ دچن.</p>
+          <p class="ans-en">Answer: Data stays only while computer is ON, and is lost when OFF.</p>
+          <p class="ans-ku">ڕامان: بتنێ دەمێ هلکری دمینن و ب ڤەمراندنێ ژ ناڤ دچن.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Function Question (کارێ وێ)</span></div>
+        <div class="q-meta"><span class="q-type">5. Extra (کارێ وێ)</span></div>
         <p class="q-en">What is RAM used for?</p>
         <p class="q-ku">RAM بۆ چ دهێتە بکارئینان؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: To access temporary data and get intermediate results.</p>
-          <p class="ans-ku">ڕامان: بۆ دیتنا داتایێن کاتکی و بدەستڤەئینانا ئەنجامێن ناڤەندی.</p>
+          <p class="ans-ku">ڕامان: بۆ داتایێن کاتکی و ئەنجامێن ناڤەندی.</p>
         </div>
       </div>
     </section>
@@ -545,58 +570,58 @@
 
       <div class="summary-grid">
         <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
+          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
           <ul>
             <li><strong>ROM:</strong> Read-Only Memory.</li>
             <li>Known as <strong>non-volatile memory</strong>.</li>
-            <li>Information is stored <strong>permanently</strong> until deleted by the user.</li>
+            <li>Data is stored <strong>permanently</strong> until deleted by the user.</li>
           </ul>
         </div>
 
         <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
+          <span class="box-title">ڕامان ب بادینی:</span>
           <ul>
-            <li><strong>ROM:</strong> کورتکرنا (Read-Only Memory) یە، ئانکو میمۆریا بتنێ بۆ خواندنێ.</li>
-            <li>ب <strong>non-volatile memory</strong> دهێتە نیاسین (ئانکو ب ڤەمراندنا کۆمپیوتەری داتا ژ ناڤ ناچن).</li>
-            <li>پێزانین ب شێوەیەکێ <strong>هەردەمی (permanently)</strong> تێدا دهێنە خەزنکرن هەتا کو ژ لایێ بکارهێنەری ڤە نەهێنە ژێبرن.</li>
+            <li><strong>ROM:</strong> میمۆریا بتنێ بۆ خواندنێ.</li>
+            <li>میمۆریەکا <strong>non-volatile</strong> یە (داتا بەرزە نابن).</li>
+            <li>پێزانین ب <strong>هەردەمی</strong> تێدا دمینن هەتا بکارهێنەر ژێ نەبەت.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٣ (ب ئینگلیزی + ڕامانا بادینی)</h3>
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٣</h3>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
         <p class="q-en">ROM is also known as:</p>
-        <p class="q-ku">ROM ب چ ناڤێ دی دهێتە نیاسین؟</p>
+        <p class="q-ku">ROM ب چ دهێتە نیاسین؟</p>
         <ul class="options-list">
           <li>A) Temporary memory</li>
           <li>B) Non-volatile memory</li>
-          <li>C) Magnetic memory</li>
+          <li>C) Volatile memory</li>
           <li>D) Cloud memory</li>
         </ul>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: B) Non-volatile memory</p>
-          <p class="ans-ku">ڕامان: میمۆریا نەبەرزەبوویی (داتا تێدا دمینن).</p>
+          <p class="ans-ku">ڕامان: میمۆریا نەبەرزەبوویی.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
         <p class="q-en">ROM stands for ________________________.</p>
         <p class="q-ku">ROM کورتکرنا ____________ یە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: Read-Only Memory</p>
-          <p class="ans-ku">ڕامان: میمۆریا بتنێ بۆ خواندنێ.</p>
+          <p class="ans-ku">ڕامان: Read-Only Memory.</p>
         </div>
       </div>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">In ROM, information is stored permanently unless deleted by the user. (True / False)</p>
-        <p class="q-ku">د ناڤ ROM دا، پێزانین ب هەردەمی دهێنە خەزنکرن هەتا بکارهێنەر ژێ نەبەت. (ڕاست یان خەلەت)</p>
+        <p class="q-en">ROM stores information permanently unless deleted by the user. (True / False)</p>
+        <p class="q-ku">ROM پێزانینان ب هەردەمی خەزن دکەت هەتا بکارهێنەر ژێ نەبەت. (ڕاست یان خەلەت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: True</p>
@@ -605,24 +630,24 @@
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
-        <p class="q-en">What is ROM? (Short definition)</p>
-        <p class="q-ku">پێناسا ROM چییە؟ (ب کورتی بنڤێسە)</p>
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
+        <p class="q-en">Define ROM shortly.</p>
+        <p class="q-ku">پێناسا ROM ب کورتی بنڤێسە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: ROM means read-only memory; it is non-volatile memory that stores information permanently.</p>
-          <p class="ans-ku">ڕامان: میمۆریا خواندنێ یە کو پێزانینان ب هەردەمی خەزن دکەت.</p>
+          <p class="ans-en">Answer: Read-only memory; non-volatile memory storing data permanently.</p>
+          <p class="ans-ku">ڕامان: میمۆریا خواندنێ یە کو داتایان ب هەردەمی خەزن دکەت.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Difference Question (جوداهی)</span></div>
-        <p class="q-en">What is the main difference between RAM and ROM in storing data?</p>
-        <p class="q-ku">جوداهیا سەرەکی د ناڤبەرا RAM و ROM دا د خەزنکرنا داتایان دا چییە؟</p>
+        <div class="q-meta"><span class="q-type">5. Extra (جوداهی)</span></div>
+        <p class="q-en">Difference between RAM and ROM?</p>
+        <p class="q-ku">جوداهیا د ناڤبەرا RAM و ROM دا؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: RAM stores data temporarily (lost when OFF), while ROM stores data permanently.</p>
-          <p class="ans-ku">ڕامان: RAM ب کاتکی خەزن دکەت و ROM ب هەردەمی خەزن دکەت.</p>
+          <p class="ans-en">Answer: RAM is temporary; ROM is permanent.</p>
+          <p class="ans-ku">ڕامان: RAM کاتکی یە و ROM هەردەمی یە.</p>
         </div>
       </div>
     </section>
@@ -636,30 +661,28 @@
 
       <div class="summary-grid">
         <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
+          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
           <ul>
-            <li>A storage device used in a <strong>personal computer</strong> on a personal basis.</li>
-            <li>Generally made with <strong>plastic</strong> and secured by <strong>protective cases</strong>.</li>
-            <li>It is a <strong>magnetic</strong> storage device.</li>
+            <li>Used in a <strong>personal computer</strong> on a personal basis.</li>
+            <li>Made with <strong>plastic</strong> and secured by <strong>protective cases</strong>.</li>
           </ul>
         </div>
 
         <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
+          <span class="box-title">ڕامان ب بادینی:</span>
           <ul>
-            <li>جورەکێ ئامێرێ خەزنکرنێ یە د <strong>کۆمپیوتەرێن کەسی (Personal Computer)</strong> دا ل سەر ئاستەکێ کەسی دهێتە بکارئینان.</li>
-            <li>ب گشتی ب <strong>پلاستیکی</strong> دهێتە دروستکرن و ب <strong>کەیڤەرێن پاراستنێ (protective cases)</strong> دهێتە پاراستن.</li>
-            <li>دکەڤیتە د بن جورێ خەزنکرنا موگناتیسی دا.</li>
+            <li>د <strong>کۆمپیوتەرێن کەسی</strong> دا ل سەر ئاستێ کەسی دهێتە بکارئینان.</li>
+            <li>ژ <strong>پلاستیکی</strong> یە و ب <strong>کەیڤەرێ پاراستنێ</strong> دهێتە پاراستن.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٤ (ب ئینگلیزی + ڕامانا بادینی)</h3>
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٤</h3>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Floppy disk is generally made with _________ and secured by protective cases.</p>
-        <p class="q-ku">فلۆپی دیسک ب گشتی ژ چ دهێتە چێکرن و چەوا دهێتە پاراستن؟</p>
+        <p class="q-en">Floppy disk is generally made with:</p>
+        <p class="q-ku">فلۆپی دیسک ب گشتی ژ چ دهێتە چێکرن؟</p>
         <ul class="options-list">
           <li>A) Glass</li>
           <li>B) Plastic</li>
@@ -669,25 +692,25 @@
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: B) Plastic</p>
-          <p class="ans-ku">ڕامان: ژ پلاستیکی دهێتە دروستکرن.</p>
+          <p class="ans-ku">ڕامان: ژ پلاستیکی.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
-        <p class="q-en">Floppy disk is used in the __________ computer on a personal basis.</p>
-        <p class="q-ku">فلۆپی دیسک د کۆمپیوتەرێ __________ دا ل سەر بنەمایەکێ کەسی دهێتە بکارئینان.</p>
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
+        <p class="q-en">Floppy disk is used in the __________ computer.</p>
+        <p class="q-ku">فلۆپی دیسک د کۆمپیوتەرێ __________ دا دهێتە بکارئینان.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: personal</p>
-          <p class="ans-ku">ڕامان: کۆمپیوتەرێ کەسی (Personal Computer).</p>
+          <p class="ans-ku">ڕامان: کەسی (personal).</p>
         </div>
       </div>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Floppy disk is made secure by using protective cases. (True / False)</p>
-        <p class="q-ku">فلۆپی دیسک ب بکارئینانا کەیڤەرێن پاراستنێ دهێتە پاراستن. (ڕاست یان خەلەت)</p>
+        <p class="q-en">Floppy disk is secured by using protective cases. (True / False)</p>
+        <p class="q-ku">فلۆپی دیسک ب کەیڤەرێن پاراستنێ دهێتە پاراستن. (ڕاست یان خەلەت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: True</p>
@@ -696,68 +719,66 @@
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
         <p class="q-en">What is a Floppy Disk?</p>
-        <p class="q-ku">فلۆپی دیسک چییە؟ (ب کورتی)</p>
+        <p class="q-ku">فلۆپی دیسک چییە؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: It is a storage device used in a personal computer, made with plastic and protective cases.</p>
-          <p class="ans-ku">ڕامان: ئامێرەکێ خەزنکرنێ یە بۆ کۆمپیوتەرێ کەسی، ژ پلاستیکی و کەیڤەرێ پاراستنێ پێک دهێت.</p>
+          <p class="ans-en">Answer: A personal computer storage device made with plastic and protective cases.</p>
+          <p class="ans-ku">ڕامان: ئامێرەکێ کۆمپیوتەرێ کەسی یە ژ پلاستیک و کەیڤەرێ پاراستنێ.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Category Question (پۆلینکرن)</span></div>
-        <p class="q-en">Under which storage category does a Floppy Disk belong?</p>
+        <div class="q-meta"><span class="q-type">5. Extra (جور)</span></div>
+        <p class="q-en">Floppy disk belongs to which storage category?</p>
         <p class="q-ku">فلۆپی دیسک سەر ب کیش جورێ خەزنکرنێ یە؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: Magnetic Storage Devices.</p>
-          <p class="ans-ku">ڕامان: ئامێرێن خەزنکرنا موگناتیسی.</p>
+          <p class="ans-ku">ڕامان: خەزنکرنا موگناتیسی.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5 ==================== -->
+    <!-- ==================== SLIDE 5 (ULTRA SHORT) ==================== -->
     <section class="slide-card">
       <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٥ (Slide 5)</span>
-        <h2 class="slide-title">4. Hard Disk (HDD) (هارد دیسک)</h2>
+        <span class="slide-badge short">سلایدێ ٥ — گەلەک کورت (Ultra Short)</span>
+        <h2 class="slide-title">4. Hard Disk (HDD)</h2>
       </div>
 
       <div class="summary-grid">
         <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
+          <span class="box-title">Short English (بتنێ ٣ ڕستێن بچویک):</span>
           <ul>
             <li><strong>HDD:</strong> Hard Disc Drive.</li>
-            <li>Uses <strong>magnetic storage</strong> to store and retrieve data.</li>
-            <li>It is a <strong>non-volatile</strong> device.</li>
-            <li>Data can be changed or deleted an <strong>infinite number of times</strong>.</li>
+            <li>Uses <strong>magnetic storage</strong>; it is <strong>non-volatile</strong>.</li>
+            <li>Data can be <strong>changed/deleted infinite times</strong>.</li>
           </ul>
         </div>
 
         <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
+          <span class="box-title">کورتیا ب بادینی:</span>
           <ul>
-            <li><strong>HDD:</strong> کورتکرنا (Hard Disc Drive) یە.</li>
-            <li><strong>خەزنکرنا موگناتیسی</strong> بکار دئینیت بۆ خەزنکرن و ڤەگەڕاندنا داتایان.</li>
-            <li>ئامێرەکێ <strong>non-volatile</strong> یە (ئانکو ب ڤەمراندنا کۆمپیوتەری داتا ژ ناڤ ناچن).</li>
-            <li>داتا دشێن ب <strong>ژمارەکا بێ سنوور (infinite)</strong> بهێنە گوهارتن یان ژێبرن.</li>
+            <li><strong>HDD:</strong> هارد دیسک.</li>
+            <li><strong>موگناتیسی</strong> یە و داتا تێدا دمینن (<strong>non-volatile</strong>).</li>
+            <li>داتا <strong>بێ سنوور</strong> دهێنە گوهارتن و ژێبرن.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٥ (ب ئینگلیزی + ڕامانا بادینی)</h3>
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٥ (کورت و ب ساناهی)</h3>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">What technology does a Hard Disk (HDD) use to store and retrieve data?</p>
-        <p class="q-ku">هارد دیسک چ تەکنەلۆجیایێ بکار دئینیت بۆ خەزنکرن و ڤەگەڕاندنا داتایان؟</p>
+        <p class="q-en">HDD uses _________ to store data.</p>
+        <p class="q-ku">HDD چ بکار دئینیت بۆ خەزنکرنا داتایان؟</p>
         <ul class="options-list">
-          <li>A) Optical light</li>
+          <li>A) Cloud</li>
           <li>B) Magnetic storage</li>
-          <li>C) Cloud servers</li>
-          <li>D) Volatile chips</li>
+          <li>C) Light</li>
+          <li>D) Plastic</li>
         </ul>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
@@ -767,113 +788,20 @@
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
-        <p class="q-en">HDD stands for ________________________.</p>
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
+        <p class="q-en">HDD stands for ________________.</p>
         <p class="q-ku">HDD کورتکرنا ____________ یە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: Hard Disc Drive</p>
-          <p class="ans-ku">ڕامان: درایڤێ دیسکێ ڕەق.</p>
+          <p class="ans-ku">ڕامان: Hard Disc Drive.</p>
         </div>
       </div>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">A Hard Disk is a volatile device, so data is lost when the power is off. (True / False)</p>
-        <p class="q-ku">هارد دیسک ئامێرەکێ volatile (کاتکی) یە، لەوما ب نەمانا کارەبێ داتا بەرزە دبن. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: False (It is a non-volatile device)</p>
-          <p class="ans-ku">ڕامان: خەلەتە، چونکی ئامێرەکێ non-volatile یە و داتا دمینن.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
-        <p class="q-en">Define Hard Disk (HDD) briefly.</p>
-        <p class="q-ku">پێناسا هارد دیسکی ب کورتی بنڤێسە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: It is a non-volatile device that uses magnetic storage to store and retrieve data.</p>
-          <p class="ans-ku">ڕامان: ئامێرەکێ نەبەرزەبوویی یە کو خەزنکرنا موگناتیسی بکار دئینیت بۆ هەلگرتن و ڤەگەڕاندنا داتایان.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Feature Question (تایبەتمەندی)</span></div>
-        <p class="q-en">How many times can data be changed or deleted on a Hard Disk?</p>
-        <p class="q-ku">داتا چەند جاران دشێن د ناڤ هارد دیسکی دا بهێنە گوهارتن یان ژێبرن؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: An infinite number of times.</p>
-          <p class="ans-ku">ڕامان: ژمارەکا بێ سنوور (هەتا هەتا).</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 6 ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٦ (Slide 6)</span>
-        <h2 class="slide-title">5. SSD (Solid State Drive)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
-          <ul>
-            <li><strong>SSD:</strong> Solid State Drive.</li>
-            <li>Mass storage technology similar to hard disk drives.</li>
-            <li>More <strong>resilient</strong> because it does not require discs.</li>
-            <li><strong>Much faster</strong> and <strong>more reliable</strong> than HDD.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
-          <ul>
-            <li><strong>SSD:</strong> کورتکرنا (Solid State Drive) یە.</li>
-            <li>تەکنەلۆجیا خەزنکرنا مەزنە وەکی هارد دیسکی.</li>
-            <li>گەلەک <strong>خۆراگرترە (resilient)</strong> چونکی پێدڤی ب دیسکێن زڤڕۆک نینە.</li>
-            <li>گەلەک <strong>بلەزتر (faster)</strong> و <strong>باوەڕپێکریترە (more reliable)</strong> ژ HDD.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٦ (ب ئینگلیزی + ڕامانا بادینی)</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Compared to HDD, an SSD drive is:</p>
-        <p class="q-ku">ب هەڤبەرکرن دگەل HDD، SSD چەوایە؟</p>
-        <ul class="options-list">
-          <li>A) Slower and less reliable</li>
-          <li>B) Much faster and more reliable</li>
-          <li>C) Uses magnetic tapes</li>
-          <li>D) Volatile memory</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: B) Much faster and more reliable</p>
-          <p class="ans-ku">ڕامان: گەلەک بلەزتر و باوەڕپێکریترە ژ HDD.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
-        <p class="q-en">SSD stands for ________________________.</p>
-        <p class="q-ku">SSD کورتکرنا ____________ یە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Solid State Drive</p>
-          <p class="ans-ku">ڕامان: درایڤێ حالەتێ ڕەق (فلاش).</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">SSD is much more resilient than hard drives because it does not require discs. (True / False)</p>
-        <p class="q-ku">SSD گەلەک خۆراگرترە ژ هارد دیسکان چونکی پێدڤی ب دیسکان نینە. (ڕاست یان خەلەت)</p>
+        <p class="q-en">HDD is a non-volatile device. (True / False)</p>
+        <p class="q-ku">HDD ئامێرەکێ non-volatile یە (داتا بەرزە نابن). (ڕاست یان خەلەت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: True</p>
@@ -882,78 +810,169 @@
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
-        <p class="q-en">Why is SSD better than HDD?</p>
-        <p class="q-ku">بۆچی SSD ژ HDD باشترە؟</p>
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
+        <p class="q-en">What is HDD? (One short sentence)</p>
+        <p class="q-ku">HDD چییە؟ (ب ئێک ڕستا کورت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: Because SSD is more resilient, much faster, and more reliable than HDD.</p>
-          <p class="ans-ku">ڕامان: چونکی SSD خۆراگرترە، بلەزترە، و باوەڕپێکریترە ژ HDD.</p>
+          <p class="ans-en">Answer: Non-volatile magnetic storage device.</p>
+          <p class="ans-ku">ڕامان: ئامێرەکێ خەزنکرنا موگناتیسی یێ هەردەمی یە.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Category Question (پۆلینکرن)</span></div>
-        <p class="q-en">Which main category of storage devices does SSD belong to (from Slide 1)?</p>
-        <p class="q-ku">ل دویڤ سلایدێ ١، SSD دکەڤیتە بن کیش جورێ خەزنکرنێ؟</p>
+        <div class="q-meta"><span class="q-type">5. Extra (تایبەتمەندی)</span></div>
+        <p class="q-en">How many times can data be deleted on HDD?</p>
+        <p class="q-ku">چەند جاران داتا ل سەر HDD دهێنە ژێبرن؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: Flash Memory Devices.</p>
-          <p class="ans-ku">ڕامان: ئامێرێن فلاش میمۆری.</p>
+          <p class="ans-en">Answer: Infinite times.</p>
+          <p class="ans-ku">ڕامان: بێ سنوور.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 7 ==================== -->
+    <!-- ==================== SLIDE 6 (ULTRA SHORT) ==================== -->
     <section class="slide-card">
       <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٧ (Slide 7)</span>
+        <span class="slide-badge short">سلایدێ ٦ — گەلەک کورت (Ultra Short)</span>
+        <h2 class="slide-title">5. SSD (Solid State Drive)</h2>
+      </div>
+
+      <div class="summary-grid">
+        <div class="box-en">
+          <span class="box-title">Short English (بتنێ ٣ ڕستێن بچویک):</span>
+          <ul>
+            <li><strong>SSD:</strong> Solid State Drive.</li>
+            <li><strong>No discs</strong>; more <strong>resilient</strong> than HDD.</li>
+            <li><strong>Much faster</strong> and <strong>more reliable</strong> than HDD.</li>
+          </ul>
+        </div>
+
+        <div class="box-ku">
+          <span class="box-title">کورتیا ب بادینی:</span>
+          <ul>
+            <li><strong>SSD:</strong> فلاش درایڤ.</li>
+            <li><strong>بێ دیسکە</strong> و ژ HDD <strong>خۆراگرترە</strong>.</li>
+            <li>ژ HDD گەلەک <strong>بلەزتر</strong> و <strong>باوەڕپێکریترە</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٦ (کورت و ب ساناهی)</h3>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
+        <p class="q-en">Compared to HDD, SSD is:</p>
+        <p class="q-ku">ل گۆر HDD، SSD چەوایە؟</p>
+        <ul class="options-list">
+          <li>A) Slower</li>
+          <li>B) Faster and more reliable</li>
+          <li>C) Uses discs</li>
+          <li>D) Temporary</li>
+        </ul>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: B) Faster and more reliable</p>
+          <p class="ans-ku">ڕامان: بلەزتر و باوەڕپێکریترە.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
+        <p class="q-en">SSD stands for ________________.</p>
+        <p class="q-ku">SSD کورتکرنا ____________ یە.</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: Solid State Drive</p>
+          <p class="ans-ku">ڕامان: Solid State Drive.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
+        <p class="q-en">SSD does not require discs. (True / False)</p>
+        <p class="q-ku">SSD پێدڤی ب دیسکان نینە. (ڕاست یان خەلەت)</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: True</p>
+          <p class="ans-ku">ڕامان: ڕاستە.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
+        <p class="q-en">Why is SSD better than HDD?</p>
+        <p class="q-ku">بۆچی SSD ژ HDD باشترە؟</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: Faster, more reliable, and more resilient.</p>
+          <p class="ans-ku">ڕامان: بلەزتر، باوەڕپێکریتر و خۆراگرترە.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">5. Extra (جور)</span></div>
+        <p class="q-en">SSD belongs to which storage category?</p>
+        <p class="q-ku">SSD سەر ب کیش جوری یە؟</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: Flash Memory Devices.</p>
+          <p class="ans-ku">ڕامان: فلاش میمۆری.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 (ULTRA SHORT) ==================== -->
+    <section class="slide-card">
+      <div class="slide-header">
+        <span class="slide-badge short">سلایدێ ٧ — گەلەک کورت (Ultra Short)</span>
         <h2 class="slide-title">6. Memory Card (میمۆری کارت)</h2>
       </div>
 
       <div class="summary-grid">
         <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
+          <span class="box-title">Short English (بتنێ ٣ ڕستێن بچویک):</span>
           <ul>
-            <li>Commonly found in <strong>digital cameras, printers, gaming consoles</strong>, and electronic devices.</li>
-            <li>Carries <strong>lots of data</strong> and comes in a <strong>variety of sizes</strong>.</li>
-            <li>A <strong>memory card reader</strong> is required to use it on a computer.</li>
+            <li>Found in <strong>cameras, printers, gaming consoles</strong>.</li>
+            <li>Carries <strong>lots of data</strong>; comes in <strong>many sizes</strong>.</li>
+            <li>Needs a <strong>memory card reader</strong> on a computer.</li>
           </ul>
         </div>
 
         <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
+          <span class="box-title">کورتیا ب بادینی:</span>
           <ul>
-            <li>گەلەک د ناڤ <strong>کامیرەیێن دیجیتاڵ، پرینتەر، ئامێرێن یاریان (gaming consoles)</strong> و ئامێرێن دی یێن ئەلیکترۆنی دا دهێتە دیتن.</li>
-            <li>دشێت داتایێن زۆر هەلبگریت و ب <strong>قەبارێن جودا</strong> هەیە.</li>
-            <li>بۆ بکارئینانا وێ ل سەر کۆمپیوتەری، پێدڤی ب <strong>memory card reader</strong> هەیە.</li>
+            <li>د <strong>کامیرە، پرینتەر و ئامێرێن یاریان</strong> دا هەیە.</li>
+            <li>داتایێن زۆر هەلدگریت و <strong>قەبارێن جودا</strong> هەنە.</li>
+            <li>ل سەر کۆمپیوتەری پێدڤی ب <strong>card reader</strong> یە.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٧ (ب ئینگلیزی + ڕامانا بادینی)</h3>
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٧ (کورت و ب ساناهی)</h3>
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">What is required to use a memory card on a computer?</p>
-        <p class="q-ku">بۆ بکارئینانا میمۆری کارتێ ل سەر کۆمپیوتەری، چ پێدڤی یە؟</p>
+        <p class="q-en">To use a memory card on a computer, you need:</p>
+        <p class="q-ku">بۆ بکارئینانا میمۆری کارتێ ل سەر کۆمپیوتەری پێدڤی ب چ هەیە؟</p>
         <ul class="options-list">
-          <li>A) Protective case</li>
-          <li>B) Memory card reader</li>
-          <li>C) Cloud subscription</li>
-          <li>D) Floppy drive</li>
+          <li>A) Card reader</li>
+          <li>B) Floppy disk</li>
+          <li>C) Printer</li>
+          <li>D) Cloud</li>
         </ul>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: B) Memory card reader</p>
-          <p class="ans-ku">ڕامان: خواندەڤانێ میمۆری کارتێ (Memory card reader).</p>
+          <p class="ans-en">Answer: A) Card reader</p>
+          <p class="ans-ku">ڕامان: خواندەڤانێ میمۆری کارتێ.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
-        <p class="q-en">A memory card can carry lots of data and comes in a variety of __________.</p>
-        <p class="q-ku">میمۆری کارت دشێت داتایێن زۆر هەلبگریت و ب __________ جودا دهێت.</p>
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
+        <p class="q-en">Memory cards come in a variety of __________.</p>
+        <p class="q-ku">میمۆری کارت ب __________ جودا هەنە.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: sizes</p>
@@ -963,97 +982,8 @@
 
       <div class="question-card">
         <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Memory cards are only found in computers and cannot be used in cameras. (True / False)</p>
-        <p class="q-ku">میمۆری کارت بتنێ د کۆمپیوتەران دا هەنە و د کامیرەیان دا ناهێنە بکارئینان. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: False (Commonly found in digital cameras, printers, gaming consoles, etc.)</p>
-          <p class="ans-ku">ڕامان: خەلەتە، د کامیرە، پرینتەر و ئامێرێن یاریان دا ب مشەیی دهێنە دیتن.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
-        <p class="q-en">Name three devices where memory cards are commonly found.</p>
-        <p class="q-ku">ناڤێ سێ ئامێران بنڤێسە کو میمۆری کارت تێدا دهێنە دیتن.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Digital cameras, printers, and gaming consoles.</p>
-          <p class="ans-ku">ڕامان: کامیرێن دیجیتاڵ، پرینتەر، و ئامێرێن یاریان.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Category Question (پۆلینکرن)</span></div>
-        <p class="q-en">Which storage group includes Memory Card?</p>
-        <p class="q-ku">میمۆری کارت دکەڤیتە د کیش گروپێ خەزنکرنێ دا؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Flash Memory Devices.</p>
-          <p class="ans-ku">ڕامان: ئامێرێن فلاش میمۆری.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 8 ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٨ (Slide 8)</span>
-        <h2 class="slide-title">7. Digital or Cloud Storage Systems (خەزنکرنا کلاود / دیجیتاڵ)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English Summary (بۆ ئەزموونێ):</span>
-          <ul>
-            <li>We can keep <strong>documents and items</strong> on the cloud by <strong>subscribing</strong> to cloud storage.</li>
-            <li>Offered by big corporations like <strong>Amazon, Google, Microsoft</strong>, and others.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">ڕوونکرن و ڕامان ب بادینی:</span>
-          <ul>
-            <li>ئەم دشێین دۆکیومێنت و تشتێن خۆ ل سەر <strong>کلاودێ (cloud)</strong> بپارێزین ب ڕێکا <strong>بەشداربوونێ (subscribe)</strong> د خزمەتگوزاریا کلاودێ دا.</li>
-            <li>گەلەک کۆمپانیێن مەزن خزمەتگوزاریا کلاودێ پێشکێش دکەن، وەک <strong>Amazon, Google, Microsoft</strong> و یێن دی.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٨ (ب ئینگلیزی + ڕامانا بادینی)</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Which of the following companies offer cloud storage services?</p>
-        <p class="q-ku">کیش ژ ڤان کۆمپانیان خزمەتگوزاریا خەزنکرنا کلاودێ پێشکێش دکەن؟</p>
-        <ul class="options-list">
-          <li>A) Amazon</li>
-          <li>B) Google</li>
-          <li>C) Microsoft</li>
-          <li>D) All of the above</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: D) All of the above</p>
-          <p class="ans-ku">ڕامان: هەمی (ئەمازۆن، گۆگل، و مایکرۆسۆفت) خزمەتا کلاودێ پێشکێش دکەن.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی / فراغ)</span></div>
-        <p class="q-en">We can keep our documents on the cloud as much as we __________ to cloud storage.</p>
-        <p class="q-ku">ئەم دشێین دۆکیومێنتێن خۆ ل سەر کلاودێ بپارێزین ل دویڤ هندێ کا چەند ئەم __________ د خەزنکرنا کلاودێ دا.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: subscribe</p>
-          <p class="ans-ku">ڕامان: بەشدار بین (subscribe).</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Cloud storage allows us to keep documents and other items online. (True / False)</p>
-        <p class="q-ku">خەزنکرنا کلاودێ ڕێکێ ددەتە مە ئەم دۆکیومێنت و تشتێن دی ل سەر کلاودێ بپارێزین. (ڕاست یان خەلەت)</p>
+        <p class="q-en">Memory cards are found in digital cameras and gaming consoles. (True / False)</p>
+        <p class="q-ku">میمۆری کارت د کامیرە و ئامێرێن یاریان دا هەنە. (ڕاست یان خەلەت)</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
           <p class="ans-en">Answer: True</p>
@@ -1062,24 +992,113 @@
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Short Answer / Writing (نڤێسین)</span></div>
-        <p class="q-en">Give three examples of corporations that offer cloud services.</p>
-        <p class="q-ku">نموونا سێ کۆمپانیان بنڤێسە کو خزمەتگوزاریا کلاودێ ددەن.</p>
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
+        <p class="q-en">Name two devices that use memory cards.</p>
+        <p class="q-ku">دوو ئامێران بنڤێسە کو میمۆری کارتێ بکار دئینن.</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: Amazon, Google, and Microsoft.</p>
-          <p class="ans-ku">ڕامان: ئەمازۆن، گۆگل، و مایکرۆسۆفت.</p>
+          <p class="ans-en">Answer: Digital cameras and printers.</p>
+          <p class="ans-ku">ڕامان: کامیرێن دیجیتاڵ و پرینتەر.</p>
         </div>
       </div>
 
       <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Definition / Usage Question (بکارئینان)</span></div>
-        <p class="q-en">What can we keep on cloud storage systems?</p>
-        <p class="q-ku">ئەم دشێین چ ل سەر سیستەمێ خەزنکرنا کلاودێ بپارێزین؟</p>
+        <div class="q-meta"><span class="q-type">5. Extra (جور)</span></div>
+        <p class="q-en">Memory card belongs to which category?</p>
+        <p class="q-ku">میمۆری کارت سەر ب کیش جوری یە؟</p>
         <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
         <div class="answer-box">
-          <p class="ans-en">Answer: Our documents and other items.</p>
-          <p class="ans-ku">ڕامان: دۆکیومێنتێن خۆ و تشتێن دی.</p>
+          <p class="ans-en">Answer: Flash Memory Devices.</p>
+          <p class="ans-ku">ڕامان: فلاش میمۆری.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 (ULTRA SHORT) ==================== -->
+    <section class="slide-card">
+      <div class="slide-header">
+        <span class="slide-badge short">سلایدێ ٨ — گەلەک کورت (Ultra Short)</span>
+        <h2 class="slide-title">7. Digital / Cloud Storage</h2>
+      </div>
+
+      <div class="summary-grid">
+        <div class="box-en">
+          <span class="box-title">Short English (بتنێ ٢ ڕستێن بچویک):</span>
+          <ul>
+            <li>Keep documents on the cloud by <strong>subscribing</strong>.</li>
+            <li>Offered by <strong>Amazon, Google, Microsoft</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="box-ku">
+          <span class="box-title">کورتیا ب بادینی:</span>
+          <ul>
+            <li>پاراستنا فایلان ل سەر کلاودێ ب <strong>بەشداربوونێ (subscribe)</strong>.</li>
+            <li><strong>Amazon, Google, Microsoft</strong> خزمەتا وێ ددەن.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٨ (کورت و ب ساناهی)</h3>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
+        <p class="q-en">Which company offers cloud storage?</p>
+        <p class="q-ku">کیش کۆمپانی خزمەتا کلاودێ ددەت؟</p>
+        <ul class="options-list">
+          <li>A) Amazon</li>
+          <li>B) Google</li>
+          <li>C) Microsoft</li>
+          <li>D) All of them</li>
+        </ul>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: D) All of them</p>
+          <p class="ans-ku">ڕامان: هەمی.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
+        <p class="q-en">We keep items on the cloud by __________ to cloud storage.</p>
+        <p class="q-ku">ئەم تشتان ل سەر کلاودێ دپارێزین ب __________ د خەزنکرنا کلاودێ دا.</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: subscribing</p>
+          <p class="ans-ku">ڕامان: بەشداربوونێ (subscribing).</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
+        <p class="q-en">Google and Microsoft offer cloud services. (True / False)</p>
+        <p class="q-ku">گۆگل و مایکرۆسۆفت خزمەتا کلاودێ پێشکێش دکەن. (ڕاست یان خەلەت)</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: True</p>
+          <p class="ans-ku">ڕامان: ڕاستە.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
+        <p class="q-en">Name three cloud storage companies.</p>
+        <p class="q-ku">ناڤێ سێ کۆمپانیێن کلاودێ بنڤێسە.</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: Amazon, Google, Microsoft.</p>
+          <p class="ans-ku">ڕامان: ئەمازۆن، گۆگل، مایکرۆسۆفت.</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta"><span class="q-type">5. Extra (بکارئینان)</span></div>
+        <p class="q-en">What can we store on the cloud?</p>
+        <p class="q-ku">ئەم دشێین چ ل سەر کلاودێ بپارێزین؟</p>
+        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
+        <div class="answer-box">
+          <p class="ans-en">Answer: Documents and other items.</p>
+          <p class="ans-ku">ڕامان: دۆکیومێنت و تشتێن دی.</p>
         </div>
       </div>
     </section>
@@ -1087,38 +1106,48 @@
     <!-- ==================== QUICK COMPARISON ==================== -->
     <section class="slide-card">
       <div class="slide-header">
-        <span class="slide-badge">پێداچوونا ب لـەز</span>
-        <h2 class="slide-title">جوداهیا گرنگ بۆ ئەزموونێ (Quick Comparison)</h2>
+        <span class="slide-badge">پێداچوونا دوماهیێ</span>
+        <h2 class="slide-title">جوداهیا گرنگ بۆ ئەزموونێ</h2>
       </div>
 
       <table class="compare-table">
         <thead>
           <tr>
-            <th>بابەت (Topic)</th>
-            <th>خەزنکرن (Storage)</th>
-            <th>تایبەتمەندیا سەرەکی (Key Fact)</th>
+            <th>بابەت</th>
+            <th>جورێ خەزنکرنێ</th>
+            <th>گرنگترین خاڵ</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>RAM</strong></td>
-            <td>Temporary (Volatile) / کاتکی</td>
-            <td>Data lost when OFF (داتا بەرزە دبن دەمێ ڤەمراندنێ)</td>
+            <td>Temporary (كاتکی)</td>
+            <td>Lost when OFF</td>
           </tr>
           <tr>
             <td><strong>ROM</strong></td>
-            <td>Permanent (Non-volatile) / هەردەمی</td>
-            <td>Stays until user deletes (دمینن هەتا بکارهێنەر ژێ نەبەت)</td>
+            <td>Permanent (هەردەمی)</td>
+            <td>Non-volatile</td>
           </tr>
           <tr>
             <td><strong>HDD</strong></td>
-            <td>Magnetic (Non-volatile) / موگناتیسی</td>
-            <td>Change/delete infinite times (گوهارتن بێ سنوور)</td>
+            <td>Magnetic (موگناتیسی)</td>
+            <td>Non-volatile, infinite delete</td>
           </tr>
           <tr>
             <td><strong>SSD</strong></td>
-            <td>Flash Memory / فلاش میمۆری</td>
-            <td>No discs, faster &amp; more reliable than HDD (بلەزتر و باوەڕپێکریتر)</td>
+            <td>Flash (فلاش)</td>
+            <td>No discs, faster &amp; reliable</td>
+          </tr>
+          <tr>
+            <td><strong>Memory Card</strong></td>
+            <td>Flash (فلاش)</td>
+            <td>Needs card reader</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud</strong></td>
+            <td>Online (ئینتەرنێت)</td>
+            <td>Amazon, Google, Microsoft</td>
           </tr>
         </tbody>
       </table>
@@ -1127,7 +1156,7 @@
   </main>
 
   <footer>
-    سەرکەفتی بی د کویزێ سوبەهی دا برا — ١٠٠/١٠٠ ان شاء الله!
+    سەرکەفتی بی برا — ١٠٠/١٠٠ ان شاء الله!
   </footer>
 
   <script>
@@ -1138,11 +1167,7 @@
       if (!box) return;
 
       box.classList.toggle("show");
-      if (box.classList.contains("show")) {
-        button.textContent = "بەرسڤێ ڤەشێرە";
-      } else {
-        button.textContent = "بەرسڤێ ببینە";
-      }
+      button.textContent = box.classList.contains("show") ? "بەرسڤێ ڤەشێرە" : "بەرسڤێ ببینە";
     }
 
     function toggleAllAnswers(showAll) {
@@ -1160,6 +1185,70 @@
       for (var j = 0; j < buttons.length; j++) {
         buttons[j].textContent = showAll ? "بەرسڤێ ڤەشێرە" : "بەرسڤێ ببینە";
       }
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      var blob = new Blob([content], { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
+
+    function downloadHtmlFile() {
+      var htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      triggerDownload("Storage-Devices-Quiz.html", htmlContent, "text/html;charset=utf-8");
+    }
+
+    function downloadTextNotes() {
+      var notes = [
+        "=== STORAGE DEVICES - ULTRA SHORT NOTES ===",
+        "",
+        "1. Storage Device & Types:",
+        "- Hardware used to store data.",
+        "- Primary: RAM & ROM",
+        "- Magnetic: Floppy Disk & Hard Disk",
+        "- Flash Memory: SSD & Memory Card",
+        "- Optical: CD/DVD & Cloud/Virtual Devices",
+        "",
+        "2. RAM (Random Access Memory):",
+        "- Accesses temporary data & intermediate results.",
+        "- Temporary memory: data lost when computer is OFF.",
+        "",
+        "3. ROM (Read-Only Memory):",
+        "- Non-volatile memory; stores data permanently until deleted by user.",
+        "",
+        "4. Floppy Disk:",
+        "- Used in personal computer; made with plastic & protective cases.",
+        "",
+        "5. Hard Disk (HDD):",
+        "- Hard Disc Drive; magnetic, non-volatile.",
+        "- Data can be changed/deleted infinite times.",
+        "",
+        "6. SSD (Solid State Drive):",
+        "- No discs; more resilient, faster, and more reliable than HDD.",
+        "",
+        "7. Memory Card:",
+        "- Found in cameras, printers, gaming consoles; many sizes.",
+        "- Needs a memory card reader on a computer.",
+        "",
+        "8. Digital / Cloud Storage:",
+        "- Keep documents online by subscribing.",
+        "- Offered by Amazon, Google, Microsoft."
+      ].join("\n");
+
+      triggerDownload("Storage-Short-Notes.txt", notes, "text/plain;charset=utf-8");
+    }
+
+    function printAsPdf() {
+      toggleAllAnswers(true);
+      window.print();
     }
   </script>
 
