@@ -3,1254 +3,1669 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کورتکرنا کویزێ - Storage Devices</title>
+  <title>زانکۆیا ئاکرێ - شروڤە و تاقیکرنا C# Loops</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --accent: #0f766e;
-      --download: #7c3aed;
+      --primary: #0f2942;
+      --primary-light: #1a4168;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
-      --muted: #475569;
+      --muted: #64748b;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
       --border: #cbd5e1;
-      --en-bg: #eff6ff;
-      --ku-bg: #f0fdf4;
-      --ans-bg: #fefce8;
-      --ans-border: #eab308;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding-bottom: 50px;
+      line-height: 1.75;
+      min-height: 100vh;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #ffffff;
-      padding: 26px 16px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 1.65rem;
-    }
-
-    header p {
-      margin: 0;
-      font-size: 0.98rem;
-      opacity: 0.95;
-    }
-
-    .toolbar {
-      max-width: 960px;
-      margin: 18px auto 0;
-      padding: 0 16px;
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, #0a1d30 100%);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.25rem; font-weight: 700; }
+    .brand p { font-size: 0.85rem; color: #bae6fd; }
+
+    .user-badge {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      justify-content: center;
-    }
-
-    .btn-main,
-    .btn-secondary,
-    .btn-download,
-    .btn-print {
-      color: #ffffff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: opacity 0.2s ease;
-    }
-
-    .btn-main {
-      background-color: var(--primary);
-    }
-
-    .btn-secondary {
-      background-color: var(--accent);
-    }
-
-    .btn-download {
-      background-color: var(--download);
-    }
-
-    .btn-print {
-      background-color: #b45309;
-    }
-
-    .btn-main:hover,
-    .btn-secondary:hover,
-    .btn-download:hover,
-    .btn-print:hover {
-      opacity: 0.9;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    .slide-card {
-      background-color: var(--card);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
-      page-break-inside: avoid;
-    }
-
-    .slide-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 2px solid var(--bg);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .slide-badge {
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .slide-badge.short {
-      background-color: var(--accent);
-    }
-
-    .slide-title {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--primary);
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 720px) {
-      .summary-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .box-en {
-      background-color: var(--en-bg);
-      border: 1px solid #bfdbfe;
+      background: rgba(255,255,255,0.1);
+      padding: 8px 14px;
       border-radius: 10px;
-      padding: 14px 16px;
-      direction: ltr;
-      text-align: left;
+      font-size: 0.9rem;
     }
 
-    .box-ku {
-      background-color: var(--ku-bg);
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 14px 16px;
-      direction: rtl;
-      text-align: right;
-    }
-
-    .box-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin: 0 0 8px;
-      display: block;
-    }
-
-    .box-en .box-title {
-      color: #1d4ed8;
-    }
-
-    .box-ku .box-title {
-      color: #15803d;
-    }
-
-    .box-en ul,
-    .box-ku ul {
-      margin: 0;
-      padding-inline-start: 20px;
-    }
-
-    .box-en li,
-    .box-ku li {
-      margin-bottom: 5px;
-    }
-
-    .quiz-section-title {
-      font-size: 1.08rem;
-      color: var(--primary);
-      margin: 18px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .question-card {
-      background-color: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .q-type {
-      background-color: #e2e8f0;
-      color: #0f172a;
-      font-size: 0.8rem;
-      font-weight: 700;
+    .code-pill {
+      background: #0ea5e9;
+      color: #fff;
       padding: 3px 10px;
       border-radius: 6px;
-    }
-
-    .q-en {
+      font-family: monospace;
       direction: ltr;
-      text-align: left;
-      font-weight: 600;
-      margin: 6px 0;
-      color: #0f172a;
+      unicode-bidi: isolate;
+      font-weight: bold;
+      letter-spacing: 0.5px;
     }
 
-    .q-ku {
-      direction: rtl;
-      text-align: right;
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 4px 0 10px;
-    }
-
-    .options-list {
-      direction: ltr;
-      text-align: left;
-      list-style-type: none;
-      padding: 0;
-      margin: 8px 0 10px;
-    }
-
-    .options-list li {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 6px 10px;
-      margin-bottom: 5px;
-      font-size: 0.94rem;
-    }
-
-    .btn-answer {
-      background-color: #ffffff;
-      color: var(--primary);
-      border: 1px solid var(--primary-light);
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .btn-answer:hover {
-      background-color: var(--en-bg);
-    }
-
-    .answer-box {
-      display: none;
-      margin-top: 10px;
-      background-color: var(--ans-bg);
-      border: 1px solid var(--ans-border);
+    .btn {
+      border: none;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+    .btn-outline:hover { background: #e0f2fe; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
     }
 
-    .answer-box.show {
-      display: block;
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(15, 41, 66, 0.08);
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
     }
 
-    .ans-en {
-      direction: ltr;
-      text-align: left;
+    /* Auth Section */
+    .auth-wrapper {
+      max-width: 560px;
+      margin: 30px auto;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 6px;
+      border-radius: 8px;
       font-weight: 700;
-      color: #854d0e;
-      margin: 0 0 4px;
-    }
-
-    .ans-ku {
-      direction: rtl;
-      text-align: right;
       font-size: 0.9rem;
-      color: #713f12;
-      margin: 0;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
     }
 
-    .compare-table {
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+    .form-group input, .form-group select {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+
+    .ltr-input { direction: ltr; text-align: left; font-family: monospace; }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
       font-size: 0.92rem;
     }
+    .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .alert-warning { background: var(--warning-bg); color: #92400e; border: 1px solid #fde68a; }
+    .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
 
-    .compare-table th,
-    .compare-table td {
-      border: 1px solid var(--border);
-      padding: 10px;
-      text-align: center;
+    /* Code formatting (Always LTR) */
+    code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9em;
+      font-weight: 600;
     }
 
-    .compare-table th {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .compare-table tr:nth-child(even) {
-      background-color: #f8fafc;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
+    pre {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
       font-size: 0.92rem;
-      margin-top: 30px;
+      line-height: 1.55;
+      margin: 12px 0;
+      border-left: 4px solid #38bdf8;
     }
 
-    @media print {
-      .toolbar,
-      .btn-answer {
-        display: none !important;
-      }
-      .answer-box {
-        display: block !important;
-      }
-      body {
-        background-color: #ffffff;
-      }
+    /* Main Course Layout */
+    .course-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .course-grid { grid-template-columns: 1fr; }
+    }
+
+    .slide-nav {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .slide-nav h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .slide-item {
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .slide-item:hover { background: #e0f2fe; border-color: var(--accent); }
+    .slide-item.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+
+    .badge-done {
+      background: var(--success);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-box h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Questions */
+    .question-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .option-label {
+      display: block;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option-label:hover { background: #e0f2fe; border-color: var(--accent); }
+    .option-label input { margin-left: 8px; }
+
+    .q-correct { border-color: var(--success) !important; background: var(--success-bg) !important; }
+    .q-wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+
+    /* Admin Table */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 8px;
+      text-align: right;
+    }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    .hidden { display: none !important; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .big-code {
+      font-family: monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.4rem;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 14px 0;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>کورتکرنا کویزێ سوبەهی — Storage Devices</h1>
-    <p>سلایدێن ١-٤ ب تەمامی + سلایدێن ٥-٨ ب کورتترین شێواز بۆ ژبەرکرنا ب ساناهی + داونلۆد</p>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>زانکۆیا ئاکرێ بۆ زانستێن کرداری — پشکا IT</h1>
+      <p>Fundamentals of Programming by C# | شروڤەکرنا تێروتەسەل یا C# Loops + ٣٠ پسیارێن زەحمەت</p>
+    </div>
+    <div id="headerUserArea" class="user-badge hidden">
+      <span>قوتابی: <strong id="hdrName"></strong></span>
+      <span>باژێر: <strong id="hdrCity"></strong></span>
+      <span>نمرە: <strong id="hdrScore">0 / 30</strong></span>
+      <span>کۆد: <span id="hdrCode" class="code-pill"></span></span>
+      <button class="btn btn-danger btn-sm" onclick="logoutUser()">دەرکەفتن</button>
+    </div>
+    <div id="headerAdminArea" class="user-badge hidden">
+      <span>پانێلا ئەدمینی (Admin Mode)</span>
+      <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">دەرکەفتنا ئەدمینی</button>
+    </div>
   </header>
 
-  <div class="toolbar">
-    <button class="btn-main" onclick="toggleAllAnswers(true)">دیارکرنا هەمی بەرسڤان</button>
-    <button class="btn-secondary" onclick="toggleAllAnswers(false)">ڤەشارتنا هەمی بەرسڤان</button>
-    <button class="btn-download" onclick="downloadHtmlFile()">داونلۆدکرنا فایلی (HTML)</button>
-    <button class="btn-download" onclick="downloadTextNotes()">داونلۆدکرنا کورتیێ (TXT)</button>
-    <button class="btn-print" onclick="printAsPdf()">پاشکەفتکرن وەک PDF</button>
+  <div class="container">
+
+    <!-- AUTHENTICATION PORTAL -->
+    <div id="authSection" class="auth-wrapper card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">چوونا ژوور</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">حسابا نوو</button>
+        <button class="tab-btn" id="tabAdmin" onclick="switchAuthTab('admin')">ئەدمین</button>
+      </div>
+
+      <div id="authAlert"></div>
+
+      <!-- TAB 1: LOGIN -->
+      <div id="formLogin">
+        <div class="alert alert-info">
+          قوتابیێ هێژا: ئەگەر تە بەرێ حساب هەبیت و تو دەرکەفتبی، دشێی ب <strong>کۆدێ خۆ یێ تایبەت</strong> وەریە ژوور. یان ب یوزەر و پاسوۆردێ ئامادە یێن ٥ قوتابیان بچە ژوور.
+        </div>
+
+        <div class="tabs" style="grid-template-columns: 1fr 1fr; margin-bottom:14px;">
+          <button class="tab-btn active" id="subTabPass" onclick="switchLoginSub('pass')">ب یوزەر و پاسوۆرد</button>
+          <button class="tab-btn" id="subTabCode" onclick="switchLoginSub('code')">ب کۆدێ تایبەت (پشتی دەرکەفتنێ)</button>
+        </div>
+
+        <!-- Login by Username & Password -->
+        <form id="loginPassForm" onsubmit="handleLoginPass(event)">
+          <div class="form-group">
+            <label>ناڤێ بکارهێنەری (Username):</label>
+            <input type="text" id="loginUser" class="ltr-input" required placeholder="e.g. student1" />
+          </div>
+          <div class="form-group">
+            <label>پەیڤا نهێنی (Password):</label>
+            <input type="password" id="loginPass" class="ltr-input" required placeholder="********" />
+          </div>
+          <div class="form-group hidden" id="loginRequiredCodeGroup">
+            <label>کۆدێ تە یێ زەحمەت (چونکی تو بەرێ دەرکەفتی، پێدڤیە کۆدی بنڤیسی):</label>
+            <input type="text" id="loginPassCode" class="ltr-input" placeholder="کۆدێ خۆ ل ڤێرە بنڤیسە" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">چوونا ژوور</button>
+        </form>
+
+        <!-- Login by Hard Code -->
+        <form id="loginCodeForm" class="hidden" onsubmit="handleLoginCode(event)">
+          <div class="form-group">
+            <label>کۆدێ خۆ یێ تایبەت بنڤیسە (Access Code):</label>
+            <input type="text" id="directAccessCode" class="ltr-input" required placeholder="AKR#..." />
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">چوونا ژوور ب کۆدی</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: REGISTER -->
+      <div id="formRegister" class="hidden">
+        <div id="registerLockNotice" class="alert alert-danger hidden">
+          <strong>قفل کریە!</strong> تە ل سەر ڤی ئامێری بەرێ حساب دروست کریە. تو نەشێی حسابەکا نوو دروست بکەیەڤە! تکایە ل پشکا «چوونا ژوور» کۆدێ خۆ یێ تایبەت بکاربینە.
+        </div>
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="alert alert-warning">
+            پشتی تۆمارکرنێ دێ کۆدەکێ زەحمەت بۆ تە هێتە دان، دڤێت ل دەف خۆ بپارێزی دا پشتی دەرکەفتنێ بشێی پێ بهێیە ژوور. زانیاریێن تە دێ چنە بۆ ئەدمینی.
+          </div>
+          <div class="form-group">
+            <label>ناڤێ تەمام (Full Name):</label>
+            <input type="text" id="regName" required placeholder="نموونە: ئازاد محەمەد سەلیم" />
+          </div>
+          <div class="form-group">
+            <label>باژێر (City):</label>
+            <input type="text" id="regCity" required placeholder="نموونە: ئاکرێ / دهۆک / زاخۆ" />
+          </div>
+          <div class="form-group">
+            <label>جیمێل / ئیمێل (Gmail):</label>
+            <input type="email" id="regEmail" class="ltr-input" required placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>ژمارا مۆبایلێ (Phone Number):</label>
+            <input type="tel" id="regPhone" class="ltr-input" required placeholder="0750xxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>ناڤێ بکارهێنەری (Username):</label>
+            <input type="text" id="regUsername" class="ltr-input" required placeholder="e.g. azad2025" />
+          </div>
+          <div class="form-group">
+            <label>پەیڤا نهێنی (Password):</label>
+            <input type="password" id="regPassword" class="ltr-input" required minlength="6" placeholder="کێمترین ٦ پیت و ژمارە" />
+          </div>
+          <button type="submit" id="btnRegisterSubmit" class="btn btn-primary" style="width:100%;">دروستکرنا حسابێ و وەرگرتنا کۆدی</button>
+        </form>
+      </div>
+
+      <!-- TAB 3: ADMIN LOGIN -->
+      <div id="formAdmin" class="hidden">
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="alert alert-info">
+            تایبەتە ب مامۆستا و ئەدمینی بۆ دیتنا هەمی زانیاریێن قوتابیان (ناڤ، باژێر، جیمێل، مۆبایل، کۆد و نمرە).
+          </div>
+          <div class="form-group">
+            <label>کۆدێ ئەدمینی (Admin Code):</label>
+            <input type="password" id="adminCodeInput" class="ltr-input" required placeholder="ADMIN#..." />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">چوونا ژوور بۆ پانێلا ئەدمینی</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PROFILE COMPLETION MODAL (For the 5 pre-made students on first login) -->
+    <div id="profileModal" class="modal-overlay hidden">
+      <div class="modal-box" style="text-align:right;">
+        <h3 style="color:var(--primary); margin-bottom:8px;">تەمامکرنا زانیاریێن قوتابی</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+          تۆ ب یوزەر و پاسوۆردێ ئامادە هاتیە ژوور. بۆ وەرگرتنا کۆدێ خۆ و چوونە د ناڤ سلایدان دا، پێدڤیە ناڤ و باژێر و جیمێل و ژمارا مۆبایلا خۆ بنڤیسی دا بۆ ئەدمینی بهێنە هنارتن:
+        </p>
+        <form onsubmit="completePresetProfile(event)">
+          <div class="form-group">
+            <label>ناڤێ تەمام:</label>
+            <input type="text" id="compName" required />
+          </div>
+          <div class="form-group">
+            <label>باژێر:</label>
+            <input type="text" id="compCity" required />
+          </div>
+          <div class="form-group">
+            <label>جیمێل (Gmail):</label>
+            <input type="email" id="compEmail" class="ltr-input" required />
+          </div>
+          <div class="form-group">
+            <label>ژمارا مۆبایلێ:</label>
+            <input type="tel" id="compPhone" class="ltr-input" required />
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">تۆمارکرن و وەرگرتنا کۆدێ تایبەت</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- GENERATED CODE MODAL -->
+    <div id="codePopupModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h2 style="color:var(--success); margin-bottom:8px;">حسابا تە ب سەرکەفتی هاتە دروستکرن!</h2>
+        <p style="font-size:0.92rem;">ئەڤ کۆدە یێ زەحمەتە و تایبەتە ب تە ڤە. ل دەف خۆ بپارێزە، چونکی دەمێ تو ژ بەرنامەی دەرکەڤی تو نەشێی حسابا نوو دروست بکەی و دڤێت ب ڤی کۆدی وەریە ژوورەڤە:</p>
+        <div class="big-code" id="modalGeneratedCode"></div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="copyGeneratedCode()">کۆپیکرنا کۆدی</button>
+          <button class="btn btn-primary" onclick="closeCodeModal()">چوونە د ناڤ سلایدان دا</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT COURSE SECTION -->
+    <div id="courseSection" class="hidden">
+      <div class="course-grid">
+        <!-- Sidebar Navigation -->
+        <aside class="slide-nav">
+          <h3>سلایدێن کۆرسی (١ تا ١٥)</h3>
+          <div id="slideList"></div>
+        </aside>
+
+        <!-- Main Slide Content + 2 Hard Questions -->
+        <main id="slideContentArea"></main>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL SECTION -->
+    <div id="adminSection" class="hidden card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+        <div>
+          <h2 style="color:var(--primary);">پانێلا ئەدمینی — زانیاریێن قوتابیان</h2>
+          <p style="color:var(--muted); font-size:0.9rem;">ل ڤێرە ناڤ، باژێر، جیمێل، مۆبایل، یوزەر، پاسوۆرد، کۆدێ زەحمەت و نمرێن هەمی قوتابیان دیارن.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-warning btn-sm" onclick="unlockDeviceRegistration()">ڤەکرنا قفلێ دروستکرنا حسابێ ل سەر ڤی ئامێری</button>
+          <button class="btn btn-success btn-sm" onclick="exportCSV()">داونلۆدکرنا داتایان (CSV)</button>
+        </div>
+      </div>
+
+      <div id="adminStats" class="alert alert-info"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>جۆرێ حسابێ</th>
+              <th>ناڤێ تەمام</th>
+              <th>باژێر</th>
+              <th>جیمێل (Gmail)</th>
+              <th>مۆبایل</th>
+              <th>یوزەر / پاسوۆرد</th>
+              <th>کۆدێ چوونەژوورێ</th>
+              <th>نمرە</th>
+              <th>ڕەوش</th>
+              <th>کردار</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 
-  <main class="container">
+<script>
+// ==================== DATA & STORAGE SETUP ====================
+const ADMIN_CODE = "ADMIN#AUAS@2025!";
+const STORAGE_USERS_KEY = "auas_csharp_users_v1";
+const STORAGE_LOCK_KEY = "auas_csharp_reg_locked_v1";
+const STORAGE_SESSION_KEY = "auas_csharp_session_v1";
 
-    <!-- ==================== SLIDE 1 ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">سلایدێ ١ (Slide 1)</span>
-        <h2 class="slide-title">Storage Device &amp; Types (ئامێرێن خەزنکرنێ)</h2>
-      </div>
+// Generate cryptographically hard access code
+function generateHardCode() {
+  const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const lower = "abcdefghijkmnopqrstuvwxyz";
+  const nums = "23456789";
+  const syms = "!@#$%&*?";
+  const all = upper + lower + nums + syms;
+  let code = "AKR#";
+  const arr = new Uint32Array(12);
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(arr);
+  } else {
+    for (let i = 0; i < 12; i++) arr[i] = Math.floor(Math.random() * 100000);
+  }
+  // Guarantee mix of all character classes
+  code += upper[arr[0] % upper.length];
+  code += syms[arr[1] % syms.length];
+  code += nums[arr[2] % nums.length];
+  code += lower[arr[3] % lower.length];
+  for (let i = 4; i < 12; i++) {
+    code += all[arr[i] % all.length];
+  }
+  return code;
+}
 
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
-          <ul>
-            <li><strong>Storage Device:</strong> Hardware used to store data.</li>
-            <li><strong>1. Primary:</strong> RAM &amp; ROM.</li>
-            <li><strong>2. Magnetic:</strong> Floppy Disk &amp; Hard Disk.</li>
-            <li><strong>3. Flash Memory:</strong> SSD &amp; Memory Card.</li>
-            <li><strong>4. Optical:</strong> CD/DVD &amp; Cloud/Virtual Devices.</li>
-          </ul>
+// 5 Pre-made Students
+const DEFAULT_PRESET_STUDENTS = [
+  { id: "preset_1", isPreset: true, username: "student1", password: "Akre#101!", accessCode: "AUAS-7K!9mQ#21X", name: "", city: "", email: "", phone: "", profileCompleted: false, loggedOutOnce: false, answers: {}, score: 0, status: "نەهاتیە ژوور" },
+  { id: "preset_2", isPreset: true, username: "student2", password: "Akre#202@", accessCode: "AUAS-4P@8wZ!53M", name: "", city: "", email: "", phone: "", profileCompleted: false, loggedOutOnce: false, answers: {}, score: 0, status: "نەهاتیە ژوور" },
+  { id: "preset_3", isPreset: true, username: "student3", password: "Akre#303$", accessCode: "AUAS-9R$2vN#84B", name: "", city: "", email: "", phone: "", profileCompleted: false, loggedOutOnce: false, answers: {}, score: 0, status: "نەهاتیە ژوور" },
+  { id: "preset_4", isPreset: true, username: "student4", password: "Akre#404%", accessCode: "AUAS-6T&5cK!19Y", name: "", city: "", email: "", phone: "", profileCompleted: false, answers: {}, score: 0, profileCompleted: false, loggedOutOnce: false, status: "نەهاتیە ژوور" },
+  { id: "preset_5", isPreset: true, username: "student5", password: "Akre#505&", accessCode: "AUAS-3H*7qL@62D", name: "", city: "", email: "", phone: "", profileCompleted: false, loggedOutOnce: false, answers: {}, score: 0, status: "نەهاتیە ژوور" }
+];
+
+function getUsers() {
+  const raw = localStorage.getItem(STORAGE_USERS_KEY);
+  if (!raw) {
+    localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(DEFAULT_PRESET_STUDENTS));
+    return JSON.parse(JSON.stringify(DEFAULT_PRESET_STUDENTS));
+  }
+  return JSON.parse(raw);
+}
+
+function saveUsers(users) {
+  localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+}
+
+// ==================== ALL 15 SLIDES + FULL BADINI EXPLANATIONS + 2 HARD QUESTIONS EACH ====================
+const SLIDES_DATA = [
+  {
+    num: 1,
+    title: "پێشەکی: بناغەیێ پرۆگرامسازیا C#",
+    job: "ناساندنا بابەتێ (Fundamentals of Programming by C#) یێ زانکۆیا ئاکرێ بۆ زانستێن کرداری / پەیمانگەها تەکنیکی یا ئاکرێ / پشکا IT.",
+    purpose: "ئەڤ وانەیە فێری مە دکەت کا چەوا د زمانێ C# دا کۆدان بنڤیسین بۆ دووبارەکرنا کاران (Loops) بێ کو هەمان کۆد سەد جاران بنڤیسین.",
+    comesWith: "زمانێ C# زمانەکێ Strongly Typed (دڤێت جۆرێ هەر گۆڕاوەکێ وەک <code>int</code>، <code>string</code>، <code>double</code> بەری بکارئینانێ دیار بکەی) و هەمی رێزێن فەرمانێ ب <code>;</code> ب دوماهی دهێن.",
+    codeExample: `// نموونەیا بناغەیێ نڤیسینا گۆڕاوان د C# دا\nint x = 5;\nConsole.WriteLine(x);`,
+    note: "تێبینی: د C# دا Scope (سنوورێ ناسینا گۆڕاوان) گەلەک گرنگە؛ هەر گۆڕاوەک د ناڤ <code>{ }</code> یان د ناڤ سەرێ لووپەکێ دا بهێتە چێکرن، ژ دەرڤەی وێ ناهێتە نیاسین.",
+    questions: [
+      {
+        q: "پسیارا ١: ئەگەر د زمانێ C# دا ئەم د ناڤ سەرێ لووپەکا <code>for</code> دا گۆڕاوەکێ چێکەین وەک <code>for(int i=0; i<3; i++) { }</code>، پاشان راستەوخۆ پشتی لووپێ بنڤیسین <code>Console.Write(i);</code>، دێ چ ڕوو بدەت؟",
+        options: [
+          "دێ ژمارە 3 چاپ بیت",
+          "دێ ژمارە 2 چاپ بیت",
+          "دێ Compile-time Error دەرکەڤیت چونکی سنوورێ (Scope) گۆڕاوێ i بتنێ د ناڤ لووپێ دا یە",
+          "دێ ژمارە 0 چاپ بیت"
+        ],
+        correct: 2,
+        explain: "ب دروستی! چونکی <code>int i</code> د ناڤ سەرێ لووپێ دا هاتیە دروستکرن، ژ دەرڤەی لووپێ وجوودێ خۆ نینە و کۆمپایلەر دێ شاشیێ دەت."
+      },
+      {
+        q: "پسیارا ٢: بۆچی د زمانێ C# دا د لووپان دا دڤێت پێشیێ جۆرێ گۆڕاوێ ژمارەیی (بۆ نموونە <code>int</code>) بنڤیسین و پاشان ناڤی بدەینێ؟",
+        options: [
+          "بتنێ بۆ جوانکرنا شاشێ یە و مەرج نینە",
+          "چونکی C# زمانەکێ Strongly-Typed یە و دڤێت پێشوەختە قەبارێ میمۆریێ و جۆرێ داتایان بۆ کۆمپایلەری بهێتە دیارکرن",
+          "دا کو بەرنامە هەردەم ب شێوێ Infinite Loop کار بکەت",
+          "چونکی C# نەشێت ژمارێن پۆزەتیڤ وەرگریت بێ <code>int</code>"
+        ],
+        correct: 1,
+        explain: "زمانێ C# زمانەکێ Strongly-Typed و Statically-Typed یە، واتە بەری کۆد کار بکەت دڤێت جۆرێ هەر گۆڕاوەکێ بهێتە دیارکرن."
+      }
+    ]
+  },
+  {
+    num: 2,
+    title: "ناڤەرۆکا کۆرسێ C# Loops",
+    job: "پێشاندا هەمی بابەتێن سەرەکی یێن لووپان د زمانێ C# دا.",
+    purpose: "بۆ وێ چەندێ یە قوتابی بزانیت کا چەند جۆرێن لووپان د C# دا هەنە و هەر ئێک بۆ کیژ حالەتی دهێتە بکارئینان.",
+    comesWith: "چوار جۆرێن سەرەکی هەنە: <code>for</code>، <code>while</code>، <code>do/while</code>، <code>foreach</code>، زێدەباری <code>Nested loops</code> (لووپێن تێکەل / د ناڤ ئێک دا).",
+    codeExample: `// هەر چوار جۆرێن سەرەکی:\n// 1. for       -> دەمێ ژمارا جاران یا زانایە\n// 2. while     -> هەتا مەرجەک راست بیت (پشکنین ل دەستپێکێ)\n// 3. do/while  -> کێمترین جار ١ جار کار دکەت (پشکنین ل دوماهیێ)\n// 4. foreach   -> بتنێ بۆ گەڕیان د ناڤ Array دا`,
+    note: "هەلبژارتنا لووپا دروست بۆ هەر کێشەیەکا پرۆگرامسازیێ کۆدێ تە بێ خەلەتی و بلەز دکەت.",
+    questions: [
+      {
+        q: "پسیارا ١: د ناڤ هەر چوار جۆرێن لووپان دا (<code>for</code>، <code>while</code>، <code>do/while</code>، <code>foreach</code>)، کیژ ژ وان گەرەنتیێ ددەت کو کۆد ب کێمی <strong>ئێک جار</strong> بهێتە جێبەجێکرن بەری چ مەرج بهێنە پشکنین؟",
+        options: [
+          "for loop",
+          "while loop",
+          "do/while loop",
+          "foreach loop"
+        ],
+        correct: 2,
+        explain: "لووپا <code>do/while</code> پێشیێ کۆدی د ناڤ <code>do { ... }</code> دا جێبەجێ دکەت و پاشان مەرجی دپشکنیت، لەورا کێمترین جار ١ جار کار دکەت."
+      },
+      {
+        q: "پسیارا ٢: ئەگەر مە لیستەک (Array) هەبیت ژ ١٠ ژماران و بڤێت <strong>ئێک ل دویڤ ئێک بەها بۆ ئەندامێن وێ بگوهۆڕین</strong> (نموونە: هەر ژمارەکێ بکەینە دوو قات د ناڤ Arrayێ دا)، کیژ لووپ گونجاوترە؟",
+        options: [
+          "foreach چونکی دگەل Array دهێت",
+          "for loop چونکی ب رێکا Index (وەک <code>arr[i] *= 2</code>) دشێت ناڤەرۆکا Array بگوهۆڕیت، بەلێ foreach بتنێ بۆ خواندنێ یە",
+          "do/while چونکی ئێک جار کار دکەت",
+          "هەردووک وەک ئێکن و چ جیاوازی نینە"
+        ],
+        correct: 1,
+        explain: "ئەڤە خالەکا زۆر گرنگە! د C# دا گۆڕاوێ ناڤ <code>foreach</code> Read-Only یە و نەشێیت بەهایێ ئەندامێن Arrayێ ب خۆ بگوهۆڕیت، لێ <code>for</code> ب رێکا ئیندێکسێ <code>i</code> دشێت."
+      }
+    ]
+  },
+  {
+    num: 3,
+    title: "پێناسەیا لووپێ (What is a loop?)",
+    job: "لووپ (Loop) فەرمانەکا کۆنترۆلێ (Control Statement) یە کو رێکێ ددەت بلۆکەکێ کۆدی چەندین جاران ل دویڤ ئێک بهێتە دووبارەکرن.",
+    purpose: "ژبۆ کێمکرنا دووبارەنڤیسینا کۆدی و جێبەجێکرنا کاران ب شێوەکێ خۆکار (Automated): ١) ب ژمارەکا دیارکری، ٢) هەتا مەرجەک راست بیت، ٣) بۆ هەر ئەندامەکێ کۆمەڵەکێ (Collection).",
+    comesWith: "ئەگەر مەرجێ لووپێ چ جاران نەبیتە <code>false</code>، دێ لووپەکا بێ دوماهی دروست بیت کو پێ دگۆتن <strong>Infinite Loop</strong>. هەروەسا کلیلەپەیڤێن <code>break</code> (بۆ راوەستاندنێ) و <code>continue</code> (بۆ بازدانێ) دگەل لووپان دهێن.",
+    codeExample: `// نموونەیا Infinite Loop (لووپا بێ دوماهی)\nwhile (true)\n{\n    Console.WriteLine("قەت ناڕاوەستیت!");\n    break; // بێ ڤێ رێزێ بەرنامە قەت ناڕاوەستیت\n}`,
+    note: "هەر دەمێ تە لووپ چێکر، پێدڤیە دڵنیا بی کو پێنگاڤەک هەیە د ناڤ لووپێ دا کو ڕۆژەکێ مەرجی بکەتە False دا بەرنامە قفل نەبیت.",
+    questions: [
+      {
+        q: "پسیارا ١: د کیژ ژ ڤان کۆدێن خوارێ دا <strong>لووپەکا بێ دوماهی (Infinite Loop)</strong> دروست دبیت؟",
+        options: [
+          "<code>for (int i = 10; i > 0; i -= 3)</code>",
+          "<code>for (int i = 1; i != 10; i += 2)</code>",
+          "<code>for (int i = 0; i < 10; i += 2)</code>",
+          "<code>for (int i = 5; i >= 1; i--)</code>"
+        ],
+        correct: 1,
+        explain: "تەماشە بکە: <code>i</code> ژ ١ دەستپێدکەت و هەر جار ٢ لێ زێدە دبیت (١، ٣، ٥، ٧، ٩، ١١، ١٣...). چ جاران نابیتە ١٠! لەورا مەرجێ <code>i != 10</code> هەردەم راستە و لووپ قەت ناڕاوەستیت!"
+      },
+      {
+        q: "پسیارا ٢: جیاوازی د ناڤبەرا <code>break</code> و <code>continue</code> د ناڤ لووپان دا چیە؟",
+        options: [
+          "<code>break</code> لووپێ هەمیێ دڕاوەستینیت و دەردکەڤیت، بەلێ <code>continue</code> بتنێ خۆلا نوکە بازددەت و دچیتە خۆلا داهاتی",
+          "<code>continue</code> بەرنامەی دگریت، و <code>break</code> ژماران چاپ دکەت",
+          "هەردووک هەمان کار دکەن",
+          "<code>break</code> بتنێ دگەل while دهێت"
+        ],
+        correct: 0,
+        explain: "<code>break</code> دەملدەست لووپێ ب دوماهی دئینیت، بەلێ <code>continue</code> کۆدێ پشت خۆ د وێ خۆلێ دا پشتگوهـ دئێخیت و دچیتە پێنگاڤا داهاتی یا لووپێ."
+      }
+    ]
+  },
+  {
+    num: 4,
+    title: "ستراکتەر و سینتاکسا For Loop",
+    job: "لووپا <code>for</code> بۆ دووبارەکرنا کۆدی ب کاردهێت دەمێ تو <strong>ب دروستی دزانی چەند جاران</strong> دڤێت لووپ بزڤڕیت.",
+    purpose: "دەمێ ژمارا خۆلان یا دیارە (بۆ نموونە ژ ١ هەتا ١٠٠، یان ژ ١٠ هەتا ١).",
+    comesWith: "ژ سێ بەشان پێکدهێت کو ب <code>;</code> ژێک جودا دبن:\n1. <strong>Statement 1 (Initialization)</strong>: بتنێ <strong>ئێک جار</strong> ل دەستپێکێ کار دکەت (وەکی <code>int i = 0</code>).\n2. <strong>Statement 2 (Condition)</strong>: بەری هەر خۆلەکێ دهێتە پشکنین؛ ئەگەر راست بیت کۆد کار دکەت.\n3. <strong>Statement 3 (Increment/Decrement)</strong>: پشتی هەر جێبەجێکرنا بلۆکێ کۆدی کار دکەت (وەکی <code>i++</code>).",
+    codeExample: `for (statement 1; statement 2; statement 3)\n{\n    // code block to be executed\n}`,
+    note: "ئاگەهداربە: Statement 3 بەری کۆدێ ناڤ کەوانان کار ناکەت، بەلکو پشتی جێبەجێکرنا بلۆکێ کۆدی کار دکەت!",
+    questions: [
+      {
+        q: "پسیارا ١: دەرئەنجامێ ڤی کۆدێ خوارێ چیە؟<pre>int i = 0;\nfor (; i < 3; )\n{\n    Console.Write(++i + \" \");\n}</pre>",
+        options: [
+          "0 1 2",
+          "1 2 3",
+          "Compile Error چونکی statement 1 و 3 د ڤاڵا نە",
+          "1 2"
+        ],
+        correct: 1,
+        explain: "د C# دا Statement 1 و 3 دکارن د ڤاڵا بن (ئەگەر سێمیکۆڵۆن بمینن). دەمێ <code>i=0</code> مەرج <code>0<3</code> راستە -> <code>++i</code> دکەتە ١ و چاپ دکەت -> پاش ٢ -> پاش ٣ -> ل ٣ مەرج <code>3<3</code> خەلەتە و رادوەستیت. بەرسڤ: <code>1 2 3</code>."
+      },
+      {
+        q: "پسیارا ٢: د <code>for (statement 1; statement 2; statement 3)</code> دا، رێزبەندیا دروست یا جێبەجێکرنێ د خۆلا ئێکێ و دووێ دا کیژە؟",
+        options: [
+          "St1 -> St2 -> St3 -> Body -> St2 -> St3 -> Body",
+          "St1 -> St2 -> Body -> St3 -> St2 -> Body -> St3",
+          "St2 -> St1 -> Body -> St3 -> St1 -> Body",
+          "St1 -> Body -> St3 -> St2"
+        ],
+        correct: 1,
+        explain: "ل دەستپێکێ St1 (بتنێ ئێک جار) -> پاش پشکنینا St2 -> پاش جێبەجێکرنا Body -> پاش St3 -> پاش پشکنینا St2 دوبارە -> Body -> St3..."
+      }
+    ]
+  },
+  {
+    num: 5,
+    title: "نموونێن ١، ٢، ٣ یێن For Loop (ژمارە و فاکتۆریێل)",
+    job: "نیشادانا بکارئینانا کرداری یا <code>for</code> بۆ چاپکرنا ژماران ب پێنگاڤێن جودا و حسابکرنا فاکتۆریێلا ژمارەکێ ($n!$).",
+    purpose: "• نموونەیا ١: چاپکرنا ژ ٠ هەتا ٤ ب <code>i++</code> (هەر جار ١ زێدە دبیت).\n• نموونەیا ٢: چاپکرنا ژمارێن جووت ژ ٠ هەتا ١٠ ب <code>i = i + 2</code>.\n• نموونەیا ٣: حسابکرنا فاکتۆریێلێ $5! = 1 \\times 2 \\times 3 \\times 4 \\times 5 = 120$ ب رێکا <code>factorial *= i;</code>.",
+    comesWith: "ل ڤێرە د نموونەیا ٣ دا کارکەرێ <code>*=</code> هاتیە بکارئینان کو کورتکریا <code>factorial = factorial * i;</code> یە.",
+    codeExample: `int factorial = 1; int n = 5;\nfor (int i = 1; i <= n; i++)\n{\n    factorial *= i;\n}\nConsole.Write(factorial); // Output: 120`,
+    note: "د نموونەیا ٢ دا ب راستی ل پشت ژمارە ١٠ ژی فاریزەیەکێ <code>, </code> چاپ دکەت چونکی هەر خۆلەکێ <code>i + \", \"</code> دنڤیسیت!",
+    questions: [
+      {
+        q: "پسیارا ١: د نموونەیا ٣ یا سلایدێ ٥ دا، ئەگەر ب خەلەتی ڤە ل جهێ <code>int factorial = 1;</code> ئەم بنڤیسین <code>int factorial = 0;</code> (یان لووپێ ژ <code>i = 0</code> دەستپێبکەین)، دەرئەنجام دێ بیتە چەند؟",
+        options: [
+          "120",
+          "24",
+          "0",
+          "5"
+        ],
+        correct: 2,
+        explain: "هەر ژمارەک بهێتە لێکدان دگەل 0 (سفر) دەرئەنجام هەردەم دبیتە 0! لەورا بۆ لێکدانێ پێدڤیە سەرەتا = 1 بیت، و بۆ کۆمکرنێ سەرەتا = 0 بیت."
+      },
+      {
+        q: "پسیارا ٢: د نموونەیا ٢ دا ئەگەر کۆدی بگوهۆڕین بۆ <pre>for (int i = 1; i <= 10; i += 3)\n{\n    Console.Write(i + \" \");\n}</pre> چ ژمارە دێ هێنە چاپکرن و کۆمێ وان چەندە؟",
+        options: [
+          "1 4 7 10 (کۆم = 22)",
+          "1 4 7 (کۆم = 12)",
+          "0 3 6 9 (کۆم = 18)",
+          "1 3 5 7 9 (کۆم = 25)"
+        ],
+        correct: 0,
+        explain: "ژ ١ دەستپێدکەت: ١، پاش +٣=٤، پاش +٣=٧، پاش +٣=١٠ (١٠ <= ١٠ راستە)، پاش +٣=١٣ (١٣ <= ١٠ خەلەتە). کۆم: ١+٤+٧+١٠ = ٢٢."
+      }
+    ]
+  },
+  {
+    num: 6,
+    title: "نموونێن ٤، ٥ یێن For Loop (کێمکرن و کۆمکرن)",
+    job: "فێربوونا زڤڕینا بەرەڤژۆری (Decrement <code>i--</code>) و کۆمکرنا ژماران د ناڤ گۆڕاوەکێ دا (<code>sum = sum + i</code>).",
+    purpose: "نموونەیا ٤ نیشا ددەت کا چەوا لووپ ژ ژمارەکا مەزن (٥) بەرەف ژمارەکا بچیک (٠) دچیت. نموونەیا ٥ ژی ژمارێن ١ هەتا ٥ کۆم دکەت (١+٢+٣+٤+٥ = ١٥).",
+    comesWith: "کلیلەکارکەرێن <code>i--</code> (ئێکێ ژ <code>i</code> کێم دکەت) و <code>sum = sum + i</code> (یا کو دکارین بنڤیسین <code>sum += i</code>).",
+    codeExample: `// نموونەیا ٤:\nfor (int i = 5; i >= 0; i--)\n{\n    Console.Write(" * ");\n}`,
+    note: "⚠️ <strong>ئاگەهداریا خەلەتیەکێ د سلایدا ٦ دا:</strong> د سلایدێ دا ل ژێر نموونەیا ٤ نڤیسیە Output پێنج ستێرن (<code>* * * * *</code>)، بەلێ ب راستی د C# دا <code>i</code> بەهایێن <code>5, 4, 3, 2, 1, 0</code> وەردگریت واتە <strong>٦ ستێر</strong> دهێنە چاپکرن نە ٥!",
+    questions: [
+      {
+        q: "پسیارا ١: د نموونەیا ٤ یا سلایدێ ٦ دا (<code>for (int i = 5; i >= 0; i--)</code>)، ب راستی د بەرنامەیێ C# دا چەند ستێر دهێنە چاپکرن؟",
+        options: [
+          "٤ ستێر",
+          "٥ ستێر وەک د سلایدێ دا نڤیسیە",
+          "٦ ستێر (چونکی 5, 4, 3, 2, 1, 0 شەش جاران دچیتە ژوور)",
+          "٧ ستێر"
+        ],
+        correct: 2,
+        explain: "چونکی مەرج <code>i >= 0</code> یە (ئانکو 0 ژی دگەل دایە)، لووپ ٦ جاران (5، 4، 3، 2، 1، 0) کار دکەت و ٦ ستێران چاپ دکەت. د سلایدێ دا خەلەتیا چاپێ هەبوو."
+      },
+      {
+        q: "پسیارا ٢: د نموونەیا ٥ دا، ئەگەر رێزا چاپکرنێ ببەینە د ناڤ کەوانێن <code>{ }</code> یێن لووپێ دا و پێنگاڤێ بکەینە <code>i += 2</code>:<pre>int sum = 0;\nfor (int i = 1; i <= 5; i += 2)\n{\n    sum = sum + i;\n    Console.Write(sum + \" \");\n}</pre> دەرئەنجام چیە؟",
+        options: [
+          "1 4 9",
+          "1 3 5",
+          "9",
+          "1 4 9 15"
+        ],
+        correct: 0,
+        explain: "خۆلا ١: <code>i=1</code>، <code>sum=1</code> -> چاپ دکەت 1. خۆلا ٢: <code>i=3</code>، <code>sum=1+3=4</code> -> چاپ دکەت 4. خۆلا ٣: <code>i=5</code>، <code>sum=4+5=9</code> -> چاپ دکەت 9. پاش <code>i=7</code> رادوەستیت."
+      }
+    ]
+  },
+  {
+    num: 7,
+    title: "نموونەیا ٦ یا For Loop: حسابکرنا توانێ (N^M)",
+    job: "وەرگرتنا دوو ژماران ژ بکارهێنەری (<code>n</code> بنگەهـ و <code>m</code> توان) و حسابکرنا $n^m$ ب بکارئینانا لووپا <code>for</code>.",
+    purpose: "فێرکرنا وەرگرتنا داتایان ژ کیبۆردی ب <code>int.Parse(Console.ReadLine())</code> و تێگەهشتن ژ پێنگاڤێن لووپێ (Tracing).",
+    comesWith: "<code>Console.ReadLine()</code> تێکستی (string) دخوینیت و <code>int.Parse(...)</code> وێ دکەتە ژمارەیا تەمام (int). پاشان <code>result</code> هەر جار ل <code>n</code> دهێتە لێکدان (<code>result *= n;</code>) ب ژمارا <code>m</code> جاران.",
+    codeExample: `int n = int.Parse(Console.ReadLine());\nint m = int.Parse(Console.ReadLine());\nint result = 1;\nfor (int i = 0; i < m; i++)\n{\n    result *= n;\n}\nConsole.Write("The result is = " + result);`,
+    note: "ئەگەر <code>n=2</code> و <code>m=3</code> بن: ل <code>i=0</code> دبیتە ٢، ل <code>i=1</code> دبیتە ٤، ل <code>i=2</code> دبیتە ٨، و ل <code>i=3</code> مەرج <code>3 < 3</code> خەلەتە و لووپ رادوەستیت.",
+    questions: [
+      {
+        q: "پسیارا ١: د کۆدێ حسابکرنا $N^M$ دا (سلایدا ٧)، ئەگەر بکارهێنەر <code>n = 7</code> و <code>m = 0</code> داخل بکەت، لووپ دێ چەند جاران زڤڕیت و دەرئەنجام چیە؟",
+        options: [
+          "١ جار دزڤڕیت و دەرئەنجام 0 یە",
+          "٠ جاران دزڤڕیت (نە دچیتە ژوور) و دەرئەنجام 1 یە",
+          "٧ جاران دزڤڕیت و دەرئەنجام 7 یە",
+          "دێ شاشیا بیرکاری دروست بیت"
+        ],
+        correct: 1,
+        explain: "چونکی <code>i = 0</code> و مەرج <code>0 < 0</code> راستەوخۆ False یە، لووپ ٠ جاران کار دکەت و <code>result</code> هەر ١ دمینیت (کو ژ ئالیێ بیرکاری ژی ڤە $7^0 = 1$ راستە!)."
+      },
+      {
+        q: "پسیارا ٢: ئەگەر بکارهێنەر ژمارەکا نێگەتیڤ بۆ توانێ داخل بکەت (بۆ نموونە <code>n = 2</code> و <code>m = -2</code>)، ئەڤ کۆدێ سلایدا ٧ چ دەرئەنجام ددەت؟",
+        options: [
+          "0.25",
+          "-4",
+          "1 (چونکی مەرجێ i < -2 هەر ژ دەستپێکێ False یە و ئەڤ کۆدە بۆ توانێن نێگەتیڤ کار ناکەت)",
+          "لووپا بێ دوماهی چێدبیت"
+        ],
+        correct: 2,
+        explain: "ل دەستپێکێ <code>i=0</code> و <code>0 < -2</code> خەلەتە! لەورا لووپ قەت کار ناکەت و هەر 1 چاپ دکەت. ئەڤ ئەلگۆریتمە بتنێ بۆ $m \\ge 0$ دروستە."
+      }
+    ]
+  },
+  {
+    num: 8,
+    title: "لووپا While (C# While Loop)",
+    job: "لووپا <code>while</code> کۆدەکی دووبارە دکەت هەتا کو مەرجەکێ دیارکری یێ راست (<code>True</code>) بیت.",
+    purpose: "دەمێ تو <strong>نەزانی ب دروستی چەند جاران</strong> لووپ دێ زڤڕیت (بۆ نموونە هەتا بکارهێنەر پەیڤەکا نهێنی یا دروست بنڤیسیت یان هەتا فایلەک ب دوماهی دهێت).",
+    comesWith: "بتنێ مەرجەک (Condition) دگەل دهێت د ناڤ کەوانان دا: <code>while (condition) { ... }</code>. گۆڕاوێ دەستپێکێ بەری <code>while</code> دهێتە دانان و پێنگاڤا زێدەکرن/کێمکرنێ (وەک <code>i++</code>) د ناڤ کەوانێن <code>{ }</code> دا دهێتە نڤیسین.",
+    codeExample: `while (condition)\n{\n    // code block to be executed\n}`,
+    note: "ئەگەر د ناڤ کۆدێ <code>while</code> دا ژبیر بکەی مەرجی بگوهۆڕی (بۆ نموونە <code>i++</code> ژبیر بکەی)، بەرنامە دێ چیتە د Infinite Loop دا!",
+    questions: [
+      {
+        q: "پسیارا ١: دەرئەنجامێ ڤی کۆدی چیە؟<pre>int x = 10;\nwhile (x > 0)\n{\n    x -= 3;\n    if (x == 4) continue;\n    Console.Write(x + \" \");\n}</pre>",
+        options: [
+          "7 4 1",
+          "7 1 -2",
+          "10 7 1",
+          "7 1"
+        ],
+        correct: 1,
+        explain: "ل خۆلا ١: x=10->7، چاپ دکەت 7. خۆلا ٢: x=7->4، چونکی x==4 <code>continue</code> چاپکرنێ بازددەت! خۆلا ٣: x=4->1، چاپ دکەت 1. خۆلا ٤: x=1>0 راستە -> x=1-3=-2، چاپ دکەت -2! پاش -2>0 خەلەتە. بەرسڤ: <code>7 1 -2</code>."
+      },
+      {
+        q: "پسیارا ٢: ئەگەر ب خەلەتی ڤە سێمیکۆڵۆنەکێ (<code>;</code>) بدانین راستەوخۆ پشتی مەرجێ while وەک <code>while (i < 5); { i++; }</code>، دێ چ ڕوو بدەت؟",
+        options: [
+          "کۆد ب شێوەکێ ئاسایی ژ ٠ هەتا ٤ کار دکەت",
+          "<code>;</code> لووپێ دکەتە لووپەکا بێ بلۆک (Empty Loop) و ئەگەر i < 5 بیت بەرنامە دێ بۆ هەتا هەتایێ قفل بیت",
+          "کۆمپایلەر رێزێ بازددەت و کار ناکەت",
+          "بتنێ ئێک جار i++ جێبەجێ دبیت"
+        ],
+        correct: 1,
+        explain: "سێمیکۆڵۆنا پشتی <code>while(i < 5);</code> واتە بلۆکێ لووپێ یێ ڤاڵایە! لەورا قەت ناگەهیتە <code>{ i++; }</code> و ئەگەر مەرج راست بیت بەرنامە دێ د ناڤ لووپا بێ دوماهی دا قفل بیت."
+      }
+    ]
+  },
+  {
+    num: 9,
+    title: "نموونەیا While Loop (کۆما ١ تا ٥)",
+    job: "بکارئینانا <code>while</code> بۆ حسابکرنا کۆما ژمارێن ١ هەتا ٥.",
+    purpose: "روونکرنا چەوانیا دانانا گۆڕاوێ هژمێرکەری (<code>int i = 0;</code>) و گۆڕاوێ کۆمێ (<code>int sum = 0;</code>) بەری لووپێ، و زێدەکرنا <code>i++</code> د ناڤ لووپێ دا.",
+    comesWith: "هەتا <code>i <= 5</code> راست بیت، هەر جار <code>sum = sum + i</code> دهێتە حسابکرن و <code>i++</code> دێتە کرن. ل دوماهیێ <code>sum</code> دبیتە ١٥.",
+    codeExample: `int i = 0;\nint sum = 0;\nwhile (i <= 5)\n{\n    sum = sum + i;\n    i++;\n}\nConsole.WriteLine("The sum is: " + sum); // 15`,
+    note: "د ڤێ نموونێ دا <code>i</code> ژ ٠ دەستپێدکەت واتە لووپ ٦ جاران دزڤڕیت (0, 1, 2, 3, 4, 5)، بەلێ چونکی زێدەکرنا ٠ چ کاریگەریێ ل سەر کۆمێ ناکەت دەرئەنجام هەر ١٥ دەرکەفت.",
+    questions: [
+      {
+        q: "پسیارا ١: د کۆدێ سلایدا ٩ دا، پشتی کو لووپا <code>while (i <= 5)</code> ب دوماهی دهێت و کۆد دگەهیتە رێزا <code>Console.WriteLine</code>، بەهایێ دوماهیێ یێ <code>i</code> و <code>sum</code> چەندن؟",
+        options: [
+          "i = 5, sum = 15",
+          "i = 6, sum = 15",
+          "i = 5, sum = 10",
+          "i = 6, sum = 21"
+        ],
+        correct: 1,
+        explain: "ل خۆلا دوماهیێ <code>i = 5</code> دچیتە ژوور، <code>sum</code> دبیتە 15، پاش <code>i++</code> دکەتە 6! پاش مەرجێ <code>6 <= 5</code> خەلەت دەردکەڤیت و لووپ رادوەستیت. واتە <code>i = 6</code> و <code>sum = 15</code>."
+      },
+      {
+        q: "پسیارا ٢: ئەگەر د هەمان کۆدێ سلایدا ٩ دا، جهێ <code>i++;</code> بگوهۆڕین و ببەینە بەری <code>sum = sum + i;</code> (واتە پێشیێ <code>i++;</code> پاشان <code>sum = sum + i;</code>)، دەرئەنجامێ <code>sum</code> دێ بیتە چەند؟",
+        options: [
+          "15",
+          "10",
+          "21",
+          "20"
+        ],
+        correct: 2,
+        explain: "ب هشیاری هژمار بکە: دەمێ <code>i=5</code> مەرج <code>5 <= 5</code> هێشتا راستە! دچیتە ژوور و پێشیێ <code>i++</code> دکەتە ٦، پاشان ٦ێ ژی کۆم دکەت: 1+2+3+4+5+6 = 21!"
+      }
+    ]
+  },
+  {
+    num: 10,
+    title: "لووپا Do/While (C# Do/While Loop)",
+    job: "جۆرەکێ دی یێ لووپا <code>while</code> یە، جیاوازی ئەوە ئەڤە پێشیێ بلۆکێ کۆدی <strong>ئێک جار</strong> جێبەجێ دکەت و پاشان پشکنینا مەرجی دکەت.",
+    purpose: "دەمێ تە بڤێت کۆدەکێ تە (بۆ نموونە نیشادانا لیستەیا هەلبژارتنان / Menu یان داخوازکرنا ژمارەیێ) کێمترین جار ١ جار بکاربێت بەری بزانیت مەرج راستە یان نە.",
+    comesWith: "ب کلیلەپەیڤا <code>do { ... }</code> دەستپێدکەت و ل دوماهیێ <code>while (condition);</code> دهێت.",
+    codeExample: `do\n{\n    // code block to be executed\n}\nwhile (condition);`,
+    note: "⚠️ <strong>ئاگەهداری ل سەر سلایدا ١٠:</strong> د سلایدێ دا <code>;</code> ل دوماهیا <code>while (condition)</code> هاتیە ژبیرکرن! د زمانێ C# یێ راستی دا، ئەگەر سێمیکۆڵۆن <code>;</code> ل پشت <code>while (condition);</code> نەبیت کۆد Error ددەت و کار ناکەت.",
+    questions: [
+      {
+        q: "پسیارا ١: چ خەلەتیا سینتاکسێ (Syntax Error) د کۆدێ سینتاکسا سلایدا ١٠ دا هەیە کو د C# دا نابیت بهێتە پشتگوهـ ئێخستن؟",
+        options: [
+          "پێدڤیە <code>do</code> ب پیتا مەزن بیت",
+          "ل دوماهیا رێزا <code>while (condition)</code> سێمیکۆڵۆن (<code>;</code>) نەهاتیە نڤیسین",
+          "کەوانێن <code>{ }</code> دڤێت نەبن",
+          "پێدڤیە <code>for</code> ل جهێ <code>while</code> بیت"
+        ],
+        correct: 1,
+        explain: "بەروڤاژی <code>while</code> یا ئاسایی، لووپا <code>do/while</code> مەرج ل دوماهیێ دهێت و پێدڤیە ب سێمیکۆڵۆن <code>;</code> ب دوماهی بهێت."
+      },
+      {
+        q: "پسیارا ٢: ئەگەر مەرجێ لووپەکێ هەر ژ چرکەیا ئێکێ <code>false</code> بیت (نموونە <code>10 < 5</code>)، جیاوازیا ژمارا جێبەجێکرنێ د ناڤبەرا <code>while</code> و <code>do/while</code> دا چیە؟",
+        options: [
+          "while = ١ جار، do/while = ٠ جار",
+          "while = ٠ جار، do/while = ١ جار",
+          "هەردووک = ٠ جار",
+          "هەردووک = ١ جار"
+        ],
+        correct: 1,
+        explain: "<code>while</code> ل دەستپێکێ دپشکنیت و ٠ جار کار دکەت، بەلێ <code>do/while</code> پێشیێ دچیتە ژوور (١ جار) و پاشان دپشکنیت."
+      }
+    ]
+  },
+  {
+    num: 11,
+    title: "نموونەیا Do/While Loop",
+    job: "نیشادانا نموونەیەکا کرداری یا <code>do/while</code> بۆ چاپکرنا ژمارێن ٠ هەتا ٩.",
+    purpose: "دیتنا چەوانیا کارکرنا <code>do/while</code> و سەلماندنا وێ چەندێ کو ئەگەر مەرج خەلەت ژی بیت لووپ ئێک جار کار دکەت.",
+    comesWith: "<code>int i = 0;</code> پاشان <code>do { Console.WriteLine(i); i++; } while (i < 10);</code>.",
+    codeExample: `int i = 0;\ndo\n{\n    Console.WriteLine(i);\n    i++;\n}\nwhile (i < 10);`,
+    note: "⚠️ <strong>دوو تێبینیێن گرنگ د سلایدا ١١ دا:</strong>\n١) د سلایدێ دا ل پشکا Output ژمارە <strong>5</strong> هاتیە ژبیرکرن (نڤیسیە 0,1,2,3,4,6,7,8,9)، بەلێ ب راستی د C# دا <strong>5</strong> ژی چاپ دبیت!\n٢) دیسان <code>;</code> پشتی <code>while (i < 10)</code> هاتیە ژبیرکرن.",
+    questions: [
+      {
+        q: "پسیارا ١: ئەگەر د کۆدێ سلایدا ١١ دا ل جهێ <code>int i = 0;</code> ئەم بنڤیسین <code>int i = 15;</code>، دێ چ چاپ بیت و بەهایێ دوماهیێ یێ <code>i</code> دێ چەند بیت؟",
+        options: [
+          "چ تشت چاپ نابیت و i = 15",
+          "دێ 15 چاپ بیت و پشتی لووپێ i = 16",
+          "دێ 16 چاپ بیت و i = 16",
+          "دێ ژ 15 هەتا 10 بەرەڤژۆری چاپ بیت"
+        ],
+        correct: 1,
+        explain: "چونکی <code>do</code> بەری پشکنینێ کار دکەت، پێشیێ 15 چاپ دکەت، پاش <code>i++</code> دکەتە 16، پاش دبینیت <code>16 < 10</code> خەلەتە و رادوەستیت."
+      },
+      {
+        q: "پسیارا ٢: دەرئەنجامێ ڤی کۆدێ <code>do/while</code> چیە؟<pre>int i = 0;\ndo\n{\n    Console.Write(i + \" \");\n} while (i++ < 3);</pre>",
+        options: [
+          "0 1 2",
+          "0 1 2 3",
+          "1 2 3",
+          "0 1 2 3 4"
+        ],
+        correct: 1,
+        explain: "چاپ 0 -> پشکنین <code>0<3</code> راستە و i دبیتە 1 -> چاپ 1 -> <code>1<3</code> راستە و i=2 -> چاپ 2 -> <code>2<3</code> راستە و i=3 -> چاپ 3 -> <code>3<3</code> خەلەتە (i دبیتە 4) و رادوەستیت! بەرسڤ: <code>0 1 2 3</code>."
+      }
+    ]
+  },
+  {
+    num: 12,
+    title: "لووپا Foreach (C# Foreach Loop)",
+    job: "لووپا <code>foreach</code> ب تایبەتی و بتنێ بۆ گەڕیانێ د ناڤ هەمی ئەندامێن <strong>Array</strong> (لیست/ڕیز) یان Collection دا دهێتە بکارئینان.",
+    purpose: "بێ کو پێدڤیا مە ب دانانا ئیندێکس (<code>i = 0; i < arr.Length; i++</code>) هەبیت، ب شێوەکێ ب سادەیی و بێ مەترسیا OutOfRangeException هەمی ئەندامێن Arrayێ ئێک ب ئێک وەردگریت.",
+    comesWith: "کلیلەپەیڤا <code>in</code> و جۆرێ داتایان و ناڤێ گۆڕاوەکێ کاتی و ناڤێ Arrayێ: <code>foreach (type variableName in arrayName)</code>.",
+    codeExample: `string[] cars = {"Volvo", "BMW", "Ford"};\nforeach (string c in cars)\n{\n    Console.WriteLine(c);\n}`,
+    note: "د <code>foreach</code> دا هەر گۆڕاوێ <code>variableName</code> د خۆلەکێ دا کوپییەکا ئێک ژ ئەندامێن Arrayێ تێدایە و نەشێیت ئەندامێن Arrayێ ب خۆ بگوهۆڕیت.",
+    questions: [
+      {
+        q: "پسیارا ١: دەمێ ئەڤ کۆدە د C# دا دهێتە Compile کرن چ ڕوو ددەت؟<pre>int[] nums = { 2, 4, 6 };\nforeach (int n in nums)\n{\n    n = n * 2;\n}</pre>",
+        options: [
+          "دێ nums بیتە { 4, 8, 12 }",
+          "دێ Compile Error دەرکەڤیت چونکی گۆڕاوێ foreach (وەک n) Read-Only یە و نابیت بەهایەکێ نوو بدەیێ",
+          "بتنێ ئێکەم ژمارە دبیتە 4",
+          "دێ لووپا بێ دوماهی چێبیت"
+        ],
+        correct: 1,
+        explain: "ئەڤە یاسایەکا جێگیرە د C# دا: گۆڕاوێ دووبارەبوونێ د ناڤ <code>foreach</code> دا <strong>Read-Only</strong> یە و نەشێیت ل دەرڤەی خواندنێ بهێتە گوهارتن (Cannot assign to 'n' because it is a 'foreach iteration variable')."
+      },
+      {
+        q: "پسیارا ٢: دەرئەنجامێ ڤی کۆدێ <code>foreach</code> چەندە؟<pre>int[] arr = { 3, 5, 2, 8 };\nint total = 1;\nforeach (int x in arr)\n{\n    if (x % 2 == 0) total *= x;\n}\nConsole.Write(total);</pre>",
+        options: [
+          "240",
+          "10",
+          "16",
+          "18"
+        ],
+        correct: 2,
+        explain: "مەرجێ <code>x % 2 == 0</code> بتنێ ژمارێن جووت هەلدبژێریت (2 و 8). لەورا: <code>total = 1 * 2 = 2</code>، پاش <code>total = 2 * 8 = 16</code>."
+      }
+    ]
+  },
+  {
+    num: 13,
+    title: "لووپێن تێکەل (C# Nested Loop)",
+    job: "دانانا لووپەکێ د ناڤ لووپەکا دی دا (A loop inside another loop).",
+    purpose: "بۆ چاپکرنا شێوێن دوورەهەندی (2D Shapes) وەک چارگۆشە و سێگۆشێن ستێران، یان گەڕیان د ناڤ خشتێن دوورەهەندی (2D Arrays / Matrices) و خشتەیێن لێکدانێ دا.",
+    comesWith: "لووپەکا دەرڤە (Outer Loop - هژمارا رێزان کۆنترۆل دکەت) و لووپەکا ناڤخۆیی (Inner Loop - هژمارا ستوونان د هەر رێزەکێ دا کۆنترۆل دکەت). بۆ هەر <strong>١ خۆلا</strong> لووپا دەرڤە، لووپا ناڤخۆیی <strong>هەمی خۆلێن خۆ</strong> ب تەمامی خلاس دکەت!",
+    codeExample: `for (int i = 0; i < 5; i++)\n{\n    for (int j = 0; j < 5; j++)\n    {\n        Console.Write(" * ");\n    }\n    Console.WriteLine(""); // چوونا سەر رێزا نوو\n}`,
+    note: "⚠️ <strong>تێبینی ل سەر سلایدا ١٣:</strong> کۆد <code>i < 5</code> و <code>j < 5</code> یە واتە ٥ رێز × ٥ ستێر چاپ دکەت، بەلێ د وێنەیێ سلایدا ١٣ دا ب شاشی ٦ ستێر د هەر رێزەکێ دا کێشاینە!",
+    questions: [
+      {
+        q: "پسیارا ١: د کۆدێ Nested Loop یێ خوارێ دا، رێزا <code>Console.Write(\"*\");</code> ب گشتی چەند جاران دهێتە چاپکرن؟<pre>for (int i = 1; i <= 4; i++)\n{\n    for (int j = 0; j < 3; j++)\n    {\n        Console.Write(\"*\");\n    }\n}</pre>",
+        options: [
+          "7 جاران",
+          "12 جاران",
+          "16 جاران",
+          "9 جاران"
+        ],
+        correct: 1,
+        explain: "لووپا دەرڤە ٤ جاران دزڤڕیت (1,2,3,4) و بۆ هەر جارەکێ لووپا ناڤخۆیی ٣ جاران دزڤڕیت (0,1,2). واتە 4 × 3 = 12 جاران!"
+      },
+      {
+        q: "پسیارا ٢: ئەگەر د ناڤ لووپا ناڤخۆیی یا کۆدێ سلایدا ١٣ دا بنڤیسین <code>if (j == 2) break;</code>، دێ چەند رێز و چەند ستێر د هەر رێزەکێ دا چاپ بن؟",
+        options: [
+          "١ رێز و ٢ ستێر",
+          "٢ رێز و ٥ ستێر",
+          "٥ رێز و ٢ ستێر د هەر رێزەکێ دا (سەرجەم ١٠ ستێر)",
+          "٥ رێز و ٣ ستێر د هەر رێزەکێ دا"
+        ],
+        correct: 2,
+        explain: "<code>break</code> بتنێ ئەو لووپا تێدا یە دڕاوەستینیت (لووپا ناڤخۆیی <code>j</code>)! لەورا <code>j=0</code> و <code>j=1</code> چاپ دبن و ل <code>j=2</code> دڕاوەستیت (٢ ستێر). بەلێ لووپا دەرڤە <code>i</code> هەر ٥ جاران بەردەوام دبیت!"
+      }
+    ]
+  },
+  {
+    num: 14,
+    title: "ئەرکێ مالێ (HW): سێگۆشا ستێران ب Nested Loop",
+    job: "بکارئینانا لووپێن تێکەل بۆ چاپکرنا شێوێ سێگۆشەکا ستێران کو د هەر رێزەکێ دا ژمارا ستێران ١ زێدە ببیت (١، ٢، ٣، ٤، ٥).",
+    purpose: "بێستنا لووپا ناڤخۆیی (<code>j</code>) ب لووپا دەرڤە (<code>i</code>) ڤە! ل رێزا ئێکێ <code>i=1</code> بتنێ ١ ستێر، ل رێزا دووێ <code>i=2</code> دوو ستێر... هەتا رێزا پێنجێ <code>i=5</code> پێنج ستێر.",
+    comesWith: "مەرجێ لووپا ناڤخۆیی دڤێت گرێدای <code>i</code> بیت: <code>for (int j = 1; j <= i; j++)</code>.",
+    codeExample: `// حەلا دروست یا ئەرکێ مالێ (HW) د سلایدا ١٤ دا:\nfor (int i = 1; i <= 5; i++)\n{\n    for (int j = 1; j <= i; j++)\n    {\n        Console.Write("* ");\n    }\n    Console.WriteLine();\n}`,
+    note: "ل هەر رێزەکێ، پشتی لووپا <code>j</code> هەمی ستێران ل رەخ ئێک دچاپینیت، <code>Console.WriteLine();</code> دهێت دا بچیتە سەر هێلا نوو بۆ رێزا داهاتی.",
+    questions: [
+      {
+        q: "پسیارا ١: بۆ حەلکرنا ئەرکێ مالێ یێ سلایدا ١٤ (چاپکرنا ١، ٢، ٣، ٤، ٥ ستێران)، ئەگەر لووپا دەرڤە <code>for (int i = 1; i <= 5; i++)</code> بیت، کیژ لووپا ناڤخۆیی دروستە؟",
+        options: [
+          "<code>for (int j = 1; j <= 5; j++)</code>",
+          "<code>for (int j = 1; j <= i; j++)</code>",
+          "<code>for (int j = i; j <= 5; j++)</code>",
+          "<code>for (int j = 5; j >= i; j--)</code>"
+        ],
+        correct: 1,
+        explain: "چونکی دڤێت د هەر رێزەکا <code>i</code> دا بتنێ ب قاسى <code>i</code> ستێر چاپ بن، مەرجێ <code>j <= i</code> رێکێ ددەت دەمێ i=1 ئێک ستێر و دەمێ i=5 پێنج ستێر چاپ بن."
+      },
+      {
+        q: "پسیارا ٢: ئەگەر ئەم لووپا دەرڤە بکەینە <code>for (int i = 5; i >= 1; i--)</code> و یا ناڤخۆیی هەر <code>for (int j = 1; j <= i; j++)</code> بمینیت، چ شێوە دێ چاپ بیت؟",
+        options: [
+          "چارگۆشەکا ٥×٥",
+          "سێگۆشەکا سەرۆژێر (ژ ٥ ستێران د رێزا ئێکێ دا هەتا ١ ستێر د رێزا پێنجێ دا)",
+          "هەمان سێگۆشا ١ هەتا ٥",
+          "لووپا بێ دوماهی"
+        ],
+        correct: 1,
+        explain: "ل دەستپێکێ <code>i=5</code> لووپا <code>j</code> ٥ ستێران چاپ دکەت، پاش <code>i=4</code> ٤ ستێران... هەتا ل دوماهیێ <code>i=1</code> ١ ستێر چاپ دکەت!"
+      }
+    ]
+  },
+  {
+    num: 15,
+    title: "کورتیا گشتی و تاقیکرنا دوماهیێ (Thanks for Listening)",
+    job: "پێداچوونەکا گشتی ب هەمی جۆرێن لووپان و بەراوردکرنا وان دگەل ئێک.",
+    purpose: "پشتڕاستبوون ژ وێ چەندێ کو تۆ ب تەمامی فێری جیاوازی و کارێن <code>for</code>، <code>while</code>، <code>do/while</code>، <code>foreach</code> و <code>Nested Loops</code> بوی.",
+    comesWith: "خشتەیێ کورتیێ:\n• <code>for</code>: ژمارا جاران دیارە.\n• <code>while</code>: پشکنین ل دەستپێکێ، هەتا مەرج راست بیت (کێمترین ٠ جار).\n• <code>do/while</code>: پشکنین ل دوماهیێ (کێمترین ١ جار) + ژبیر نەکەی <code>;</code> د دوماهیێ دا.\n• <code>foreach</code>: بتنێ بۆ خواندنا ئەندامێن Array/Collection.\n• <code>Nested</code>: لووپ د ناڤ لووپێ دا بۆ رێز و ستوونان.",
+    codeExample: `// پێکڤەگرێدانا for و while د ئێک کۆدی دا\nint s = 0;\nfor (int i = 1; i <= 3; i++)\n{\n    int j = i;\n    while (j > 0) { s += j; j--; }\n}`,
+    note: "ئەگەر تە هەمی ٣٠ پسیار ب سەرکەفتی حەل کرن، نمرەیا تە دێ ل دەف ئەدمینی هێتە تۆمارکرن.",
+    questions: [
+      {
+        q: "پسیارا ١: دەرئەنجامێ ڤی کۆدێ تێکەل (for دگەل while) چەندە؟<pre>int s = 0;\nfor (int i = 1; i <= 3; i++)\n{\n    int j = i;\n    while (j > 0)\n    {\n        s += j;\n        j--;\n    }\n}\nConsole.Write(s);</pre>",
+        options: [
+          "6",
+          "10",
+          "9",
+          "14"
+        ],
+        correct: 1,
+        explain: "ل <code>i=1</code>: j=1 -> s+=1 (s=1). ل <code>i=2</code>: j=2,1 -> s+=2+1 (s=1+3=4). ل <code>i=3</code>: j=3,2,1 -> s+=3+2+1 (s=4+6=10). دەرئەنجام = 10!"
+      },
+      {
+        q: "پسیارا ٢: کیژ ژ ڤان کۆدان ژمارێن ١ هەتا ٥ (1 2 3 4 5) ب دروستی چاپ دکەت بێ کێم و زێدە؟",
+        options: [
+          "<code>int i=1; while(i<5) { Console.Write(i++); }</code>",
+          "<code>int i=0; do { i++; Console.Write(i + \" \"); } while(i < 5);</code>",
+          "<code>for(int i=1; i<5; i++) Console.Write(i + \" \");</code>",
+          "<code>int i=1; do { Console.Write(i + \" \"); i++; } while(i < 5);</code>"
+        ],
+        correct: 1,
+        explain: "د هەلبژارتنا ٢ دا: i=0 -> دەبیتە 1 و چاپ 1 (1<5) -> 2 (2<5) -> 3 (3<5) -> 4 (4<5) -> 5 (5<5 خەلەتە، رادوەستیت!). هەلبژارتنێن دی هەمی بتنێ ١ هەتا ٤ چاپ دکەن."
+      }
+    ]
+  }
+];
+
+// ==================== STATE ====================
+let currentUserId = null;
+let pendingPresetUserId = null;
+let activeSlideIndex = 0;
+
+// ==================== UI SWITCHING ====================
+function showAlert(msg, type = "danger") {
+  const el = document.getElementById("authAlert");
+  el.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+}
+function clearAlert() {
+  document.getElementById("authAlert").innerHTML = "";
+}
+
+function switchAuthTab(tab) {
+  clearAlert();
+  ["tabLogin", "tabRegister", "tabAdmin"].forEach(id => document.getElementById(id).classList.remove("active"));
+  ["formLogin", "formRegister", "formAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
+
+  if (tab === "login") {
+    document.getElementById("tabLogin").classList.add("active");
+    document.getElementById("formLogin").classList.remove("hidden");
+  } else if (tab === "register") {
+    document.getElementById("tabRegister").classList.add("active");
+    document.getElementById("formRegister").classList.remove("hidden");
+    checkRegistrationLockUI();
+  } else {
+    document.getElementById("tabAdmin").classList.add("active");
+    document.getElementById("formAdmin").classList.remove("hidden");
+  }
+}
+
+function switchLoginSub(mode) {
+  clearAlert();
+  document.getElementById("subTabPass").classList.toggle("active", mode === "pass");
+  document.getElementById("subTabCode").classList.toggle("active", mode === "code");
+  document.getElementById("loginPassForm").classList.toggle("hidden", mode !== "pass");
+  document.getElementById("loginCodeForm").classList.toggle("hidden", mode !== "code");
+}
+
+function checkRegistrationLockUI() {
+  const isLocked = localStorage.getItem(STORAGE_LOCK_KEY) === "true";
+  document.getElementById("registerLockNotice").classList.toggle("hidden", !isLocked);
+  document.getElementById("registerForm").classList.toggle("hidden", isLocked);
+}
+
+// ==================== AUTH HANDLERS ====================
+function handleRegister(e) {
+  e.preventDefault();
+  clearAlert();
+
+  if (localStorage.getItem(STORAGE_LOCK_KEY) === "true") {
+    checkRegistrationLockUI();
+    showAlert("قفل کریە! تە بەرێ حساب دروست کریە، نەشێی حسابەکا نوو دروست بکەی.", "danger");
+    return;
+  }
+
+  const name = document.getElementById("regName").value.trim();
+  const city = document.getElementById("regCity").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const phone = document.getElementById("regPhone").value.trim();
+  const username = document.getElementById("regUsername").value.trim();
+  const password = document.getElementById("regPassword").value;
+
+  const users = getUsers();
+  if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+    showAlert("ئەڤ ناڤێ بکارهێنەری بەرێ هاتیە بکارئینان!", "danger");
+    return;
+  }
+  if (users.some(u => u.email && u.email.toLowerCase() === email)) {
+    showAlert("ئەڤ جیمێلە بەرێ تۆمارکریە!", "danger");
+    return;
+  }
+  if (users.some(u => u.phone && u.phone === phone)) {
+    showAlert("ئەڤ ژمارا مۆبایلێ بەرێ تۆمارکریە!", "danger");
+    return;
+  }
+
+  const hardCode = generateHardCode();
+  const newUser = {
+    id: "stu_" + Date.now(),
+    isPreset: false,
+    name,
+    city,
+    email,
+    phone,
+    username,
+    password,
+    accessCode: hardCode,
+    profileCompleted: true,
+    loggedOutOnce: false,
+    answers: {},
+    score: 0,
+    status: "د ناڤ بەرنامەی دا یە",
+    createdAt: new Date().toLocaleString()
+  };
+
+  users.push(newUser);
+  saveUsers(users);
+  // Lock new account creation on this browser/device
+  localStorage.setItem(STORAGE_LOCK_KEY, "true");
+
+  currentUserId = newUser.id;
+  localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ role: "student", userId: newUser.id }));
+
+  document.getElementById("modalGeneratedCode").textContent = hardCode;
+  document.getElementById("codePopupModal").classList.remove("hidden");
+}
+
+function handleLoginPass(e) {
+  e.preventDefault();
+  clearAlert();
+  const username = document.getElementById("loginUser").value.trim();
+  const password = document.getElementById("loginPass").value;
+  const enteredCode = document.getElementById("loginPassCode").value.trim();
+
+  const users = getUsers();
+  const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+
+  if (!user) {
+    showAlert("ناڤێ بکارهێنەری یان پەیڤا نهێنی خەلەتە!", "danger");
+    return;
+  }
+
+  // If user already logged out once, they MUST enter their hard code to get back in
+  if (user.loggedOutOnce) {
+    document.getElementById("loginRequiredCodeGroup").classList.remove("hidden");
+    if (!enteredCode) {
+      showAlert("تۆ بەرێ دەرکەفتیە! پێدڤیە کۆدێ خۆ یێ زەحمەت ژی بنڤیسی دا بچیتە ژوورەڤە.", "warning");
+      return;
+    }
+    if (enteredCode !== user.accessCode) {
+      showAlert("کۆدێ تە یێ زەحمەت خەلەتە!", "danger");
+      return;
+    }
+  }
+
+  // If preset student hasn't completed Name/City/Email/Phone yet
+  if (!user.profileCompleted) {
+    pendingPresetUserId = user.id;
+    document.getElementById("profileModal").classList.remove("hidden");
+    return;
+  }
+
+  user.status = "د ناڤ بەرنامەی دا یە";
+  saveUsers(users);
+  enterStudentSession(user.id);
+}
+
+function handleLoginCode(e) {
+  e.preventDefault();
+  clearAlert();
+  const code = document.getElementById("directAccessCode").value.trim();
+  const users = getUsers();
+  const user = users.find(u => u.accessCode === code);
+
+  if (!user) {
+    showAlert("ئەڤ کۆدە خەلەتە یان ل دەف مە نینە!", "danger");
+    return;
+  }
+
+  if (!user.profileCompleted) {
+    pendingPresetUserId = user.id;
+    document.getElementById("profileModal").classList.remove("hidden");
+    return;
+  }
+
+  user.status = "د ناڤ بەرنامەی دا یە";
+  saveUsers(users);
+  enterStudentSession(user.id);
+}
+
+function completePresetProfile(e) {
+  e.preventDefault();
+  const users = getUsers();
+  const user = users.find(u => u.id === pendingPresetUserId);
+  if (!user) return;
+
+  user.name = document.getElementById("compName").value.trim();
+  user.city = document.getElementById("compCity").value.trim();
+  user.email = document.getElementById("compEmail").value.trim().toLowerCase();
+  user.phone = document.getElementById("compPhone").value.trim();
+  user.profileCompleted = true;
+  user.status = "د ناڤ بەرنامەی دا یە";
+  user.createdAt = new Date().toLocaleString();
+  saveUsers(users);
+
+  document.getElementById("profileModal").classList.add("hidden");
+  currentUserId = user.id;
+  localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ role: "student", userId: user.id }));
+
+  document.getElementById("modalGeneratedCode").textContent = user.accessCode;
+  document.getElementById("codePopupModal").classList.remove("hidden");
+}
+
+function copyGeneratedCode() {
+  const code = document.getElementById("modalGeneratedCode").textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    alert("کۆد هاتە کۆپیکرن: " + code);
+  }).catch(() => {
+    alert("کۆدێ تە: " + code);
+  });
+}
+
+function closeCodeModal() {
+  document.getElementById("codePopupModal").classList.add("hidden");
+  enterStudentSession(currentUserId);
+}
+
+function enterStudentSession(userId) {
+  currentUserId = userId;
+  localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ role: "student", userId }));
+  const users = getUsers();
+  const user = users.find(u => u.id === userId);
+  if (!user) return;
+
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("adminSection").classList.add("hidden");
+  document.getElementById("headerAdminArea").classList.add("hidden");
+
+  document.getElementById("courseSection").classList.remove("hidden");
+  document.getElementById("headerUserArea").classList.remove("hidden");
+
+  document.getElementById("hdrName").textContent = user.name;
+  document.getElementById("hdrCity").textContent = user.city;
+  document.getElementById("hdrCode").textContent = user.accessCode;
+  updateScoreHeader(user);
+
+  renderSlideNav(user);
+  renderSlideContent(activeSlideIndex);
+}
+
+function logoutUser() {
+  const users = getUsers();
+  const user = users.find(u => u.id === currentUserId);
+  if (user) {
+    alert("ئاگەهداری: کۆدێ خۆ ل دەف خۆ بپارێزە (" + user.accessCode + ")! دەمێ تۆ دەرکەڤی تۆ نەشێی حسابا نوو دروست بکەی و دڤێت ب ڤی کۆدی بهێیە ژوورەڤە.");
+    user.loggedOutOnce = true;
+    user.status = "دەرکەفتیە (پێدڤی ب کۆدی یە)";
+    saveUsers(users);
+  }
+  currentUserId = null;
+  localStorage.removeItem(STORAGE_SESSION_KEY);
+  document.getElementById("courseSection").classList.add("hidden");
+  document.getElementById("headerUserArea").classList.add("hidden");
+  document.getElementById("authSection").classList.remove("hidden");
+  switchAuthTab("login");
+  switchLoginSub("code");
+}
+
+// ==================== COURSE RENDERING & QUIZ ====================
+function updateScoreHeader(user) {
+  document.getElementById("hdrScore").textContent = `${user.score} / ${SLIDES_DATA.length * 2}`;
+}
+
+function renderSlideNav(user) {
+  const list = document.getElementById("slideList");
+  list.innerHTML = "";
+  SLIDES_DATA.forEach((slide, idx) => {
+    const q1Key = `s${slide.num}_q0`;
+    const q2Key = `s${slide.num}_q1`;
+    const answeredCount = (user.answers[q1Key] !== undefined ? 1 : 0) + (user.answers[q2Key] !== undefined ? 1 : 0);
+    const btn = document.createElement("button");
+    btn.className = "slide-item" + (idx === activeSlideIndex ? " active" : "");
+    btn.onclick = () => { activeSlideIndex = idx; renderSlideNav(getCurrentUser()); renderSlideContent(idx); };
+    btn.innerHTML = `
+      <span>سلایدا ${slide.num}: ${slide.title}</span>
+      <span class="badge-done" style="background:${answeredCount === 2 ? '#059669' : '#64748b'}">${answeredCount}/2</span>
+    `;
+    list.appendChild(btn);
+  });
+}
+
+function getCurrentUser() {
+  return getUsers().find(u => u.id === currentUserId);
+}
+
+function renderSlideContent(idx) {
+  const slide = SLIDES_DATA[idx];
+  const user = getCurrentUser();
+  const area = document.getElementById("slideContentArea");
+
+  let questionsHTML = "";
+  slide.questions.forEach((qObj, qIdx) => {
+    const qKey = `s${slide.num}_q${qIdx}`;
+    const savedAns = user.answers[qKey];
+    const isAnswered = savedAns !== undefined;
+
+    let optionsHTML = qObj.options.map((opt, optIdx) => {
+      let extraClass = "";
+      if (isAnswered) {
+        if (optIdx === qObj.correct) extraClass = " q-correct";
+        else if (optIdx === savedAns && savedAns !== qObj.correct) extraClass = " q-wrong";
+      }
+      return `
+        <label class="option-label${extraClass}">
+          <input type="radio" name="${qKey}" value="${optIdx}" ${savedAns === optIdx ? "checked" : ""} ${isAnswered ? "disabled" : ""} />
+          <span>${opt}</span>
+        </label>
+      `;
+    }).join("");
+
+    let feedbackHTML = "";
+    if (isAnswered) {
+      const ok = savedAns === qObj.correct;
+      feedbackHTML = `
+        <div class="alert ${ok ? "alert-success" : "alert-danger"}" style="margin-top:10px;">
+          ${ok ? "✔️ ئافەرین! بەرسڤا تە دروستە." : "❌ بەرسڤا تە خەلەتە!"}
+          <div style="font-weight:400; margin-top:4px;"><strong>شروڤە:</strong> ${qObj.explain}</div>
         </div>
-
-        <div class="box-ku">
-          <span class="box-title">ڕامان ب بادینی:</span>
-          <ul>
-            <li><strong>ئامێرێ خەزنکرنێ:</strong> هاردوێرەکە بۆ خەزنکرنا داتایان.</li>
-            <li><strong>١. سەرەکی (Primary):</strong> RAM و ROM.</li>
-            <li><strong>٢. موگناتیسی (Magnetic):</strong> Floppy Disk و Hard Disk.</li>
-            <li><strong>٣. فلاش میمۆری (Flash):</strong> SSD و Memory Card.</li>
-            <li><strong>٤. ئۆپتیکال (Optical):</strong> CD/DVD و Cloud/Virtual.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ١</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Which of the following is a Flash Memory device?</p>
-        <p class="q-ku">کیش ژ ڤان ئامێرێ Flash Memory یە؟</p>
-        <ul class="options-list">
-          <li>A) RAM</li>
-          <li>B) Floppy Disk</li>
-          <li>C) SSD</li>
-          <li>D) CD/DVD</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: C) SSD</p>
-          <p class="ans-ku">ڕامان: SSD و Memory Card فلاش میمۆری نە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">RAM and ROM are examples of __________ storage devices.</p>
-        <p class="q-ku">RAM و ROM نموونێن خەزنکرنا __________ نە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Primary</p>
-          <p class="ans-ku">ڕامان: خەزنکرنا سەرەکی.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Floppy Disk and Hard Disk are Optical Storage Devices. (True / False)</p>
-        <p class="q-ku">فلۆپی دیسک و هارد دیسک ئامێرێن ئۆپتیکال نە. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: False (Magnetic Storage Devices)</p>
-          <p class="ans-ku">ڕامان: خەلەتە، ئەو Magnetic نە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">List the four types of storage devices.</p>
-        <p class="q-ku">چوار جورێن ئامێرێن خەزنکرنێ بنڤێسە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Primary, Magnetic, Flash Memory, Optical.</p>
-          <p class="ans-ku">ڕامان: سەرەکی، موگناتیسی، فلاش میمۆری، ئۆپتیکال.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (نموونە)</span></div>
-        <p class="q-en">Give two examples of Optical Storage Devices.</p>
-        <p class="q-ku">دوو نموونێن Optical Storage بدە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: CD/DVD and Cloud/Virtual Devices.</p>
-          <p class="ans-ku">ڕامان: CD/DVD و ئامێرێن Cloud/Virtual.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 2 ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٢ (Slide 2)</span>
-        <h2 class="slide-title">1. RAM (Random Access Memory)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
-          <ul>
-            <li><strong>RAM:</strong> Random Access Memory.</li>
-            <li>Accesses <strong>temporary data</strong> &amp; intermediate results.</li>
-            <li><strong>Temporary memory:</strong> Data lost when computer is <strong>OFF</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">ڕامان ب بادینی:</span>
-          <ul>
-            <li><strong>RAM:</strong> میمۆریا گەهشتنا هەرەمەکی.</li>
-            <li>بۆ داتایێن کاتکی و ئەنجامێن ناڤەندی یە.</li>
-            <li><strong>میمۆریا کاتکی:</strong> دەمێ کۆمپیوتەر دهێتە ڤەمراندن، داتا بەرزە دبن.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٢</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">What happens to RAM data when the computer is turned off?</p>
-        <p class="q-ku">دەمێ کۆمپیوتەر دهێتە ڤەمراندن چ ب سەرێ داتایێن RAM دهێت؟</p>
-        <ul class="options-list">
-          <li>A) Saved forever</li>
-          <li>B) Lost</li>
-          <li>C) Copied to CD</li>
-          <li>D) Nothing</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: B) Lost</p>
-          <p class="ans-ku">ڕامان: بەرزە دبن.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">RAM stands for ________________________.</p>
-        <p class="q-ku">RAM کورتکرنا ____________ یە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Random Access Memory</p>
-          <p class="ans-ku">ڕامان: Random Access Memory.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">RAM is permanent memory. (True / False)</p>
-        <p class="q-ku">RAM میمۆریەکا هەردەمی یە. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: False (Temporary memory)</p>
-          <p class="ans-ku">ڕامان: خەلەتە، کاتکی یە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">Why is RAM called temporary memory?</p>
-        <p class="q-ku">بۆچی RAM میمۆریا کاتکی یە؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Data stays only while computer is ON, and is lost when OFF.</p>
-          <p class="ans-ku">ڕامان: بتنێ دەمێ هلکری دمینن و ب ڤەمراندنێ ژ ناڤ دچن.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (کارێ وێ)</span></div>
-        <p class="q-en">What is RAM used for?</p>
-        <p class="q-ku">RAM بۆ چ دهێتە بکارئینان؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: To access temporary data and get intermediate results.</p>
-          <p class="ans-ku">ڕامان: بۆ داتایێن کاتکی و ئەنجامێن ناڤەندی.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 3 ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٣ (Slide 3)</span>
-        <h2 class="slide-title">2. ROM (Read-Only Memory)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
-          <ul>
-            <li><strong>ROM:</strong> Read-Only Memory.</li>
-            <li>Known as <strong>non-volatile memory</strong>.</li>
-            <li>Data is stored <strong>permanently</strong> until deleted by the user.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">ڕامان ب بادینی:</span>
-          <ul>
-            <li><strong>ROM:</strong> میمۆریا بتنێ بۆ خواندنێ.</li>
-            <li>میمۆریەکا <strong>non-volatile</strong> یە (داتا بەرزە نابن).</li>
-            <li>پێزانین ب <strong>هەردەمی</strong> تێدا دمینن هەتا بکارهێنەر ژێ نەبەت.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٣</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">ROM is also known as:</p>
-        <p class="q-ku">ROM ب چ دهێتە نیاسین؟</p>
-        <ul class="options-list">
-          <li>A) Temporary memory</li>
-          <li>B) Non-volatile memory</li>
-          <li>C) Volatile memory</li>
-          <li>D) Cloud memory</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: B) Non-volatile memory</p>
-          <p class="ans-ku">ڕامان: میمۆریا نەبەرزەبوویی.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">ROM stands for ________________________.</p>
-        <p class="q-ku">ROM کورتکرنا ____________ یە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Read-Only Memory</p>
-          <p class="ans-ku">ڕامان: Read-Only Memory.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">ROM stores information permanently unless deleted by the user. (True / False)</p>
-        <p class="q-ku">ROM پێزانینان ب هەردەمی خەزن دکەت هەتا بکارهێنەر ژێ نەبەت. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: True</p>
-          <p class="ans-ku">ڕامان: ڕاستە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">Define ROM shortly.</p>
-        <p class="q-ku">پێناسا ROM ب کورتی بنڤێسە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Read-only memory; non-volatile memory storing data permanently.</p>
-          <p class="ans-ku">ڕامان: میمۆریا خواندنێ یە کو داتایان ب هەردەمی خەزن دکەت.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (جوداهی)</span></div>
-        <p class="q-en">Difference between RAM and ROM?</p>
-        <p class="q-ku">جوداهیا د ناڤبەرا RAM و ROM دا؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: RAM is temporary; ROM is permanent.</p>
-          <p class="ans-ku">ڕامان: RAM کاتکی یە و ROM هەردەمی یە.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 4 ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">سلایدێ ٤ (Slide 4)</span>
-        <h2 class="slide-title">3. Floppy Disk (فلۆپی دیسک)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بۆ ئەزموونێ):</span>
-          <ul>
-            <li>Used in a <strong>personal computer</strong> on a personal basis.</li>
-            <li>Made with <strong>plastic</strong> and secured by <strong>protective cases</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">ڕامان ب بادینی:</span>
-          <ul>
-            <li>د <strong>کۆمپیوتەرێن کەسی</strong> دا ل سەر ئاستێ کەسی دهێتە بکارئینان.</li>
-            <li>ژ <strong>پلاستیکی</strong> یە و ب <strong>کەیڤەرێ پاراستنێ</strong> دهێتە پاراستن.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٤</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Floppy disk is generally made with:</p>
-        <p class="q-ku">فلۆپی دیسک ب گشتی ژ چ دهێتە چێکرن؟</p>
-        <ul class="options-list">
-          <li>A) Glass</li>
-          <li>B) Plastic</li>
-          <li>C) Wood</li>
-          <li>D) Paper</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: B) Plastic</p>
-          <p class="ans-ku">ڕامان: ژ پلاستیکی.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">Floppy disk is used in the __________ computer.</p>
-        <p class="q-ku">فلۆپی دیسک د کۆمپیوتەرێ __________ دا دهێتە بکارئینان.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: personal</p>
-          <p class="ans-ku">ڕامان: کەسی (personal).</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Floppy disk is secured by using protective cases. (True / False)</p>
-        <p class="q-ku">فلۆپی دیسک ب کەیڤەرێن پاراستنێ دهێتە پاراستن. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: True</p>
-          <p class="ans-ku">ڕامان: ڕاستە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">What is a Floppy Disk?</p>
-        <p class="q-ku">فلۆپی دیسک چییە؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: A personal computer storage device made with plastic and protective cases.</p>
-          <p class="ans-ku">ڕامان: ئامێرەکێ کۆمپیوتەرێ کەسی یە ژ پلاستیک و کەیڤەرێ پاراستنێ.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (جور)</span></div>
-        <p class="q-en">Floppy disk belongs to which storage category?</p>
-        <p class="q-ku">فلۆپی دیسک سەر ب کیش جورێ خەزنکرنێ یە؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Magnetic Storage Devices.</p>
-          <p class="ans-ku">ڕامان: خەزنکرنا موگناتیسی.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 5 (ULTRA SHORT) ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge short">سلایدێ ٥ — گەلەک کورت (Ultra Short)</span>
-        <h2 class="slide-title">4. Hard Disk (HDD)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بتنێ ٣ ڕستێن بچویک):</span>
-          <ul>
-            <li><strong>HDD:</strong> Hard Disc Drive.</li>
-            <li>Uses <strong>magnetic storage</strong>; it is <strong>non-volatile</strong>.</li>
-            <li>Data can be <strong>changed/deleted infinite times</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">کورتیا ب بادینی:</span>
-          <ul>
-            <li><strong>HDD:</strong> هارد دیسک.</li>
-            <li><strong>موگناتیسی</strong> یە و داتا تێدا دمینن (<strong>non-volatile</strong>).</li>
-            <li>داتا <strong>بێ سنوور</strong> دهێنە گوهارتن و ژێبرن.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٥ (کورت و ب ساناهی)</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">HDD uses _________ to store data.</p>
-        <p class="q-ku">HDD چ بکار دئینیت بۆ خەزنکرنا داتایان؟</p>
-        <ul class="options-list">
-          <li>A) Cloud</li>
-          <li>B) Magnetic storage</li>
-          <li>C) Light</li>
-          <li>D) Plastic</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: B) Magnetic storage</p>
-          <p class="ans-ku">ڕامان: خەزنکرنا موگناتیسی.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">HDD stands for ________________.</p>
-        <p class="q-ku">HDD کورتکرنا ____________ یە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Hard Disc Drive</p>
-          <p class="ans-ku">ڕامان: Hard Disc Drive.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">HDD is a non-volatile device. (True / False)</p>
-        <p class="q-ku">HDD ئامێرەکێ non-volatile یە (داتا بەرزە نابن). (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: True</p>
-          <p class="ans-ku">ڕامان: ڕاستە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">What is HDD? (One short sentence)</p>
-        <p class="q-ku">HDD چییە؟ (ب ئێک ڕستا کورت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Non-volatile magnetic storage device.</p>
-          <p class="ans-ku">ڕامان: ئامێرەکێ خەزنکرنا موگناتیسی یێ هەردەمی یە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (تایبەتمەندی)</span></div>
-        <p class="q-en">How many times can data be deleted on HDD?</p>
-        <p class="q-ku">چەند جاران داتا ل سەر HDD دهێنە ژێبرن؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Infinite times.</p>
-          <p class="ans-ku">ڕامان: بێ سنوور.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 6 (ULTRA SHORT) ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge short">سلایدێ ٦ — گەلەک کورت (Ultra Short)</span>
-        <h2 class="slide-title">5. SSD (Solid State Drive)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بتنێ ٣ ڕستێن بچویک):</span>
-          <ul>
-            <li><strong>SSD:</strong> Solid State Drive.</li>
-            <li><strong>No discs</strong>; more <strong>resilient</strong> than HDD.</li>
-            <li><strong>Much faster</strong> and <strong>more reliable</strong> than HDD.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">کورتیا ب بادینی:</span>
-          <ul>
-            <li><strong>SSD:</strong> فلاش درایڤ.</li>
-            <li><strong>بێ دیسکە</strong> و ژ HDD <strong>خۆراگرترە</strong>.</li>
-            <li>ژ HDD گەلەک <strong>بلەزتر</strong> و <strong>باوەڕپێکریترە</strong>.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٦ (کورت و ب ساناهی)</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Compared to HDD, SSD is:</p>
-        <p class="q-ku">ل گۆر HDD، SSD چەوایە؟</p>
-        <ul class="options-list">
-          <li>A) Slower</li>
-          <li>B) Faster and more reliable</li>
-          <li>C) Uses discs</li>
-          <li>D) Temporary</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: B) Faster and more reliable</p>
-          <p class="ans-ku">ڕامان: بلەزتر و باوەڕپێکریترە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">SSD stands for ________________.</p>
-        <p class="q-ku">SSD کورتکرنا ____________ یە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Solid State Drive</p>
-          <p class="ans-ku">ڕامان: Solid State Drive.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">SSD does not require discs. (True / False)</p>
-        <p class="q-ku">SSD پێدڤی ب دیسکان نینە. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: True</p>
-          <p class="ans-ku">ڕامان: ڕاستە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">Why is SSD better than HDD?</p>
-        <p class="q-ku">بۆچی SSD ژ HDD باشترە؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Faster, more reliable, and more resilient.</p>
-          <p class="ans-ku">ڕامان: بلەزتر، باوەڕپێکریتر و خۆراگرترە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (جور)</span></div>
-        <p class="q-en">SSD belongs to which storage category?</p>
-        <p class="q-ku">SSD سەر ب کیش جوری یە؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Flash Memory Devices.</p>
-          <p class="ans-ku">ڕامان: فلاش میمۆری.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 7 (ULTRA SHORT) ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge short">سلایدێ ٧ — گەلەک کورت (Ultra Short)</span>
-        <h2 class="slide-title">6. Memory Card (میمۆری کارت)</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بتنێ ٣ ڕستێن بچویک):</span>
-          <ul>
-            <li>Found in <strong>cameras, printers, gaming consoles</strong>.</li>
-            <li>Carries <strong>lots of data</strong>; comes in <strong>many sizes</strong>.</li>
-            <li>Needs a <strong>memory card reader</strong> on a computer.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">کورتیا ب بادینی:</span>
-          <ul>
-            <li>د <strong>کامیرە، پرینتەر و ئامێرێن یاریان</strong> دا هەیە.</li>
-            <li>داتایێن زۆر هەلدگریت و <strong>قەبارێن جودا</strong> هەنە.</li>
-            <li>ل سەر کۆمپیوتەری پێدڤی ب <strong>card reader</strong> یە.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٧ (کورت و ب ساناهی)</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">To use a memory card on a computer, you need:</p>
-        <p class="q-ku">بۆ بکارئینانا میمۆری کارتێ ل سەر کۆمپیوتەری پێدڤی ب چ هەیە؟</p>
-        <ul class="options-list">
-          <li>A) Card reader</li>
-          <li>B) Floppy disk</li>
-          <li>C) Printer</li>
-          <li>D) Cloud</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: A) Card reader</p>
-          <p class="ans-ku">ڕامان: خواندەڤانێ میمۆری کارتێ.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">Memory cards come in a variety of __________.</p>
-        <p class="q-ku">میمۆری کارت ب __________ جودا هەنە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: sizes</p>
-          <p class="ans-ku">ڕامان: قەبارێن (sizes) جودا.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Memory cards are found in digital cameras and gaming consoles. (True / False)</p>
-        <p class="q-ku">میمۆری کارت د کامیرە و ئامێرێن یاریان دا هەنە. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: True</p>
-          <p class="ans-ku">ڕامان: ڕاستە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">Name two devices that use memory cards.</p>
-        <p class="q-ku">دوو ئامێران بنڤێسە کو میمۆری کارتێ بکار دئینن.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Digital cameras and printers.</p>
-          <p class="ans-ku">ڕامان: کامیرێن دیجیتاڵ و پرینتەر.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (جور)</span></div>
-        <p class="q-en">Memory card belongs to which category?</p>
-        <p class="q-ku">میمۆری کارت سەر ب کیش جوری یە؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Flash Memory Devices.</p>
-          <p class="ans-ku">ڕامان: فلاش میمۆری.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 8 (ULTRA SHORT) ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge short">سلایدێ ٨ — گەلەک کورت (Ultra Short)</span>
-        <h2 class="slide-title">7. Digital / Cloud Storage</h2>
-      </div>
-
-      <div class="summary-grid">
-        <div class="box-en">
-          <span class="box-title">Short English (بتنێ ٢ ڕستێن بچویک):</span>
-          <ul>
-            <li>Keep documents on the cloud by <strong>subscribing</strong>.</li>
-            <li>Offered by <strong>Amazon, Google, Microsoft</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="box-ku">
-          <span class="box-title">کورتیا ب بادینی:</span>
-          <ul>
-            <li>پاراستنا فایلان ل سەر کلاودێ ب <strong>بەشداربوونێ (subscribe)</strong>.</li>
-            <li><strong>Amazon, Google, Microsoft</strong> خزمەتا وێ ددەن.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="quiz-section-title">٥ پسیارێن سلایدێ ٨ (کورت و ب ساناهی)</h3>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">1. Multiple Choice (هەلبژارتن)</span></div>
-        <p class="q-en">Which company offers cloud storage?</p>
-        <p class="q-ku">کیش کۆمپانی خزمەتا کلاودێ ددەت؟</p>
-        <ul class="options-list">
-          <li>A) Amazon</li>
-          <li>B) Google</li>
-          <li>C) Microsoft</li>
-          <li>D) All of them</li>
-        </ul>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: D) All of them</p>
-          <p class="ans-ku">ڕامان: هەمی.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">2. Fill in the Blank (بۆشایی)</span></div>
-        <p class="q-en">We keep items on the cloud by __________ to cloud storage.</p>
-        <p class="q-ku">ئەم تشتان ل سەر کلاودێ دپارێزین ب __________ د خەزنکرنا کلاودێ دا.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: subscribing</p>
-          <p class="ans-ku">ڕامان: بەشداربوونێ (subscribing).</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">3. True or False (ڕاست و خەلەت)</span></div>
-        <p class="q-en">Google and Microsoft offer cloud services. (True / False)</p>
-        <p class="q-ku">گۆگل و مایکرۆسۆفت خزمەتا کلاودێ پێشکێش دکەن. (ڕاست یان خەلەت)</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: True</p>
-          <p class="ans-ku">ڕامان: ڕاستە.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">4. Writing (نڤێسین)</span></div>
-        <p class="q-en">Name three cloud storage companies.</p>
-        <p class="q-ku">ناڤێ سێ کۆمپانیێن کلاودێ بنڤێسە.</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Amazon, Google, Microsoft.</p>
-          <p class="ans-ku">ڕامان: ئەمازۆن، گۆگل، مایکرۆسۆفت.</p>
-        </div>
-      </div>
-
-      <div class="question-card">
-        <div class="q-meta"><span class="q-type">5. Extra (بکارئینان)</span></div>
-        <p class="q-en">What can we store on the cloud?</p>
-        <p class="q-ku">ئەم دشێین چ ل سەر کلاودێ بپارێزین؟</p>
-        <button class="btn-answer" onclick="toggleAnswer(this)">بەرسڤێ ببینە</button>
-        <div class="answer-box">
-          <p class="ans-en">Answer: Documents and other items.</p>
-          <p class="ans-ku">ڕامان: دۆکیومێنت و تشتێن دی.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== QUICK COMPARISON ==================== -->
-    <section class="slide-card">
-      <div class="slide-header">
-        <span class="slide-badge">پێداچوونا دوماهیێ</span>
-        <h2 class="slide-title">جوداهیا گرنگ بۆ ئەزموونێ</h2>
-      </div>
-
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>بابەت</th>
-            <th>جورێ خەزنکرنێ</th>
-            <th>گرنگترین خاڵ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>RAM</strong></td>
-            <td>Temporary (كاتکی)</td>
-            <td>Lost when OFF</td>
-          </tr>
-          <tr>
-            <td><strong>ROM</strong></td>
-            <td>Permanent (هەردەمی)</td>
-            <td>Non-volatile</td>
-          </tr>
-          <tr>
-            <td><strong>HDD</strong></td>
-            <td>Magnetic (موگناتیسی)</td>
-            <td>Non-volatile, infinite delete</td>
-          </tr>
-          <tr>
-            <td><strong>SSD</strong></td>
-            <td>Flash (فلاش)</td>
-            <td>No discs, faster &amp; reliable</td>
-          </tr>
-          <tr>
-            <td><strong>Memory Card</strong></td>
-            <td>Flash (فلاش)</td>
-            <td>Needs card reader</td>
-          </tr>
-          <tr>
-            <td><strong>Cloud</strong></td>
-            <td>Online (ئینتەرنێت)</td>
-            <td>Amazon, Google, Microsoft</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-  </main>
-
-  <footer>
-    سەرکەفتی بی برا — ١٠٠/١٠٠ ان شاء الله!
-  </footer>
-
-  <script>
-    function toggleAnswer(button) {
-      var card = button.closest(".question-card");
-      if (!card) return;
-      var box = card.querySelector(".answer-box");
-      if (!box) return;
-
-      box.classList.toggle("show");
-      button.textContent = box.classList.contains("show") ? "بەرسڤێ ڤەشێرە" : "بەرسڤێ ببینە";
+      `;
     }
 
-    function toggleAllAnswers(showAll) {
-      var boxes = document.querySelectorAll(".answer-box");
-      var buttons = document.querySelectorAll(".btn-answer");
+    questionsHTML += `
+      <div class="question-card">
+        <div class="q-title">${qObj.q}</div>
+        <div id="opts_${qKey}">${optionsHTML}</div>
+        ${!isAnswered ? `<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="submitAnswer(${slide.num}, ${qIdx})">پشکنینا بەرسڤێ</button>` : ""}
+        ${feedbackHTML}
+      </div>
+    `;
+  });
 
-      for (var i = 0; i < boxes.length; i++) {
-        if (showAll) {
-          boxes[i].classList.add("show");
-        } else {
-          boxes[i].classList.remove("show");
+  area.innerHTML = `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; border-bottom:2px solid #e2e8f0; padding-bottom:12px;">
+        <h2 style="color:var(--primary);">سلایدا ${slide.num}: ${slide.title}</h2>
+        <div style="display:flex; gap:8px;">
+          ${idx > 0 ? `<button class="btn btn-outline btn-sm" onclick="goSlide(${idx - 1})">سلایدا بەرێ</button>` : ""}
+          ${idx < SLIDES_DATA.length - 1 ? `<button class="btn btn-primary btn-sm" onclick="goSlide(${idx + 1})">سلایدا داهاتی</button>` : ""}
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h4>١. شولێ ڤێ سلایدێ / لووپێ چیە؟</h4>
+        <p>${slide.job}</p>
+      </div>
+
+      <div class="section-box">
+        <h4>٢. بۆ چ کار دهێت؟</h4>
+        <p style="white-space:pre-line;">${slide.purpose}</p>
+      </div>
+
+      <div class="section-box">
+        <h4>٣. دگەل چ دهێت و چەوا کار دکەت؟</h4>
+        <p style="white-space:pre-line;">${slide.comesWith}</p>
+      </div>
+
+      <div class="section-box">
+        <h4>٤. کۆد و نموونەیا سلایدێ:</h4>
+        <pre>${escapeHTML(slide.codeExample)}</pre>
+        <div class="alert alert-warning" style="margin-bottom:0;">${slide.note}</div>
+      </div>
+
+      <hr style="margin:24px 0; border:none; border-top:2px dashed #cbd5e1;" />
+      <h3 style="color:var(--danger); margin-bottom:8px;">🔥 ٢ پسیارێن زەحمەت بۆ سلایدا ${slide.num}</h3>
+      ${questionsHTML}
+    </div>
+  `;
+}
+
+function escapeHTML(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function goSlide(idx) {
+  activeSlideIndex = idx;
+  renderSlideNav(getCurrentUser());
+  renderSlideContent(idx);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function submitAnswer(slideNum, qIdx) {
+  const qKey = `s${slideNum}_q${qIdx}`;
+  const radios = document.getElementsByName(qKey);
+  let selected = -1;
+  for (const r of radios) {
+    if (r.checked) { selected = parseInt(r.value, 10); break; }
+  }
+  if (selected === -1) {
+    alert("تکایە بەرسڤەکێ هەلبژێرە بەری پشکنینێ!");
+    return;
+  }
+
+  const users = getUsers();
+  const user = users.find(u => u.id === currentUserId);
+  if (!user) return;
+
+  user.answers[qKey] = selected;
+  // Recalculate total score
+  let score = 0;
+  SLIDES_DATA.forEach(s => {
+    s.questions.forEach((q, qi) => {
+      if (user.answers[`s${s.num}_q${qi}`] === q.correct) score++;
+    });
+  });
+  user.score = score;
+  saveUsers(users);
+
+  updateScoreHeader(user);
+  renderSlideNav(user);
+  renderSlideContent(activeSlideIndex);
+}
+
+// ==================== ADMIN PANEL ====================
+function handleAdminLogin(e) {
+  e.preventDefault();
+  clearAlert();
+  const code = document.getElementById("adminCodeInput").value.trim();
+  if (code !== ADMIN_CODE) {
+    showAlert("کۆدێ ئەدمینی خەلەتە!", "danger");
+    return;
+  }
+  localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ role: "admin" }));
+  openAdminPanel();
+}
+
+function openAdminPanel() {
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("courseSection").classList.add("hidden");
+  document.getElementById("headerUserArea").classList.add("hidden");
+
+  document.getElementById("adminSection").classList.remove("hidden");
+  document.getElementById("headerAdminArea").classList.remove("hidden");
+  renderAdminTable();
+}
+
+function logoutAdmin() {
+  localStorage.removeItem(STORAGE_SESSION_KEY);
+  document.getElementById("adminSection").classList.add("hidden");
+  document.getElementById("headerAdminArea").classList.add("hidden");
+  document.getElementById("authSection").classList.remove("hidden");
+  switchAuthTab("login");
+}
+
+function renderAdminTable() {
+  const users = getUsers();
+  const tbody = document.getElementById("adminTableBody");
+  tbody.innerHTML = "";
+
+  const registeredCount = users.filter(u => !u.isPreset).length;
+  const activeProfiles = users.filter(u => u.profileCompleted).length;
+  const isLocked = localStorage.getItem(STORAGE_LOCK_KEY) === "true";
+
+  document.getElementById("adminStats").innerHTML = `
+    سەرجەمێ حسابان: <strong>${users.length}</strong> |
+    قوتابیێن تۆمارکری یێن نوو: <strong>${registeredCount}</strong> |
+    حسابێن زانیاری تەمام کری: <strong>${activeProfiles}</strong> |
+    ڕەوشا قفلێ دروستکرنا حسابا نوو ل سەر ڤی ئامێری: <strong>${isLocked ? "قفل کریە 🔒" : "ڤەکریە 🔓"}</strong>
+  `;
+
+  users.forEach((u, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${u.isPreset ? "حسابا ئامادە (٥ قوتابی)" : "حسابا نوو"}</td>
+      <td><strong>${u.name || "—"}</strong></td>
+      <td>${u.city || "—"}</td>
+      <td dir="ltr" style="text-align:left;">${u.email || "—"}</td>
+      <td dir="ltr" style="text-align:left;">${u.phone || "—"}</td>
+      <td dir="ltr" style="text-align:left;"><code>${u.username}</code> / <code>${u.password}</code></td>
+      <td dir="ltr" style="text-align:left;"><span class="code-pill">${u.accessCode}</span></td>
+      <td><strong>${u.score} / ${SLIDES_DATA.length * 2}</strong></td>
+      <td>${u.status}</td>
+      <td>
+        ${u.loggedOutOnce ? `<button class="btn btn-outline btn-sm" onclick="resetStudentLock('${u.id}')">ڕێکدان بێ کۆد</button>` : ""}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function unlockDeviceRegistration() {
+  localStorage.removeItem(STORAGE_LOCK_KEY);
+  alert("قفلێ دروستکرنا حسابا نوو ل سەر ڤی ئامێری هاتە ڤەکرن!");
+  renderAdminTable();
+}
+
+function resetStudentLock(uid) {
+  const users = getUsers();
+  const u = users.find(x => x.id === uid);
+  if (u) {
+    u.loggedOutOnce = false;
+    saveUsers(users);
+    renderAdminTable();
+  }
+}
+
+function exportCSV() {
+  const users = getUsers();
+  const headers = ["Type", "Name", "City", "Email", "Phone", "Username", "Password", "AccessCode", "Score", "Status"];
+  const rows = users.map(u => [
+    u.isPreset ? "Preset" : "New",
+    `"${(u.name || "").replace(/"/g, '""')}"`,
+    `"${(u.city || "").replace(/"/g, '""')}"`,
+    u.email || "",
+    u.phone || "",
+    u.username,
+    u.password,
+    u.accessCode,
+    `${u.score}/30`,
+    `"${u.status}"`
+  ]);
+  const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "AUAS_Students_Data.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ==================== INIT ON LOAD ====================
+(function init() {
+  getUsers(); // ensure 5 preset students exist
+  const sessRaw = localStorage.getItem(STORAGE_SESSION_KEY);
+  if (sessRaw) {
+    try {
+      const sess = JSON.parse(sessRaw);
+      if (sess.role === "admin") {
+        openAdminPanel();
+        return;
+      }
+      if (sess.role === "student" && sess.userId) {
+        const u = getUsers().find(x => x.id === sess.userId);
+        if (u && u.profileCompleted) {
+          enterStudentSession(u.id);
+          return;
         }
       }
-
-      for (var j = 0; j < buttons.length; j++) {
-        buttons[j].textContent = showAll ? "بەرسڤێ ڤەشێرە" : "بەرسڤێ ببینە";
-      }
-    }
-
-    function triggerDownload(filename, content, mimeType) {
-      var blob = new Blob([content], { type: mimeType });
-      var url = URL.createObjectURL(blob);
-      var link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(function () {
-        URL.revokeObjectURL(url);
-      }, 1000);
-    }
-
-    function downloadHtmlFile() {
-      var htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      triggerDownload("Storage-Devices-Quiz.html", htmlContent, "text/html;charset=utf-8");
-    }
-
-    function downloadTextNotes() {
-      var notes = [
-        "=== STORAGE DEVICES - ULTRA SHORT NOTES ===",
-        "",
-        "1. Storage Device & Types:",
-        "- Hardware used to store data.",
-        "- Primary: RAM & ROM",
-        "- Magnetic: Floppy Disk & Hard Disk",
-        "- Flash Memory: SSD & Memory Card",
-        "- Optical: CD/DVD & Cloud/Virtual Devices",
-        "",
-        "2. RAM (Random Access Memory):",
-        "- Accesses temporary data & intermediate results.",
-        "- Temporary memory: data lost when computer is OFF.",
-        "",
-        "3. ROM (Read-Only Memory):",
-        "- Non-volatile memory; stores data permanently until deleted by user.",
-        "",
-        "4. Floppy Disk:",
-        "- Used in personal computer; made with plastic & protective cases.",
-        "",
-        "5. Hard Disk (HDD):",
-        "- Hard Disc Drive; magnetic, non-volatile.",
-        "- Data can be changed/deleted infinite times.",
-        "",
-        "6. SSD (Solid State Drive):",
-        "- No discs; more resilient, faster, and more reliable than HDD.",
-        "",
-        "7. Memory Card:",
-        "- Found in cameras, printers, gaming consoles; many sizes.",
-        "- Needs a memory card reader on a computer.",
-        "",
-        "8. Digital / Cloud Storage:",
-        "- Keep documents online by subscribing.",
-        "- Offered by Amazon, Google, Microsoft."
-      ].join("\n");
-
-      triggerDownload("Storage-Short-Notes.txt", notes, "text/plain;charset=utf-8");
-    }
-
-    function printAsPdf() {
-      toggleAllAnswers(true);
-      window.print();
-    }
-  </script>
-
+    } catch (e) {}
+  }
+})();
+</script>
 </body>
 </html>
