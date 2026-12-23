@@ -1,610 +1,1365 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کورتیا کوردۆلۆجی + ٢٥ پرسیار</title>
+  <title>Cyber Security Report - Husam Ibrahim</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --primary: #1b4f72;
-      --secondary: #c0392b;
-      --accent: #d35400;
-      --green: #1e8449;
-      --text: #1c2833;
-      --border: #dce4ec;
+      --slate-dark: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E3A8A;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --blue-soft: #EFF6FF;
+      --border: #CBD5E1;
+      --white: #FFFFFF;
     }
 
-    * { box-sizing: border-box; }
-
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.85;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 16px 14px 60px;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #E2E8F0;
+      color: var(--slate-dark);
+      font-size: 11pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    header {
-      background: linear-gradient(135deg, #1b4f72, #2874a6);
-      color: #fff;
-      padding: 26px 20px;
-      border-radius: 16px;
-      text-align: center;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 20px rgba(27, 79, 114, 0.2);
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 1.7rem;
-    }
-
-    header p {
-      margin: 0;
-      font-size: 1rem;
-      opacity: 0.95;
-    }
-
-    .btn-bar {
-      margin-top: 14px;
+    /* Screen-only Download Toolbar */
+    .pdf-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 20px;
       display: flex;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
     }
 
-    .btn {
-      background: #fff;
-      color: var(--primary);
+    .pdf-toolbar span {
+      font-size: 10pt;
+      font-weight: 500;
+    }
+
+    .pdf-btn {
+      background: #0D9488;
+      color: #FFFFFF;
       border: none;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: bold;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 10pt;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.9rem;
     }
 
-    .btn-green {
-      background: var(--green);
-      color: #fff;
+    .pdf-btn:hover {
+      background: #0F766E;
     }
 
-    .section-title {
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 1.2rem;
-      margin: 24px 0 14px;
+    /* Pure White A4 Page */
+    .page {
+      width: 210mm;
+      height: 296mm;
+      background: var(--white);
+      margin: 16px auto;
+      padding: 14mm 17mm 12mm 17mm;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-right: 5px solid var(--primary);
-      border-radius: 12px;
-      padding: 16px 18px;
+    .page:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Top Accent Stripe & Running Header (Pages 2-11) */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--cobalt);
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      flex-shrink: 0;
     }
 
-    .card.red { border-right-color: var(--secondary); }
-    .card.orange { border-right-color: var(--accent); }
-    .card.green { border-right-color: var(--green); }
-
-    .card h3 {
-      margin: 0 0 8px;
-      color: var(--secondary);
-      font-size: 1.15rem;
+    .top-bar .tb-left {
+      font-size: 8.8pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--cobalt-dark);
+      text-transform: uppercase;
     }
 
-    ul {
-      margin: 6px 0;
-      padding-right: 20px;
+    .top-bar .tb-right {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    li {
-      margin-bottom: 6px;
+    /* Bottom Footer (Pages 2-11) */
+    .bottom-bar {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      color: var(--muted);
+      flex-shrink: 0;
     }
 
-    .tag {
-      background: #fdebd0;
-      color: #935116;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-
-    .tag-blue {
-      background: #d6eaf8;
-      color: #1b4f72;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-
-    /* Quiz styles */
-    .q-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .bottom-bar .pg-pill {
+      background: var(--slate-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 2px 10px;
       border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
+      font-size: 8.8pt;
     }
 
-    .q-text {
-      font-weight: bold;
+    /* Cover Page Styles */
+    .cover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid var(--teal);
+    }
+
+    .cover-inst {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: var(--slate-dark);
+      line-height: 1.65;
+    }
+
+    .cover-inst span {
+      color: var(--cobalt);
+      font-weight: 800;
+    }
+
+    .cover-hero {
+      margin: 12mm auto 6mm auto;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--cobalt-dark);
+      border: 1px solid #BFDBFE;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
       margin-bottom: 10px;
-      color: #154360;
     }
 
-    .options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
+    .cover-title {
+      font-size: 30pt;
+      font-weight: 800;
+      color: var(--slate-dark);
+      letter-spacing: -0.4px;
+      line-height: 1.15;
     }
 
-    .opt-btn {
-      background: #f8f9f9;
-      border: 1px solid #d5dbdb;
-      padding: 8px 12px;
-      border-radius: 8px;
-      text-align: right;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.95rem;
-      transition: 0.2s;
+    .cover-title span {
+      color: var(--cobalt);
     }
 
-    .opt-btn:hover {
-      background: #ebf5fb;
-      border-color: #3498db;
-    }
-
-    .opt-btn.correct {
-      background: #d4efdf;
-      border-color: #1e8449;
-      color: #145a32;
-      font-weight: bold;
-    }
-
-    .opt-btn.wrong {
-      background: #fadbd8;
-      border-color: #c0392b;
-      color: #78281f;
-    }
-
-    .ans-box {
-      display: none;
+    .cover-sub {
       margin-top: 8px;
-      background: #eafaf1;
-      border-right: 4px solid var(--green);
-      padding: 6px 12px;
-      border-radius: 6px;
-      color: #145a32;
-      font-weight: bold;
+      font-size: 12pt;
+      font-weight: 500;
+      color: var(--muted);
     }
 
-    .ans-toggle {
-      background: #ebf5fb;
-      color: var(--primary);
-      border: 1px solid #aed6f1;
-      padding: 5px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: bold;
+    .cover-meta-grid {
+      margin-top: auto;
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid var(--cobalt);
+      border-radius: 10px;
+      padding: 18px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: #FFFFFF;
     }
 
-    .show-all .ans-box {
-      display: block !important;
+    .meta-item small {
+      display: block;
+      font-size: 8.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .meta-item strong {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--slate-dark);
+    }
+
+    .cover-date {
+      text-align: center;
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      flex-shrink: 0;
+    }
+
+    .sec-num {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11pt;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .sec-title {
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--slate-dark);
+    }
+
+    h3.sub-head {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--cobalt-dark);
+      margin: 8px 0 4px 0;
+      flex-shrink: 0;
+    }
+
+    p.txt {
+      font-size: 10.6pt;
+      color: var(--slate);
+      margin-bottom: 8px;
+      text-align: justify;
+      line-height: 1.46;
+    }
+
+    /* TOC Styles */
+    .toc-wrap {
+      margin-top: 4px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 4px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    .toc-item:last-child {
+      border-bottom: none;
+    }
+
+    .toc-pg {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+      font-weight: 700;
+      font-size: 9.2pt;
+      padding: 1px 9px;
+      border-radius: 10px;
+    }
+
+    /* 3-Column Strip */
+    .strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+
+    .strip-card {
+      border: 1px solid #CBD5E1;
+      border-left: 3.5px solid var(--teal);
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: #FFFFFF;
+    }
+
+    .strip-card h4 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--cobalt-dark);
+      margin-bottom: 3px;
+    }
+
+    .strip-card p {
+      font-size: 9pt;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* 2x2 Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 6px 0 8px 0;
+      flex-shrink: 0;
+    }
+
+    .box-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 9px 11px;
+      background: #FFFFFF;
+    }
+
+    .box-card h4 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--cobalt-dark);
+      margin-bottom: 3px;
+    }
+
+    .box-card p {
+      font-size: 9.4pt;
+      color: var(--slate);
+      line-height: 1.38;
+    }
+
+    /* Diagram Container */
+    .diag-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 6px 0 4px 0;
+      background: #FFFFFF;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .diag-cap {
+      text-align: center;
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Sleek Modern Tables */
+    table.mod-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 6px 0 4px 0;
+      font-size: 9.5pt;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    table.mod-table th {
+      background: var(--slate-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 2px solid var(--teal);
+    }
+
+    table.mod-table td {
+      padding: 6.5px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      color: var(--slate);
+      vertical-align: top;
+      line-height: 1.36;
+    }
+
+    table.mod-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.mod-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    ul.clean-ul {
+      padding-left: 19px;
+      margin: 4px 0 8px 0;
+      font-size: 10.2pt;
+      color: var(--slate);
+      line-height: 1.44;
+    }
+
+    ul.clean-ul li {
+      margin-bottom: 4px;
+    }
+
+    .callout {
+      border: 1px solid #99F6E4;
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 9px 13px;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .callout h4 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0F766E;
+      margin-bottom: 3px;
+    }
+
+    .callout p {
+      font-size: 9.6pt;
+      color: var(--slate-dark);
+      line-height: 1.4;
+    }
+
+    .ref-row {
+      font-size: 10pt;
+      color: var(--slate);
+      margin-bottom: 8px;
+      line-height: 1.44;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      color: var(--cobalt-dark);
+      font-weight: 600;
     }
 
     @media print {
-      .btn-bar, .ans-toggle { display: none; }
-      .ans-box { display: block !important; }
-      .card, .q-card { break-inside: avoid; box-shadow: none; }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      .pdf-toolbar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container" id="mainApp">
-    <header>
-      <h1>📘 کورتیا کوردۆلۆجی + ٢٥ پرسیار و بەرسڤ</h1>
-      <p>ژ دەسپێکا شارستانیەتێ ل کوردستانێ هەتا دوماهیکا میرگەها سوران (تەنێ تشتێن گرنگ)</p>
-      <div class="btn-bar">
-        <button class="btn" onclick="toggleAllAnswers()">👁️ دیتنا / ڤەشارتنا هەمی بەرسڤان</button>
-        <button class="btn btn-green" onclick="window.print()">🖨️ چاپکرن / PDF</button>
-      </div>
-    </header>
 
-    <!-- پشکا ئێکێ: کورتیا بابەتان -->
-    <div class="section-title">١. دەسپێکا شارستانیەتێ ل کوردستانێ (چەرخێ بەری + برونزی)</div>
+<div class="pdf-toolbar">
+  <span>Cyber Security Report — Husam Ibrahim (11 Pages) | Choose <strong>Save as PDF</strong> &amp; Margins: <strong>None</strong></span>
+  <button class="pdf-btn" onclick="window.print()">Download / Save as PDF</button>
+</div>
 
-    <div class="card">
-      <h3>أ- چەرخێ بەریێ کەڤن</h3>
-      <ul>
-        <li>ئامیرێن بەری ل دەڤەرا <span class="tag">بەردەبەلکە</span> نیزیک چەمچەمال هاتینە دیتن.</li>
-        <li>کارێ مرۆڤی <span class="tag-blue">نێچیر</span> بوو و خوارن کۆمدکر، لەوما دبێژنێ: <span class="tag">چەرخێ کومکرنا خوارنێ</span>.</li>
-      </ul>
+<!-- ==================== PAGE 1: COVER PAGE ==================== -->
+<div class="page">
+  <div class="cover-header">
+    <div class="cover-inst">
+      <span>AKRE INSTITUTE FOR APPLIED SCIENCES</span><br />
+      AKRE TECHNICAL INSTITUTE<br />
+      IT DEPARTMENT &mdash; STAGE 1
     </div>
-
-    <div class="card">
-      <h3>ب- چەرخێ بەریێ ناڤین</h3>
-      <ul>
-        <li>مرۆڤان زانی <strong>گیاندارا کەهی بکەن</strong> و بخودان بکەن و <strong>چاندن زانی</strong>.</li>
-        <li>بنگەهێ <span class="tag">زاوی چەمی</span> نیزیک <span class="tag">شکەفتا شانەدەر</span> ئاڤاکر ل دەورێن سالا <span class="tag-blue">٩٢١٧ پ.ز</span>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>ج- چەرخێ بەریێ نوی</h3>
-      <ul>
-        <li><span class="tag">گوندێ چەرموو</span> (١١ کم رۆژهەلاتێ چەمچەمال) کەڤنترین گوندێ ڤی چەرخی یە.</li>
-        <li>مرۆڤان <strong>گوند دامەزراندن</strong> و <strong>گەنم و جەهـ</strong> چاندن (ئێکەم گوهۆڕینا ئابووری یا مێژووێ).</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>د- چەرخێ برونزی</h3>
-      <ul>
-        <li>مرۆڤان <strong>کانزا (مەعدن)</strong> و <strong>برونز</strong> بکارئینان.</li>
-        <li>گرنگترین جهـ: <span class="tag">گرێ حەلەف</span> ل سەر رووبارێ خابیری ل سوریێ (بۆیە ناڤێ چەرخێ حەلەف لێ هاتە کرن).</li>
-        <li>ئامیرێن ئاخێ (گوسک و جەرکێن رەنگدایی) ل <span class="tag">گرێ ئارپەچیێ</span> و <span class="tag">گرێ تەپەگران</span> نیزیک نەینەوا هاتنە دیتن.</li>
-      </ul>
-    </div>
-
-    <div class="section-title">٢. مللەتێن کوردستانێ یێن کەڤن</div>
-
-    <div class="card orange">
-      <h3>١- لولوی</h3>
-      <ul>
-        <li>ناڤێ وان د تەکستێن دەولەتا <span class="tag">ئەکەدی</span> (<span class="tag-blue">٢٣٧١ - ٢٢٥٠ پ.ز</span>) دا هاتییە.</li>
-        <li>ل دەشتێن <strong>شارەزور و زەهاو</strong> ل سلیمانیێ دژیان.</li>
-        <li>شاهنشییا <span class="tag">خەمازی</span> ل شارەزوری دامەزراند و فەرمانڕەوایی ل سومەر کریە.</li>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h3>٢- گوتی</h3>
-      <ul>
-        <li>ل دەڤەرا شارەزور، رانیە، پشدەر، زێ بچویک هەتا دیالا دژیان. بنگەهێ وان: <span class="tag">ئەرەبخا و نوزی (کەرکوک)</span>.</li>
-        <li>چنکو دوژمنێن وان مێژوویا وان نڤیسییە، گۆتینێ: <span class="tag">دوژمنێن خوداوەندا و مارێن چیا</span>.</li>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h3>٣- خوری (حوری)</h3>
-      <ul>
-        <li>ناڤێ وان د <span class="tag">تەوراتێ</span> دا ب شێوێ (حوری) هاتییە.</li>
-        <li>ل هزارا <span class="tag-blue">(٣) پ.ز</span> بنەمالێن فەرمانڕەوایی (حکم السلالات) ل <span class="tag">ئەرەبخا (کەرکوک)</span> دامەزراندن.</li>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h3>٤- میتانی (<span class="tag-blue">١٥٠٠ - ١٢٧٣ پ.ز</span>)</h3>
-      <ul>
-        <li>کەڤنترین دەولەتە حوکم ل هەمی کوردستانێ کری (دناڤبەرا زاگروس، دەریا سپی، وانێ و حەمرین).</li>
-        <li>ژ <strong>سێ هەرێمێن ئێکگرتی</strong> پێک دهات:
-          <br>▫️ رۆژئاڤایی: پایتەخت <span class="tag">ئالالاخ</span> (نیزیک حەلەبێ)
-          <br>▫️ ناڤەراست: پایتەخت <span class="tag">واشکونی</span>
-          <br>▫️ رۆژهەلاتی: پایتەخت <span class="tag">نوزی</span> (ئاشوری پتر ژ ١٠٠ سالان ل ژێر حوکمێ وان بوو)
-        </li>
-        <li>کوردێن میتانی ئاشتیخواز بوون دگەل مسرێ؛ <span class="tag">نفرتین</span> خێزانا <span class="tag">ئەخناتوونی</span> کچا شاهێ میتانی بوو.</li>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h3>٥- دەولەتا ئورارتو</h3>
-      <ul>
-        <li>ل دەڤەرا دەریاچەیا <span class="tag">وان</span> ل <span class="tag-blue">سەدێ نەهێ پ.ز</span> ب هەڤگرتنا نائیری و حورییان هاتە دامەزراندن.</li>
-        <li>ناڤێن وێ یێن دی: د تەوراتێ دا <span class="tag">ئارارت</span>، دەولەتا <span class="tag">وان</span>، و دەولەتا <span class="tag">خلدی</span> (ژبەر خوداوەندێ شەری خلدی/خالدی کو پەرستگەها وی ل <span class="tag">موصاصیر</span> بوو، ٨ کم باکوورێ رەواندز).</li>
-      </ul>
-    </div>
-
-    <div class="section-title">٣. دەولەتا میدی (<span class="tag-blue">٧٠٠ - ٥٥٠ پ.ز</span>)</div>
-
-    <div class="card red">
-      <h3>گرنگترین زانیاری ل سەر میدییان</h3>
-      <ul>
-        <li>پایتەختێ وان: <span class="tag">ئەکباتانا (هەمەدان)</span>.</li>
-        <li><strong>بهێزترین شاهێ میدی:</strong> <span class="tag">شاهـ کەیخسرەو</span>؛ هۆزێن (ئەسکیس) کۆنترۆل کرن و ل سالا <span class="tag-blue">٦١٢ پ.ز</span> پایتەختێ ئاشوریان گرت و ئیمپراتۆریەتا ئاشوری ژناڤبر.</li>
-        <li>سنوورێ میدیان گەهشتە فارس، ئاشور، ئەرمینیە، ناڤەراستا ئاسیا بچوویک و ل باشوور هەتا <span class="tag">تکریتێ</span>.</li>
-        <li><strong>داوی پاشایێ میدی:</strong> <span class="tag">ئەستیاجس (٥٨٤ - ٥٥٠ پ.ز)</span>؛ لەشکەرێ فارسی ب سەرکردایەتییا <span class="tag">کورش</span> ئەو ئێخسیر کر و دەولەتا <span class="tag">هاخەمەنیشی</span> جهێ وێ گرت.</li>
-      </ul>
-    </div>
-
-    <div class="section-title">٤. میرگەهێن کوردی (بابان + سوران)</div>
-
-    <div class="card green">
-      <h3>١- میرگەها بابان (<span class="tag-blue">١٦٥٠ - ١٨٥٠</span>)</h3>
-      <ul>
-        <li>دامەزرێنەر: <span class="tag">بوداغ بەگێ کوڕێ عەبدال بەگێ موکریانی</span> ل سالا <span class="tag-blue">١٦٥٠</span> (ناساڤێ وی بابان بوو).</li>
-        <li>بۆ دەمێ <span class="tag-blue">٢٠٠ سالان</span> حوکم کر (رۆژهەلاتناسان دگۆتێ ئیمپراتوریەتا بابان).</li>
-        <li>پایتەختێن وێ: <span class="tag">دار شمانە، قەلاچولان</span>، پاشی ل سالا <span class="tag-blue">١٧٨٤</span> ڤەگوهاستە گوندێ <span class="tag">مل کەندی</span> و ناڤێ وێ کرە <span class="tag">سلیمانی</span> (حکومەتا کوردستانی).</li>
-        <li><span class="tag">میر عەبدولرەحمان پاشا</span> ل سالا <span class="tag-blue">١٧٨٩</span> حوکم وەرگرت و بۆ دەمێ <span class="tag-blue">٢٤ سالان</span> حوکم کر، میرگەهـ گەلەک بهێز و پێشکەفتی کر.</li>
-      </ul>
-    </div>
-
-    <div class="card green">
-      <h3>٢- میرگەها سوران (<span class="tag-blue">١٨١٣ - ١٨٣٦</span>)</h3>
-      <ul>
-        <li>ئێکەم جار ل <span class="tag-blue">چەرخێ دوازدێ زایینی</span> دروست بوویە، پایتەخت: <span class="tag">رەواندوز</span>، بۆ دەمێ <span class="tag-blue">٤٠٠ سالان</span> میرێن وێ بالادەست بوون.</li>
-        <li><span class="tag">میر محەمەد (میرێ کورە)</span> د ژیێ <span class="tag-blue">٢٦ سالی</span> دا دەستهەلات وەرگرت (چاڤەکێ وی یێ کورە بوو).</li>
-        <li>ل خزیرانا <span class="tag-blue">١٨١٥</span> هەردوو مامێن خۆ (<span class="tag">تەمەر خان</span> و <span class="tag">یەحیا بەگ</span>) ژ ناڤبرن دا دەستهەلاتا خۆ ب هێز بکەت.</li>
-        <li><strong>٦ خالێن پێشخستنا میرگەها سوران ل سەر دەمێ میر محەمەدی:</strong>
-          <br>١. دامەزراندنا <strong>جڤاتەکا لەشکەری</strong>.
-          <br>٢. زێدەکرنا ژمارا سەربازان بۆ <span class="tag-blue">١٣٠ هزار سەربازان</span>.
-          <br>٣. چێکرنا چەکی (توپ، شیر، خەنجەر) ل سەر دەستێ <span class="tag">هوستا رەجەب</span>.
-          <br>٤. <strong>چاپکرنا پارەی</strong> و <strong>خواندنا ناڤێ وی ل رۆژێن خوتبە</strong>.
-          <br>٥. ئاڤاکرنا کەل و پرا و ئاسێ کرنا رەواندوزێ.
-          <br>٦. رێکخستنا ئابووری و باجێ و پڕکرنا گەنجینێ.
-        </li>
-      </ul>
-    </div>
-
-    <!-- پشکا دوویێ: ٢٥ پرسیار -->
-    <div class="section-title">٥. تاقیکرن: ٢٥ پرسیارێن گرنگ (١٥ هەلبژارتن + ١٠ ڤالاتی)</div>
-
-    <!-- 15 MCQs -->
-    <div class="q-card">
-      <div class="q-text">١. مێژووناس دبێژنە چەرخێ بەریێ کەڤن:</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) چەرخێ برونزی</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) چەرخێ کومکرنا خوارنێ</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) چەرخێ حەلەف</button>
-        <button class="opt-btn" onclick="check(this, false)">د) چەرخێ ئاڤاکرنێ</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) چەرخێ کومکرنا خوارنێ</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢. گوندێ (چەرموو) ب کەڤنترین گوندێ کیژ چەرخی دهێتە نیاسین؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) چەرخێ بەریێ کەڤن</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) چەرخێ بەریێ ناڤین</button>
-        <button class="opt-btn" onclick="check(this, true)">ج) چەرخێ بەریێ نوی</button>
-        <button class="opt-btn" onclick="check(this, false)">د) چەرخێ برونزی</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ج) چەرخێ بەریێ نوی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٣. بنگەهێ (زاوی چەمی) نیزیکی شکەفتا شانەدەر د کیژ چەرخی دا و سالا چەندێ هاتە ئاڤاکرن؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, true)">أ) چەرخێ بەریێ ناڤین (٩٢١٧ پ.ز)</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) چەرخێ بەریێ کەڤن (٩٢١٧ پ.ز)</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) چەرخێ بەریێ نوی (٧٠٠٠ پ.ز)</button>
-        <button class="opt-btn" onclick="check(this, false)">د) چەرخێ برونزی (٢٣٧١ پ.ز)</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: أ) چەرخێ بەریێ ناڤین (٩٢١٧ پ.ز)</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٤. گرێ (حەلەف) دکەڤیتە سەر رووبارێ خابیری ل سوریێ و سەر ب کیژ چەرخی ڤەیە؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) چەرخێ بەریێ کەڤن</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) چەرخێ بەریێ ناڤین</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) چەرخێ بەریێ نوی</button>
-        <button class="opt-btn" onclick="check(this, true)">د) چەرخێ برونزی</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: د) چەرخێ برونزی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٥. (لولویا) شاهنشییا (خەمازی) ل کیژ دەڤەرێ دامەزراند؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) کەرکوک</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) شارەزور</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) رانیە</button>
-        <button class="opt-btn" onclick="check(this, false)">د) هەمەدان</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) شارەزور</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٦. دوژمنێن کیژ مللەتێ کەڤنێ کوردستانێ دبێژنە وان (دوژمنێن خوداوەندا و مارێن چیا)؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) لولوی</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) خوری</button>
-        <button class="opt-btn" onclick="check(this, true)">ج) گوتی</button>
-        <button class="opt-btn" onclick="check(this, false)">د) میتانی</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ج) گوتی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٧. پایتەختێ هەرێما (ویلایەتێن ناڤەراست) یێن دەولەتا میتانی کیژ باژێر بوو؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) ئالالاخ</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) واشکونی</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) نوزی</button>
-        <button class="opt-btn" onclick="check(this, false)">د) موصاصیر</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) واشکونی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٨. بنگەهێ پەرستگەها خوداوەندێ شەری یێ ئورارتوییان (خلدی/خالدی) ل کیژ باژێری بوو؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, true)">أ) موصاصیر (باکوورێ رەواندز)</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) نوزی</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) هەمەدان</button>
-        <button class="opt-btn" onclick="check(this, false)">د) تکریت</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: أ) موصاصیر (باکوورێ رەواندز)</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٩. بهێزترین شاهێن دەولەتا میدی کێ بوو کو ل سالا ٦١٢ پ.ز ئاشوری ژناڤبرن؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) ئەستیاجس</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) کەیخسرەو</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) کورش</button>
-        <button class="opt-btn" onclick="check(this, false)">د) بوداغ بەگ</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) کەیخسرەو</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٠. داوی پاشایێ دەولەتا میدی (٥٨٤ - ٥٥٠ پ.ز) کێ بوو؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) کەیخسرەو</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) کورش</button>
-        <button class="opt-btn" onclick="check(this, true)">ج) ئەستیاجس</button>
-        <button class="opt-btn" onclick="check(this, false)">د) ئەخناتوون</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ج) ئەستیاجس</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١١. میرگەها بابان ل سالا ١٦٥٠ێ ژ لایێ کێ ڤە هاتە دامەزراندن؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) عەبدولرەحمان پاشا</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) بوداغ بەگێ کوڕێ عەبدال بەگێ موکریانی</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) میر محەمەد</button>
-        <button class="opt-btn" onclick="check(this, false)">د) تەمەر خان</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) بوداغ بەگێ کوڕێ عەبدال بەگێ موکریانی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٢. پایتەختێ میرگەها بابان ل سالا ١٧٨٤ێ ڤەگوهاستە گوندێ (مل کەندی) و ناڤێ وێ کرە چ؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) رەواندوز</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) قەلاچولان</button>
-        <button class="opt-btn" onclick="check(this, true)">ج) سلیمانی</button>
-        <button class="opt-btn" onclick="check(this, false)">د) دار شمانە</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ج) سلیمانی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٣. میر (عەبدولرەحمان پاشایێ بابانی) ل سالا ١٧٨٩ێ حوکم وەرگرت و چەند سالان حوکم کر؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) ١٤ سالان</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) ٢٤ سالان</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) ٣٦ سالان</button>
-        <button class="opt-btn" onclick="check(this, false)">د) ٢٠٠ سالان</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) ٢٤ سالان</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٤. دەمێ میر (محەمەدێ میرگەها سوران) دەستهەلات وەرگرتی ژیێ وی چەند سال بوون؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) ٢٢ سال</button>
-        <button class="opt-btn" onclick="check(this, true)">ب) ٢٦ سال</button>
-        <button class="opt-btn" onclick="check(this, false)">ج) ٣٠ سال</button>
-        <button class="opt-btn" onclick="check(this, false)">د) ٤٠ سال</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ب) ٢٦ سال</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٥. ل سەر دەمێ میر محەمەدێ سوران، کێ بەرپرسێ چێکرنا چەکی (توپ و شیر و خەنجەرا) بوو؟</div>
-      <div class="options">
-        <button class="opt-btn" onclick="check(this, false)">أ) تەمەر خان</button>
-        <button class="opt-btn" onclick="check(this, false)">ب) یەحیا بەگ</button>
-        <button class="opt-btn" onclick="check(this, true)">ج) هوستا رەجەب</button>
-        <button class="opt-btn" onclick="check(this, false)">د) بوداغ بەگ</button>
-      </div>
-      <div class="ans-box">بەرسڤا راست: ج) هوستا رەجەب</div>
-    </div>
-
-    <!-- 10 Fill in the blanks -->
-    <div class="section-title">٦. پشکا فەراغاتان (١٠ پرسیارێن ڤالاتی)</div>
-
-    <div class="q-card">
-      <div class="q-text">١٦. د چەرخێ بەریێ کەڤن دا هندەک ئامیرێن بەری ل دەڤەرا ............... نیزیک چەمچەمال هاتینە دیتن.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: بەردەبەلکە</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٧. د چەرخێ برونزی دا چەند گوسک و جەرکێن جوان و رەنگدایی ل گرێ ............... و گرێ ............... نیزیک نەینەوا هاتینە دیتن.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ئارپەچیێ / تەپەگران</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٨. ناڤێ (لولو) دناڤ تەکستێن دەولەتا ............... ل سالێن (٢٣٧١ - ٢٢٥٠ پ.ز) هاتییە.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ئەکەدی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">١٩. خوریا بنەمالێن فەرمانڕەوایی ل بنگەهێ ............... دامەزراندن، و ناڤێ وان د ............... دا ب شێوێ (حوری) هاتییە.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ئەرەبخا (کەرکوک) / تەوراتێ</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢٠. (نفرتین) خێزانا ............... کچا شاهێ ............... بوو.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ئەخناتوونی / میتانی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢١. دەولەتا ئورارتو ل دەڤەرا دەریاچەیا ............... ل سەدێ ............... پ.ز هاتییە دامەزراندن.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: وان / نەهێ</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢٢. میدییان باژێرێ ............... کرە پایتەختێ خۆ، و پشتی هەلوشاندنا وێ دەولەتا ............... جهێ وێ گرت.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ئەکباتانا (هەمەدان) / هاخەمەنیشی</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢٣. میرگەها بابان بۆ دەمێ ............... سالان حوکم کر، و پایتەختێن وێ یێن بەری سلیمانیێ ............... و ............... بوون.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ٢٠٠ / دار شمانە / قەلاچولان</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢٤. میرگەها سوران بۆ ئێکەم جار ل چەرخێ ............... زایینی دروست بوویە، و پایتەختێ وێ باژێرێ ............... بوو.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: دوازدێ / رەواندوزێ</div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-text">٢٥. ژمارا سەربازێن میر محەمەدی گەهشتبوو ............... سەربازان، و ل سالا ١٨١٥ێ هەردوو مامێن خۆ ............... و ............... ژ ناڤبرن.</div>
-      <button class="ans-toggle" onclick="toggleOne(this)">دیتنا بەرسڤێ</button>
-      <div class="ans-box">بەرسڤ: ١٣٠ هزار / تەمەر خانی / یەحیا بەگ</div>
+    <div>
+      <img
+        src="auas-logo.jpg"
+        alt="AUAS Logo"
+        style="width:94px;height:94px;object-fit:contain;border-radius:50%;display:block;"
+        onerror="
+          var s = parseInt(this.dataset.step || '0', 10);
+          var urls = [
+            'https://auas.edu.krd/en/wp-content/uploads/2024/09/PNG_AUAS-999x1024.png',
+            'https://auas.edu.krd/main/wp-content/uploads/2026/07/LOGO-AUAS-HD-1200x1179-2.jpg',
+            'https://aisdw26.uor.edu.krd/img/logo/auas.jpg'
+          ];
+          if (s < urls.length) {
+            this.dataset.step = String(s + 1);
+            this.src = urls[s];
+          } else {
+            this.onerror = null;
+            this.style.display = 'none';
+            document.getElementById('auas-svg-fallback').style.display = 'block';
+          }
+        "
+      />
+      <svg id="auas-svg-fallback" style="display:none;" width="94" height="94" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" fill="#113C6C" />
+        <circle cx="60" cy="60" r="41" fill="#FFFFFF" />
+        <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(35 60 44)" />
+        <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(-35 60 44)" />
+        <path d="M60 35 C63 39, 64 43, 60 47 C56 43, 57 39, 60 35 Z" fill="#F97316" />
+        <rect x="57" y="47" width="6" height="4" fill="#1E293B" />
+        <text x="60" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D" font-family="Georgia, serif">AUAS</text>
+        <text x="60" y="89" text-anchor="middle" font-size="10" font-weight="600" fill="#17324D" font-family="Georgia, serif">2023</text>
+      </svg>
     </div>
   </div>
 
-  <script>
-    function check(btn, isCorrect) {
-      const parent = btn.parentElement;
-      const buttons = parent.querySelectorAll('.opt-btn');
-      buttons.forEach(b => b.classList.remove('correct', 'wrong'));
-      btn.classList.add(isCorrect ? 'correct' : 'wrong');
-      const ansBox = parent.nextElementSibling;
-      ansBox.style.display = 'block';
-    }
+  <!-- Cyber Security Cover Illustration -->
+  <div class="cover-hero">
+    <svg width="310" height="200" viewBox="0 0 340 215" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:10px;">
+      <!-- Subtle Circuit Lines -->
+      <line x1="20" y1="75" x2="100" y2="75" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="20" y1="115" x2="88" y2="115" stroke="#99F6E4" stroke-width="2"/>
+      <line x1="240" y1="75" x2="320" y2="75" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="252" y1="115" x2="320" y2="115" stroke="#99F6E4" stroke-width="2"/>
+      <circle cx="20" cy="75" r="4" fill="#1D4ED8"/>
+      <circle cx="20" cy="115" r="4" fill="#0D9488"/>
+      <circle cx="320" cy="75" r="4" fill="#1D4ED8"/>
+      <circle cx="320" cy="115" r="4" fill="#0D9488"/>
+      <!-- Outer Radar Ring -->
+      <circle cx="170" cy="105" r="88" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2" stroke-dasharray="6,4"/>
+      <circle cx="170" cy="105" r="70" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+      <!-- Cyber Shield -->
+      <path d="M170 28 L230 52 L230 104 C230 146 202 174 170 186 C138 174 110 146 110 104 L110 52 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.2"/>
+      <path d="M170 38 L220 58 L220 103 C220 139 196 163 170 174 C144 163 120 139 120 103 L120 58 Z" fill="#EFF6FF"/>
+      <!-- Padlock Inside Shield -->
+      <path d="M153 96 L153 84 C153 74 187 74 187 84 L187 96" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+      <rect x="145" y="95" width="50" height="38" rx="6" fill="#0F172A"/>
+      <circle cx="170" cy="111" r="5" fill="#0D9488"/>
+      <rect x="168" y="114" width="4" height="9" rx="1.5" fill="#0D9488"/>
+      <!-- Binary Decor -->
+      <text x="58" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">010011</text>
+      <text x="248" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">101101</text>
+      <text x="54" y="172" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">AES-256</text>
+      <text x="246" y="172" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">TLS 1.3</text>
+    </svg>
 
-    function toggleOne(btn) {
-      const ansBox = btn.nextElementSibling;
-      ansBox.style.display = ansBox.style.display === 'block' ? 'none' : 'block';
-    }
+    <div><span class="cover-badge">Computer Essential Report</span></div>
+    <div class="cover-title">CYBER <span>SECURITY</span></div>
+    <div class="cover-sub">Risk Management, Threat Actors, Wireless Defense, Encryption &amp; Digital Forensics</div>
+  </div>
 
-    function toggleAllAnswers() {
-      document.getElementById('mainApp').classList.toggle('show-all');
-    }
-  </script>
+  <div class="cover-meta-grid">
+    <div class="meta-item">
+      <small>Prepared By</small>
+      <strong>Husam Ibrahim</strong>
+    </div>
+    <div class="meta-item">
+      <small>Supervised By</small>
+      <strong>Miss. Rondik Jamaladeen</strong>
+    </div>
+  </div>
+  <div class="cover-date">December 2026 &nbsp;&bull;&nbsp; Academic Year 2026&ndash;2027</div>
+</div>
+
+<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & TOC ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">00</span>
+    <span class="sec-title">Executive Overview &amp; Table of Contents</span>
+  </div>
+
+  <p class="txt">
+    Every connected computer, smartphone, and cloud database operates in an environment filled with active digital risks. <strong>Cyber Security</strong> is the engineering discipline focused on identifying vulnerabilities, stopping malicious actors, protecting wireless and wired networks, encrypting sensitive data, and investigating security incidents. This report explores the most critical topics in modern cyber defense for Information Technology students.
+  </p>
+
+  <div class="toc-wrap">
+    <div class="toc-item"><span>1. Foundations of Cyber Security, Risk &amp; NIST Framework</span><span class="toc-pg">Page 3</span></div>
+    <div class="toc-item"><span>2. Threat Actors: Hackers, Cybercriminals &amp; State APTs</span><span class="toc-pg">Page 4</span></div>
+    <div class="toc-item"><span>3. Software Vulnerabilities, Zero-Days &amp; Patching</span><span class="toc-pg">Page 5</span></div>
+    <div class="toc-item"><span>4. Advanced Malware: Rootkits, Botnets &amp; Fileless Attacks</span><span class="toc-pg">Page 6</span></div>
+    <div class="toc-item"><span>5. Wireless, Mobile, and IoT Device Security</span><span class="toc-pg">Page 7</span></div>
+    <div class="toc-item"><span>6. Data Protection: Encryption States, PKI &amp; Digital Signatures</span><span class="toc-pg">Page 8</span></div>
+    <div class="toc-item"><span>7. Firewalls, DMZ Architecture, VPNs &amp; SIEM</span><span class="toc-pg">Page 9</span></div>
+    <div class="toc-item"><span>8. Digital Forensics, AI Threats &amp; Cyber Security Careers</span><span class="toc-pg">Page 10</span></div>
+    <div class="toc-item"><span>9. Conclusion</span><span class="toc-pg">Page 11</span></div>
+    <div class="toc-item"><span>10. References</span><span class="toc-pg">Page 11</span></div>
+  </div>
+
+  <div class="strip-3">
+    <div class="strip-card">
+      <h4>Risk-Based Thinking</h4>
+      <p>Learn how assets, threats, and software flaws combine to create measurable cyber risk.</p>
+    </div>
+    <div class="strip-card">
+      <h4>Modern Attack Vectors</h4>
+      <p>Understand zero-days, botnets, rogue Wi-Fi hotspots, and AI-driven social engineering.</p>
+    </div>
+    <div class="strip-card">
+      <h4>Practical Defense</h4>
+      <p>Explore WPA3, digital signatures, DMZ firewalls, and forensic investigation steps.</p>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: RISK & NIST CSF 2.0 ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <span class="sec-title">Foundations of Cyber Security &amp; Risk Management</span>
+  </div>
+
+  <p class="txt">
+    Cyber security is fundamentally about <strong>managing risk</strong>. Because no digital system can eliminate 100% of threats without becoming unusable, IT specialists measure cyber risk by analyzing three factors together: <em>Threats</em> (who or what can attack), <em>Vulnerabilities</em> (weaknesses inside software or human habits), and <em>Impact</em> (the damage if a breach succeeds).
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top Risk Formula -->
+      <rect x="60" y="6" width="480" height="28" rx="6" fill="#0F172A"/>
+      <text x="300" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">CYBER RISK  =  THREAT  &times;  VULNERABILITY  &times;  IMPACT</text>
+
+      <!-- NIST 5 Functions -->
+      <rect x="12" y="48" width="106" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="65" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">1. Identify</text>
+      <text x="65" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Map Assets &amp; Risks</text>
+
+      <rect x="129" y="48" width="106" height="58" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+      <text x="182" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">2. Protect</text>
+      <text x="182" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Encrypt &amp; Train</text>
+
+      <rect x="246" y="48" width="106" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="299" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">3. Detect</text>
+      <text x="299" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Monitor Alerts</text>
+
+      <rect x="363" y="48" width="106" height="58" rx="6" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
+      <text x="416" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">4. Respond</text>
+      <text x="416" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Contain Attack</text>
+
+      <rect x="480" y="48" width="108" height="58" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+      <text x="534" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">5. Recover</text>
+      <text x="534" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Restore Backups</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 1: The Cyber Risk Equation and NIST Cybersecurity Framework core functions</div>
+
+  <h3 class="sub-head">1.1 Essential Security Terminology</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Term</th>
+        <th>Meaning</th>
+        <th>Practical Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Asset</strong></td>
+        <td>Any valuable data, hardware, or system to protect</td>
+        <td>Student database, laptop, bank account</td>
+      </tr>
+      <tr>
+        <td><strong>Vulnerability</strong></td>
+        <td>A flaw or weakness in code, hardware, or configuration</td>
+        <td>Unpatched browser or default router password</td>
+      </tr>
+      <tr>
+        <td><strong>Threat</strong></td>
+        <td>Any actor or event capable of exploiting a weakness</td>
+        <td>Hacker group, ransomware, phishing email</td>
+      </tr>
+      <tr>
+        <td><strong>Exploit</strong></td>
+        <td>Code or technique used to take advantage of a flaw</td>
+        <td>Malicious script targeting an unpatched port</td>
+      </tr>
+      <tr>
+        <td><strong>Control</strong></td>
+        <td>Safeguard implemented to reduce or block cyber risk</td>
+        <td>Firewall, encryption, MFA, offline backups</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 1: Core vocabulary of cyber risk management</div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: THREAT ACTORS ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <span class="sec-title">Threat Actors: Hackers, Cybercriminals &amp; APTs</span>
+  </div>
+
+  <p class="txt">
+    Not all hackers have the same goals or legal boundaries. Security professionals classify individuals and groups who probe computer systems—known as <strong>threat actors</strong>—by their authorization, skill level, and motivation.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="106" viewBox="0 0 600 106" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="14" width="176" height="78" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+      <text x="102" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">White Hat (Ethical)</text>
+      <text x="102" y="56" text-anchor="middle" font-size="9" fill="#334155">Authorized Penetration Testers</text>
+      <text x="102" y="72" text-anchor="middle" font-size="9" fill="#334155">Find &amp; Fix Flaws Legally</text>
+
+      <rect x="212" y="14" width="176" height="78" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+      <text x="300" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Grey Hat</text>
+      <text x="300" y="56" text-anchor="middle" font-size="9" fill="#334155">No Prior Permission</text>
+      <text x="300" y="72" text-anchor="middle" font-size="9" fill="#334155">Reports Bugs After Breaking In</text>
+
+      <rect x="410" y="14" width="176" height="78" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+      <text x="498" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#BE123C">Black Hat (Malicious)</text>
+      <text x="498" y="56" text-anchor="middle" font-size="9" fill="#334155">No Permission &amp; Illegal</text>
+      <text x="498" y="72" text-anchor="middle" font-size="9" fill="#334155">Steals Data or Demands Ransom</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 2: Spectrum of hacker classifications based on legal authorization and intent</div>
+
+  <h3 class="sub-head">2.1 Major Cyber Threat Actor Profiles</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Threat Actor</th>
+        <th>Primary Motivation</th>
+        <th>Typical Tactics &amp; Targets</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cybercrime Syndicates</strong></td>
+        <td>Financial profit</td>
+        <td>Ransomware, banking trojans, stealing credit cards</td>
+      </tr>
+      <tr>
+        <td><strong>Nation-State (APTs)</strong></td>
+        <td>Espionage &amp; disruption</td>
+        <td>Long-term stealth attacks on power grids &amp; ministries</td>
+      </tr>
+      <tr>
+        <td><strong>Insider Threats</strong></td>
+        <td>Revenge, greed, or error</td>
+        <td>Employees abusing legitimate access to leak data</td>
+      </tr>
+      <tr>
+        <td><strong>Hacktivists</strong></td>
+        <td>Political or social causes</td>
+        <td>Website defacement and DDoS protests</td>
+      </tr>
+      <tr>
+        <td><strong>Script Kiddies</strong></td>
+        <td>Curiosity or fame</td>
+        <td>Using pre-built hacking tools without deep skill</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 2: Comparison of threat actor groups, motivations, and common attacks</div>
+
+  <div class="callout">
+    <h4>Ethical Hacking &amp; Bug Bounty Programs</h4>
+    <p>
+      Major technology companies (Google, Microsoft, Apple) hire <strong>White Hat hackers</strong> and run Bug Bounty programs that reward researchers for responsibly reporting security flaws before criminals find them.
+    </p>
+  </div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">4</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: ZERO-DAY VULNERABILITIES ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <span class="sec-title">Software Vulnerabilities, Zero-Days &amp; Patching</span>
+  </div>
+
+  <p class="txt">
+    Modern operating systems and web browsers contain tens of millions of lines of code, making occasional software bugs unavoidable. When a bug allows an attacker to crash a program, read restricted memory, or run unauthorized commands, it becomes a <strong>security vulnerability</strong>.
+  </p>
+
+  <h3 class="sub-head">3.1 Understanding Zero-Day Vulnerabilities</h3>
+  <p class="txt">
+    A <strong>Zero-Day Vulnerability</strong> is a newly discovered security flaw that is unknown to the software vendor—meaning the vendor has had <em>zero days</em> to build and release a security patch. Until a fix is published, defenders must rely on firewalls, behavioral monitoring, and network isolation.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="104" viewBox="0 0 600 104" xmlns="http://www.w3.org/2000/svg">
+      <line x1="35" y1="54" x2="565" y2="54" stroke="#CBD5E1" stroke-width="3"/>
+      <!-- Red Danger Window -->
+      <line x1="150" y1="54" x2="430" y2="54" stroke="#E11D48" stroke-width="4"/>
+
+      <circle cx="50" cy="54" r="7" fill="#1D4ED8"/>
+      <text x="50" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">Bug Written</text>
+      <text x="50" y="78" text-anchor="middle" font-size="8.5" fill="#64748B">Hidden Flaw</text>
+
+      <circle cx="165" cy="54" r="8" fill="#E11D48"/>
+      <text x="165" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">Day 0: Discovered</text>
+      <text x="165" y="78" text-anchor="middle" font-size="8.5" fill="#BE123C">No Patch Exists</text>
+
+      <text x="295" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#E11D48">HIGH RISK WINDOW</text>
+
+      <circle cx="425" cy="54" r="8" fill="#0D9488"/>
+      <text x="425" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">Vendor Patch</text>
+      <text x="425" y="78" text-anchor="middle" font-size="8.5" fill="#0F766E">CVE Published</text>
+
+      <circle cx="545" cy="54" r="7" fill="#15803D"/>
+      <text x="545" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">Systems Safe</text>
+      <text x="545" y="78" text-anchor="middle" font-size="8.5" fill="#334155">Users Update</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 3: Lifecycle of a Zero-Day flaw from discovery until vendor patching</div>
+
+  <h3 class="sub-head">3.2 Common Vulnerability Categories &amp; Fixes</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Vulnerability Type</th>
+        <th>Cause</th>
+        <th>Prevention Method</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Unpatched Software</strong></td>
+        <td>Ignoring OS, browser, or app security updates</td>
+        <td>Enable automatic patch management</td>
+      </tr>
+      <tr>
+        <td><strong>Misconfiguration</strong></td>
+        <td>Default admin passwords or open cloud buckets</td>
+        <td>Harden settings &amp; run security audits</td>
+      </tr>
+      <tr>
+        <td><strong>Buffer Overflow</strong></td>
+        <td>Writing too much data into fixed C/C++ memory</td>
+        <td>Use memory-safe languages &amp; bounds checks</td>
+      </tr>
+      <tr>
+        <td><strong>Supply Chain Flaw</strong></td>
+        <td>Malicious code hidden in trusted 3rd-party libraries</td>
+        <td>Verify package signatures &amp; dependencies</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 3: Frequent system vulnerabilities and their engineering solutions</div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">5</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: ROOTKITS, BOTNETS & FILELESS ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <span class="sec-title">Advanced Malware: Rootkits, Botnets &amp; Fileless Attacks</span>
+  </div>
+
+  <p class="txt">
+    While basic viruses are easily caught by traditional signature-based antivirus scanners, modern attackers engineer stealthy malware built to hide inside system memory or turn thousands of ordinary computers into coordinated attack armies.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="28" width="132" height="58" rx="6" fill="#0F172A"/>
+      <text x="86" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Attacker (C2)</text>
+      <text x="86" y="70" text-anchor="middle" font-size="8.5" fill="#99F6E4">Command &amp; Control</text>
+
+      <line x1="152" y1="57" x2="210" y2="25" stroke="#1D4ED8" stroke-width="1.6"/>
+      <line x1="152" y1="57" x2="210" y2="57" stroke="#1D4ED8" stroke-width="1.6"/>
+      <line x1="152" y1="57" x2="210" y2="89" stroke="#1D4ED8" stroke-width="1.6"/>
+
+      <rect x="212" y="10" width="150" height="26" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
+      <text x="287" y="27" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Zombie PC #1 (Infected)</text>
+      <rect x="212" y="44" width="150" height="26" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
+      <text x="287" y="61" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Zombie IoT Camera #2</text>
+      <rect x="212" y="78" width="150" height="26" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
+      <text x="287" y="95" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Zombie Laptop #N</text>
+
+      <line x1="362" y1="23" x2="430" y2="57" stroke="#E11D48" stroke-width="1.8"/>
+      <line x1="362" y1="57" x2="430" y2="57" stroke="#E11D48" stroke-width="1.8"/>
+      <line x1="362" y1="91" x2="430" y2="57" stroke="#E11D48" stroke-width="1.8"/>
+
+      <rect x="432" y="26" width="152" height="62" rx="6" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+      <text x="508" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">Target Server</text>
+      <text x="508" y="68" text-anchor="middle" font-size="9" fill="#334155">Overwhelmed by DDoS</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 4: Botnet architecture where infected devices obey a remote Command-and-Control server</div>
+
+  <h3 class="sub-head">4.1 Stealth Malware Technologies</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Threat</th>
+        <th>How It Hides or Operates</th>
+        <th>Detection &amp; Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Botnet (Zombies)</strong></td>
+        <td>Links thousands of hijacked PCs &amp; IoT cameras to send spam or DDoS floods</td>
+        <td>Block suspicious C2 outbound IPs &amp; update IoT firmware</td>
+      </tr>
+      <tr>
+        <td><strong>Rootkit</strong></td>
+        <td>Modifies OS kernel files to hide malicious processes from Task Manager</td>
+        <td>Secure Boot (UEFI) &amp; offline clean OS reinstallation</td>
+      </tr>
+      <tr>
+        <td><strong>Fileless Malware</strong></td>
+        <td>Runs directly inside RAM using PowerShell without saving <code>.exe</code> files on disk</td>
+        <td>Behavioral EDR monitoring &amp; restricting PowerShell scripts</td>
+      </tr>
+      <tr>
+        <td><strong>Logic Bomb</strong></td>
+        <td>Remains silent until a specific date, time, or user deletion triggers sabotage</td>
+        <td>Code reviews, change logs, &amp; separation of duties</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 4: Advanced stealth malware mechanisms and defensive countermeasures</div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">6</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: WIRELESS, MOBILE & IOT ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <span class="sec-title">Wireless, Mobile, and IoT Device Security</span>
+  </div>
+
+  <p class="txt">
+    Laptops, smartphones, and smart Internet of Things (IoT) devices rely on wireless radio signals that anyone nearby can intercept if left unprotected. Securing wireless networks and mobile apps is essential for everyday student safety in cafes, airports, and university campuses.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="28" width="118" height="58" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="73" y="53" text-anchor="middle" font-size="10" font-weight="700">Student Laptop</text>
+      <text x="73" y="70" text-anchor="middle" font-size="8.8" fill="#64748B">Public Cafe Wi-Fi</text>
+
+      <!-- Unsafe Evil Twin Path -->
+      <line x1="132" y1="42" x2="215" y2="25" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <rect x="216" y="8" width="166" height="36" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
+      <text x="299" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">Evil Twin Fake Wi-Fi</text>
+      <text x="299" y="37" text-anchor="middle" font-size="8.3" fill="#334155">Sniffs Unencrypted Traffic</text>
+
+      <!-- Safe VPN Path -->
+      <line x1="132" y1="72" x2="215" y2="85" stroke="#0D9488" stroke-width="2"/>
+      <rect x="216" y="64" width="166" height="40" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+      <text x="299" y="81" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">Encrypted VPN + HTTPS</text>
+      <text x="299" y="95" text-anchor="middle" font-size="8.3" fill="#334155">Attacker Sees Only Ciphertext</text>
+
+      <line x1="382" y1="84" x2="450" y2="57" stroke="#0D9488" stroke-width="2"/>
+      <rect x="452" y="28" width="134" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="519" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">University Portal</text>
+      <text x="519" y="69" text-anchor="middle" font-size="8.5" fill="#334155">Safe Connection</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 5: Evil Twin fake hotspot risk on public Wi-Fi versus encrypted VPN + HTTPS protection</div>
+
+  <h3 class="sub-head">5.1 Wi-Fi Standards, Mobile Apps, and Smart IoT Safety</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Wi-Fi / Device Standard</th>
+        <th>Encryption Type</th>
+        <th>Security Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>WEP / WPA (Legacy)</strong></td>
+        <td>Weak RC4 stream cipher</td>
+        <td>Broken — cracked in seconds; never use</td>
+      </tr>
+      <tr>
+        <td><strong>WPA2-PSK (AES)</strong></td>
+        <td>AES-CCMP</td>
+        <td>Good for home use with strong 16+ char Wi-Fi passwords</td>
+      </tr>
+      <tr>
+        <td><strong>WPA3 (Modern)</strong></td>
+        <td>SAE (Simultaneous Auth of Equals)</td>
+        <td>Strongest — stops offline password guessing &amp; public snooping</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 5: Evolution of wireless security standards from WEP to WPA3</div>
+
+  <ul class="clean-ul">
+    <li><strong>Mobile &amp; IoT Hygiene:</strong> Always change default router/camera passwords, isolate smart home gadgets on a separate guest Wi-Fi network, and review smartphone app permissions (camera, microphone, location).</li>
+  </ul>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">7</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8: DATA STATES, PKI & SIGNATURES ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <span class="sec-title">Data Protection: Encryption States, PKI &amp; Signatures</span>
+  </div>
+
+  <p class="txt">
+    Protecting information requires defending it across all three lifecycle states: <strong>Data at Rest</strong> (stored on drives), <strong>Data in Transit</strong> (moving across networks), and <strong>Data in Use</strong> (processed inside active RAM). Alongside encryption, <strong>Digital Signatures</strong> and <strong>Public Key Infrastructure (PKI)</strong> prove who created a file or website and guarantee it was never altered.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="110" viewBox="0 0 600 110" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="20" width="124" height="68" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="74" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Original Document</text>
+      <text x="74" y="64" text-anchor="middle" font-size="8.6" fill="#334155">Hashed via SHA-256</text>
+
+      <line x1="136" y1="54" x2="162" y2="54" stroke="#1D4ED8" stroke-width="1.8"/>
+      <polygon points="162,50 169,54 162,58" fill="#1D4ED8"/>
+
+      <rect x="170" y="20" width="144" height="68" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="242" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Signed with Private Key</text>
+      <text x="242" y="64" text-anchor="middle" font-size="8.6" fill="#334155">Creates Digital Signature</text>
+
+      <line x1="314" y1="54" x2="340" y2="54" stroke="#0D9488" stroke-width="1.8"/>
+      <polygon points="340,50 347,54 340,58" fill="#0D9488"/>
+
+      <rect x="348" y="20" width="238" height="68" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+      <text x="467" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Receiver Verifies with Public Key</text>
+      <text x="467" y="62" text-anchor="middle" font-size="8.8" fill="#111827">Proves Authenticity + Integrity</text>
+      <text x="467" y="76" text-anchor="middle" font-size="8.4" fill="#15803D">(Non-Repudiation Guaranteed)</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 6: Digital signature workflow guaranteeing sender identity and file integrity</div>
+
+  <h3 class="sub-head">6.1 Securing Data Across All Three States</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Data State</th>
+        <th>Where Data Lives</th>
+        <th>Protection Technology</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Data at Rest</strong></td>
+        <td>SSDs, USB drives, cloud storage, databases</td>
+        <td>Full-disk encryption (BitLocker, FileVault, AES-256)</td>
+      </tr>
+      <tr>
+        <td><strong>Data in Transit</strong></td>
+        <td>Wi-Fi, Internet cables, API calls, emails</td>
+        <td>TLS 1.3 (<code>HTTPS</code>), VPN tunnels, SSH</td>
+      </tr>
+      <tr>
+        <td><strong>Data in Use</strong></td>
+        <td>CPU cache and active system RAM</td>
+        <td>OS process isolation, least privilege, hardware enclaves</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 6: Security controls protecting digital data at rest, in transit, and in use</div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">8</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9: FIREWALLS, DMZ & SIEM ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <span class="sec-title">Firewalls, DMZ Architecture, VPNs &amp; SIEM</span>
+  </div>
+
+  <p class="txt">
+    Organizations separate public-facing websites from private internal databases using a <strong>DMZ (Demilitarized Zone)</strong> protected by dual firewalls. Even if an attacker compromises a public web server inside the DMZ, an inner firewall blocks them from reaching sensitive internal records.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="30" width="84" height="54" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
+      <text x="50" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">Internet</text>
+      <text x="50" y="69" text-anchor="middle" font-size="8.4" fill="#334155">External Users</text>
+
+      <line x1="92" y1="57" x2="112" y2="57" stroke="#0F172A" stroke-width="1.6"/>
+      <rect x="113" y="24" width="90" height="66" rx="5" fill="#0F172A"/>
+      <text x="158" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Outer</text>
+      <text x="158" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99F6E4">Firewall</text>
+
+      <line x1="203" y1="57" x2="223" y2="57" stroke="#1D4ED8" stroke-width="1.6"/>
+      <rect x="224" y="18" width="136" height="78" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <text x="292" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">DMZ Zone</text>
+      <text x="292" y="59" text-anchor="middle" font-size="8.8" fill="#334155">Public Web &amp; Mail</text>
+      <text x="292" y="74" text-anchor="middle" font-size="8.8" fill="#334155">Servers (Isolated)</text>
+
+      <line x1="360" y1="57" x2="380" y2="57" stroke="#0F172A" stroke-width="1.6"/>
+      <rect x="381" y="24" width="90" height="66" rx="5" fill="#0F172A"/>
+      <text x="426" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Inner</text>
+      <text x="426" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99F6E4">Firewall</text>
+
+      <line x1="471" y1="57" x2="491" y2="57" stroke="#15803D" stroke-width="1.6"/>
+      <rect x="492" y="24" width="98" height="66" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+      <text x="541" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">Private LAN</text>
+      <text x="541" y="68" text-anchor="middle" font-size="8.5" fill="#334155">Core Database</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 7: Enterprise DMZ network architecture isolating public servers from private databases</div>
+
+  <h3 class="sub-head">7.1 Core Network Security Appliances</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Security Tool</th>
+        <th>Primary Role</th>
+        <th>How It Protects Systems</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Next-Gen Firewall (NGFW)</strong></td>
+        <td>Traffic gatekeeper</td>
+        <td>Filters ports, IP addresses, and inspects application payloads</td>
+      </tr>
+      <tr>
+        <td><strong>VPN (Virtual Private Network)</strong></td>
+        <td>Encrypted remote tunnel</td>
+        <td>Allows remote staff and students to reach private networks safely</td>
+      </tr>
+      <tr>
+        <td><strong>SIEM System</strong></td>
+        <td>Central log analyzer</td>
+        <td>Collects logs from all devices to spot coordinated attacks early</td>
+      </tr>
+      <tr>
+        <td><strong>Network Segmentation</strong></td>
+        <td>VLAN isolation</td>
+        <td>Keeps guest Wi-Fi, IoT, and critical servers separated</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 7: Essential network security systems used in modern enterprises</div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">9</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 10: FORENSICS, AI & CAREERS ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">08</span>
+    <span class="sec-title">Digital Forensics, AI Threats &amp; Cyber Careers</span>
+  </div>
+
+  <p class="txt">
+    When a cybercrime occurs, <strong>Digital Forensics</strong> specialists collect, preserve, and analyze electronic evidence from hard drives, memory, and network logs while maintaining a strict <em>Chain of Custody</em> so evidence stays valid in court. Meanwhile, Artificial Intelligence is reshaping security on both sides—attackers use AI for convincing voice deepfakes, while defenders use AI to detect anomalies in milliseconds.
+  </p>
+
+  <div class="diag-card">
+    <svg width="100%" height="96" viewBox="0 0 600 96" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="18" width="128" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="78" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">1. Identification</text>
+      <text x="78" y="59" text-anchor="middle" font-size="8.6" fill="#334155">Locate Affected Devices</text>
+
+      <line x1="142" y1="47" x2="158" y2="47" stroke="#1D4ED8" stroke-width="1.6"/>
+      <polygon points="158,43 164,47 158,51" fill="#1D4ED8"/>
+
+      <rect x="165" y="18" width="128" height="58" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+      <text x="229" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">2. Preservation</text>
+      <text x="229" y="59" text-anchor="middle" font-size="8.6" fill="#334155">Bit-for-Bit Disk Image</text>
+
+      <line x1="293" y1="47" x2="309" y2="47" stroke="#0D9488" stroke-width="1.6"/>
+      <polygon points="309,43 315,47 309,51" fill="#0D9488"/>
+
+      <rect x="316" y="18" width="128" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="380" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">3. Analysis</text>
+      <text x="380" y="59" text-anchor="middle" font-size="8.6" fill="#334155">Reconstruct Timeline</text>
+
+      <line x1="444" y1="47" x2="460" y2="47" stroke="#15803D" stroke-width="1.6"/>
+      <polygon points="460,43 466,47 460,51" fill="#15803D"/>
+
+      <rect x="467" y="18" width="120" height="58" rx="6" fill="#0F172A"/>
+      <text x="527" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4. Reporting</text>
+      <text x="527" y="59" text-anchor="middle" font-size="8.6" fill="#99F6E4">Legal Evidence File</text>
+    </svg>
+  </div>
+  <div class="diag-cap">Figure 8: Four standard phases of a Digital Forensics investigation</div>
+
+  <h3 class="sub-head">8.1 Cyber Security Career Paths for IT Students</h3>
+  <table class="mod-table">
+    <thead>
+      <tr>
+        <th>Career Role</th>
+        <th>Daily Responsibilities</th>
+        <th>Core Skills Needed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SOC Analyst</strong></td>
+        <td>Monitors real-time security alerts &amp; investigates incidents</td>
+        <td>Networking, SIEM tools, Linux, log analysis</td>
+      </tr>
+      <tr>
+        <td><strong>Penetration Tester</strong></td>
+        <td>Legally tests apps and networks to discover weaknesses</td>
+        <td>Python/Bash, web security, ethical hacking</td>
+      </tr>
+      <tr>
+        <td><strong>Security Engineer</strong></td>
+        <td>Builds firewalls, Zero Trust policies, and encryption systems</td>
+        <td>Cloud security, IAM, network architecture</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diag-cap">Table 8: High-demand cyber security career pathways in modern IT</div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 11: CONCLUSION & REFERENCES ==================== -->
+<div class="page">
+  <div class="top-bar">
+    <span class="tb-left">Cyber Security Report</span>
+    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">09</span>
+    <span class="sec-title">Conclusion</span>
+  </div>
+
+  <p class="txt">
+    Cyber Security is a dynamic, essential discipline that protects the trust, privacy, and stability of our digital world. As explored throughout this report, defending modern systems goes far beyond installing basic antivirus software—it requires understanding <strong>cyber risk management</strong>, knowing how different <strong>threat actors</strong> operate, and closing software weaknesses promptly before <strong>zero-day exploits</strong> or <strong>botnets</strong> can take advantage of them.
+  </p>
+  <p class="txt">
+    By combining strong wireless standards (<strong>WPA3</strong>), encrypted data across every state (<strong>AES-256</strong>, <strong>TLS</strong>, and <strong>Digital Signatures</strong>), layered <strong>DMZ firewalls</strong>, and disciplined human habits—such as unique passwords, MFA, and verified updates—students and organizations can achieve lasting digital resilience. Furthermore, mastering these foundations opens exciting careers in ethical hacking, security engineering, and digital forensics.
+  </p>
+
+  <div class="sec-head" style="margin-top: 14px;">
+    <span class="sec-num">10</span>
+    <span class="sec-title">References</span>
+  </div>
+
+  <p class="ref-row">[1] National Institute of Standards and Technology (NIST). (2024). <em>NIST Cybersecurity Framework (CSF) 2.0 &amp; Risk Management Guide (SP 800-30)</em>. U.S. Department of Commerce. https://www.nist.gov/cyberframework</p>
+  <p class="ref-row">[2] Jamaladeen, R. (2026). <em>Computer Essential – Lecture Notes: Principles of Cyber Security</em>. Department of IT, Stage 1, Akre Technical Institute.</p>
+  <p class="ref-row">[3] Ciampa, M. (2024). <em>CompTIA Security+ Guide to Network Security Fundamentals</em> (8th ed.). Cengage Learning.</p>
+  <p class="ref-row">[4] Cybersecurity and Infrastructure Security Agency (CISA). (2025). <em>Securing Wireless Networks, IoT Devices, and Patch Management</em>. https://www.cisa.gov/</p>
+  <p class="ref-row">[5] Cisco Networking Academy. (2025). <em>Introduction to Cybersecurity: Network Defense and Digital Forensics</em>. https://www.netacad.com/</p>
+  <p class="ref-row">[6] OWASP Foundation. (2025). <em>Application Security Verification Standard &amp; Top 10 Risks</em>. https://owasp.org/</p>
+
+  <div class="callout" style="margin-top: 16px;">
+    <h4>Document Verification</h4>
+    <p>
+      Prepared by <strong>Husam Ibrahim</strong> (IT Department &mdash; Stage 1, Akre Technical Institute, Akre Institute for Applied Sciences) for <strong>Computer Essential</strong>. Supervised by <strong>Miss. Rondik Jamaladeen</strong>.
+    </p>
+  </div>
+
+  <div class="bottom-bar">
+    <span>Prepared by Husam Ibrahim</span>
+    <span class="pg-pill">11</span>
+  </div>
+</div>
+
 </body>
 </html>
