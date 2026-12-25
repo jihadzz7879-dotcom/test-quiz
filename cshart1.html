@@ -1,1365 +1,1320 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyber Security Report - Husam Ibrahim</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
-
-    :root {
-      --slate-dark: #0F172A;
-      --slate: #334155;
-      --muted: #64748B;
-      --cobalt: #1D4ED8;
-      --cobalt-dark: #1E3A8A;
-      --teal: #0D9488;
-      --teal-soft: #F0FDFA;
-      --blue-soft: #EFF6FF;
-      --border: #CBD5E1;
-      --white: #FFFFFF;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #E2E8F0;
-      color: var(--slate-dark);
-      font-size: 11pt;
-      line-height: 1.48;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    /* Screen-only Download Toolbar */
-    .pdf-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
-    }
-
-    .pdf-toolbar span {
-      font-size: 10pt;
-      font-weight: 500;
-    }
-
-    .pdf-btn {
-      background: #0D9488;
-      color: #FFFFFF;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 6px;
-      font-size: 10pt;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pdf-btn:hover {
-      background: #0F766E;
-    }
-
-    /* Pure White A4 Page */
-    .page {
-      width: 210mm;
-      height: 296mm;
-      background: var(--white);
-      margin: 16px auto;
-      padding: 14mm 17mm 12mm 17mm;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-      overflow: hidden;
-      page-break-after: always;
-      break-after: page;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .page:last-of-type {
-      page-break-after: auto;
-      break-after: auto;
-    }
-
-    /* Top Accent Stripe & Running Header (Pages 2-11) */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 7px;
-      border-bottom: 2px solid var(--cobalt);
-      margin-bottom: 14px;
-      flex-shrink: 0;
-    }
-
-    .top-bar .tb-left {
-      font-size: 8.8pt;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--cobalt-dark);
-      text-transform: uppercase;
-    }
-
-    .top-bar .tb-right {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: var(--teal);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Bottom Footer (Pages 2-11) */
-    .bottom-bar {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid #E2E8F0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 9pt;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .bottom-bar .pg-pill {
-      background: var(--slate-dark);
-      color: #FFFFFF;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-size: 8.8pt;
-    }
-
-    /* Cover Page Styles */
-    .cover-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding-bottom: 14px;
-      border-bottom: 2.5px solid var(--teal);
-    }
-
-    .cover-inst {
-      font-size: 10.8pt;
-      font-weight: 700;
-      color: var(--slate-dark);
-      line-height: 1.65;
-    }
-
-    .cover-inst span {
-      color: var(--cobalt);
-      font-weight: 800;
-    }
-
-    .cover-hero {
-      margin: 12mm auto 6mm auto;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .cover-badge {
-      display: inline-block;
-      background: var(--blue-soft);
-      color: var(--cobalt-dark);
-      border: 1px solid #BFDBFE;
-      padding: 4px 14px;
-      border-radius: 20px;
-      font-size: 9.5pt;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .cover-title {
-      font-size: 30pt;
-      font-weight: 800;
-      color: var(--slate-dark);
-      letter-spacing: -0.4px;
-      line-height: 1.15;
-    }
-
-    .cover-title span {
-      color: var(--cobalt);
-    }
-
-    .cover-sub {
-      margin-top: 8px;
-      font-size: 12pt;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .cover-meta-grid {
-      margin-top: auto;
-      border: 1.5px solid #CBD5E1;
-      border-top: 4px solid var(--cobalt);
-      border-radius: 10px;
-      padding: 18px 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      background: #FFFFFF;
-    }
-
-    .meta-item small {
-      display: block;
-      font-size: 8.8pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--teal);
-      margin-bottom: 4px;
-    }
-
-    .meta-item strong {
-      font-size: 12pt;
-      font-weight: 700;
-      color: var(--slate-dark);
-    }
-
-    .cover-date {
-      text-align: center;
-      font-size: 10pt;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* Section Headings */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 9px;
-      flex-shrink: 0;
-    }
-
-    .sec-num {
-      background: var(--cobalt);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 11pt;
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-
-    .sec-title {
-      font-size: 15pt;
-      font-weight: 800;
-      color: var(--slate-dark);
-    }
-
-    h3.sub-head {
-      font-size: 11.5pt;
-      font-weight: 700;
-      color: var(--cobalt-dark);
-      margin: 8px 0 4px 0;
-      flex-shrink: 0;
-    }
-
-    p.txt {
-      font-size: 10.6pt;
-      color: var(--slate);
-      margin-bottom: 8px;
-      text-align: justify;
-      line-height: 1.46;
-    }
-
-    /* TOC Styles */
-    .toc-wrap {
-      margin-top: 4px;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 8px 14px;
-      background: #FFFFFF;
-    }
-
-    .toc-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 4px;
-      border-bottom: 1px solid #F1F5F9;
-      font-size: 10.5pt;
-      font-weight: 600;
-      color: var(--slate-dark);
-    }
-
-    .toc-item:last-child {
-      border-bottom: none;
-    }
-
-    .toc-pg {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border: 1px solid #99F6E4;
-      font-weight: 700;
-      font-size: 9.2pt;
-      padding: 1px 9px;
-      border-radius: 10px;
-    }
-
-    /* 3-Column Strip */
-    .strip-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-      flex-shrink: 0;
-    }
-
-    .strip-card {
-      border: 1px solid #CBD5E1;
-      border-left: 3.5px solid var(--teal);
-      border-radius: 6px;
-      padding: 9px 11px;
-      background: #FFFFFF;
-    }
-
-    .strip-card h4 {
-      font-size: 9.8pt;
-      font-weight: 700;
-      color: var(--cobalt-dark);
-      margin-bottom: 3px;
-    }
-
-    .strip-card p {
-      font-size: 9pt;
-      color: var(--muted);
-      line-height: 1.38;
-    }
-
-    /* 2x2 Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin: 6px 0 8px 0;
-      flex-shrink: 0;
-    }
-
-    .box-card {
-      border: 1px solid #CBD5E1;
-      border-radius: 7px;
-      padding: 9px 11px;
-      background: #FFFFFF;
-    }
-
-    .box-card h4 {
-      font-size: 10pt;
-      font-weight: 700;
-      color: var(--cobalt-dark);
-      margin-bottom: 3px;
-    }
-
-    .box-card p {
-      font-size: 9.4pt;
-      color: var(--slate);
-      line-height: 1.38;
-    }
-
-    /* Diagram Container */
-    .diag-card {
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin: 6px 0 4px 0;
-      background: #FFFFFF;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .diag-cap {
-      text-align: center;
-      font-size: 9.2pt;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 8px;
-      flex-shrink: 0;
-    }
-
-    /* Sleek Modern Tables */
-    table.mod-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      margin: 6px 0 4px 0;
-      font-size: 9.5pt;
-      border: 1px solid #CBD5E1;
-      border-radius: 7px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    table.mod-table th {
-      background: var(--slate-dark);
-      color: #FFFFFF;
-      font-weight: 700;
-      padding: 7px 10px;
-      text-align: left;
-      border-bottom: 2px solid var(--teal);
-    }
-
-    table.mod-table td {
-      padding: 6.5px 10px;
-      border-bottom: 1px solid #E2E8F0;
-      color: var(--slate);
-      vertical-align: top;
-      line-height: 1.36;
-    }
-
-    table.mod-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    table.mod-table tr:nth-child(even) td {
-      background: #F8FAFC;
-    }
-
-    ul.clean-ul {
-      padding-left: 19px;
-      margin: 4px 0 8px 0;
-      font-size: 10.2pt;
-      color: var(--slate);
-      line-height: 1.44;
-    }
-
-    ul.clean-ul li {
-      margin-bottom: 4px;
-    }
-
-    .callout {
-      border: 1px solid #99F6E4;
-      background: var(--teal-soft);
-      border-left: 4px solid var(--teal);
-      border-radius: 6px;
-      padding: 9px 13px;
-      margin-top: 8px;
-      flex-shrink: 0;
-    }
-
-    .callout h4 {
-      font-size: 10pt;
-      font-weight: 700;
-      color: #0F766E;
-      margin-bottom: 3px;
-    }
-
-    .callout p {
-      font-size: 9.6pt;
-      color: var(--slate-dark);
-      line-height: 1.4;
-    }
-
-    .ref-row {
-      font-size: 10pt;
-      color: var(--slate);
-      margin-bottom: 8px;
-      line-height: 1.44;
-    }
-
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9em;
-      color: var(--cobalt-dark);
-      font-weight: 600;
-    }
-
-    @media print {
-      @page {
-        size: A4;
-        margin: 0;
-      }
-      .pdf-toolbar {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF;
-      }
-      .page {
-        margin: 0;
-        box-shadow: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>فێربوونا For Loop د C# دا — ٢٠ پرسیارێن ئەزموونێ</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: #f6f7f9; color: #0f172a; line-height: 1.75; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 64px; }
+  header { padding-bottom: 24px; border-bottom: 1px solid #e2e8f0; margin-bottom: 28px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .nav a { text-decoration: none; color: #0369a1; background: #e0f2fe; padding: 6px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 6px 0 10px; line-height: 1.3; }
+  h2 { font-size: 1.45rem; margin: 38px 0 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+  h3 { font-size: 1.08rem; margin: 6px 0 10px; line-height: 1.45; }
+  p { margin: 8px 0; }
+  ol { margin: 10px 0 0; padding-right: 20px; }
+  ol li { margin-bottom: 6px; font-size: 0.94rem; color: #334155; }
+  .muted { color: #475569; font-size: 0.94rem; }
+  .kicker { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+  .sub-label { font-size: 0.78rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  .code, .out, .mini-code { direction: ltr; text-align: left; font-family: "IBM Plex Mono", Consolas, Menlo, monospace; font-size: 13px; border-radius: 10px; padding: 14px; overflow-x: auto; margin: 10px 0; white-space: pre; }
+  .code { background: #0f172a; color: #f8fafc; }
+  .out { background: #020617; color: #6ee7b7; margin-top: 4px; }
+  .mini-code { background: #f8fafc; color: #0f172a; border: 1px solid #e2e8f0; padding: 10px; font-size: 12px; }
+  .mini-code.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .mini-code.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .tip { background: #f0f9ff; border: 1px solid #bae6fd; padding: 12px 14px; border-radius: 10px; margin-top: 12px; font-size: 0.92rem; }
+  .warn { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 10px; margin-top: 10px; font-size: 0.92rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+  .lbl-bad { font-size: 0.78rem; color: #be123c; font-weight: 700; margin-bottom: 4px; }
+  .lbl-ok { font-size: 0.78rem; color: #047857; font-weight: 700; margin-bottom: 4px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin: 16px 0 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button, .reset-btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 14px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.88rem; }
+  .filters button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .score { font-size: 0.9rem; color: #334155; font-weight: 600; }
+  .diff-easy { color: #047857; }
+  .diff-medium { color: #b45309; }
+  .diff-hard { color: #be123c; }
+  .trap-text { color: #b45309; }
+  .q-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .q-status { font-size: 0.82rem; font-weight: 700; }
+  .q-status.ok { color: #047857; }
+  .q-status.bad { color: #be123c; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 12px 0; }
+  .opt-btn { width: 100%; text-align: right; font-family: inherit; font-size: 0.92rem; padding: 11px 14px; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .opt-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .opt-btn.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+  .opt-btn.wrong { background: #fef2f2; border-color: #f43f5e; color: #9f1239; font-weight: 600; }
+  details { margin-top: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+  summary { cursor: pointer; color: #0369a1; font-weight: 700; font-size: 0.92rem; }
+  .ans-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.93rem; }
+  .ans-code { font-family: "IBM Plex Mono", Consolas, monospace; color: #065f46; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+  .trace-wrap { overflow-x: auto; margin-top: 8px; }
+  .trace { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; font-size: 0.82rem; }
+  .trace th, .trace td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; }
+  .trace th { background: #f1f5f9; color: #475569; font-weight: 700; }
+  .mono { font-family: "IBM Plex Mono", Consolas, monospace; }
+  .var-cell { text-align: left !important; color: #0369a1; white-space: nowrap; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #e2e8f0; text-align: center; color: #64748b; font-size: 0.88rem; }
+</style>
 </head>
 <body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">رێبەرێ ئەزموونا C# · بادینی · هەمی ١١ وێنێن ماموستای</div>
+      <h1>فێربوونا For Loop د C# دا</h1>
+      <p class="muted">شروڤەیا تەماما For Loop، Nested Loop، سێگۆشە، هەرەم، break، continue، Factorial + تەڵێن ئەزموونێ + ٢٠ پرسیار (٥ ساناهي، ٥ ناڤنجي، ١٠ زحمەت) دگەل وەلام و شروڤەکرنێ.</p>
+      <nav class="nav">
+        <a href="#thinking">٤ پێنگاڤێن هزرکرنێ</a>
+        <a href="#lessons">٦ وانێن سەرەکی</a>
+        <a href="#traps">٨ تەڵێن ماموستای</a>
+        <a href="#questions">٢٠ پرسیارێن ئەزموونێ</a>
+      </nav>
+    </header>
 
-<div class="pdf-toolbar">
-  <span>Cyber Security Report — Husam Ibrahim (11 Pages) | Choose <strong>Save as PDF</strong> &amp; Margins: <strong>None</strong></span>
-  <button class="pdf-btn" onclick="window.print()">Download / Save as PDF</button>
-</div>
+    <h2 id="thinking">١. چاوا هزر بکەی؟ (٤ پێنگاڤێن حەلکرنێ)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="kicker">پێنگاڤا ٠١</div>
+        <h3>سێ بەشێن سەرێ for دیار بکە</h3>
+        <p class="muted">ژ کیرێ دەست پێدکەت؟ کەنگی رادوەستیت؟ چەند دگوهۆڕیت؟</p>
+        <p>بەریا هەر تشتەکی سێ پشکان ب چاڤێ خۆ ڤەبڕە: Start (دەستپێک)، Condition (مەرج)، Step (زێدەکرن یان کێمکرن). هوشیاری `&lt;` و `&lt;=` بە!</p>
+        <pre class="mini-code">i = 1; i &lt;= 5; i++  ←  واتە ١ هەتا ٥ (٥ جاران)</pre>
+      </div>
+      <div class="card">
+        <div class="kicker">پێنگاڤا ٠٢</div>
+        <h3>خشتێ چاڤدێریێ (Dry-Run Table) چێکە</h3>
+        <p class="muted">د ناڤ هەر زڤڕۆکەکێ دا بهێن i و j و f چنە؟</p>
+        <p>ل سەر پەڕێ ئەزموونێ ب قەلەمی خشتەکێ بچووک چێکە. هەر جارێ بهێن گۆڕاوەکان بنڤیسە. مێشکێ خۆ تنێ ل سەر خەیاڵێ نەهێلە.</p>
+        <pre class="mini-code">i=1 → j=1 | i=2 → j=1,2 | i=3 → j=1,2,3</pre>
+      </div>
+      <div class="card">
+        <div class="kicker">پێنگاڤا ٠٣</div>
+        <h3>هوشیاری Write و WriteLine بە</h3>
+        <p class="muted">چاپکرن دێ ل سەر هەمان هێل بیت یان دێ چیتە هێلا نوو؟</p>
+        <p>`Console.Write` تشتان ل تەنشت ئێک دنڤیسیت، بەلێ `Console.WriteLine` پشتی نڤیسینێ دچیتە هێلا خوارێ. ئەڤە فەرقێ د ناڤبەرا شێوێن جودا دا چێدکەت.</p>
+        <pre class="mini-code">Write(&quot;@&quot;) د ناڤ j دا  +  WriteLine() ل دەرڤەی j</pre>
+      </div>
+      <div class="card">
+        <div class="kicker">پێنگاڤا ٠٤</div>
+        <h3>تەڵێن ڤەشارتی بپشکنە</h3>
+        <p class="muted">ئەرێ `break` یان `continue`، `j = 0`، یان `;` هەیە؟</p>
+        <p>ل دووماهیکێ سەرەڕای بەرنامەی سەحکێ: ئەرێ `if` بەری `WriteLine` یە یان پشتی وێ؟ ئەرێ `f` ب `1` دەستپێدکەت یان `0`؟ ئەرێ `i &lt; x` یە یان `i &lt;= x`؟</p>
+        <pre class="mini-code">Factorial ب i &lt; 6 دبیتە 120 نەک 720!</pre>
+      </div></div>
 
-<!-- ==================== PAGE 1: COVER PAGE ==================== -->
-<div class="page">
-  <div class="cover-header">
-    <div class="cover-inst">
-      <span>AKRE INSTITUTE FOR APPLIED SCIENCES</span><br />
-      AKRE TECHNICAL INSTITUTE<br />
-      IT DEPARTMENT &mdash; STAGE 1
+    <h2 id="lessons">٢. وانێن سەرەکی (ژ وێنێن ماموستای)</h2>
+    
+      <article class="card lesson-card">
+        <div class="kicker">بابەتێ ٠١ · ژ وێنێ ماموستای: i &lt; 2 و j &lt;= 10</div>
+        <h3>بناغەیا Nested For Loop (لۆپ د ناڤ لۆپێ دا)</h3>
+        <p class="muted">لۆپێ دەرڤە (i) رێزێن ستوونی کۆنتڕۆل دکەت و لۆپێ ناڤێ (j) د ناڤ هەر زڤڕۆکەکا i دا ژ سەری هەتا دووماهیکێ دزڤڕیت.</p>
+        <pre class="code">for (int i = 1; i &lt; 2; i++)
+{
+    for (int j = 1; j &lt;= 10; j++)
+    {
+        Console.WriteLine(&quot;Nested For Loop&quot;);
+    }
+}
+Console.ReadKey();</pre>
+        <div class="sub-label">Output (دەرئەنجام):</div>
+        <pre class="out">Nested For Loop  (1)
+Nested For Loop  (2)
+Nested For Loop  (3)
+...
+Nested For Loop  (10)
+← سەرجەم: تنێ 10 جار چاپ دبیت!</pre>
+        <ol><li>لۆپێ دەرڤە ب `i = 1` دەست پێدکەت. مەرج `1 &lt; 2` راستە (True)، لەوا دچیتە ژوور.</li><li>ل ژوور لۆپێ ناڤێ هەیە: `j` ژ `1` هەتا `10` دزڤڕیت و ١٠ جاران رستەیا `&quot;Nested For Loop&quot;` ل سەر هێلێن جودا چاپ دکەت.</li><li>پشتی `j` خلاس دبیت، دزڤڕیتە سەر `i++` و `i` دبیتە `2`. مەرجێ `2 &lt; 2` خەلەتە (False)!</li><li>لەوا لۆپێ دەرڤە رادوەستیت. ئەگەر `i &lt;= 2` با دا ٢٠ جاران چاپ بیت، بەلێ ژ بەر `i &lt; 2` تنێ ١٠ جاران چاپ بوو!</li></ol>
+        <div class="tip"><strong>چاوا هزر بکەی:</strong> یاسایا زێڕین بۆ هژمارتنا جاران: (هژمارا زڤڕۆکێن i) × (هژمارا زڤڕۆکێن j). د ڤێرێ دا: 1 × 10 = 10.</div>
+        <div class="warn"><strong>تەڵا د وێنێ ماموستای دا: i &lt; 2 نەک i &lt;= 2:</strong> گەلەک قوتابی د ئەزموونێ دا بلەز دخوینن و دبێژن ٢ × ١٠ = ٢٠. بەلێ `i &lt; 2` واتە `i` تنێ دکاریت ببیتە `1`.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int i = 1; i &lt;= 2; i++)  // ئەڤە 20 جاران چاپ دکەت</pre></div>
+      </article>
+      <article class="card lesson-card">
+        <div class="kicker">بابەتێ ٠٢ · ژ وێنێ ماموستای: row = i ، col = j</div>
+        <h3>سێگۆشەیا هێمایا @ (جوداهیا j = 1 و j = 0)</h3>
+        <p class="muted">ژ بەر کو لۆپێ ناڤێ گرێدایە ب `i` (`j &lt;= i`)، د هەر رێزەکێ دا هژمارا هێمایان زێدە دبیت و شێوێ سێگۆشێ چێدبیت.</p>
+        <pre class="code">for (int i = 1; i &lt;= 5; i++) // row
+{
+    for (int j = 1; j &lt;= i; j++) // col
+    {
+        Console.Write(&quot;@&quot;);
+    }
+    Console.WriteLine();
+}
+Console.ReadKey();</pre>
+        <div class="sub-label">Output (دەرئەنجام):</div>
+        <pre class="out">@
+@@
+@@@
+@@@@
+@@@@@</pre>
+        <ol><li>`i` هژمارا رێزێ (Row) دیار دکەت: ژ رێزا ١ هەتا رێزا ٥.</li><li>د هەر رێزەکێ دا `j` ژ `1` هەتا `i` دزڤڕیت و هێمایا `@` ب `Console.Write` ل تەنشت ئێک چاپ دکەت.</li><li>دەمێ `j` خلاس دبیت، `Console.WriteLine()` یا بەتال دەرکەڤیت و دچیتە هێلا نوو بۆ رێزا بهێت.</li><li>د وێنێ دی یێ ماموستای دا (`IMG_1668`)، ماموستای `j = 0` نڤیسی بوو ل شوینا `j = 1` — ئەڤە دبیتە ئەگەرێ زێدەبوونا ئێک `@` د هەر رێزەکێ دا!</li></ol>
+        <div class="tip"><strong>چاوا هزر بکەی:</strong> هەر گاڤ ئەڤ هەڤکێشە ل هزرا تە بیت: د رێزا `i` دا، ئەگەر `j` ژ `1` دەستپێبکەت و هەتا `i` بچیت، هژمارا نیشانان `i` یە. ئەگەر ژ `0` دەستپێبکەت هەتا `i`، هژمار دبیتە `i + 1`!</div>
+        <div class="warn"><strong>ئاگاداربە ژ وێنێ IMG_1668 (j = 0; j &lt;= i):</strong> ل وێنێ دوویێ یێ ماموستای `for (int j = 0; j &lt;= i; j++)` هاتبوو نڤیسین! ئەنجام دبیتە: 2، 3، 4، 5، 6 هێمایێن `@` ل شوینا 1، 2، 3، 4، 5.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int j = 0; j &lt;= i; j++)  // رێزا ١ → @@  |  رێزا ٥ → @@@@@@ (٦ دانە)</pre></div>
+      </article>
+      <article class="card lesson-card">
+        <div class="kicker">بابەتێ ٠٣ · ژ وێنێ ماموستای: بۆشایی (n-i) و ستێر (z &lt; i*2)</div>
+        <h3>هەرەما ستێران * (لۆپێ بۆشاییان + لۆپێ ستێران)</h3>
+        <p class="muted">د شێوێن هەرەم دا، د ناڤ هەر رێزەکێ دا دوو لۆپێن جودا هەنە: ئێک بۆ بۆشاییان (Space) دا ستێران ببەتە ناڤەڕاست، و ئێک بۆ چاپکرنا ستێرێن * ب هژمارێن تاک (1, 3, 5, 7, 9).</p>
+        <pre class="code">int n = int.Parse(Console.ReadLine()); // بۆ نموونە 5
+
+for (int i = 1; i &lt;= n; i++) // row
+{
+    for (int j = 1; j &lt;= (n - i); j++) // for space
+    {
+        Console.Write(&quot; &quot;);
+    }
+    for (int z = 1; z &lt; i * 2; z++) // col
+    {
+        Console.Write(&quot;*&quot;);
+    }
+    Console.WriteLine();
+}</pre>
+        <div class="sub-label">Output (دەرئەنجام):</div>
+        <pre class="out">    *        (4 بۆشایی، 1 ستێر)
+   ***       (3 بۆشایی، 3 ستێر)
+  *****      (2 بۆشایی، 5 ستێر)
+ *******     (1 بۆشایی، 7 ستێر)
+*********    (0 بۆشایی، 9 ستێر)</pre>
+        <ol><li>لۆپێ `i` رێزان ژ `1` هەتا `n` دهژمێریت (د نموونێ دا `n = 5`).</li><li>لۆپێ `j` بۆشاییێن ل دەستێ چەپێ چاپ دکەت: `n - i`. د رێزا ١ دا `5 - 1 = 4` بۆشایی، و د رێزا ٥ دا `5 - 5 = 0` بۆشایی.</li><li>لۆپێ `z` ژ `1` هەتا کێمتر ژ `i * 2` دزڤڕیت! ئەو ژی واتە `2*i - 1` ستێر (هژمارێن تاک).</li><li>نموونە: بۆ `i = 3` ← `z &lt; 3*2` واتە `z &lt; 6` ← `z = 1, 2, 3, 4, 5` (٥ ستێر).</li></ol>
+        <div class="tip"><strong>چاوا هزر بکەی:</strong> هەر پرسیارەکا هەرەم بێت، تنێ ڤان دوو هاوکێشێن ساناهي بنڤیسە: بۆشایی = `n - i` ، ستێر = `(2 * i) - 1`. کۆیا هەمی ستێران د هەرەما `n` رێزی دا هەر گاڤ دکەتە `n × n` (بۆ n=5 دبیتە 25 ستێر)!</div>
+        <div class="warn"><strong>ئەگەر z &lt; i*2 ببیتە z &lt;= i*2؟:</strong> هەکە نیشانا یەکسانیێ (`&lt;=`) زێدە بیت، هژمارا ستێران دبیتە جووت (2, 4, 6, 8, 10) و هەرەم ل ناڤەڕاست ناهێتە رێکخستن.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int z = 1; z &lt; i * 2; z++)  // راست: 1, 3, 5, 7, 9 ستێر</pre></div>
+      </article>
+      <article class="card lesson-card">
+        <div class="kicker">بابەتێ ٠٤ · ژ وێنێ ماموستای: break ل i == 12</div>
+        <h3>فرمانا break (راوەستاندنا تەماما لۆپی)</h3>
+        <p class="muted">دەمێ بەرنامە دگەهیتە `break;`، ب تەمامی ژ لۆپی دەردکەڤیت و چ زڤڕۆکێن دی یێن مای ناخوینیت.</p>
+        <pre class="code">// break &amp; Continue
+for (int i = 1; i &lt;= 20; i++)
+{
+    if (i == 12)
+    {
+        break;
+    }
+    Console.WriteLine(i);
+}
+Console.ReadKey();</pre>
+        <div class="sub-label">Output (دەرئەنجام):</div>
+        <pre class="out">1
+2
+3
+...
+11
+← ل i = 12 راوەستا! 12 هەتا 20 چاپ نەبوون.</pre>
+        <ol><li>لۆپ ژ `1` هەتا `20` هاتیە دیارکرن.</li><li>بۆ `i = 1` هەتا `11`، مەرجێ `if (i == 12)` خەلەتە، لەوا `Console.WriteLine(i)` هژمارێ چاپ دکەت.</li><li>دەمێ `i` دبیتە `12`، مەرج راستە و `break;` کار دکەت. بەرنامە ئێکسەر ژ لۆپی دەردکەڤیت بەری بگەهیتە `WriteLine(12)`!</li><li>ئەنجامێ داويێ: تنێ ژ `1` هەتا `11` چاپ دبن (١١ هژمار).</li></ol>
+        <div class="tip"><strong>چاوا هزر بکەی:</strong> ئێکەمین تشتێ تو ل سەر `break` بپشکنی: ئەرێ `if (...) break;` بەری `WriteLine` یە یان پشتی وێ؟ بەری = ژمارا مەرجی چاپ نابیت. پشتی = ژمارا مەرجی چاپ دبیت و پاشی رادوەستیت.</div>
+        
+      </article>
+      <article class="card lesson-card">
+        <div class="kicker">بابەتێ ٠٥ · ژ وێنێ ماموستای: continue ل i == 12</div>
+        <h3>فرمانا continue (بازدانا تنێ ئێک زڤڕۆکێ)</h3>
+        <p class="muted">جوداهیا `continue` دگەل `break` ئەڤەیە: `continue` لۆپی ناڕاوەستینیت، بەلێ تنێ وێ زڤڕۆکێ دهێلیت و باز ددەتە `i++` یا زڤڕۆکا بهێت.</p>
+        <pre class="code">// break &amp; Continue
+for (int i = 1; i &lt;= 20; i++)
+{
+    if (i == 12)
+    {
+        continue;
+    }
+    Console.WriteLine(i);
+}
+Console.ReadKey();</pre>
+        <div class="sub-label">Output (دەرئەنجام):</div>
+        <pre class="out">1, 2, 3, ..., 10, 11,
+13, 14, ..., 19, 20
+← تنێ 12 هاتە بەزاندن! سەرجەم: 19 هژمار.</pre>
+        <ol><li>بۆ `1` هەتا `11`، هەمی هژمار وەک خۆ چاپ دبن.</li><li>دەمێ `i == 12`، فرمانا `continue;` کار دکەت: کۆدێن مای د ناڤ لۆپی دا (`WriteLine(i)`) ناهێنە جێبەجێکرن.</li><li>بەرنامە باز ددەتە `i++`، واتە `i` دبیتە `13` و بەردەوام دبیت هەتا `20`.</li><li>ل دووماهیکێ ١٩ هژمار چاپ دبن (هەمی ژ ١ هەتا ٢٠ ژ بلی ١٢).</li></ol>
+        <div class="tip"><strong>چاوا هزر بکەی:</strong> جوداهیا ب رێزبەندی ل هزرا خۆ بهێلە: `break` = راوەستاندن (بڕین). `continue` = بەزاندن (تێپەڕاندن). هەردووک ل دەمێ هاتنا پەیڤا `if` کارێ ل خوارێ دهێلن.</div>
+        
+      </article>
+      <article class="card lesson-card">
+        <div class="kicker">بابەتێ ٠٦ · ژ وێنێ ماموستای: هشیاربە ژ i &lt; x !</div>
+        <h3>هژمارتنا Factorial (x!) و تەڵا مەزن یا وێنێ ماموستای</h3>
+        <p class="muted">Factorial یا هژمارەکا وەک 6 دکەتە لێکدانا هەمی هژمارێن ژ 1 هەتا 6 (`6 × 5 × 4 × 3 × 2 × 1 = 720`). بەلێ د وێنێ ماموستای دا شاشییەکا گەلەک مەترسیدار هەیە!</p>
+        <pre class="code">// 6! = 6*5*4*3*2*1
+int x = int.Parse(Console.ReadLine());
+int f = 1;
+
+for (int i = 1; i &lt; x; i++) // ← تەڵ! pêdivî ye i &lt;= x bit
+{
+    f = f * i;
+}
+Console.WriteLine(&quot;Factorial of &quot; + x + &quot; = &quot; + f);
+Console.ReadKey();</pre>
+        <div class="sub-label">Output (دەرئەنجام):</div>
+        <pre class="out">ئەگەر x = 6 بیت:
+کۆدێ وێنەی (i &lt; x):   Factorial of 6 = 120   ← (شاشە! ئەڤە 5! یە)
+کۆدێ راست (i &lt;= x):   Factorial of 6 = 720   ← (راستە! ئەڤە 6! یە)</pre>
+        <ol><li>بەری لۆپی `int f = 1;` هاتیە دانان چونکی `1` توخمێ بێ لایەنە د لێکدانێ دا (ئەگەر `0` با دا هەمی ئەنجام ببنە `0`!).</li><li>د وێنێ ماموستای دا مەرج `i &lt; x` هاتیە نڤیسین. بۆ `x = 6`، `i` تنێ دبیتە: `1, 2, 3, 4, 5`!</li><li>لێکدان دبیتە: `1 × 1 = 1`، `1 × 2 = 2`، `2 × 3 = 6`، `6 × 4 = 24`، `24 × 5 = 120`.</li><li>ژمارە `6` قەت نەهاتە لێکدان چونکی `6 &lt; 6` خەلەتە! بۆ ئەنجامێ راست پێدڤیە بنڤیسین `i &lt;= x`.</li></ol>
+        <div class="tip"><strong>چاوا هزر بکەی:</strong> ئەگەر ماموستا هەمان کۆدێ وێنێ خۆ بینیتە د ئەزموونێ دا و بێژیت: &quot;Output چییە بۆ x = 6؟&quot; — نەبێژە 720! ب سەحکە مەرجی: ئەگەر `&lt;` بیت ئەنجام `(x - 1)! = 120` یە، ئەگەر `&lt;=` بیت ئەنجام `x! = 720` یە.</div>
+        <div class="warn"><strong>گرنگترین تەڵ د هەمی وێنێن تە دا! (IMG_1661):</strong> کۆمێنتێ سەرێ کۆدی دبێژیت `6! = 6*5*4*3*2*1`، بەلێ لۆپی `i &lt; x` نڤیسییە! ئەڤە ژی `5! = 120` چاپ دکەت نەک `720`.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int i = 1; i &lt;= x; i++)  // ئەڤە 720 یا راست چاپ دکەت</pre></div>
+      </article>
+
+    <h2 id="traps">٣. تەڵێن ماموستای د ناڤ ئەزموونێ دا</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="kicker">تەڵا ٠١ · ژ وێنێ IMG_1666</div>
+        <h3>جوداهیا &lt; و &lt;= د لۆپێ دەرڤە دا</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int i = 1; i &lt; 2; i++)</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int i = 1; i &lt;= 2; i++)</pre></div>
+        </div>
+        <p>د `i &lt; 2` دا، لۆپ تنێ ١ جار کار دکەت (نەک ٢ جاران)، لەوا `j &lt;= 10` تنێ ١٠ جاران چاپ دبیت.</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> هەر گاڤ ژمارا دووماهیکێ تێست بکە: ئەرێ `2 &lt; 2` راستە؟ نەخێر!</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٢ · ژ وێنێ IMG_1668</div>
+        <h3>دەستپێکرن ژ j = 0 ل شوینا j = 1</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int j = 0; j &lt;= i; j++)</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int j = 1; j &lt;= i; j++)</pre></div>
+        </div>
+        <p>هەر رێزەک ١ دانە `@` زێدەتر چاپ دکەت: د رێزا ١ دا `@@` (٢ دانە) و د رێزا ٥ دا ٦ دانە!</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> ژ دەستپێکێ سەحکە `j = 0` یان `j = 1`، ئەگەر `0` بیت و `&lt;=` هەبیت، ١ زێدە بکە.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٣ · ژ وێنێ IMG_1661</div>
+        <h3>شاشیا Factorial ب مەرجێ i &lt; x</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int i = 1; i &lt; x; i++) f *= i;</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int i = 1; i &lt;= x; i++) f *= i;</pre></div>
+        </div>
+        <p>بۆ `x = 6`، ئەنجام دبیتە `120` (کو `5!` یە) ل شوینا `720`، چونکی `x` ب خۆ ناهێتە لێکدان.</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> هشیاری پشکنینا دووماهیک زڤڕۆکێ بە: ئەرێ `i` دگەهیتە `x` یان ل `x - 1` رادوەستیت؟</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٤ · ژ وێنێن IMG_1663 / IMG_1664</div>
+        <h3>جهێ if/break بەری یان پشتی WriteLine</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">WriteLine(i); if (i == 12) break;</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">if (i == 12) break; WriteLine(i);</pre></div>
+        </div>
+        <p>ئەگەر `WriteLine` بەری `break` بیت، هژمارا `12` ژی چاپ دبیت! ئەگەر پشتی وێ بیت، `12` چاپ نابیت.</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> ب رێزبەندی ژ سەرێ بەرنامەی هێل ب هێل بخوینە، هێلەکێ نەبەزێنە.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٥ · ژ وێنێ IMG_1671</div>
+        <h3>نیشانا &lt; د هەرەمێ دا (z &lt; i * 2)</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int z = 1; z &lt;= i * 2; z++)</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int z = 1; z &lt; i * 2; z++)</pre></div>
+        </div>
+        <p>ب `&lt;=` ستێر دبنە جووت (2، 4، 6) و هەرەم تێکدچیت. ب `&lt;` ستێر دبنە تاک (1، 3، 5).</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> تاقیکرنێ بۆ `i = 1` بکە: `1 * 2 = 2`. ب `&lt;` تنێ `z = 1` (ئێک ستێر).</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٦ · تەڵا گشتیا ئەزموونێن C#</div>
+        <h3>فاریزەمەنگەل ( ; ) پشتی سەرێ for</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (i = 1; i &lt;= 5; i++); { Write(i); }</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (i = 1; i &lt;= 5; i++) { Write(i); }</pre></div>
+        </div>
+        <p>ئەو `;` لۆپی بێدەنگ خلاس دکەت، و بلوکێ پشتی وێ تنێ ئێک جار دگەل بهێ دووماهیکێ (`6`) کار دکەت!</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> بەریا هەر تشتەکی سەرێ کەوانا گرتی `)` بپشکنە کا `;` ل تەنشت وێ هەیە یان نە.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٧ · پرسیارا گەلەک باو ل زانکۆیێ</div>
+        <h3>دانانا int f = 0 د Factorial دا</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">int f = 0; f = f * i;</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">int f = 1; f = f * i;</pre></div>
+        </div>
+        <p>ژ بەر کو `0 * 1 = 0` و `0 * 2 = 0`... هەتا دووماهیکێ ئەنجام هەر دمینیتە `0`!</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> بۆ کۆمکرنێ (Sum) `s = 0` راستە، بەلێ بۆ لێکدانێ (Factorial) هەر گاڤ `f = 1` یە.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">تەڵا ٠٨ · ژ وێنێ IMG_1675</div>
+        <h3>Write ل شوینا WriteLine د چاپێ دا</h3>
+        <div class="pair">
+          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">Console.Write(&quot;@&quot;); // بێ WriteLine()</pre></div>
+          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">Console.Write(&quot;@&quot;); // + WriteLine() ل دەرڤە</pre></div>
+        </div>
+        <p>ئەگەر `Console.WriteLine();` یا دەرڤە نەبیت، هەمی `@` دێ ل سەر ئێک هێلا درێژ کەڤن و سێگۆشە چێنابیت.</p>
+        <p class="muted"><strong>چاوا بگری؟</strong> هژمارا `WriteLine` یان بزانە کا د ناڤ `i` دا یان د ناڤ `j` دا هاتییە نڤیسین.</p>
+      </div></div>
+
+    <h2 id="questions">٤. ٢٠ پرسیارێن ئەزموونێ (٥ ساناهي · ٥ ناڤنجي · ١٠ زحمەت)</h2>
+    <div class="toolbar">
+      <div class="filters">
+        <button type="button" class="active" onclick="filterQ('all', this)">هەمی (٢٠)</button>
+        <button type="button" onclick="filterQ('easy', this)">ساناهي (٥)</button>
+        <button type="button" onclick="filterQ('medium', this)">ناڤنجي (٥)</button>
+        <button type="button" onclick="filterQ('hard', this)">زحمەت (١٠)</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="score" id="score-box">وەلامدای: 0/20 · راست: 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">دووبارەکرن</button>
+      </div>
     </div>
-    <div>
-      <img
-        src="auas-logo.jpg"
-        alt="AUAS Logo"
-        style="width:94px;height:94px;object-fit:contain;border-radius:50%;display:block;"
-        onerror="
-          var s = parseInt(this.dataset.step || '0', 10);
-          var urls = [
-            'https://auas.edu.krd/en/wp-content/uploads/2024/09/PNG_AUAS-999x1024.png',
-            'https://auas.edu.krd/main/wp-content/uploads/2026/07/LOGO-AUAS-HD-1200x1179-2.jpg',
-            'https://aisdw26.uor.edu.krd/img/logo/auas.jpg'
-          ];
-          if (s < urls.length) {
-            this.dataset.step = String(s + 1);
-            this.src = urls[s];
-          } else {
-            this.onerror = null;
-            this.style.display = 'none';
-            document.getElementById('auas-svg-fallback').style.display = 'block';
-          }
-        "
-      />
-      <svg id="auas-svg-fallback" style="display:none;" width="94" height="94" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="60" r="56" fill="#113C6C" />
-        <circle cx="60" cy="60" r="41" fill="#FFFFFF" />
-        <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(35 60 44)" />
-        <ellipse cx="60" cy="44" rx="19" ry="8" fill="none" stroke="#113C6C" stroke-width="2.4" transform="rotate(-35 60 44)" />
-        <path d="M60 35 C63 39, 64 43, 60 47 C56 43, 57 39, 60 35 Z" fill="#F97316" />
-        <rect x="57" y="47" width="6" height="4" fill="#1E293B" />
-        <text x="60" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#17324D" font-family="Georgia, serif">AUAS</text>
-        <text x="60" y="89" text-anchor="middle" font-size="10" font-weight="600" fill="#17324D" font-family="Georgia, serif">2023</text>
-      </svg>
-    </div>
+    <div id="q-list">
+      <article class="card q-card" id="q-1" data-diff="easy">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 1 · <span class="diff-easy">ساناهي</span> · بنەڕەتیا For</div>
+          <div class="q-status" id="status-1"></div>
+        </div>
+        <h3>چاپکرنا هژماران ل سەر ئێک هێل</h3>
+        <p>دەرئەنجامێ (Output) ڤی کۆدی دێ چ بیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 5; i++)
+{
+    Console.Write(i + &quot; &quot;);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="1" data-idx="0" onclick="pickOpt(1, 0, 0, this)">1) 1 2 3 4 5</button><button type="button" class="opt-btn" data-q="1" data-idx="1" onclick="pickOpt(1, 1, 0, this)">2) 1 2 3 4</button><button type="button" class="opt-btn" data-q="1" data-idx="2" onclick="pickOpt(1, 2, 0, this)">3) 1 هەتا 5 ل سەر هێلێن جودا</button><button type="button" class="opt-btn" data-q="1" data-idx="3" onclick="pickOpt(1, 3, 0, this)">4) 0 1 2 3 4</button></div>
+        <details id="det-1">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3 4 5</code></p>
+            <p style="margin-bottom:10px;">لۆپ ژ `i = 1` دەستپێدکەت و مەرج `i &lt;= 5` یە (واتە ژمارا 5 ژی تێدایە). ژ بەر کو `Console.Write` هاتییە بکارئینان (نەک `WriteLine`)، هەمی هژمار ل تەنشت ئێک ل سەر هەمان هێل چاپ دبن.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1</td>
+                    <td>1 &lt;= 5 راستە → چاپ: &quot;1 &quot;</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td dir="ltr" class="mono var-cell">i = 2</td>
+                    <td>2 &lt;= 5 راستە → چاپ: &quot;2 &quot;</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td dir="ltr" class="mono var-cell">i = 3</td>
+                    <td>3 &lt;= 5 راستە → چاپ: &quot;3 &quot;</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td dir="ltr" class="mono var-cell">i = 4</td>
+                    <td>4 &lt;= 5 راستە → چاپ: &quot;4 &quot;</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td dir="ltr" class="mono var-cell">i = 5</td>
+                    <td>5 &lt;= 5 راستە → چاپ: &quot;5 &quot;</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td dir="ltr" class="mono var-cell">i = 6</td>
+                    <td>6 &lt;= 5 خەلەتە → رادوەستیت</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-2" data-diff="easy">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 2 · <span class="diff-easy">ساناهي</span> · گوهۆڕینا پێنگاڤێ (i += 2)</div>
+          <div class="q-status" id="status-2"></div>
+        </div>
+        <h3>هژمارێن جووت ب i += 2</h3>
+        <p>ئەڤ کۆدە دێ چ هژماران چاپ کەت؟</p>
+        <pre class="code">for (int i = 2; i &lt;= 10; i += 2)
+{
+    Console.Write(i + &quot; &quot;);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="2" data-idx="0" onclick="pickOpt(2, 0, 1, this)">1) 2 4 6 8</button><button type="button" class="opt-btn" data-q="2" data-idx="1" onclick="pickOpt(2, 1, 1, this)">2) 2 4 6 8 10</button><button type="button" class="opt-btn" data-q="2" data-idx="2" onclick="pickOpt(2, 2, 1, this)">3) 1 3 5 7 9</button><button type="button" class="opt-btn" data-q="2" data-idx="3" onclick="pickOpt(2, 3, 1, this)">4) 2 3 4 5 6 7 8 9 10</button></div>
+        <details id="det-2">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">2 4 6 8 10</code></p>
+            <p style="margin-bottom:10px;">`i` ژ `2` دەستپێدکەت و د هەر زڤڕۆکەکێ دا ب `2` زێدە دبیت (`i += 2`). ژ بەر کو مەرج `i &lt;= 10` یە، ژمارا `10` ژی دهێتە چاپکرن.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>1</td>
+                    <td dir="ltr" class="mono var-cell">i = 2</td>
+                    <td>چاپ: 2، پاشی i دبیتە 4</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td dir="ltr" class="mono var-cell">i = 4</td>
+                    <td>چاپ: 4، پاشی i دبیتە 6</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td dir="ltr" class="mono var-cell">i = 6</td>
+                    <td>چاپ: 6، پاشی i دبیتە 8</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td dir="ltr" class="mono var-cell">i = 8</td>
+                    <td>چاپ: 8، پاشی i دبیتە 10</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td dir="ltr" class="mono var-cell">i = 10</td>
+                    <td>چاپ: 10، پاشی i دبیتە 12 (خلاس)</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-3" data-diff="easy">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 3 · <span class="diff-easy">ساناهي</span> · لۆپێ بەرڤاژی (i--)</div>
+          <div class="q-status" id="status-3"></div>
+        </div>
+        <h3>هژمارتنا ژ مەزن بۆ بچووک</h3>
+        <p>Output یێ ڤی کۆدی چییە؟</p>
+        <pre class="code">for (int i = 5; i &gt;= 1; i--)
+{
+    Console.Write(i + &quot; &quot;);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="3" data-idx="0" onclick="pickOpt(3, 0, 2, this)">1) 1 2 3 4 5</button><button type="button" class="opt-btn" data-q="3" data-idx="1" onclick="pickOpt(3, 1, 2, this)">2) 5 4 3 2</button><button type="button" class="opt-btn" data-q="3" data-idx="2" onclick="pickOpt(3, 2, 2, this)">3) 5 4 3 2 1</button><button type="button" class="opt-btn" data-q="3" data-idx="3" onclick="pickOpt(3, 3, 2, this)">4) کۆد ناهێتە راوەستاندن (Infinite Loop)</button></div>
+        <details id="det-3">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">5 4 3 2 1</code></p>
+            <p style="margin-bottom:0;">لۆپ ژ `5` دەستپێدکەت و د هەر جارەکێ دا ئێک کێم دبیت (`i--`). مەرجێ `i &gt;= 1` دبێژیت هەتا `i` بگەهیتە `1` بەردەوام بە، لەوا `5 4 3 2 1` چاپ دبن.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-4" data-diff="easy">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 4 · <span class="diff-easy">ساناهي</span> · Write و WriteLine</div>
+          <div class="q-status" id="status-4"></div>
+        </div>
+        <h3>چاپکرنا هێمایا @ دگەل WriteLine</h3>
+        <p>هێمایا @ دێ چەوا ل سەر شاشێ دەرکەڤیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 3; i++)
+{
+    Console.WriteLine(&quot;@&quot;);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="4" data-idx="0" onclick="pickOpt(4, 0, 1, this)">1) @@@ ل سەر ئێک هێل</button><button type="button" class="opt-btn" data-q="4" data-idx="1" onclick="pickOpt(4, 1, 1, this)">2) ٣ هێل، ل هەر هێلەکێ ئێک @</button><button type="button" class="opt-btn" data-q="4" data-idx="2" onclick="pickOpt(4, 2, 1, this)">3) ٤ هێل، ل هەر هێلەکێ ئێک @</button><button type="button" class="opt-btn" data-q="4" data-idx="3" onclick="pickOpt(4, 3, 1, this)">4) تشتەک چاپ نابیت</button></div>
+        <details id="det-4">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">٣ هێل (@ / @ / @)</code></p>
+            <p style="margin-bottom:0;">لۆپ تنێ ٣ جاران دزڤڕیت (`1, 2, 3`). ژ بەر کو `WriteLine` هاتییە بکارئینان، پشتی هەر `@` دچیتە هێلا نوو.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-5" data-diff="easy">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 5 · <span class="diff-easy">ساناهي</span> · break</div>
+          <div class="q-status" id="status-5"></div>
+        </div>
+        <h3>راوەستاندنا سادە ب break</h3>
+        <p>ئەنجامێ چاپکرنێ چ دێ بیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 6; i++)
+{
+    if (i == 4)
+        break;
+    Console.Write(i + &quot; &quot;);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="5" data-idx="0" onclick="pickOpt(5, 0, 2, this)">1) 1 2 3 4</button><button type="button" class="opt-btn" data-q="5" data-idx="1" onclick="pickOpt(5, 1, 2, this)">2) 1 2 3 5 6</button><button type="button" class="opt-btn" data-q="5" data-idx="2" onclick="pickOpt(5, 2, 2, this)">3) 1 2 3</button><button type="button" class="opt-btn" data-q="5" data-idx="3" onclick="pickOpt(5, 3, 2, this)">4) 1 2 3 4 5 6</button></div>
+        <details id="det-5">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3</code></p>
+            <p style="margin-bottom:10px;">ل دەمێ `i = 1, 2, 3` مەرج خەلەتە، لەوا چاپ دبن. دەمێ `i` دبیتە `4`، `break` بەرنامەی بەری `Write` ب تەمامی رادوەستینیت، لەوا `4` و `5` و `6` چاپ نابن.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1</td>
+                    <td>1 == 4 خەلەتە → چاپ: 1</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td dir="ltr" class="mono var-cell">i = 2</td>
+                    <td>2 == 4 خەلەتە → چاپ: 2</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td dir="ltr" class="mono var-cell">i = 3</td>
+                    <td>3 == 4 خەلەتە → چاپ: 3</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td dir="ltr" class="mono var-cell">i = 4</td>
+                    <td>4 == 4 راستە → break! رادوەستیت</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-6" data-diff="medium">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 6 · <span class="diff-medium">ناڤنجي</span> · continue</div>
+          <div class="q-status" id="status-6"></div>
+        </div>
+        <h3>بازدانا ئێک هژمارێ ب continue</h3>
+        <p>جوداهیا ڤی کۆدی دگەل پرسیارا بەرێ چییە؟ ئەنجام چ دێ بیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 6; i++)
+{
+    if (i == 4)
+        continue;
+    Console.Write(i + &quot; &quot;);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="6" data-idx="0" onclick="pickOpt(6, 0, 2, this)">1) 1 2 3</button><button type="button" class="opt-btn" data-q="6" data-idx="1" onclick="pickOpt(6, 1, 2, this)">2) 1 2 3 4</button><button type="button" class="opt-btn" data-q="6" data-idx="2" onclick="pickOpt(6, 2, 2, this)">3) 1 2 3 5 6</button><button type="button" class="opt-btn" data-q="6" data-idx="3" onclick="pickOpt(6, 3, 2, this)">4) 2 3 4 5 6</button></div>
+        <details id="det-6">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3 5 6</code></p>
+            <p style="margin-bottom:0;">ل دەمێ `i == 4`، فرمانا `continue` تنێ وێ زڤڕۆکێ دبەزێنیت (چاپکرنا `4` دهێلیت) و دچیتە `i = 5` و `i = 6`. لەوا هەمی ژ `1` هەتا `6` چاپ دبن ژ بلی `4`.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-7" data-diff="medium">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 7 · <span class="diff-medium">ناڤنجي</span> · Nested For (وێنێ ماموستای) · <span class="trap-text">تەڵا وێنێ IMG_1666</span></div>
+          <div class="q-status" id="status-7"></div>
+        </div>
+        <h3>چەند جاران دێ &quot;Nested For Loop&quot; چاپ بیت؟</h3>
+        <p>ئەڤە هەمان کۆدێ وێنێ IMG_1666 یە! رستە چەند جاران چاپ دبیت؟</p>
+        <pre class="code">for (int i = 1; i &lt; 2; i++)
+{
+    for (int j = 1; j &lt;= 10; j++)
+    {
+        Console.WriteLine(&quot;Nested For Loop&quot;);
+    }
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="7" data-idx="0" onclick="pickOpt(7, 0, 1, this)">1) 20 جار</button><button type="button" class="opt-btn" data-q="7" data-idx="1" onclick="pickOpt(7, 1, 1, this)">2) 10 جار</button><button type="button" class="opt-btn" data-q="7" data-idx="2" onclick="pickOpt(7, 2, 1, this)">3) 11 جار</button><button type="button" class="opt-btn" data-q="7" data-idx="3" onclick="pickOpt(7, 3, 1, this)">4) 9 جار</button></div>
+        <details id="det-7">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">10 جار</code></p>
+            <p style="margin-bottom:0;">ئەڤە تەڵەکا بەرنیاسە! لۆپێ دەرڤە `i = 1; i &lt; 2` تنێ ١ جار دزڤڕیت (چونکی `2 &lt; 2` خەلەتە). د وێ ئێک جار دا `j` ژ `1` هەتا `10` دزڤڕیت. سەرجەم: `1 × 10 = 10` جار.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-8" data-diff="medium">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 8 · <span class="diff-medium">ناڤنجي</span> · سێگۆشەیا @ (وێنێ ماموستای)</div>
+          <div class="q-status" id="status-8"></div>
+        </div>
+        <h3>هژمارا گشتی یا @ د سێگۆشێ دا</h3>
+        <p>سەرجەم چەند هێمایێن `@` دێ لسەر شاشێ هێنە چاپکرن؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 4; i++)
+{
+    for (int j = 1; j &lt;= i; j++)
+    {
+        Console.Write(&quot;@&quot;);
+    }
+    Console.WriteLine();
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="8" data-idx="0" onclick="pickOpt(8, 0, 1, this)">1) 8 دانە</button><button type="button" class="opt-btn" data-q="8" data-idx="1" onclick="pickOpt(8, 1, 1, this)">2) 10 دانە</button><button type="button" class="opt-btn" data-q="8" data-idx="2" onclick="pickOpt(8, 2, 1, this)">3) 12 دانە</button><button type="button" class="opt-btn" data-q="8" data-idx="3" onclick="pickOpt(8, 3, 1, this)">4) 16 دانە</button></div>
+        <details id="det-8">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">10 دانە</code></p>
+            <p style="margin-bottom:10px;">ب ڤی شێوەی رێز ب رێز بهژمێرە: رێزا ١ = 1 دانە، رێزا ٢ = 2 دانە، رێزا ٣ = 3 دانە، رێزا ٤ = 4 دانە. کۆیا گشتی: `1 + 2 + 3 + 4 = 10`.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>Row 1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1, j = 1..1</td>
+                    <td>@</td>
+                  </tr>
+                  <tr>
+                    <td>Row 2</td>
+                    <td dir="ltr" class="mono var-cell">i = 2, j = 1..2</td>
+                    <td>@@</td>
+                  </tr>
+                  <tr>
+                    <td>Row 3</td>
+                    <td dir="ltr" class="mono var-cell">i = 3, j = 1..3</td>
+                    <td>@@@</td>
+                  </tr>
+                  <tr>
+                    <td>Row 4</td>
+                    <td dir="ltr" class="mono var-cell">i = 4, j = 1..4</td>
+                    <td>@@@@</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-9" data-diff="medium">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 9 · <span class="diff-medium">ناڤنجي</span> · کۆمکرن (Accumulator)</div>
+          <div class="q-status" id="status-9"></div>
+        </div>
+        <h3>کۆیا هژمارێن ژ ١ هەتا ٥</h3>
+        <p>دەرئەنجامێ داویێ یێ چاپکرنێ چییە؟</p>
+        <pre class="code">int s = 0;
+for (int i = 1; i &lt;= 5; i++)
+{
+    s = s + i;
+}
+Console.WriteLine(s);</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="9" data-idx="0" onclick="pickOpt(9, 0, 2, this)">1) 5</button><button type="button" class="opt-btn" data-q="9" data-idx="1" onclick="pickOpt(9, 1, 2, this)">2) 10</button><button type="button" class="opt-btn" data-q="9" data-idx="2" onclick="pickOpt(9, 2, 2, this)">3) 15</button><button type="button" class="opt-btn" data-q="9" data-idx="3" onclick="pickOpt(9, 3, 2, this)">4) 120</button></div>
+        <details id="det-9">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">15</code></p>
+            <p style="margin-bottom:10px;">`s` ب `0` دەستپێدکەت و د هەر زڤڕۆکەکێ دا بهێ `i` دئێتە سەر: `0 + 1 + 2 + 3 + 4 + 5 = 15`. `WriteLine` ل دەرڤەی لۆپی یە، لەوا تنێ ئەنجامێ داویێ (`15`) چاپ دبیت.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1</td>
+                    <td>s = 0 + 1 = 1</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td dir="ltr" class="mono var-cell">i = 2</td>
+                    <td>s = 1 + 2 = 3</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td dir="ltr" class="mono var-cell">i = 3</td>
+                    <td>s = 3 + 3 = 6</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td dir="ltr" class="mono var-cell">i = 4</td>
+                    <td>s = 6 + 4 = 10</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td dir="ltr" class="mono var-cell">i = 5</td>
+                    <td>s = 10 + 5 = 15</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-10" data-diff="medium">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 10 · <span class="diff-medium">ناڤنجي</span> · جهێ break · <span class="trap-text">تەڵا رێزبەندیێ</span></div>
+          <div class="q-status" id="status-10"></div>
+        </div>
+        <h3>چاپکرن بەری مەرجێ break</h3>
+        <p>هشیاربە! `Console.Write` بەری `if` هاتییە. Output چ دێ بیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 5; i++)
+{
+    Console.Write(i + &quot; &quot;);
+    if (i == 3)
+        break;
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="10" data-idx="0" onclick="pickOpt(10, 0, 1, this)">1) 1 2</button><button type="button" class="opt-btn" data-q="10" data-idx="1" onclick="pickOpt(10, 1, 1, this)">2) 1 2 3</button><button type="button" class="opt-btn" data-q="10" data-idx="2" onclick="pickOpt(10, 2, 1, this)">3) 1 2 4 5</button><button type="button" class="opt-btn" data-q="10" data-idx="3" onclick="pickOpt(10, 3, 1, this)">4) 3</button></div>
+        <details id="det-10">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3</code></p>
+            <p style="margin-bottom:0;">ل دەمێ `i = 3`، پێشێ `Console.Write(3 + &quot; &quot;)` کار دکەت و ژمارا `3` چاپ دبیت! پاشی `if (3 == 3)` راستە و `break` لۆپی رادوەستینیت.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-11" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 11 · <span class="diff-hard">زحمەت</span> · Factorial (وێنێ ماموستای) · <span class="trap-text">تەڵا وێنێ IMG_1661</span></div>
+          <div class="q-status" id="status-11"></div>
+        </div>
+        <h3>تەڵا مەزنا کۆدێ Factorial د وێنێ IMG_1661 دا!</h3>
+        <p>ئەڤە هەمان کۆدێ وێنێ ماموستای یە بۆ `x = 6`. ب راستی دێ چ چاپ بیت؟</p>
+        <pre class="code">int x = 6;
+int f = 1;
+for (int i = 1; i &lt; x; i++)
+{
+    f = f * i;
+}
+Console.WriteLine(&quot;Factorial of &quot; + x + &quot; = &quot; + f);</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="11" data-idx="0" onclick="pickOpt(11, 0, 1, this)">1) Factorial of 6 = 720</button><button type="button" class="opt-btn" data-q="11" data-idx="1" onclick="pickOpt(11, 1, 1, this)">2) Factorial of 6 = 120</button><button type="button" class="opt-btn" data-q="11" data-idx="2" onclick="pickOpt(11, 2, 1, this)">3) Factorial of 6 = 24</button><button type="button" class="opt-btn" data-q="11" data-idx="3" onclick="pickOpt(11, 3, 1, this)">4) Factorial of 6 = 6</button></div>
+        <details id="det-11">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">Factorial of 6 = 120</code></p>
+            <p style="margin-bottom:10px;">ماموستای د مەرجی دا `i &lt; x` نڤیسییە نەک `i &lt;= x`! بۆ `x = 6`، `i` تنێ دبیتە `1, 2, 3, 4, 5` (6 ناهێتە لێکدان). لەوا `f = 1×2×3×4×5 = 120` چاپ دبیت (کو `5!` یە نەک `6!`). ئەگەر `i &lt;= x` با دا بیتە `720`.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1</td>
+                    <td>f = 1 * 1 = 1</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td dir="ltr" class="mono var-cell">i = 2</td>
+                    <td>f = 1 * 2 = 2</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td dir="ltr" class="mono var-cell">i = 3</td>
+                    <td>f = 2 * 3 = 6</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td dir="ltr" class="mono var-cell">i = 4</td>
+                    <td>f = 6 * 4 = 24</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td dir="ltr" class="mono var-cell">i = 5</td>
+                    <td>f = 24 * 5 = 120</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td dir="ltr" class="mono var-cell">i = 6</td>
+                    <td>6 &lt; 6 خەلەتە! → رادوەستیت (6 لێک نادات)</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-12" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 12 · <span class="diff-hard">زحمەت</span> · سێگۆشە ب j = 0 (وێنێ ماموستای) · <span class="trap-text">تەڵا وێنێ IMG_1668</span></div>
+          <div class="q-status" id="status-12"></div>
+        </div>
+        <h3>تەڵا دەستپێکرنا j ژ 0 د سێگۆشێ دا</h3>
+        <p>د ڤی کۆدی دا (وەک وێنێ IMG_1668)، سەرجەم چەند `@` چاپ دبن و د رێزا ٤ دا چەند `@` هەنە؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 4; i++)
+{
+    for (int j = 0; j &lt;= i; j++)
+    {
+        Console.Write(&quot;@&quot;);
+    }
+    Console.WriteLine();
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="12" data-idx="0" onclick="pickOpt(12, 0, 1, this)">1) سەرجەم 10 دانە، رێزا ٤ = 4 دانە</button><button type="button" class="opt-btn" data-q="12" data-idx="1" onclick="pickOpt(12, 1, 1, this)">2) سەرجەم 14 دانە، رێزا ٤ = 5 دانە</button><button type="button" class="opt-btn" data-q="12" data-idx="2" onclick="pickOpt(12, 2, 1, this)">3) سەرجەم 16 دانە، رێزا ٤ = 4 دانە</button><button type="button" class="opt-btn" data-q="12" data-idx="3" onclick="pickOpt(12, 3, 1, this)">4) سەرجەم 15 دانە، رێزا ٤ = 5 دانە</button></div>
+        <details id="det-12">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">سەرجەم 14 دانە (رێزا ٤ = 5)</code></p>
+            <p style="margin-bottom:10px;">ژ بەر کو `j` ژ `0` دەستپێدکەت هەتا `i` (ب `&lt;=`)، هەر رێزەک `i + 1` دانە چاپ دکەت: رێزا ١: `0,1` (2) | رێزا ٢: `0,1,2` (3) | رێزا ٣: `0,1,2,3` (4) | رێزا ٤: `0,1,2,3,4` (5). کۆ: `2 + 3 + 4 + 5 = 14`.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>Row 1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1, j = 0..1</td>
+                    <td>@@ (2 دانە)</td>
+                  </tr>
+                  <tr>
+                    <td>Row 2</td>
+                    <td dir="ltr" class="mono var-cell">i = 2, j = 0..2</td>
+                    <td>@@@ (3 دانە)</td>
+                  </tr>
+                  <tr>
+                    <td>Row 3</td>
+                    <td dir="ltr" class="mono var-cell">i = 3, j = 0..3</td>
+                    <td>@@@@ (4 دانە)</td>
+                  </tr>
+                  <tr>
+                    <td>Row 4</td>
+                    <td dir="ltr" class="mono var-cell">i = 4, j = 0..4</td>
+                    <td>@@@@@ (5 دانە)</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-13" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 13 · <span class="diff-hard">زحمەت</span> · هەرەما ستێران (وێنێ ماموستای) · <span class="trap-text">کۆیا هەرەم = n²</span></div>
+          <div class="q-status" id="status-13"></div>
+        </div>
+        <h3>هژمارا بۆشایی و ستێران د هەرەما n = 4 دا</h3>
+        <p>د رێزا 4 دا چەند بۆشایی و چەند ستێر `*` هەنە؟ و کۆیا هەمی ستێران چەندە؟</p>
+        <pre class="code">int n = 4;
+for (int i = 1; i &lt;= n; i++)
+{
+    for (int j = 1; j &lt;= (n - i); j++)
+        Console.Write(&quot; &quot;);
+    for (int z = 1; z &lt; i * 2; z++)
+        Console.Write(&quot;*&quot;);
+    Console.WriteLine();
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="13" data-idx="0" onclick="pickOpt(13, 0, 1, this)">1) رێزا ٤: 1 بۆشایی، 8 ستێر · کۆ = 20</button><button type="button" class="opt-btn" data-q="13" data-idx="1" onclick="pickOpt(13, 1, 1, this)">2) رێزا ٤: 0 بۆشایی، 7 ستێر · کۆ = 16</button><button type="button" class="opt-btn" data-q="13" data-idx="2" onclick="pickOpt(13, 2, 1, this)">3) رێزا ٤: 0 بۆشایی، 8 ستێر · کۆ = 18</button><button type="button" class="opt-btn" data-q="13" data-idx="3" onclick="pickOpt(13, 3, 1, this)">4) رێزا ٤: 1 بۆشایی، 7 ستێر · کۆ = 16</button></div>
+        <details id="det-13">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">0 بۆشایی، 7 ستێر · کۆ = 16</code></p>
+            <p style="margin-bottom:10px;">لۆپێ بۆشاییان: `n - i`. بۆ `i = 4`: `4 - 4 = 0` بۆشایی. لۆپێ ستێران: `z &lt; i * 2` ← `z &lt; 8` ← `1, 2, 3, 4, 5, 6, 7` (٧ ستێر). کۆیا ستێرێن هەمی ٤ رێزان: `1 + 3 + 5 + 7 = 16` (یانی `4² = 16`).</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>Row 1</td>
+                    <td dir="ltr" class="mono var-cell">n-i = 3, z &lt; 2</td>
+                    <td>3 بۆشایی + 1 ستێر</td>
+                  </tr>
+                  <tr>
+                    <td>Row 2</td>
+                    <td dir="ltr" class="mono var-cell">n-i = 2, z &lt; 4</td>
+                    <td>2 بۆشایی + 3 ستێر</td>
+                  </tr>
+                  <tr>
+                    <td>Row 3</td>
+                    <td dir="ltr" class="mono var-cell">n-i = 1, z &lt; 6</td>
+                    <td>1 بۆشایی + 5 ستێر</td>
+                  </tr>
+                  <tr>
+                    <td>Row 4</td>
+                    <td dir="ltr" class="mono var-cell">n-i = 0, z &lt; 8</td>
+                    <td>0 بۆشایی + 7 ستێر</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-14" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 14 · <span class="diff-hard">زحمەت</span> · تەڵا هەرەمێ (&lt;= vs &lt;) · <span class="trap-text">نیشانا یەکسانیێ</span></div>
+          <div class="q-status" id="status-14"></div>
+        </div>
+        <h3>چ دقەومیت ئەگەر z &lt; i*2 بکەینە z &lt;= i*2؟</h3>
+        <p>هژمارا ستێران د رێزا ١، ٢، و ٣ دا دێ چنە بن؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 3; i++)
+{
+    for (int z = 1; z &lt;= i * 2; z++)
+        Console.Write(&quot;*&quot;);
+    Console.WriteLine();
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="14" data-idx="0" onclick="pickOpt(14, 0, 1, this)">1) 1, 3, 5</button><button type="button" class="opt-btn" data-q="14" data-idx="1" onclick="pickOpt(14, 1, 1, this)">2) 2, 4, 6</button><button type="button" class="opt-btn" data-q="14" data-idx="2" onclick="pickOpt(14, 2, 1, this)">3) 1, 2, 3</button><button type="button" class="opt-btn" data-q="14" data-idx="3" onclick="pickOpt(14, 3, 1, this)">4) 2, 3, 4</button></div>
+        <details id="det-14">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">2, 4, 6 ستێر</code></p>
+            <p style="margin-bottom:0;">ب زێدەکرنا نیشانا `=`: بۆ `i=1` ← `z &lt;= 2` (2 ستێر). بۆ `i=2` ← `z &lt;= 4` (4 ستێر). بۆ `i=3` ← `z &lt;= 6` (6 ستێر). لەوا هژمار دبنە جووت و شێوێ هەرەما رێکوپێک تێکدچیت.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-15" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 15 · <span class="diff-hard">زحمەت</span> · break د ناڤ Nested Loop · <span class="trap-text">تەڵا Nested break</span></div>
+          <div class="q-status" id="status-15"></div>
+        </div>
+        <h3>کاریگەریا break ل سەر لۆپێ ناڤێ تنێ</h3>
+        <p>بهێ `count` ل دووماهیکێ دێ چەند بیت؟</p>
+        <pre class="code">int count = 0;
+for (int i = 1; i &lt;= 3; i++)
+{
+    for (int j = 1; j &lt;= 4; j++)
+    {
+        if (j == 3) break;
+        count++;
+    }
+}
+Console.WriteLine(count);</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="15" data-idx="0" onclick="pickOpt(15, 0, 2, this)">1) 2</button><button type="button" class="opt-btn" data-q="15" data-idx="1" onclick="pickOpt(15, 1, 2, this)">2) 4</button><button type="button" class="opt-btn" data-q="15" data-idx="2" onclick="pickOpt(15, 2, 2, this)">3) 6</button><button type="button" class="opt-btn" data-q="15" data-idx="3" onclick="pickOpt(15, 3, 2, this)">4) 9</button></div>
+        <details id="det-15">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">6</code></p>
+            <p style="margin-bottom:10px;">`break` تنێ ژ وێ لۆپێ دەردکەڤیت یا تێدایە (`j`)، لۆپێ دەرڤە (`i`) ناڕاوەستینیت! بۆ هەر ئێک ژ `i = 1, 2, 3`، لۆپێ `j` تنێ دوو جاران کار دکەت (`j = 1, 2`) و ل `j = 3` رادوەستیت. سەرجەم: `3 × 2 = 6`.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>i = 1</td>
+                    <td dir="ltr" class="mono var-cell">j = 1, 2 (break at 3)</td>
+                    <td>count += 2 → 2</td>
+                  </tr>
+                  <tr>
+                    <td>i = 2</td>
+                    <td dir="ltr" class="mono var-cell">j = 1, 2 (break at 3)</td>
+                    <td>count += 2 → 4</td>
+                  </tr>
+                  <tr>
+                    <td>i = 3</td>
+                    <td dir="ltr" class="mono var-cell">j = 1, 2 (break at 3)</td>
+                    <td>count += 2 → 6</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-16" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 16 · <span class="diff-hard">زحمەت</span> · continue د ناڤ Nested Loop</div>
+          <div class="q-status" id="status-16"></div>
+        </div>
+        <h3>بازدانا کۆردینێن یەکسان (i == j)</h3>
+        <p>Output یێ ڤی کۆدی دێ چ بیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 2; i++)
+{
+    for (int j = 1; j &lt;= 3; j++)
+    {
+        if (i == j) continue;
+        Console.Write(i + &quot;&quot; + j + &quot; &quot;);
+    }
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="16" data-idx="0" onclick="pickOpt(16, 0, 1, this)">1) 11 22</button><button type="button" class="opt-btn" data-q="16" data-idx="1" onclick="pickOpt(16, 1, 1, this)">2) 12 13 21 23</button><button type="button" class="opt-btn" data-q="16" data-idx="2" onclick="pickOpt(16, 2, 1, this)">3) 12 13 23</button><button type="button" class="opt-btn" data-q="16" data-idx="3" onclick="pickOpt(16, 3, 1, this)">4) 11 12 13 21 22 23</button></div>
+        <details id="det-16">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">12 13 21 23</code></p>
+            <p style="margin-bottom:10px;">دەمێ `i == j` (واتە `1,1` و `2,2`) فرمانا `continue` وان هەردووان دبەزێنیت و یێن مای هەمی چاپ دبن. بەس تێبینی: `&quot;&quot;` د ناڤبەرا `i` و `j` دا وان وەک دەق (String) پێکڤە دگرێدەت، نەک کۆمکرنا ماتماتیکی!</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>i = 1</td>
+                    <td dir="ltr" class="mono var-cell">j=1 (skip), j=2, j=3</td>
+                    <td>چاپ: 12 13</td>
+                  </tr>
+                  <tr>
+                    <td>i = 2</td>
+                    <td dir="ltr" class="mono var-cell">j=1, j=2 (skip), j=3</td>
+                    <td>چاپ: 21 23</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-17" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 17 · <span class="diff-hard">زحمەت</span> · سێگۆشەیا بەرڤاژی</div>
+          <div class="q-status" id="status-17"></div>
+        </div>
+        <h3>سێگۆشەیا هژماران یا سەروخوار</h3>
+        <p>رێزا ئێکێ و رێزا دووماهیکێ دێ چ بن؟</p>
+        <pre class="code">for (int i = 4; i &gt;= 1; i--)
+{
+    for (int j = 1; j &lt;= i; j++)
+    {
+        Console.Write(j);
+    }
+    Console.WriteLine();
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="17" data-idx="0" onclick="pickOpt(17, 0, 1, this)">1) ئێکێ: 4321 · دووماهیک: 1</button><button type="button" class="opt-btn" data-q="17" data-idx="1" onclick="pickOpt(17, 1, 1, this)">2) ئێکێ: 1234 · دووماهیک: 1</button><button type="button" class="opt-btn" data-q="17" data-idx="2" onclick="pickOpt(17, 2, 1, this)">3) ئێکێ: 1234 · دووماهیک: 4</button><button type="button" class="opt-btn" data-q="17" data-idx="3" onclick="pickOpt(17, 3, 1, this)">4) ئێکێ: 1 · دووماهیک: 1234</button></div>
+        <details id="det-17">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">ئێکێ: 1234 · دووماهیک: 1</code></p>
+            <p style="margin-bottom:10px;">`i` ژ `4` بەرەف `1` دهێتە خوار، بەلێ `j` هەر گاڤ ژ `1` هەتا `i` دچیت و `j` چاپ دکەت (نەک `i`). لەوا رێز دبنە: `1234`، `123`، `12`، `1`.</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>i = 4</td>
+                    <td dir="ltr" class="mono var-cell">j = 1..4</td>
+                    <td>1234</td>
+                  </tr>
+                  <tr>
+                    <td>i = 3</td>
+                    <td dir="ltr" class="mono var-cell">j = 1..3</td>
+                    <td>123</td>
+                  </tr>
+                  <tr>
+                    <td>i = 2</td>
+                    <td dir="ltr" class="mono var-cell">j = 1..2</td>
+                    <td>12</td>
+                  </tr>
+                  <tr>
+                    <td>i = 1</td>
+                    <td dir="ltr" class="mono var-cell">j = 1..1</td>
+                    <td>1</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-18" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 18 · <span class="diff-hard">زحمەت</span> · تەڵا فاریزەمەنگەل (;) · <span class="trap-text">تەڵا Semicolon</span></div>
+          <div class="q-status" id="status-18"></div>
+        </div>
+        <h3>فاریزەمەنگەل ئێکسەر پشتی سەرێ for</h3>
+        <p>گەلەک قوتابی دێ بێژن 1 هەتا 5 چاپ دبن! بەلێ ب راستی دێ چ چاپ بیت؟</p>
+        <pre class="code">int i;
+for (i = 1; i &lt;= 5; i++);
+{
+    Console.WriteLine(i);
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="18" data-idx="0" onclick="pickOpt(18, 0, 2, this)">1) 1 2 3 4 5</button><button type="button" class="opt-btn" data-q="18" data-idx="1" onclick="pickOpt(18, 1, 2, this)">2) 5</button><button type="button" class="opt-btn" data-q="18" data-idx="2" onclick="pickOpt(18, 2, 2, this)">3) 6</button><button type="button" class="opt-btn" data-q="18" data-idx="3" onclick="pickOpt(18, 3, 2, this)">4) تشتەک چاپ نابیت (Error)</button></div>
+        <details id="det-18">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">6 (تنێ ئێک جار!)</code></p>
+            <p style="margin-bottom:0;">نیشانا `;` یا ل دووماهیا `for (i = 1; i &lt;= 5; i++);` لۆپی ب لەشەکێ بەتال دگەل خۆ دقەتینیت! لۆپ ب بێدەنگی `i` زێدە دکەت هەتا `6` (چونکی `6 &lt;= 5` خەلەتە). پاشی `{ Console.WriteLine(i); }` تنێ ١ جار کار دکەت و بهێ `6` چاپ دکەت!</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-19" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 19 · <span class="diff-hard">زحمەت</span> · تەڵا دەستپێکا Factorial · <span class="trap-text">تەڵا f = 0</span></div>
+          <div class="q-status" id="status-19"></div>
+        </div>
+        <h3>ئەنجام چییە ئەگەر int f = 0 بیت؟</h3>
+        <p>سەرەڕای کو مەرج `i &lt;= x` راستە، دێ چ چاپ بیت؟</p>
+        <pre class="code">int x = 5, f = 0;
+for (int i = 1; i &lt;= x; i++)
+{
+    f = f * i;
+}
+Console.WriteLine(f);</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="19" data-idx="0" onclick="pickOpt(19, 0, 2, this)">1) 120</button><button type="button" class="opt-btn" data-q="19" data-idx="1" onclick="pickOpt(19, 1, 2, this)">2) 24</button><button type="button" class="opt-btn" data-q="19" data-idx="2" onclick="pickOpt(19, 2, 2, this)">3) 0</button><button type="button" class="opt-btn" data-q="19" data-idx="3" onclick="pickOpt(19, 3, 2, this)">4) 1</button></div>
+        <details id="det-19">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">0</code></p>
+            <p style="margin-bottom:0;">ل ڤێرێ `f` ب `0` دەستپێکرییە نەک `1`! ل زڤڕۆکا ئێکێ `0 * 1 = 0`، زڤڕۆکا دوویێ `0 * 2 = 0`... هەر هژمارەکا ل `0` بهێتە لێکدان هەر دبیتە `0`.</p>
+            
+          </div>
+        </details>
+      </article>
+      <article class="card q-card" id="q-20" data-diff="hard">
+        <div class="q-head">
+          <div class="kicker">پرسیارا 20 · <span class="diff-hard">زحمەت</span> · گوهۆڕینا i د ناڤ لەشێ لۆپی + continue · <span class="trap-text">پرسیارا پێشکەفتی</span></div>
+          <div class="q-status" id="status-20"></div>
+        </div>
+        <h3>زێدەکرنا دووجاری یا i دگەل continue</h3>
+        <p>هێل ب هێل دیڤچوونا i بکە! Output چ دێ بیت؟</p>
+        <pre class="code">for (int i = 1; i &lt;= 10; i++)
+{
+    if (i % 3 == 0) continue;
+    Console.Write(i + &quot; &quot;);
+    i++;
+}</pre>
+        <div class="opts"><button type="button" class="opt-btn" data-q="20" data-idx="0" onclick="pickOpt(20, 0, 1, this)">1) 1 2 4 5 7 8 10</button><button type="button" class="opt-btn" data-q="20" data-idx="1" onclick="pickOpt(20, 1, 1, this)">2) 1 4 7 10</button><button type="button" class="opt-btn" data-q="20" data-idx="2" onclick="pickOpt(20, 2, 1, this)">3) 1 3 5 7 9</button><button type="button" class="opt-btn" data-q="20" data-idx="3" onclick="pickOpt(20, 3, 1, this)">4) 1 4 8</button></div>
+        <details id="det-20">
+          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
+          <div class="ans-box">
+            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 4 7 10</code></p>
+            <p style="margin-bottom:10px;">دەمێ `i % 3 != 0`، دوو جاران `i++` کار دکەت (جارەک د لەشی دا و جارەک د سەرێ لۆپی دا، واتە +2). بەلێ دەمێ `i % 3 == 0`، فرمانا `continue` `i++` یا ناڤ لەشی دبەزێنیت لەوا تنێ +1 زێدە دبیت!</p>
+            
+          <div class="trace-wrap">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th>زڤڕۆک</th>
+                  <th dir="ltr" class="mono">Variables</th>
+                  <th>چ قەوما؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>1</td>
+                    <td dir="ltr" class="mono var-cell">i = 1</td>
+                    <td>1%3≠0 → چاپ: 1، i++ → 2، سەرێ لۆپی i++ → 3</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td dir="ltr" class="mono var-cell">i = 3</td>
+                    <td>3%3==0 → continue! (i++ یا لەشی نابیت) → i=4</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td dir="ltr" class="mono var-cell">i = 4</td>
+                    <td>4%3≠0 → چاپ: 4، i++ → 5، سەرێ لۆپی i++ → 6</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td dir="ltr" class="mono var-cell">i = 6</td>
+                    <td>6%3==0 → continue! → i=7</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td dir="ltr" class="mono var-cell">i = 7</td>
+                    <td>7%3≠0 → چاپ: 7، i++ → 8، سەرێ لۆپی i++ → 9</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td dir="ltr" class="mono var-cell">i = 9</td>
+                    <td>9%3==0 → continue! → i=10</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td dir="ltr" class="mono var-cell">i = 10</td>
+                    <td>10%3≠0 → چاپ: 10، i++ → 11، سەرێ لۆپی i++ → 12 (خلاس)</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+      </article></div>
+
+    <footer>ئامادەکری بۆ ئەزموونا C# — For Loop ب زمانێ کوردی (بادینی)</footer>
   </div>
 
-  <!-- Cyber Security Cover Illustration -->
-  <div class="cover-hero">
-    <svg width="310" height="200" viewBox="0 0 340 215" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:10px;">
-      <!-- Subtle Circuit Lines -->
-      <line x1="20" y1="75" x2="100" y2="75" stroke="#CBD5E1" stroke-width="2"/>
-      <line x1="20" y1="115" x2="88" y2="115" stroke="#99F6E4" stroke-width="2"/>
-      <line x1="240" y1="75" x2="320" y2="75" stroke="#CBD5E1" stroke-width="2"/>
-      <line x1="252" y1="115" x2="320" y2="115" stroke="#99F6E4" stroke-width="2"/>
-      <circle cx="20" cy="75" r="4" fill="#1D4ED8"/>
-      <circle cx="20" cy="115" r="4" fill="#0D9488"/>
-      <circle cx="320" cy="75" r="4" fill="#1D4ED8"/>
-      <circle cx="320" cy="115" r="4" fill="#0D9488"/>
-      <!-- Outer Radar Ring -->
-      <circle cx="170" cy="105" r="88" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2" stroke-dasharray="6,4"/>
-      <circle cx="170" cy="105" r="70" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
-      <!-- Cyber Shield -->
-      <path d="M170 28 L230 52 L230 104 C230 146 202 174 170 186 C138 174 110 146 110 104 L110 52 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.2"/>
-      <path d="M170 38 L220 58 L220 103 C220 139 196 163 170 174 C144 163 120 139 120 103 L120 58 Z" fill="#EFF6FF"/>
-      <!-- Padlock Inside Shield -->
-      <path d="M153 96 L153 84 C153 74 187 74 187 84 L187 96" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
-      <rect x="145" y="95" width="50" height="38" rx="6" fill="#0F172A"/>
-      <circle cx="170" cy="111" r="5" fill="#0D9488"/>
-      <rect x="168" y="114" width="4" height="9" rx="1.5" fill="#0D9488"/>
-      <!-- Binary Decor -->
-      <text x="58" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">010011</text>
-      <text x="248" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">101101</text>
-      <text x="54" y="172" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">AES-256</text>
-      <text x="246" y="172" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">TLS 1.3</text>
-    </svg>
-
-    <div><span class="cover-badge">Computer Essential Report</span></div>
-    <div class="cover-title">CYBER <span>SECURITY</span></div>
-    <div class="cover-sub">Risk Management, Threat Actors, Wireless Defense, Encryption &amp; Digital Forensics</div>
-  </div>
-
-  <div class="cover-meta-grid">
-    <div class="meta-item">
-      <small>Prepared By</small>
-      <strong>Husam Ibrahim</strong>
-    </div>
-    <div class="meta-item">
-      <small>Supervised By</small>
-      <strong>Miss. Rondik Jamaladeen</strong>
-    </div>
-  </div>
-  <div class="cover-date">December 2026 &nbsp;&bull;&nbsp; Academic Year 2026&ndash;2027</div>
-</div>
-
-<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & TOC ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">00</span>
-    <span class="sec-title">Executive Overview &amp; Table of Contents</span>
-  </div>
-
-  <p class="txt">
-    Every connected computer, smartphone, and cloud database operates in an environment filled with active digital risks. <strong>Cyber Security</strong> is the engineering discipline focused on identifying vulnerabilities, stopping malicious actors, protecting wireless and wired networks, encrypting sensitive data, and investigating security incidents. This report explores the most critical topics in modern cyber defense for Information Technology students.
-  </p>
-
-  <div class="toc-wrap">
-    <div class="toc-item"><span>1. Foundations of Cyber Security, Risk &amp; NIST Framework</span><span class="toc-pg">Page 3</span></div>
-    <div class="toc-item"><span>2. Threat Actors: Hackers, Cybercriminals &amp; State APTs</span><span class="toc-pg">Page 4</span></div>
-    <div class="toc-item"><span>3. Software Vulnerabilities, Zero-Days &amp; Patching</span><span class="toc-pg">Page 5</span></div>
-    <div class="toc-item"><span>4. Advanced Malware: Rootkits, Botnets &amp; Fileless Attacks</span><span class="toc-pg">Page 6</span></div>
-    <div class="toc-item"><span>5. Wireless, Mobile, and IoT Device Security</span><span class="toc-pg">Page 7</span></div>
-    <div class="toc-item"><span>6. Data Protection: Encryption States, PKI &amp; Digital Signatures</span><span class="toc-pg">Page 8</span></div>
-    <div class="toc-item"><span>7. Firewalls, DMZ Architecture, VPNs &amp; SIEM</span><span class="toc-pg">Page 9</span></div>
-    <div class="toc-item"><span>8. Digital Forensics, AI Threats &amp; Cyber Security Careers</span><span class="toc-pg">Page 10</span></div>
-    <div class="toc-item"><span>9. Conclusion</span><span class="toc-pg">Page 11</span></div>
-    <div class="toc-item"><span>10. References</span><span class="toc-pg">Page 11</span></div>
-  </div>
-
-  <div class="strip-3">
-    <div class="strip-card">
-      <h4>Risk-Based Thinking</h4>
-      <p>Learn how assets, threats, and software flaws combine to create measurable cyber risk.</p>
-    </div>
-    <div class="strip-card">
-      <h4>Modern Attack Vectors</h4>
-      <p>Understand zero-days, botnets, rogue Wi-Fi hotspots, and AI-driven social engineering.</p>
-    </div>
-    <div class="strip-card">
-      <h4>Practical Defense</h4>
-      <p>Explore WPA3, digital signatures, DMZ firewalls, and forensic investigation steps.</p>
-    </div>
-  </div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">2</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 3: RISK & NIST CSF 2.0 ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">01</span>
-    <span class="sec-title">Foundations of Cyber Security &amp; Risk Management</span>
-  </div>
-
-  <p class="txt">
-    Cyber security is fundamentally about <strong>managing risk</strong>. Because no digital system can eliminate 100% of threats without becoming unusable, IT specialists measure cyber risk by analyzing three factors together: <em>Threats</em> (who or what can attack), <em>Vulnerabilities</em> (weaknesses inside software or human habits), and <em>Impact</em> (the damage if a breach succeeds).
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top Risk Formula -->
-      <rect x="60" y="6" width="480" height="28" rx="6" fill="#0F172A"/>
-      <text x="300" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">CYBER RISK  =  THREAT  &times;  VULNERABILITY  &times;  IMPACT</text>
-
-      <!-- NIST 5 Functions -->
-      <rect x="12" y="48" width="106" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-      <text x="65" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">1. Identify</text>
-      <text x="65" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Map Assets &amp; Risks</text>
-
-      <rect x="129" y="48" width="106" height="58" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
-      <text x="182" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">2. Protect</text>
-      <text x="182" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Encrypt &amp; Train</text>
-
-      <rect x="246" y="48" width="106" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-      <text x="299" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">3. Detect</text>
-      <text x="299" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Monitor Alerts</text>
-
-      <rect x="363" y="48" width="106" height="58" rx="6" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
-      <text x="416" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">4. Respond</text>
-      <text x="416" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Contain Attack</text>
-
-      <rect x="480" y="48" width="108" height="58" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
-      <text x="534" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">5. Recover</text>
-      <text x="534" y="88" text-anchor="middle" font-size="8.5" fill="#334155">Restore Backups</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 1: The Cyber Risk Equation and NIST Cybersecurity Framework core functions</div>
-
-  <h3 class="sub-head">1.1 Essential Security Terminology</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Term</th>
-        <th>Meaning</th>
-        <th>Practical Example</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Asset</strong></td>
-        <td>Any valuable data, hardware, or system to protect</td>
-        <td>Student database, laptop, bank account</td>
-      </tr>
-      <tr>
-        <td><strong>Vulnerability</strong></td>
-        <td>A flaw or weakness in code, hardware, or configuration</td>
-        <td>Unpatched browser or default router password</td>
-      </tr>
-      <tr>
-        <td><strong>Threat</strong></td>
-        <td>Any actor or event capable of exploiting a weakness</td>
-        <td>Hacker group, ransomware, phishing email</td>
-      </tr>
-      <tr>
-        <td><strong>Exploit</strong></td>
-        <td>Code or technique used to take advantage of a flaw</td>
-        <td>Malicious script targeting an unpatched port</td>
-      </tr>
-      <tr>
-        <td><strong>Control</strong></td>
-        <td>Safeguard implemented to reduce or block cyber risk</td>
-        <td>Firewall, encryption, MFA, offline backups</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 1: Core vocabulary of cyber risk management</div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">3</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 4: THREAT ACTORS ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">02</span>
-    <span class="sec-title">Threat Actors: Hackers, Cybercriminals &amp; APTs</span>
-  </div>
-
-  <p class="txt">
-    Not all hackers have the same goals or legal boundaries. Security professionals classify individuals and groups who probe computer systems—known as <strong>threat actors</strong>—by their authorization, skill level, and motivation.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="106" viewBox="0 0 600 106" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="14" width="176" height="78" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
-      <text x="102" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">White Hat (Ethical)</text>
-      <text x="102" y="56" text-anchor="middle" font-size="9" fill="#334155">Authorized Penetration Testers</text>
-      <text x="102" y="72" text-anchor="middle" font-size="9" fill="#334155">Find &amp; Fix Flaws Legally</text>
-
-      <rect x="212" y="14" width="176" height="78" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
-      <text x="300" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Grey Hat</text>
-      <text x="300" y="56" text-anchor="middle" font-size="9" fill="#334155">No Prior Permission</text>
-      <text x="300" y="72" text-anchor="middle" font-size="9" fill="#334155">Reports Bugs After Breaking In</text>
-
-      <rect x="410" y="14" width="176" height="78" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
-      <text x="498" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#BE123C">Black Hat (Malicious)</text>
-      <text x="498" y="56" text-anchor="middle" font-size="9" fill="#334155">No Permission &amp; Illegal</text>
-      <text x="498" y="72" text-anchor="middle" font-size="9" fill="#334155">Steals Data or Demands Ransom</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 2: Spectrum of hacker classifications based on legal authorization and intent</div>
-
-  <h3 class="sub-head">2.1 Major Cyber Threat Actor Profiles</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Threat Actor</th>
-        <th>Primary Motivation</th>
-        <th>Typical Tactics &amp; Targets</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Cybercrime Syndicates</strong></td>
-        <td>Financial profit</td>
-        <td>Ransomware, banking trojans, stealing credit cards</td>
-      </tr>
-      <tr>
-        <td><strong>Nation-State (APTs)</strong></td>
-        <td>Espionage &amp; disruption</td>
-        <td>Long-term stealth attacks on power grids &amp; ministries</td>
-      </tr>
-      <tr>
-        <td><strong>Insider Threats</strong></td>
-        <td>Revenge, greed, or error</td>
-        <td>Employees abusing legitimate access to leak data</td>
-      </tr>
-      <tr>
-        <td><strong>Hacktivists</strong></td>
-        <td>Political or social causes</td>
-        <td>Website defacement and DDoS protests</td>
-      </tr>
-      <tr>
-        <td><strong>Script Kiddies</strong></td>
-        <td>Curiosity or fame</td>
-        <td>Using pre-built hacking tools without deep skill</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 2: Comparison of threat actor groups, motivations, and common attacks</div>
-
-  <div class="callout">
-    <h4>Ethical Hacking &amp; Bug Bounty Programs</h4>
-    <p>
-      Major technology companies (Google, Microsoft, Apple) hire <strong>White Hat hackers</strong> and run Bug Bounty programs that reward researchers for responsibly reporting security flaws before criminals find them.
-    </p>
-  </div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">4</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 5: ZERO-DAY VULNERABILITIES ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">03</span>
-    <span class="sec-title">Software Vulnerabilities, Zero-Days &amp; Patching</span>
-  </div>
-
-  <p class="txt">
-    Modern operating systems and web browsers contain tens of millions of lines of code, making occasional software bugs unavoidable. When a bug allows an attacker to crash a program, read restricted memory, or run unauthorized commands, it becomes a <strong>security vulnerability</strong>.
-  </p>
-
-  <h3 class="sub-head">3.1 Understanding Zero-Day Vulnerabilities</h3>
-  <p class="txt">
-    A <strong>Zero-Day Vulnerability</strong> is a newly discovered security flaw that is unknown to the software vendor—meaning the vendor has had <em>zero days</em> to build and release a security patch. Until a fix is published, defenders must rely on firewalls, behavioral monitoring, and network isolation.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="104" viewBox="0 0 600 104" xmlns="http://www.w3.org/2000/svg">
-      <line x1="35" y1="54" x2="565" y2="54" stroke="#CBD5E1" stroke-width="3"/>
-      <!-- Red Danger Window -->
-      <line x1="150" y1="54" x2="430" y2="54" stroke="#E11D48" stroke-width="4"/>
-
-      <circle cx="50" cy="54" r="7" fill="#1D4ED8"/>
-      <text x="50" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">Bug Written</text>
-      <text x="50" y="78" text-anchor="middle" font-size="8.5" fill="#64748B">Hidden Flaw</text>
-
-      <circle cx="165" cy="54" r="8" fill="#E11D48"/>
-      <text x="165" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">Day 0: Discovered</text>
-      <text x="165" y="78" text-anchor="middle" font-size="8.5" fill="#BE123C">No Patch Exists</text>
-
-      <text x="295" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#E11D48">HIGH RISK WINDOW</text>
-
-      <circle cx="425" cy="54" r="8" fill="#0D9488"/>
-      <text x="425" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">Vendor Patch</text>
-      <text x="425" y="78" text-anchor="middle" font-size="8.5" fill="#0F766E">CVE Published</text>
-
-      <circle cx="545" cy="54" r="7" fill="#15803D"/>
-      <text x="545" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">Systems Safe</text>
-      <text x="545" y="78" text-anchor="middle" font-size="8.5" fill="#334155">Users Update</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 3: Lifecycle of a Zero-Day flaw from discovery until vendor patching</div>
-
-  <h3 class="sub-head">3.2 Common Vulnerability Categories &amp; Fixes</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Vulnerability Type</th>
-        <th>Cause</th>
-        <th>Prevention Method</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Unpatched Software</strong></td>
-        <td>Ignoring OS, browser, or app security updates</td>
-        <td>Enable automatic patch management</td>
-      </tr>
-      <tr>
-        <td><strong>Misconfiguration</strong></td>
-        <td>Default admin passwords or open cloud buckets</td>
-        <td>Harden settings &amp; run security audits</td>
-      </tr>
-      <tr>
-        <td><strong>Buffer Overflow</strong></td>
-        <td>Writing too much data into fixed C/C++ memory</td>
-        <td>Use memory-safe languages &amp; bounds checks</td>
-      </tr>
-      <tr>
-        <td><strong>Supply Chain Flaw</strong></td>
-        <td>Malicious code hidden in trusted 3rd-party libraries</td>
-        <td>Verify package signatures &amp; dependencies</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 3: Frequent system vulnerabilities and their engineering solutions</div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">5</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 6: ROOTKITS, BOTNETS & FILELESS ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">04</span>
-    <span class="sec-title">Advanced Malware: Rootkits, Botnets &amp; Fileless Attacks</span>
-  </div>
-
-  <p class="txt">
-    While basic viruses are easily caught by traditional signature-based antivirus scanners, modern attackers engineer stealthy malware built to hide inside system memory or turn thousands of ordinary computers into coordinated attack armies.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
-      <rect x="20" y="28" width="132" height="58" rx="6" fill="#0F172A"/>
-      <text x="86" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Attacker (C2)</text>
-      <text x="86" y="70" text-anchor="middle" font-size="8.5" fill="#99F6E4">Command &amp; Control</text>
-
-      <line x1="152" y1="57" x2="210" y2="25" stroke="#1D4ED8" stroke-width="1.6"/>
-      <line x1="152" y1="57" x2="210" y2="57" stroke="#1D4ED8" stroke-width="1.6"/>
-      <line x1="152" y1="57" x2="210" y2="89" stroke="#1D4ED8" stroke-width="1.6"/>
-
-      <rect x="212" y="10" width="150" height="26" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
-      <text x="287" y="27" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Zombie PC #1 (Infected)</text>
-      <rect x="212" y="44" width="150" height="26" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
-      <text x="287" y="61" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Zombie IoT Camera #2</text>
-      <rect x="212" y="78" width="150" height="26" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
-      <text x="287" y="95" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Zombie Laptop #N</text>
-
-      <line x1="362" y1="23" x2="430" y2="57" stroke="#E11D48" stroke-width="1.8"/>
-      <line x1="362" y1="57" x2="430" y2="57" stroke="#E11D48" stroke-width="1.8"/>
-      <line x1="362" y1="91" x2="430" y2="57" stroke="#E11D48" stroke-width="1.8"/>
-
-      <rect x="432" y="26" width="152" height="62" rx="6" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
-      <text x="508" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">Target Server</text>
-      <text x="508" y="68" text-anchor="middle" font-size="9" fill="#334155">Overwhelmed by DDoS</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 4: Botnet architecture where infected devices obey a remote Command-and-Control server</div>
-
-  <h3 class="sub-head">4.1 Stealth Malware Technologies</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Threat</th>
-        <th>How It Hides or Operates</th>
-        <th>Detection &amp; Mitigation</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Botnet (Zombies)</strong></td>
-        <td>Links thousands of hijacked PCs &amp; IoT cameras to send spam or DDoS floods</td>
-        <td>Block suspicious C2 outbound IPs &amp; update IoT firmware</td>
-      </tr>
-      <tr>
-        <td><strong>Rootkit</strong></td>
-        <td>Modifies OS kernel files to hide malicious processes from Task Manager</td>
-        <td>Secure Boot (UEFI) &amp; offline clean OS reinstallation</td>
-      </tr>
-      <tr>
-        <td><strong>Fileless Malware</strong></td>
-        <td>Runs directly inside RAM using PowerShell without saving <code>.exe</code> files on disk</td>
-        <td>Behavioral EDR monitoring &amp; restricting PowerShell scripts</td>
-      </tr>
-      <tr>
-        <td><strong>Logic Bomb</strong></td>
-        <td>Remains silent until a specific date, time, or user deletion triggers sabotage</td>
-        <td>Code reviews, change logs, &amp; separation of duties</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 4: Advanced stealth malware mechanisms and defensive countermeasures</div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">6</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 7: WIRELESS, MOBILE & IOT ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">05</span>
-    <span class="sec-title">Wireless, Mobile, and IoT Device Security</span>
-  </div>
-
-  <p class="txt">
-    Laptops, smartphones, and smart Internet of Things (IoT) devices rely on wireless radio signals that anyone nearby can intercept if left unprotected. Securing wireless networks and mobile apps is essential for everyday student safety in cafes, airports, and university campuses.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="28" width="118" height="58" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
-      <text x="73" y="53" text-anchor="middle" font-size="10" font-weight="700">Student Laptop</text>
-      <text x="73" y="70" text-anchor="middle" font-size="8.8" fill="#64748B">Public Cafe Wi-Fi</text>
-
-      <!-- Unsafe Evil Twin Path -->
-      <line x1="132" y1="42" x2="215" y2="25" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,2"/>
-      <rect x="216" y="8" width="166" height="36" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
-      <text x="299" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">Evil Twin Fake Wi-Fi</text>
-      <text x="299" y="37" text-anchor="middle" font-size="8.3" fill="#334155">Sniffs Unencrypted Traffic</text>
-
-      <!-- Safe VPN Path -->
-      <line x1="132" y1="72" x2="215" y2="85" stroke="#0D9488" stroke-width="2"/>
-      <rect x="216" y="64" width="166" height="40" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
-      <text x="299" y="81" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">Encrypted VPN + HTTPS</text>
-      <text x="299" y="95" text-anchor="middle" font-size="8.3" fill="#334155">Attacker Sees Only Ciphertext</text>
-
-      <line x1="382" y1="84" x2="450" y2="57" stroke="#0D9488" stroke-width="2"/>
-      <rect x="452" y="28" width="134" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
-      <text x="519" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">University Portal</text>
-      <text x="519" y="69" text-anchor="middle" font-size="8.5" fill="#334155">Safe Connection</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 5: Evil Twin fake hotspot risk on public Wi-Fi versus encrypted VPN + HTTPS protection</div>
-
-  <h3 class="sub-head">5.1 Wi-Fi Standards, Mobile Apps, and Smart IoT Safety</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Wi-Fi / Device Standard</th>
-        <th>Encryption Type</th>
-        <th>Security Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>WEP / WPA (Legacy)</strong></td>
-        <td>Weak RC4 stream cipher</td>
-        <td>Broken — cracked in seconds; never use</td>
-      </tr>
-      <tr>
-        <td><strong>WPA2-PSK (AES)</strong></td>
-        <td>AES-CCMP</td>
-        <td>Good for home use with strong 16+ char Wi-Fi passwords</td>
-      </tr>
-      <tr>
-        <td><strong>WPA3 (Modern)</strong></td>
-        <td>SAE (Simultaneous Auth of Equals)</td>
-        <td>Strongest — stops offline password guessing &amp; public snooping</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 5: Evolution of wireless security standards from WEP to WPA3</div>
-
-  <ul class="clean-ul">
-    <li><strong>Mobile &amp; IoT Hygiene:</strong> Always change default router/camera passwords, isolate smart home gadgets on a separate guest Wi-Fi network, and review smartphone app permissions (camera, microphone, location).</li>
-  </ul>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">7</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 8: DATA STATES, PKI & SIGNATURES ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">06</span>
-    <span class="sec-title">Data Protection: Encryption States, PKI &amp; Signatures</span>
-  </div>
-
-  <p class="txt">
-    Protecting information requires defending it across all three lifecycle states: <strong>Data at Rest</strong> (stored on drives), <strong>Data in Transit</strong> (moving across networks), and <strong>Data in Use</strong> (processed inside active RAM). Alongside encryption, <strong>Digital Signatures</strong> and <strong>Public Key Infrastructure (PKI)</strong> prove who created a file or website and guarantee it was never altered.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="110" viewBox="0 0 600 110" xmlns="http://www.w3.org/2000/svg">
-      <rect x="12" y="20" width="124" height="68" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
-      <text x="74" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Original Document</text>
-      <text x="74" y="64" text-anchor="middle" font-size="8.6" fill="#334155">Hashed via SHA-256</text>
-
-      <line x1="136" y1="54" x2="162" y2="54" stroke="#1D4ED8" stroke-width="1.8"/>
-      <polygon points="162,50 169,54 162,58" fill="#1D4ED8"/>
-
-      <rect x="170" y="20" width="144" height="68" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-      <text x="242" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Signed with Private Key</text>
-      <text x="242" y="64" text-anchor="middle" font-size="8.6" fill="#334155">Creates Digital Signature</text>
-
-      <line x1="314" y1="54" x2="340" y2="54" stroke="#0D9488" stroke-width="1.8"/>
-      <polygon points="340,50 347,54 340,58" fill="#0D9488"/>
-
-      <rect x="348" y="20" width="238" height="68" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
-      <text x="467" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Receiver Verifies with Public Key</text>
-      <text x="467" y="62" text-anchor="middle" font-size="8.8" fill="#111827">Proves Authenticity + Integrity</text>
-      <text x="467" y="76" text-anchor="middle" font-size="8.4" fill="#15803D">(Non-Repudiation Guaranteed)</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 6: Digital signature workflow guaranteeing sender identity and file integrity</div>
-
-  <h3 class="sub-head">6.1 Securing Data Across All Three States</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Data State</th>
-        <th>Where Data Lives</th>
-        <th>Protection Technology</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Data at Rest</strong></td>
-        <td>SSDs, USB drives, cloud storage, databases</td>
-        <td>Full-disk encryption (BitLocker, FileVault, AES-256)</td>
-      </tr>
-      <tr>
-        <td><strong>Data in Transit</strong></td>
-        <td>Wi-Fi, Internet cables, API calls, emails</td>
-        <td>TLS 1.3 (<code>HTTPS</code>), VPN tunnels, SSH</td>
-      </tr>
-      <tr>
-        <td><strong>Data in Use</strong></td>
-        <td>CPU cache and active system RAM</td>
-        <td>OS process isolation, least privilege, hardware enclaves</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 6: Security controls protecting digital data at rest, in transit, and in use</div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">8</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 9: FIREWALLS, DMZ & SIEM ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">07</span>
-    <span class="sec-title">Firewalls, DMZ Architecture, VPNs &amp; SIEM</span>
-  </div>
-
-  <p class="txt">
-    Organizations separate public-facing websites from private internal databases using a <strong>DMZ (Demilitarized Zone)</strong> protected by dual firewalls. Even if an attacker compromises a public web server inside the DMZ, an inner firewall blocks them from reaching sensitive internal records.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="114" viewBox="0 0 600 114" xmlns="http://www.w3.org/2000/svg">
-      <rect x="8" y="30" width="84" height="54" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
-      <text x="50" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">Internet</text>
-      <text x="50" y="69" text-anchor="middle" font-size="8.4" fill="#334155">External Users</text>
-
-      <line x1="92" y1="57" x2="112" y2="57" stroke="#0F172A" stroke-width="1.6"/>
-      <rect x="113" y="24" width="90" height="66" rx="5" fill="#0F172A"/>
-      <text x="158" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Outer</text>
-      <text x="158" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99F6E4">Firewall</text>
-
-      <line x1="203" y1="57" x2="223" y2="57" stroke="#1D4ED8" stroke-width="1.6"/>
-      <rect x="224" y="18" width="136" height="78" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4,2"/>
-      <text x="292" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">DMZ Zone</text>
-      <text x="292" y="59" text-anchor="middle" font-size="8.8" fill="#334155">Public Web &amp; Mail</text>
-      <text x="292" y="74" text-anchor="middle" font-size="8.8" fill="#334155">Servers (Isolated)</text>
-
-      <line x1="360" y1="57" x2="380" y2="57" stroke="#0F172A" stroke-width="1.6"/>
-      <rect x="381" y="24" width="90" height="66" rx="5" fill="#0F172A"/>
-      <text x="426" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Inner</text>
-      <text x="426" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99F6E4">Firewall</text>
-
-      <line x1="471" y1="57" x2="491" y2="57" stroke="#15803D" stroke-width="1.6"/>
-      <rect x="492" y="24" width="98" height="66" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
-      <text x="541" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">Private LAN</text>
-      <text x="541" y="68" text-anchor="middle" font-size="8.5" fill="#334155">Core Database</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 7: Enterprise DMZ network architecture isolating public servers from private databases</div>
-
-  <h3 class="sub-head">7.1 Core Network Security Appliances</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Security Tool</th>
-        <th>Primary Role</th>
-        <th>How It Protects Systems</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Next-Gen Firewall (NGFW)</strong></td>
-        <td>Traffic gatekeeper</td>
-        <td>Filters ports, IP addresses, and inspects application payloads</td>
-      </tr>
-      <tr>
-        <td><strong>VPN (Virtual Private Network)</strong></td>
-        <td>Encrypted remote tunnel</td>
-        <td>Allows remote staff and students to reach private networks safely</td>
-      </tr>
-      <tr>
-        <td><strong>SIEM System</strong></td>
-        <td>Central log analyzer</td>
-        <td>Collects logs from all devices to spot coordinated attacks early</td>
-      </tr>
-      <tr>
-        <td><strong>Network Segmentation</strong></td>
-        <td>VLAN isolation</td>
-        <td>Keeps guest Wi-Fi, IoT, and critical servers separated</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 7: Essential network security systems used in modern enterprises</div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">9</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 10: FORENSICS, AI & CAREERS ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">08</span>
-    <span class="sec-title">Digital Forensics, AI Threats &amp; Cyber Careers</span>
-  </div>
-
-  <p class="txt">
-    When a cybercrime occurs, <strong>Digital Forensics</strong> specialists collect, preserve, and analyze electronic evidence from hard drives, memory, and network logs while maintaining a strict <em>Chain of Custody</em> so evidence stays valid in court. Meanwhile, Artificial Intelligence is reshaping security on both sides—attackers use AI for convincing voice deepfakes, while defenders use AI to detect anomalies in milliseconds.
-  </p>
-
-  <div class="diag-card">
-    <svg width="100%" height="96" viewBox="0 0 600 96" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="18" width="128" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-      <text x="78" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">1. Identification</text>
-      <text x="78" y="59" text-anchor="middle" font-size="8.6" fill="#334155">Locate Affected Devices</text>
-
-      <line x1="142" y1="47" x2="158" y2="47" stroke="#1D4ED8" stroke-width="1.6"/>
-      <polygon points="158,43 164,47 158,51" fill="#1D4ED8"/>
-
-      <rect x="165" y="18" width="128" height="58" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
-      <text x="229" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">2. Preservation</text>
-      <text x="229" y="59" text-anchor="middle" font-size="8.6" fill="#334155">Bit-for-Bit Disk Image</text>
-
-      <line x1="293" y1="47" x2="309" y2="47" stroke="#0D9488" stroke-width="1.6"/>
-      <polygon points="309,43 315,47 309,51" fill="#0D9488"/>
-
-      <rect x="316" y="18" width="128" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-      <text x="380" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">3. Analysis</text>
-      <text x="380" y="59" text-anchor="middle" font-size="8.6" fill="#334155">Reconstruct Timeline</text>
-
-      <line x1="444" y1="47" x2="460" y2="47" stroke="#15803D" stroke-width="1.6"/>
-      <polygon points="460,43 466,47 460,51" fill="#15803D"/>
-
-      <rect x="467" y="18" width="120" height="58" rx="6" fill="#0F172A"/>
-      <text x="527" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4. Reporting</text>
-      <text x="527" y="59" text-anchor="middle" font-size="8.6" fill="#99F6E4">Legal Evidence File</text>
-    </svg>
-  </div>
-  <div class="diag-cap">Figure 8: Four standard phases of a Digital Forensics investigation</div>
-
-  <h3 class="sub-head">8.1 Cyber Security Career Paths for IT Students</h3>
-  <table class="mod-table">
-    <thead>
-      <tr>
-        <th>Career Role</th>
-        <th>Daily Responsibilities</th>
-        <th>Core Skills Needed</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>SOC Analyst</strong></td>
-        <td>Monitors real-time security alerts &amp; investigates incidents</td>
-        <td>Networking, SIEM tools, Linux, log analysis</td>
-      </tr>
-      <tr>
-        <td><strong>Penetration Tester</strong></td>
-        <td>Legally tests apps and networks to discover weaknesses</td>
-        <td>Python/Bash, web security, ethical hacking</td>
-      </tr>
-      <tr>
-        <td><strong>Security Engineer</strong></td>
-        <td>Builds firewalls, Zero Trust policies, and encryption systems</td>
-        <td>Cloud security, IAM, network architecture</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="diag-cap">Table 8: High-demand cyber security career pathways in modern IT</div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">10</span>
-  </div>
-</div>
-
-<!-- ==================== PAGE 11: CONCLUSION & REFERENCES ==================== -->
-<div class="page">
-  <div class="top-bar">
-    <span class="tb-left">Cyber Security Report</span>
-    <span class="tb-right">Computer Essential &bull; IT Stage 1</span>
-  </div>
-
-  <div class="sec-head">
-    <span class="sec-num">09</span>
-    <span class="sec-title">Conclusion</span>
-  </div>
-
-  <p class="txt">
-    Cyber Security is a dynamic, essential discipline that protects the trust, privacy, and stability of our digital world. As explored throughout this report, defending modern systems goes far beyond installing basic antivirus software—it requires understanding <strong>cyber risk management</strong>, knowing how different <strong>threat actors</strong> operate, and closing software weaknesses promptly before <strong>zero-day exploits</strong> or <strong>botnets</strong> can take advantage of them.
-  </p>
-  <p class="txt">
-    By combining strong wireless standards (<strong>WPA3</strong>), encrypted data across every state (<strong>AES-256</strong>, <strong>TLS</strong>, and <strong>Digital Signatures</strong>), layered <strong>DMZ firewalls</strong>, and disciplined human habits—such as unique passwords, MFA, and verified updates—students and organizations can achieve lasting digital resilience. Furthermore, mastering these foundations opens exciting careers in ethical hacking, security engineering, and digital forensics.
-  </p>
-
-  <div class="sec-head" style="margin-top: 14px;">
-    <span class="sec-num">10</span>
-    <span class="sec-title">References</span>
-  </div>
-
-  <p class="ref-row">[1] National Institute of Standards and Technology (NIST). (2024). <em>NIST Cybersecurity Framework (CSF) 2.0 &amp; Risk Management Guide (SP 800-30)</em>. U.S. Department of Commerce. https://www.nist.gov/cyberframework</p>
-  <p class="ref-row">[2] Jamaladeen, R. (2026). <em>Computer Essential – Lecture Notes: Principles of Cyber Security</em>. Department of IT, Stage 1, Akre Technical Institute.</p>
-  <p class="ref-row">[3] Ciampa, M. (2024). <em>CompTIA Security+ Guide to Network Security Fundamentals</em> (8th ed.). Cengage Learning.</p>
-  <p class="ref-row">[4] Cybersecurity and Infrastructure Security Agency (CISA). (2025). <em>Securing Wireless Networks, IoT Devices, and Patch Management</em>. https://www.cisa.gov/</p>
-  <p class="ref-row">[5] Cisco Networking Academy. (2025). <em>Introduction to Cybersecurity: Network Defense and Digital Forensics</em>. https://www.netacad.com/</p>
-  <p class="ref-row">[6] OWASP Foundation. (2025). <em>Application Security Verification Standard &amp; Top 10 Risks</em>. https://owasp.org/</p>
-
-  <div class="callout" style="margin-top: 16px;">
-    <h4>Document Verification</h4>
-    <p>
-      Prepared by <strong>Husam Ibrahim</strong> (IT Department &mdash; Stage 1, Akre Technical Institute, Akre Institute for Applied Sciences) for <strong>Computer Essential</strong>. Supervised by <strong>Miss. Rondik Jamaladeen</strong>.
-    </p>
-  </div>
-
-  <div class="bottom-bar">
-    <span>Prepared by Husam Ibrahim</span>
-    <span class="pg-pill">11</span>
-  </div>
-</div>
-
+  <script>
+    var userResults = {};
+    function filterQ(level, btn) {
+      var btns = document.querySelectorAll('.filters button');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      var cards = document.querySelectorAll('.q-card');
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards[j];
+        c.style.display = (level === 'all' || c.getAttribute('data-diff') === level) ? 'block' : 'none';
+      }
+    }
+    function pickOpt(qId, pickedIdx, correctIdx, btn) {
+      var buttons = document.querySelectorAll('.opt-btn[data-q="' + qId + '"]');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('correct', 'wrong');
+        var bIdx = parseInt(buttons[i].getAttribute('data-idx'), 10);
+        if (bIdx === correctIdx) buttons[i].classList.add('correct');
+      }
+      var statusEl = document.getElementById('status-' + qId);
+      if (pickedIdx === correctIdx) {
+        userResults[qId] = true;
+        if (statusEl) { statusEl.textContent = '✓ بەرسڤا راستە'; statusEl.className = 'q-status ok'; }
+      } else {
+        userResults[qId] = false;
+        btn.classList.add('wrong');
+        if (statusEl) { statusEl.textContent = '✕ خەلەتە'; statusEl.className = 'q-status bad'; }
+      }
+      var det = document.getElementById('det-' + qId);
+      if (det) det.open = true;
+      updateScore();
+    }
+    function updateScore() {
+      var keys = Object.keys(userResults);
+      var correct = 0;
+      for (var i = 0; i < keys.length; i++) {
+        if (userResults[keys[i]]) correct++;
+      }
+      var box = document.getElementById('score-box');
+      if (box) box.textContent = 'وەلامدای: ' + keys.length + '/20 · راست: ' + correct;
+    }
+    function resetQuiz() {
+      userResults = {};
+      var buttons = document.querySelectorAll('.opt-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('correct', 'wrong');
+      var statuses = document.querySelectorAll('.q-status');
+      for (var j = 0; j < statuses.length; j++) { statuses[j].textContent = ''; statuses[j].className = 'q-status'; }
+      var dets = document.querySelectorAll('.q-card details');
+      for (var k = 0; k < dets.length; k++) dets[k].open = false;
+      updateScore();
+    }
+  </script>
 </body>
 </html>
