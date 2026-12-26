@@ -1,1320 +1,1822 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>فێربوونا For Loop د C# دا — ٢٠ پرسیارێن ئەزموونێ</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: #f6f7f9; color: #0f172a; line-height: 1.75; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 64px; }
-  header { padding-bottom: 24px; border-bottom: 1px solid #e2e8f0; margin-bottom: 28px; }
-  .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .nav a { text-decoration: none; color: #0369a1; background: #e0f2fe; padding: 6px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
-  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 6px 0 10px; line-height: 1.3; }
-  h2 { font-size: 1.45rem; margin: 38px 0 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
-  h3 { font-size: 1.08rem; margin: 6px 0 10px; line-height: 1.45; }
-  p { margin: 8px 0; }
-  ol { margin: 10px 0 0; padding-right: 20px; }
-  ol li { margin-bottom: 6px; font-size: 0.94rem; color: #334155; }
-  .muted { color: #475569; font-size: 0.94rem; }
-  .kicker { font-size: 0.8rem; color: #64748b; font-weight: 600; }
-  .sub-label { font-size: 0.78rem; color: #475569; font-weight: 600; margin-top: 10px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
-  .code, .out, .mini-code { direction: ltr; text-align: left; font-family: "IBM Plex Mono", Consolas, Menlo, monospace; font-size: 13px; border-radius: 10px; padding: 14px; overflow-x: auto; margin: 10px 0; white-space: pre; }
-  .code { background: #0f172a; color: #f8fafc; }
-  .out { background: #020617; color: #6ee7b7; margin-top: 4px; }
-  .mini-code { background: #f8fafc; color: #0f172a; border: 1px solid #e2e8f0; padding: 10px; font-size: 12px; }
-  .mini-code.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
-  .mini-code.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-  .tip { background: #f0f9ff; border: 1px solid #bae6fd; padding: 12px 14px; border-radius: 10px; margin-top: 12px; font-size: 0.92rem; }
-  .warn { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 10px; margin-top: 10px; font-size: 0.92rem; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
-  .lbl-bad { font-size: 0.78rem; color: #be123c; font-weight: 700; margin-bottom: 4px; }
-  .lbl-ok { font-size: 0.78rem; color: #047857; font-weight: 700; margin-bottom: 4px; }
-  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin: 16px 0 20px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filters button, .reset-btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 14px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.88rem; }
-  .filters button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .score { font-size: 0.9rem; color: #334155; font-weight: 600; }
-  .diff-easy { color: #047857; }
-  .diff-medium { color: #b45309; }
-  .diff-hard { color: #be123c; }
-  .trap-text { color: #b45309; }
-  .q-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  .q-status { font-size: 0.82rem; font-weight: 700; }
-  .q-status.ok { color: #047857; }
-  .q-status.bad { color: #be123c; }
-  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 12px 0; }
-  .opt-btn { width: 100%; text-align: right; font-family: inherit; font-size: 0.92rem; padding: 11px 14px; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-  .opt-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
-  .opt-btn.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
-  .opt-btn.wrong { background: #fef2f2; border-color: #f43f5e; color: #9f1239; font-weight: 600; }
-  details { margin-top: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
-  summary { cursor: pointer; color: #0369a1; font-weight: 700; font-size: 0.92rem; }
-  .ans-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.93rem; }
-  .ans-code { font-family: "IBM Plex Mono", Consolas, monospace; color: #065f46; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
-  .trace-wrap { overflow-x: auto; margin-top: 8px; }
-  .trace { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; font-size: 0.82rem; }
-  .trace th, .trace td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; }
-  .trace th { background: #f1f5f9; color: #475569; font-weight: 700; }
-  .mono { font-family: "IBM Plex Mono", Consolas, monospace; }
-  .var-cell { text-align: left !important; color: #0369a1; white-space: nowrap; }
-  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #e2e8f0; text-align: center; color: #64748b; font-size: 0.88rem; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنەمایێن پرۆگرامسازیێ ب C# | هەمی لێکچەر ب بادینی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b19;
+      --bg-card: rgba(17, 25, 48, 0.72);
+      --bg-card-solid: #111930;
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --code-bg: #0b1020;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(129, 140, 248, 0.18) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(52, 211, 153, 0.12) 0px, transparent 55%),
+        linear-gradient(160deg, #050814 0%, #0b132b 50%, #090d1f 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated subtle floating background blobs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #0284c7;
+      top: -80px;
+      right: -80px;
+    }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #6366f1;
+      bottom: -100px;
+      left: -100px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(10, 16, 34, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .badge-uni {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Tabs */
+    .nav-wrapper {
+      max-width: 1150px;
+      margin: 1.3rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .lecture-tabs {
+      display: flex;
+      gap: 0.65rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+
+    .lecture-tabs::-webkit-scrollbar {
+      height: 6px;
+    }
+    .lecture-tabs::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 0.7rem 1.15rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.28));
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .tab-num {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.1rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1150px;
+      margin: 1.2rem auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .lecture-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .lecture-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lecture Hero Card */
+    .lecture-hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(14px);
+    }
+
+    .lecture-hero h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .lecture-hero p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    /* Content Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 1.4rem;
+      margin-bottom: 1.3rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.18rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding-bottom: 0.5rem;
+    }
+
+    .card h4 {
+      color: var(--accent);
+      font-size: 1.03rem;
+      margin: 1rem 0 0.45rem;
+    }
+
+    .card p, .card li {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card ul, .card ol {
+      padding-right: 1.35rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .inline-code {
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      background: rgba(56, 189, 248, 0.13);
+      color: #7dd3fc;
+      padding: 0.08rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    /* Alert / Note Boxes */
+    .note-box {
+      background: rgba(251, 191, 36, 0.1);
+      border-right: 4px solid var(--warning);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+      color: #fef3c7;
+    }
+
+    .tip-box {
+      background: rgba(52, 211, 153, 0.1);
+      border-right: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+      color: #d1fae5;
+    }
+
+    .hw-box {
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px dashed rgba(129, 140, 248, 0.5);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    /* Code Blocks (Strictly LTR) */
+    .code-wrapper {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      margin: 0.85rem 0;
+      overflow: hidden;
+    }
+
+    .code-header {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.45rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: 'Vazirmatn', sans-serif;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #070b19;
+    }
+
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      margin: 0;
+    }
+
+    .output-box {
+      direction: ltr;
+      text-align: left;
+      background: #04070f;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      padding: 0.75rem 1rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.83rem;
+      color: #34d399;
+    }
+
+    .output-label {
+      color: #94a3b8;
+      font-size: 0.74rem;
+      display: block;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+      margin: 0.9rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 0.7rem 0.9rem;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .ltr-cell {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.84rem;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+      margin-top: 2rem;
+      background: linear-gradient(145deg, rgba(17, 25, 48, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 0.85rem;
+    }
+
+    .quiz-header h3 {
+      color: #c7d2fe;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .score-pill {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--accent);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .q-card {
+      background: rgba(7, 11, 25, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-en {
+      direction: ltr;
+      text-align: left;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 0.75rem;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .q-code {
+      background: #050814;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.84rem;
+      color: #7dd3fc;
+      margin: 0.5rem 0 0.85rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .opt-btn {
+      direction: ltr;
+      text-align: left;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: var(--accent);
+      color: #ecfdf5;
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(251, 113, 133, 0.2);
+      border-color: var(--danger);
+      color: #ffe4e6;
+    }
+
+    .q-explain {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border-right: 3px solid var(--primary);
+      color: #e0f2fe;
+      font-size: 0.88rem;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .q-explain.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-glass);
+      background: rgba(7, 11, 25, 0.7);
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .card, .lecture-hero, .quiz-section {
+        padding: 1.05rem;
+        border-radius: 15px;
+      }
+      pre {
+        font-size: 0.8rem;
+        padding: 0.8rem;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker">رێبەرێ ئەزموونا C# · بادینی · هەمی ١١ وێنێن ماموستای</div>
-      <h1>فێربوونا For Loop د C# دا</h1>
-      <p class="muted">شروڤەیا تەماما For Loop، Nested Loop، سێگۆشە، هەرەم، break، continue، Factorial + تەڵێن ئەزموونێ + ٢٠ پرسیار (٥ ساناهي، ٥ ناڤنجي، ١٠ زحمەت) دگەل وەلام و شروڤەکرنێ.</p>
-      <nav class="nav">
-        <a href="#thinking">٤ پێنگاڤێن هزرکرنێ</a>
-        <a href="#lessons">٦ وانێن سەرەکی</a>
-        <a href="#traps">٨ تەڵێن ماموستای</a>
-        <a href="#questions">٢٠ پرسیارێن ئەزموونێ</a>
-      </nav>
-    </header>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
 
-    <h2 id="thinking">١. چاوا هزر بکەی؟ (٤ پێنگاڤێن حەلکرنێ)</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="kicker">پێنگاڤا ٠١</div>
-        <h3>سێ بەشێن سەرێ for دیار بکە</h3>
-        <p class="muted">ژ کیرێ دەست پێدکەت؟ کەنگی رادوەستیت؟ چەند دگوهۆڕیت؟</p>
-        <p>بەریا هەر تشتەکی سێ پشکان ب چاڤێ خۆ ڤەبڕە: Start (دەستپێک)، Condition (مەرج)، Step (زێدەکرن یان کێمکرن). هوشیاری `&lt;` و `&lt;=` بە!</p>
-        <pre class="mini-code">i = 1; i &lt;= 5; i++  ←  واتە ١ هەتا ٥ (٥ جاران)</pre>
-      </div>
-      <div class="card">
-        <div class="kicker">پێنگاڤا ٠٢</div>
-        <h3>خشتێ چاڤدێریێ (Dry-Run Table) چێکە</h3>
-        <p class="muted">د ناڤ هەر زڤڕۆکەکێ دا بهێن i و j و f چنە؟</p>
-        <p>ل سەر پەڕێ ئەزموونێ ب قەلەمی خشتەکێ بچووک چێکە. هەر جارێ بهێن گۆڕاوەکان بنڤیسە. مێشکێ خۆ تنێ ل سەر خەیاڵێ نەهێلە.</p>
-        <pre class="mini-code">i=1 → j=1 | i=2 → j=1,2 | i=3 → j=1,2,3</pre>
-      </div>
-      <div class="card">
-        <div class="kicker">پێنگاڤا ٠٣</div>
-        <h3>هوشیاری Write و WriteLine بە</h3>
-        <p class="muted">چاپکرن دێ ل سەر هەمان هێل بیت یان دێ چیتە هێلا نوو؟</p>
-        <p>`Console.Write` تشتان ل تەنشت ئێک دنڤیسیت، بەلێ `Console.WriteLine` پشتی نڤیسینێ دچیتە هێلا خوارێ. ئەڤە فەرقێ د ناڤبەرا شێوێن جودا دا چێدکەت.</p>
-        <pre class="mini-code">Write(&quot;@&quot;) د ناڤ j دا  +  WriteLine() ل دەرڤەی j</pre>
-      </div>
-      <div class="card">
-        <div class="kicker">پێنگاڤا ٠٤</div>
-        <h3>تەڵێن ڤەشارتی بپشکنە</h3>
-        <p class="muted">ئەرێ `break` یان `continue`، `j = 0`، یان `;` هەیە؟</p>
-        <p>ل دووماهیکێ سەرەڕای بەرنامەی سەحکێ: ئەرێ `if` بەری `WriteLine` یە یان پشتی وێ؟ ئەرێ `f` ب `1` دەستپێدکەت یان `0`؟ ئەرێ `i &lt; x` یە یان `i &lt;= x`؟</p>
-        <pre class="mini-code">Factorial ب i &lt; 6 دبیتە 120 نەک 720!</pre>
-      </div></div>
-
-    <h2 id="lessons">٢. وانێن سەرەکی (ژ وێنێن ماموستای)</h2>
-    
-      <article class="card lesson-card">
-        <div class="kicker">بابەتێ ٠١ · ژ وێنێ ماموستای: i &lt; 2 و j &lt;= 10</div>
-        <h3>بناغەیا Nested For Loop (لۆپ د ناڤ لۆپێ دا)</h3>
-        <p class="muted">لۆپێ دەرڤە (i) رێزێن ستوونی کۆنتڕۆل دکەت و لۆپێ ناڤێ (j) د ناڤ هەر زڤڕۆکەکا i دا ژ سەری هەتا دووماهیکێ دزڤڕیت.</p>
-        <pre class="code">for (int i = 1; i &lt; 2; i++)
-{
-    for (int j = 1; j &lt;= 10; j++)
-    {
-        Console.WriteLine(&quot;Nested For Loop&quot;);
-    }
-}
-Console.ReadKey();</pre>
-        <div class="sub-label">Output (دەرئەنجام):</div>
-        <pre class="out">Nested For Loop  (1)
-Nested For Loop  (2)
-Nested For Loop  (3)
-...
-Nested For Loop  (10)
-← سەرجەم: تنێ 10 جار چاپ دبیت!</pre>
-        <ol><li>لۆپێ دەرڤە ب `i = 1` دەست پێدکەت. مەرج `1 &lt; 2` راستە (True)، لەوا دچیتە ژوور.</li><li>ل ژوور لۆپێ ناڤێ هەیە: `j` ژ `1` هەتا `10` دزڤڕیت و ١٠ جاران رستەیا `&quot;Nested For Loop&quot;` ل سەر هێلێن جودا چاپ دکەت.</li><li>پشتی `j` خلاس دبیت، دزڤڕیتە سەر `i++` و `i` دبیتە `2`. مەرجێ `2 &lt; 2` خەلەتە (False)!</li><li>لەوا لۆپێ دەرڤە رادوەستیت. ئەگەر `i &lt;= 2` با دا ٢٠ جاران چاپ بیت، بەلێ ژ بەر `i &lt; 2` تنێ ١٠ جاران چاپ بوو!</li></ol>
-        <div class="tip"><strong>چاوا هزر بکەی:</strong> یاسایا زێڕین بۆ هژمارتنا جاران: (هژمارا زڤڕۆکێن i) × (هژمارا زڤڕۆکێن j). د ڤێرێ دا: 1 × 10 = 10.</div>
-        <div class="warn"><strong>تەڵا د وێنێ ماموستای دا: i &lt; 2 نەک i &lt;= 2:</strong> گەلەک قوتابی د ئەزموونێ دا بلەز دخوینن و دبێژن ٢ × ١٠ = ٢٠. بەلێ `i &lt; 2` واتە `i` تنێ دکاریت ببیتە `1`.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int i = 1; i &lt;= 2; i++)  // ئەڤە 20 جاران چاپ دکەت</pre></div>
-      </article>
-      <article class="card lesson-card">
-        <div class="kicker">بابەتێ ٠٢ · ژ وێنێ ماموستای: row = i ، col = j</div>
-        <h3>سێگۆشەیا هێمایا @ (جوداهیا j = 1 و j = 0)</h3>
-        <p class="muted">ژ بەر کو لۆپێ ناڤێ گرێدایە ب `i` (`j &lt;= i`)، د هەر رێزەکێ دا هژمارا هێمایان زێدە دبیت و شێوێ سێگۆشێ چێدبیت.</p>
-        <pre class="code">for (int i = 1; i &lt;= 5; i++) // row
-{
-    for (int j = 1; j &lt;= i; j++) // col
-    {
-        Console.Write(&quot;@&quot;);
-    }
-    Console.WriteLine();
-}
-Console.ReadKey();</pre>
-        <div class="sub-label">Output (دەرئەنجام):</div>
-        <pre class="out">@
-@@
-@@@
-@@@@
-@@@@@</pre>
-        <ol><li>`i` هژمارا رێزێ (Row) دیار دکەت: ژ رێزا ١ هەتا رێزا ٥.</li><li>د هەر رێزەکێ دا `j` ژ `1` هەتا `i` دزڤڕیت و هێمایا `@` ب `Console.Write` ل تەنشت ئێک چاپ دکەت.</li><li>دەمێ `j` خلاس دبیت، `Console.WriteLine()` یا بەتال دەرکەڤیت و دچیتە هێلا نوو بۆ رێزا بهێت.</li><li>د وێنێ دی یێ ماموستای دا (`IMG_1668`)، ماموستای `j = 0` نڤیسی بوو ل شوینا `j = 1` — ئەڤە دبیتە ئەگەرێ زێدەبوونا ئێک `@` د هەر رێزەکێ دا!</li></ol>
-        <div class="tip"><strong>چاوا هزر بکەی:</strong> هەر گاڤ ئەڤ هەڤکێشە ل هزرا تە بیت: د رێزا `i` دا، ئەگەر `j` ژ `1` دەستپێبکەت و هەتا `i` بچیت، هژمارا نیشانان `i` یە. ئەگەر ژ `0` دەستپێبکەت هەتا `i`، هژمار دبیتە `i + 1`!</div>
-        <div class="warn"><strong>ئاگاداربە ژ وێنێ IMG_1668 (j = 0; j &lt;= i):</strong> ل وێنێ دوویێ یێ ماموستای `for (int j = 0; j &lt;= i; j++)` هاتبوو نڤیسین! ئەنجام دبیتە: 2، 3، 4، 5، 6 هێمایێن `@` ل شوینا 1، 2، 3، 4، 5.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int j = 0; j &lt;= i; j++)  // رێزا ١ → @@  |  رێزا ٥ → @@@@@@ (٦ دانە)</pre></div>
-      </article>
-      <article class="card lesson-card">
-        <div class="kicker">بابەتێ ٠٣ · ژ وێنێ ماموستای: بۆشایی (n-i) و ستێر (z &lt; i*2)</div>
-        <h3>هەرەما ستێران * (لۆپێ بۆشاییان + لۆپێ ستێران)</h3>
-        <p class="muted">د شێوێن هەرەم دا، د ناڤ هەر رێزەکێ دا دوو لۆپێن جودا هەنە: ئێک بۆ بۆشاییان (Space) دا ستێران ببەتە ناڤەڕاست، و ئێک بۆ چاپکرنا ستێرێن * ب هژمارێن تاک (1, 3, 5, 7, 9).</p>
-        <pre class="code">int n = int.Parse(Console.ReadLine()); // بۆ نموونە 5
-
-for (int i = 1; i &lt;= n; i++) // row
-{
-    for (int j = 1; j &lt;= (n - i); j++) // for space
-    {
-        Console.Write(&quot; &quot;);
-    }
-    for (int z = 1; z &lt; i * 2; z++) // col
-    {
-        Console.Write(&quot;*&quot;);
-    }
-    Console.WriteLine();
-}</pre>
-        <div class="sub-label">Output (دەرئەنجام):</div>
-        <pre class="out">    *        (4 بۆشایی، 1 ستێر)
-   ***       (3 بۆشایی، 3 ستێر)
-  *****      (2 بۆشایی، 5 ستێر)
- *******     (1 بۆشایی، 7 ستێر)
-*********    (0 بۆشایی، 9 ستێر)</pre>
-        <ol><li>لۆپێ `i` رێزان ژ `1` هەتا `n` دهژمێریت (د نموونێ دا `n = 5`).</li><li>لۆپێ `j` بۆشاییێن ل دەستێ چەپێ چاپ دکەت: `n - i`. د رێزا ١ دا `5 - 1 = 4` بۆشایی، و د رێزا ٥ دا `5 - 5 = 0` بۆشایی.</li><li>لۆپێ `z` ژ `1` هەتا کێمتر ژ `i * 2` دزڤڕیت! ئەو ژی واتە `2*i - 1` ستێر (هژمارێن تاک).</li><li>نموونە: بۆ `i = 3` ← `z &lt; 3*2` واتە `z &lt; 6` ← `z = 1, 2, 3, 4, 5` (٥ ستێر).</li></ol>
-        <div class="tip"><strong>چاوا هزر بکەی:</strong> هەر پرسیارەکا هەرەم بێت، تنێ ڤان دوو هاوکێشێن ساناهي بنڤیسە: بۆشایی = `n - i` ، ستێر = `(2 * i) - 1`. کۆیا هەمی ستێران د هەرەما `n` رێزی دا هەر گاڤ دکەتە `n × n` (بۆ n=5 دبیتە 25 ستێر)!</div>
-        <div class="warn"><strong>ئەگەر z &lt; i*2 ببیتە z &lt;= i*2؟:</strong> هەکە نیشانا یەکسانیێ (`&lt;=`) زێدە بیت، هژمارا ستێران دبیتە جووت (2, 4, 6, 8, 10) و هەرەم ل ناڤەڕاست ناهێتە رێکخستن.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int z = 1; z &lt; i * 2; z++)  // راست: 1, 3, 5, 7, 9 ستێر</pre></div>
-      </article>
-      <article class="card lesson-card">
-        <div class="kicker">بابەتێ ٠٤ · ژ وێنێ ماموستای: break ل i == 12</div>
-        <h3>فرمانا break (راوەستاندنا تەماما لۆپی)</h3>
-        <p class="muted">دەمێ بەرنامە دگەهیتە `break;`، ب تەمامی ژ لۆپی دەردکەڤیت و چ زڤڕۆکێن دی یێن مای ناخوینیت.</p>
-        <pre class="code">// break &amp; Continue
-for (int i = 1; i &lt;= 20; i++)
-{
-    if (i == 12)
-    {
-        break;
-    }
-    Console.WriteLine(i);
-}
-Console.ReadKey();</pre>
-        <div class="sub-label">Output (دەرئەنجام):</div>
-        <pre class="out">1
-2
-3
-...
-11
-← ل i = 12 راوەستا! 12 هەتا 20 چاپ نەبوون.</pre>
-        <ol><li>لۆپ ژ `1` هەتا `20` هاتیە دیارکرن.</li><li>بۆ `i = 1` هەتا `11`، مەرجێ `if (i == 12)` خەلەتە، لەوا `Console.WriteLine(i)` هژمارێ چاپ دکەت.</li><li>دەمێ `i` دبیتە `12`، مەرج راستە و `break;` کار دکەت. بەرنامە ئێکسەر ژ لۆپی دەردکەڤیت بەری بگەهیتە `WriteLine(12)`!</li><li>ئەنجامێ داويێ: تنێ ژ `1` هەتا `11` چاپ دبن (١١ هژمار).</li></ol>
-        <div class="tip"><strong>چاوا هزر بکەی:</strong> ئێکەمین تشتێ تو ل سەر `break` بپشکنی: ئەرێ `if (...) break;` بەری `WriteLine` یە یان پشتی وێ؟ بەری = ژمارا مەرجی چاپ نابیت. پشتی = ژمارا مەرجی چاپ دبیت و پاشی رادوەستیت.</div>
-        
-      </article>
-      <article class="card lesson-card">
-        <div class="kicker">بابەتێ ٠٥ · ژ وێنێ ماموستای: continue ل i == 12</div>
-        <h3>فرمانا continue (بازدانا تنێ ئێک زڤڕۆکێ)</h3>
-        <p class="muted">جوداهیا `continue` دگەل `break` ئەڤەیە: `continue` لۆپی ناڕاوەستینیت، بەلێ تنێ وێ زڤڕۆکێ دهێلیت و باز ددەتە `i++` یا زڤڕۆکا بهێت.</p>
-        <pre class="code">// break &amp; Continue
-for (int i = 1; i &lt;= 20; i++)
-{
-    if (i == 12)
-    {
-        continue;
-    }
-    Console.WriteLine(i);
-}
-Console.ReadKey();</pre>
-        <div class="sub-label">Output (دەرئەنجام):</div>
-        <pre class="out">1, 2, 3, ..., 10, 11,
-13, 14, ..., 19, 20
-← تنێ 12 هاتە بەزاندن! سەرجەم: 19 هژمار.</pre>
-        <ol><li>بۆ `1` هەتا `11`، هەمی هژمار وەک خۆ چاپ دبن.</li><li>دەمێ `i == 12`، فرمانا `continue;` کار دکەت: کۆدێن مای د ناڤ لۆپی دا (`WriteLine(i)`) ناهێنە جێبەجێکرن.</li><li>بەرنامە باز ددەتە `i++`، واتە `i` دبیتە `13` و بەردەوام دبیت هەتا `20`.</li><li>ل دووماهیکێ ١٩ هژمار چاپ دبن (هەمی ژ ١ هەتا ٢٠ ژ بلی ١٢).</li></ol>
-        <div class="tip"><strong>چاوا هزر بکەی:</strong> جوداهیا ب رێزبەندی ل هزرا خۆ بهێلە: `break` = راوەستاندن (بڕین). `continue` = بەزاندن (تێپەڕاندن). هەردووک ل دەمێ هاتنا پەیڤا `if` کارێ ل خوارێ دهێلن.</div>
-        
-      </article>
-      <article class="card lesson-card">
-        <div class="kicker">بابەتێ ٠٦ · ژ وێنێ ماموستای: هشیاربە ژ i &lt; x !</div>
-        <h3>هژمارتنا Factorial (x!) و تەڵا مەزن یا وێنێ ماموستای</h3>
-        <p class="muted">Factorial یا هژمارەکا وەک 6 دکەتە لێکدانا هەمی هژمارێن ژ 1 هەتا 6 (`6 × 5 × 4 × 3 × 2 × 1 = 720`). بەلێ د وێنێ ماموستای دا شاشییەکا گەلەک مەترسیدار هەیە!</p>
-        <pre class="code">// 6! = 6*5*4*3*2*1
-int x = int.Parse(Console.ReadLine());
-int f = 1;
-
-for (int i = 1; i &lt; x; i++) // ← تەڵ! pêdivî ye i &lt;= x bit
-{
-    f = f * i;
-}
-Console.WriteLine(&quot;Factorial of &quot; + x + &quot; = &quot; + f);
-Console.ReadKey();</pre>
-        <div class="sub-label">Output (دەرئەنجام):</div>
-        <pre class="out">ئەگەر x = 6 بیت:
-کۆدێ وێنەی (i &lt; x):   Factorial of 6 = 120   ← (شاشە! ئەڤە 5! یە)
-کۆدێ راست (i &lt;= x):   Factorial of 6 = 720   ← (راستە! ئەڤە 6! یە)</pre>
-        <ol><li>بەری لۆپی `int f = 1;` هاتیە دانان چونکی `1` توخمێ بێ لایەنە د لێکدانێ دا (ئەگەر `0` با دا هەمی ئەنجام ببنە `0`!).</li><li>د وێنێ ماموستای دا مەرج `i &lt; x` هاتیە نڤیسین. بۆ `x = 6`، `i` تنێ دبیتە: `1, 2, 3, 4, 5`!</li><li>لێکدان دبیتە: `1 × 1 = 1`، `1 × 2 = 2`، `2 × 3 = 6`، `6 × 4 = 24`، `24 × 5 = 120`.</li><li>ژمارە `6` قەت نەهاتە لێکدان چونکی `6 &lt; 6` خەلەتە! بۆ ئەنجامێ راست پێدڤیە بنڤیسین `i &lt;= x`.</li></ol>
-        <div class="tip"><strong>چاوا هزر بکەی:</strong> ئەگەر ماموستا هەمان کۆدێ وێنێ خۆ بینیتە د ئەزموونێ دا و بێژیت: &quot;Output چییە بۆ x = 6؟&quot; — نەبێژە 720! ب سەحکە مەرجی: ئەگەر `&lt;` بیت ئەنجام `(x - 1)! = 120` یە، ئەگەر `&lt;=` بیت ئەنجام `x! = 720` یە.</div>
-        <div class="warn"><strong>گرنگترین تەڵ د هەمی وێنێن تە دا! (IMG_1661):</strong> کۆمێنتێ سەرێ کۆدی دبێژیت `6! = 6*5*4*3*2*1`، بەلێ لۆپی `i &lt; x` نڤیسییە! ئەڤە ژی `5! = 120` چاپ دکەت نەک `720`.<pre class="mini-code ok" style="margin-top:8px;margin-bottom:0;">for (int i = 1; i &lt;= x; i++)  // ئەڤە 720 یا راست چاپ دکەت</pre></div>
-      </article>
-
-    <h2 id="traps">٣. تەڵێن ماموستای د ناڤ ئەزموونێ دا</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="kicker">تەڵا ٠١ · ژ وێنێ IMG_1666</div>
-        <h3>جوداهیا &lt; و &lt;= د لۆپێ دەرڤە دا</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int i = 1; i &lt; 2; i++)</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int i = 1; i &lt;= 2; i++)</pre></div>
-        </div>
-        <p>د `i &lt; 2` دا، لۆپ تنێ ١ جار کار دکەت (نەک ٢ جاران)، لەوا `j &lt;= 10` تنێ ١٠ جاران چاپ دبیت.</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> هەر گاڤ ژمارا دووماهیکێ تێست بکە: ئەرێ `2 &lt; 2` راستە؟ نەخێر!</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٢ · ژ وێنێ IMG_1668</div>
-        <h3>دەستپێکرن ژ j = 0 ل شوینا j = 1</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int j = 0; j &lt;= i; j++)</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int j = 1; j &lt;= i; j++)</pre></div>
-        </div>
-        <p>هەر رێزەک ١ دانە `@` زێدەتر چاپ دکەت: د رێزا ١ دا `@@` (٢ دانە) و د رێزا ٥ دا ٦ دانە!</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> ژ دەستپێکێ سەحکە `j = 0` یان `j = 1`، ئەگەر `0` بیت و `&lt;=` هەبیت، ١ زێدە بکە.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٣ · ژ وێنێ IMG_1661</div>
-        <h3>شاشیا Factorial ب مەرجێ i &lt; x</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int i = 1; i &lt; x; i++) f *= i;</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int i = 1; i &lt;= x; i++) f *= i;</pre></div>
-        </div>
-        <p>بۆ `x = 6`، ئەنجام دبیتە `120` (کو `5!` یە) ل شوینا `720`، چونکی `x` ب خۆ ناهێتە لێکدان.</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> هشیاری پشکنینا دووماهیک زڤڕۆکێ بە: ئەرێ `i` دگەهیتە `x` یان ل `x - 1` رادوەستیت؟</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٤ · ژ وێنێن IMG_1663 / IMG_1664</div>
-        <h3>جهێ if/break بەری یان پشتی WriteLine</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">WriteLine(i); if (i == 12) break;</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">if (i == 12) break; WriteLine(i);</pre></div>
-        </div>
-        <p>ئەگەر `WriteLine` بەری `break` بیت، هژمارا `12` ژی چاپ دبیت! ئەگەر پشتی وێ بیت، `12` چاپ نابیت.</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> ب رێزبەندی ژ سەرێ بەرنامەی هێل ب هێل بخوینە، هێلەکێ نەبەزێنە.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٥ · ژ وێنێ IMG_1671</div>
-        <h3>نیشانا &lt; د هەرەمێ دا (z &lt; i * 2)</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (int z = 1; z &lt;= i * 2; z++)</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (int z = 1; z &lt; i * 2; z++)</pre></div>
-        </div>
-        <p>ب `&lt;=` ستێر دبنە جووت (2، 4، 6) و هەرەم تێکدچیت. ب `&lt;` ستێر دبنە تاک (1، 3، 5).</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> تاقیکرنێ بۆ `i = 1` بکە: `1 * 2 = 2`. ب `&lt;` تنێ `z = 1` (ئێک ستێر).</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٦ · تەڵا گشتیا ئەزموونێن C#</div>
-        <h3>فاریزەمەنگەل ( ; ) پشتی سەرێ for</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">for (i = 1; i &lt;= 5; i++); { Write(i); }</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">for (i = 1; i &lt;= 5; i++) { Write(i); }</pre></div>
-        </div>
-        <p>ئەو `;` لۆپی بێدەنگ خلاس دکەت، و بلوکێ پشتی وێ تنێ ئێک جار دگەل بهێ دووماهیکێ (`6`) کار دکەت!</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> بەریا هەر تشتەکی سەرێ کەوانا گرتی `)` بپشکنە کا `;` ل تەنشت وێ هەیە یان نە.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٧ · پرسیارا گەلەک باو ل زانکۆیێ</div>
-        <h3>دانانا int f = 0 د Factorial دا</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">int f = 0; f = f * i;</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">int f = 1; f = f * i;</pre></div>
-        </div>
-        <p>ژ بەر کو `0 * 1 = 0` و `0 * 2 = 0`... هەتا دووماهیکێ ئەنجام هەر دمینیتە `0`!</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> بۆ کۆمکرنێ (Sum) `s = 0` راستە، بەلێ بۆ لێکدانێ (Factorial) هەر گاڤ `f = 1` یە.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">تەڵا ٠٨ · ژ وێنێ IMG_1675</div>
-        <h3>Write ل شوینا WriteLine د چاپێ دا</h3>
-        <div class="pair">
-          <div><div class="lbl-bad">✕ تەڵ / خەلەت</div><pre class="mini-code bad">Console.Write(&quot;@&quot;); // بێ WriteLine()</pre></div>
-          <div><div class="lbl-ok">✓ دروست</div><pre class="mini-code ok">Console.Write(&quot;@&quot;); // + WriteLine() ل دەرڤە</pre></div>
-        </div>
-        <p>ئەگەر `Console.WriteLine();` یا دەرڤە نەبیت، هەمی `@` دێ ل سەر ئێک هێلا درێژ کەڤن و سێگۆشە چێنابیت.</p>
-        <p class="muted"><strong>چاوا بگری؟</strong> هژمارا `WriteLine` یان بزانە کا د ناڤ `i` دا یان د ناڤ `j` دا هاتییە نڤیسین.</p>
-      </div></div>
-
-    <h2 id="questions">٤. ٢٠ پرسیارێن ئەزموونێ (٥ ساناهي · ٥ ناڤنجي · ١٠ زحمەت)</h2>
-    <div class="toolbar">
-      <div class="filters">
-        <button type="button" class="active" onclick="filterQ('all', this)">هەمی (٢٠)</button>
-        <button type="button" onclick="filterQ('easy', this)">ساناهي (٥)</button>
-        <button type="button" onclick="filterQ('medium', this)">ناڤنجي (٥)</button>
-        <button type="button" onclick="filterQ('hard', this)">زحمەت (١٠)</button>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="score" id="score-box">وەلامدای: 0/20 · راست: 0</span>
-        <button type="button" class="reset-btn" onclick="resetQuiz()">دووبارەکرن</button>
-      </div>
+  <header>
+    <div class="header-inner">
+      <div class="badge-uni">AUAS • زانکۆیا ئاکرێ بۆ زانستێن کرداری • بەشێ IT</div>
+      <h1>بنەمایێن پرۆگرامسازیێ ب زمانێ C#</h1>
+      <p>شڕۆڤەکرنا هەمی ٦ لێکچەران ب بادینیەکا سادە و جوان + ٦٠ پرسیارێن تاقیکرنان ب ئینگلیزی</p>
     </div>
-    <div id="q-list">
-      <article class="card q-card" id="q-1" data-diff="easy">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 1 · <span class="diff-easy">ساناهي</span> · بنەڕەتیا For</div>
-          <div class="q-status" id="status-1"></div>
-        </div>
-        <h3>چاپکرنا هژماران ل سەر ئێک هێل</h3>
-        <p>دەرئەنجامێ (Output) ڤی کۆدی دێ چ بیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 5; i++)
-{
-    Console.Write(i + &quot; &quot;);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="1" data-idx="0" onclick="pickOpt(1, 0, 0, this)">1) 1 2 3 4 5</button><button type="button" class="opt-btn" data-q="1" data-idx="1" onclick="pickOpt(1, 1, 0, this)">2) 1 2 3 4</button><button type="button" class="opt-btn" data-q="1" data-idx="2" onclick="pickOpt(1, 2, 0, this)">3) 1 هەتا 5 ل سەر هێلێن جودا</button><button type="button" class="opt-btn" data-q="1" data-idx="3" onclick="pickOpt(1, 3, 0, this)">4) 0 1 2 3 4</button></div>
-        <details id="det-1">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3 4 5</code></p>
-            <p style="margin-bottom:10px;">لۆپ ژ `i = 1` دەستپێدکەت و مەرج `i &lt;= 5` یە (واتە ژمارا 5 ژی تێدایە). ژ بەر کو `Console.Write` هاتییە بکارئینان (نەک `WriteLine`)، هەمی هژمار ل تەنشت ئێک ل سەر هەمان هێل چاپ دبن.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1</td>
-                    <td>1 &lt;= 5 راستە → چاپ: &quot;1 &quot;</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td dir="ltr" class="mono var-cell">i = 2</td>
-                    <td>2 &lt;= 5 راستە → چاپ: &quot;2 &quot;</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td dir="ltr" class="mono var-cell">i = 3</td>
-                    <td>3 &lt;= 5 راستە → چاپ: &quot;3 &quot;</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td dir="ltr" class="mono var-cell">i = 4</td>
-                    <td>4 &lt;= 5 راستە → چاپ: &quot;4 &quot;</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td dir="ltr" class="mono var-cell">i = 5</td>
-                    <td>5 &lt;= 5 راستە → چاپ: &quot;5 &quot;</td>
-                  </tr>
-                  <tr>
-                    <td>6</td>
-                    <td dir="ltr" class="mono var-cell">i = 6</td>
-                    <td>6 &lt;= 5 خەلەتە → رادوەستیت</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-2" data-diff="easy">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 2 · <span class="diff-easy">ساناهي</span> · گوهۆڕینا پێنگاڤێ (i += 2)</div>
-          <div class="q-status" id="status-2"></div>
-        </div>
-        <h3>هژمارێن جووت ب i += 2</h3>
-        <p>ئەڤ کۆدە دێ چ هژماران چاپ کەت؟</p>
-        <pre class="code">for (int i = 2; i &lt;= 10; i += 2)
-{
-    Console.Write(i + &quot; &quot;);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="2" data-idx="0" onclick="pickOpt(2, 0, 1, this)">1) 2 4 6 8</button><button type="button" class="opt-btn" data-q="2" data-idx="1" onclick="pickOpt(2, 1, 1, this)">2) 2 4 6 8 10</button><button type="button" class="opt-btn" data-q="2" data-idx="2" onclick="pickOpt(2, 2, 1, this)">3) 1 3 5 7 9</button><button type="button" class="opt-btn" data-q="2" data-idx="3" onclick="pickOpt(2, 3, 1, this)">4) 2 3 4 5 6 7 8 9 10</button></div>
-        <details id="det-2">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">2 4 6 8 10</code></p>
-            <p style="margin-bottom:10px;">`i` ژ `2` دەستپێدکەت و د هەر زڤڕۆکەکێ دا ب `2` زێدە دبیت (`i += 2`). ژ بەر کو مەرج `i &lt;= 10` یە، ژمارا `10` ژی دهێتە چاپکرن.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>1</td>
-                    <td dir="ltr" class="mono var-cell">i = 2</td>
-                    <td>چاپ: 2، پاشی i دبیتە 4</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td dir="ltr" class="mono var-cell">i = 4</td>
-                    <td>چاپ: 4، پاشی i دبیتە 6</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td dir="ltr" class="mono var-cell">i = 6</td>
-                    <td>چاپ: 6، پاشی i دبیتە 8</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td dir="ltr" class="mono var-cell">i = 8</td>
-                    <td>چاپ: 8، پاشی i دبیتە 10</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td dir="ltr" class="mono var-cell">i = 10</td>
-                    <td>چاپ: 10، پاشی i دبیتە 12 (خلاس)</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-3" data-diff="easy">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 3 · <span class="diff-easy">ساناهي</span> · لۆپێ بەرڤاژی (i--)</div>
-          <div class="q-status" id="status-3"></div>
-        </div>
-        <h3>هژمارتنا ژ مەزن بۆ بچووک</h3>
-        <p>Output یێ ڤی کۆدی چییە؟</p>
-        <pre class="code">for (int i = 5; i &gt;= 1; i--)
-{
-    Console.Write(i + &quot; &quot;);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="3" data-idx="0" onclick="pickOpt(3, 0, 2, this)">1) 1 2 3 4 5</button><button type="button" class="opt-btn" data-q="3" data-idx="1" onclick="pickOpt(3, 1, 2, this)">2) 5 4 3 2</button><button type="button" class="opt-btn" data-q="3" data-idx="2" onclick="pickOpt(3, 2, 2, this)">3) 5 4 3 2 1</button><button type="button" class="opt-btn" data-q="3" data-idx="3" onclick="pickOpt(3, 3, 2, this)">4) کۆد ناهێتە راوەستاندن (Infinite Loop)</button></div>
-        <details id="det-3">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">5 4 3 2 1</code></p>
-            <p style="margin-bottom:0;">لۆپ ژ `5` دەستپێدکەت و د هەر جارەکێ دا ئێک کێم دبیت (`i--`). مەرجێ `i &gt;= 1` دبێژیت هەتا `i` بگەهیتە `1` بەردەوام بە، لەوا `5 4 3 2 1` چاپ دبن.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-4" data-diff="easy">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 4 · <span class="diff-easy">ساناهي</span> · Write و WriteLine</div>
-          <div class="q-status" id="status-4"></div>
-        </div>
-        <h3>چاپکرنا هێمایا @ دگەل WriteLine</h3>
-        <p>هێمایا @ دێ چەوا ل سەر شاشێ دەرکەڤیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 3; i++)
-{
-    Console.WriteLine(&quot;@&quot;);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="4" data-idx="0" onclick="pickOpt(4, 0, 1, this)">1) @@@ ل سەر ئێک هێل</button><button type="button" class="opt-btn" data-q="4" data-idx="1" onclick="pickOpt(4, 1, 1, this)">2) ٣ هێل، ل هەر هێلەکێ ئێک @</button><button type="button" class="opt-btn" data-q="4" data-idx="2" onclick="pickOpt(4, 2, 1, this)">3) ٤ هێل، ل هەر هێلەکێ ئێک @</button><button type="button" class="opt-btn" data-q="4" data-idx="3" onclick="pickOpt(4, 3, 1, this)">4) تشتەک چاپ نابیت</button></div>
-        <details id="det-4">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">٣ هێل (@ / @ / @)</code></p>
-            <p style="margin-bottom:0;">لۆپ تنێ ٣ جاران دزڤڕیت (`1, 2, 3`). ژ بەر کو `WriteLine` هاتییە بکارئینان، پشتی هەر `@` دچیتە هێلا نوو.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-5" data-diff="easy">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 5 · <span class="diff-easy">ساناهي</span> · break</div>
-          <div class="q-status" id="status-5"></div>
-        </div>
-        <h3>راوەستاندنا سادە ب break</h3>
-        <p>ئەنجامێ چاپکرنێ چ دێ بیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 6; i++)
-{
-    if (i == 4)
-        break;
-    Console.Write(i + &quot; &quot;);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="5" data-idx="0" onclick="pickOpt(5, 0, 2, this)">1) 1 2 3 4</button><button type="button" class="opt-btn" data-q="5" data-idx="1" onclick="pickOpt(5, 1, 2, this)">2) 1 2 3 5 6</button><button type="button" class="opt-btn" data-q="5" data-idx="2" onclick="pickOpt(5, 2, 2, this)">3) 1 2 3</button><button type="button" class="opt-btn" data-q="5" data-idx="3" onclick="pickOpt(5, 3, 2, this)">4) 1 2 3 4 5 6</button></div>
-        <details id="det-5">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3</code></p>
-            <p style="margin-bottom:10px;">ل دەمێ `i = 1, 2, 3` مەرج خەلەتە، لەوا چاپ دبن. دەمێ `i` دبیتە `4`، `break` بەرنامەی بەری `Write` ب تەمامی رادوەستینیت، لەوا `4` و `5` و `6` چاپ نابن.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1</td>
-                    <td>1 == 4 خەلەتە → چاپ: 1</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td dir="ltr" class="mono var-cell">i = 2</td>
-                    <td>2 == 4 خەلەتە → چاپ: 2</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td dir="ltr" class="mono var-cell">i = 3</td>
-                    <td>3 == 4 خەلەتە → چاپ: 3</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td dir="ltr" class="mono var-cell">i = 4</td>
-                    <td>4 == 4 راستە → break! رادوەستیت</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-6" data-diff="medium">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 6 · <span class="diff-medium">ناڤنجي</span> · continue</div>
-          <div class="q-status" id="status-6"></div>
-        </div>
-        <h3>بازدانا ئێک هژمارێ ب continue</h3>
-        <p>جوداهیا ڤی کۆدی دگەل پرسیارا بەرێ چییە؟ ئەنجام چ دێ بیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 6; i++)
-{
-    if (i == 4)
-        continue;
-    Console.Write(i + &quot; &quot;);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="6" data-idx="0" onclick="pickOpt(6, 0, 2, this)">1) 1 2 3</button><button type="button" class="opt-btn" data-q="6" data-idx="1" onclick="pickOpt(6, 1, 2, this)">2) 1 2 3 4</button><button type="button" class="opt-btn" data-q="6" data-idx="2" onclick="pickOpt(6, 2, 2, this)">3) 1 2 3 5 6</button><button type="button" class="opt-btn" data-q="6" data-idx="3" onclick="pickOpt(6, 3, 2, this)">4) 2 3 4 5 6</button></div>
-        <details id="det-6">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3 5 6</code></p>
-            <p style="margin-bottom:0;">ل دەمێ `i == 4`، فرمانا `continue` تنێ وێ زڤڕۆکێ دبەزێنیت (چاپکرنا `4` دهێلیت) و دچیتە `i = 5` و `i = 6`. لەوا هەمی ژ `1` هەتا `6` چاپ دبن ژ بلی `4`.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-7" data-diff="medium">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 7 · <span class="diff-medium">ناڤنجي</span> · Nested For (وێنێ ماموستای) · <span class="trap-text">تەڵا وێنێ IMG_1666</span></div>
-          <div class="q-status" id="status-7"></div>
-        </div>
-        <h3>چەند جاران دێ &quot;Nested For Loop&quot; چاپ بیت؟</h3>
-        <p>ئەڤە هەمان کۆدێ وێنێ IMG_1666 یە! رستە چەند جاران چاپ دبیت؟</p>
-        <pre class="code">for (int i = 1; i &lt; 2; i++)
-{
-    for (int j = 1; j &lt;= 10; j++)
-    {
-        Console.WriteLine(&quot;Nested For Loop&quot;);
-    }
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="7" data-idx="0" onclick="pickOpt(7, 0, 1, this)">1) 20 جار</button><button type="button" class="opt-btn" data-q="7" data-idx="1" onclick="pickOpt(7, 1, 1, this)">2) 10 جار</button><button type="button" class="opt-btn" data-q="7" data-idx="2" onclick="pickOpt(7, 2, 1, this)">3) 11 جار</button><button type="button" class="opt-btn" data-q="7" data-idx="3" onclick="pickOpt(7, 3, 1, this)">4) 9 جار</button></div>
-        <details id="det-7">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">10 جار</code></p>
-            <p style="margin-bottom:0;">ئەڤە تەڵەکا بەرنیاسە! لۆپێ دەرڤە `i = 1; i &lt; 2` تنێ ١ جار دزڤڕیت (چونکی `2 &lt; 2` خەلەتە). د وێ ئێک جار دا `j` ژ `1` هەتا `10` دزڤڕیت. سەرجەم: `1 × 10 = 10` جار.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-8" data-diff="medium">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 8 · <span class="diff-medium">ناڤنجي</span> · سێگۆشەیا @ (وێنێ ماموستای)</div>
-          <div class="q-status" id="status-8"></div>
-        </div>
-        <h3>هژمارا گشتی یا @ د سێگۆشێ دا</h3>
-        <p>سەرجەم چەند هێمایێن `@` دێ لسەر شاشێ هێنە چاپکرن؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 4; i++)
-{
-    for (int j = 1; j &lt;= i; j++)
-    {
-        Console.Write(&quot;@&quot;);
-    }
-    Console.WriteLine();
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="8" data-idx="0" onclick="pickOpt(8, 0, 1, this)">1) 8 دانە</button><button type="button" class="opt-btn" data-q="8" data-idx="1" onclick="pickOpt(8, 1, 1, this)">2) 10 دانە</button><button type="button" class="opt-btn" data-q="8" data-idx="2" onclick="pickOpt(8, 2, 1, this)">3) 12 دانە</button><button type="button" class="opt-btn" data-q="8" data-idx="3" onclick="pickOpt(8, 3, 1, this)">4) 16 دانە</button></div>
-        <details id="det-8">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">10 دانە</code></p>
-            <p style="margin-bottom:10px;">ب ڤی شێوەی رێز ب رێز بهژمێرە: رێزا ١ = 1 دانە، رێزا ٢ = 2 دانە، رێزا ٣ = 3 دانە، رێزا ٤ = 4 دانە. کۆیا گشتی: `1 + 2 + 3 + 4 = 10`.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>Row 1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1, j = 1..1</td>
-                    <td>@</td>
-                  </tr>
-                  <tr>
-                    <td>Row 2</td>
-                    <td dir="ltr" class="mono var-cell">i = 2, j = 1..2</td>
-                    <td>@@</td>
-                  </tr>
-                  <tr>
-                    <td>Row 3</td>
-                    <td dir="ltr" class="mono var-cell">i = 3, j = 1..3</td>
-                    <td>@@@</td>
-                  </tr>
-                  <tr>
-                    <td>Row 4</td>
-                    <td dir="ltr" class="mono var-cell">i = 4, j = 1..4</td>
-                    <td>@@@@</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-9" data-diff="medium">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 9 · <span class="diff-medium">ناڤنجي</span> · کۆمکرن (Accumulator)</div>
-          <div class="q-status" id="status-9"></div>
-        </div>
-        <h3>کۆیا هژمارێن ژ ١ هەتا ٥</h3>
-        <p>دەرئەنجامێ داویێ یێ چاپکرنێ چییە؟</p>
-        <pre class="code">int s = 0;
-for (int i = 1; i &lt;= 5; i++)
-{
-    s = s + i;
-}
-Console.WriteLine(s);</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="9" data-idx="0" onclick="pickOpt(9, 0, 2, this)">1) 5</button><button type="button" class="opt-btn" data-q="9" data-idx="1" onclick="pickOpt(9, 1, 2, this)">2) 10</button><button type="button" class="opt-btn" data-q="9" data-idx="2" onclick="pickOpt(9, 2, 2, this)">3) 15</button><button type="button" class="opt-btn" data-q="9" data-idx="3" onclick="pickOpt(9, 3, 2, this)">4) 120</button></div>
-        <details id="det-9">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">15</code></p>
-            <p style="margin-bottom:10px;">`s` ب `0` دەستپێدکەت و د هەر زڤڕۆکەکێ دا بهێ `i` دئێتە سەر: `0 + 1 + 2 + 3 + 4 + 5 = 15`. `WriteLine` ل دەرڤەی لۆپی یە، لەوا تنێ ئەنجامێ داویێ (`15`) چاپ دبیت.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1</td>
-                    <td>s = 0 + 1 = 1</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td dir="ltr" class="mono var-cell">i = 2</td>
-                    <td>s = 1 + 2 = 3</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td dir="ltr" class="mono var-cell">i = 3</td>
-                    <td>s = 3 + 3 = 6</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td dir="ltr" class="mono var-cell">i = 4</td>
-                    <td>s = 6 + 4 = 10</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td dir="ltr" class="mono var-cell">i = 5</td>
-                    <td>s = 10 + 5 = 15</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-10" data-diff="medium">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 10 · <span class="diff-medium">ناڤنجي</span> · جهێ break · <span class="trap-text">تەڵا رێزبەندیێ</span></div>
-          <div class="q-status" id="status-10"></div>
-        </div>
-        <h3>چاپکرن بەری مەرجێ break</h3>
-        <p>هشیاربە! `Console.Write` بەری `if` هاتییە. Output چ دێ بیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 5; i++)
-{
-    Console.Write(i + &quot; &quot;);
-    if (i == 3)
-        break;
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="10" data-idx="0" onclick="pickOpt(10, 0, 1, this)">1) 1 2</button><button type="button" class="opt-btn" data-q="10" data-idx="1" onclick="pickOpt(10, 1, 1, this)">2) 1 2 3</button><button type="button" class="opt-btn" data-q="10" data-idx="2" onclick="pickOpt(10, 2, 1, this)">3) 1 2 4 5</button><button type="button" class="opt-btn" data-q="10" data-idx="3" onclick="pickOpt(10, 3, 1, this)">4) 3</button></div>
-        <details id="det-10">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 2 3</code></p>
-            <p style="margin-bottom:0;">ل دەمێ `i = 3`، پێشێ `Console.Write(3 + &quot; &quot;)` کار دکەت و ژمارا `3` چاپ دبیت! پاشی `if (3 == 3)` راستە و `break` لۆپی رادوەستینیت.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-11" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 11 · <span class="diff-hard">زحمەت</span> · Factorial (وێنێ ماموستای) · <span class="trap-text">تەڵا وێنێ IMG_1661</span></div>
-          <div class="q-status" id="status-11"></div>
-        </div>
-        <h3>تەڵا مەزنا کۆدێ Factorial د وێنێ IMG_1661 دا!</h3>
-        <p>ئەڤە هەمان کۆدێ وێنێ ماموستای یە بۆ `x = 6`. ب راستی دێ چ چاپ بیت؟</p>
-        <pre class="code">int x = 6;
-int f = 1;
-for (int i = 1; i &lt; x; i++)
-{
-    f = f * i;
-}
-Console.WriteLine(&quot;Factorial of &quot; + x + &quot; = &quot; + f);</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="11" data-idx="0" onclick="pickOpt(11, 0, 1, this)">1) Factorial of 6 = 720</button><button type="button" class="opt-btn" data-q="11" data-idx="1" onclick="pickOpt(11, 1, 1, this)">2) Factorial of 6 = 120</button><button type="button" class="opt-btn" data-q="11" data-idx="2" onclick="pickOpt(11, 2, 1, this)">3) Factorial of 6 = 24</button><button type="button" class="opt-btn" data-q="11" data-idx="3" onclick="pickOpt(11, 3, 1, this)">4) Factorial of 6 = 6</button></div>
-        <details id="det-11">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">Factorial of 6 = 120</code></p>
-            <p style="margin-bottom:10px;">ماموستای د مەرجی دا `i &lt; x` نڤیسییە نەک `i &lt;= x`! بۆ `x = 6`، `i` تنێ دبیتە `1, 2, 3, 4, 5` (6 ناهێتە لێکدان). لەوا `f = 1×2×3×4×5 = 120` چاپ دبیت (کو `5!` یە نەک `6!`). ئەگەر `i &lt;= x` با دا بیتە `720`.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1</td>
-                    <td>f = 1 * 1 = 1</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td dir="ltr" class="mono var-cell">i = 2</td>
-                    <td>f = 1 * 2 = 2</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td dir="ltr" class="mono var-cell">i = 3</td>
-                    <td>f = 2 * 3 = 6</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td dir="ltr" class="mono var-cell">i = 4</td>
-                    <td>f = 6 * 4 = 24</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td dir="ltr" class="mono var-cell">i = 5</td>
-                    <td>f = 24 * 5 = 120</td>
-                  </tr>
-                  <tr>
-                    <td>6</td>
-                    <td dir="ltr" class="mono var-cell">i = 6</td>
-                    <td>6 &lt; 6 خەلەتە! → رادوەستیت (6 لێک نادات)</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-12" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 12 · <span class="diff-hard">زحمەت</span> · سێگۆشە ب j = 0 (وێنێ ماموستای) · <span class="trap-text">تەڵا وێنێ IMG_1668</span></div>
-          <div class="q-status" id="status-12"></div>
-        </div>
-        <h3>تەڵا دەستپێکرنا j ژ 0 د سێگۆشێ دا</h3>
-        <p>د ڤی کۆدی دا (وەک وێنێ IMG_1668)، سەرجەم چەند `@` چاپ دبن و د رێزا ٤ دا چەند `@` هەنە؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 4; i++)
-{
-    for (int j = 0; j &lt;= i; j++)
-    {
-        Console.Write(&quot;@&quot;);
-    }
-    Console.WriteLine();
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="12" data-idx="0" onclick="pickOpt(12, 0, 1, this)">1) سەرجەم 10 دانە، رێزا ٤ = 4 دانە</button><button type="button" class="opt-btn" data-q="12" data-idx="1" onclick="pickOpt(12, 1, 1, this)">2) سەرجەم 14 دانە، رێزا ٤ = 5 دانە</button><button type="button" class="opt-btn" data-q="12" data-idx="2" onclick="pickOpt(12, 2, 1, this)">3) سەرجەم 16 دانە، رێزا ٤ = 4 دانە</button><button type="button" class="opt-btn" data-q="12" data-idx="3" onclick="pickOpt(12, 3, 1, this)">4) سەرجەم 15 دانە، رێزا ٤ = 5 دانە</button></div>
-        <details id="det-12">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">سەرجەم 14 دانە (رێزا ٤ = 5)</code></p>
-            <p style="margin-bottom:10px;">ژ بەر کو `j` ژ `0` دەستپێدکەت هەتا `i` (ب `&lt;=`)، هەر رێزەک `i + 1` دانە چاپ دکەت: رێزا ١: `0,1` (2) | رێزا ٢: `0,1,2` (3) | رێزا ٣: `0,1,2,3` (4) | رێزا ٤: `0,1,2,3,4` (5). کۆ: `2 + 3 + 4 + 5 = 14`.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>Row 1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1, j = 0..1</td>
-                    <td>@@ (2 دانە)</td>
-                  </tr>
-                  <tr>
-                    <td>Row 2</td>
-                    <td dir="ltr" class="mono var-cell">i = 2, j = 0..2</td>
-                    <td>@@@ (3 دانە)</td>
-                  </tr>
-                  <tr>
-                    <td>Row 3</td>
-                    <td dir="ltr" class="mono var-cell">i = 3, j = 0..3</td>
-                    <td>@@@@ (4 دانە)</td>
-                  </tr>
-                  <tr>
-                    <td>Row 4</td>
-                    <td dir="ltr" class="mono var-cell">i = 4, j = 0..4</td>
-                    <td>@@@@@ (5 دانە)</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-13" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 13 · <span class="diff-hard">زحمەت</span> · هەرەما ستێران (وێنێ ماموستای) · <span class="trap-text">کۆیا هەرەم = n²</span></div>
-          <div class="q-status" id="status-13"></div>
-        </div>
-        <h3>هژمارا بۆشایی و ستێران د هەرەما n = 4 دا</h3>
-        <p>د رێزا 4 دا چەند بۆشایی و چەند ستێر `*` هەنە؟ و کۆیا هەمی ستێران چەندە؟</p>
-        <pre class="code">int n = 4;
-for (int i = 1; i &lt;= n; i++)
-{
-    for (int j = 1; j &lt;= (n - i); j++)
-        Console.Write(&quot; &quot;);
-    for (int z = 1; z &lt; i * 2; z++)
-        Console.Write(&quot;*&quot;);
-    Console.WriteLine();
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="13" data-idx="0" onclick="pickOpt(13, 0, 1, this)">1) رێزا ٤: 1 بۆشایی، 8 ستێر · کۆ = 20</button><button type="button" class="opt-btn" data-q="13" data-idx="1" onclick="pickOpt(13, 1, 1, this)">2) رێزا ٤: 0 بۆشایی، 7 ستێر · کۆ = 16</button><button type="button" class="opt-btn" data-q="13" data-idx="2" onclick="pickOpt(13, 2, 1, this)">3) رێزا ٤: 0 بۆشایی، 8 ستێر · کۆ = 18</button><button type="button" class="opt-btn" data-q="13" data-idx="3" onclick="pickOpt(13, 3, 1, this)">4) رێزا ٤: 1 بۆشایی، 7 ستێر · کۆ = 16</button></div>
-        <details id="det-13">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">0 بۆشایی، 7 ستێر · کۆ = 16</code></p>
-            <p style="margin-bottom:10px;">لۆپێ بۆشاییان: `n - i`. بۆ `i = 4`: `4 - 4 = 0` بۆشایی. لۆپێ ستێران: `z &lt; i * 2` ← `z &lt; 8` ← `1, 2, 3, 4, 5, 6, 7` (٧ ستێر). کۆیا ستێرێن هەمی ٤ رێزان: `1 + 3 + 5 + 7 = 16` (یانی `4² = 16`).</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>Row 1</td>
-                    <td dir="ltr" class="mono var-cell">n-i = 3, z &lt; 2</td>
-                    <td>3 بۆشایی + 1 ستێر</td>
-                  </tr>
-                  <tr>
-                    <td>Row 2</td>
-                    <td dir="ltr" class="mono var-cell">n-i = 2, z &lt; 4</td>
-                    <td>2 بۆشایی + 3 ستێر</td>
-                  </tr>
-                  <tr>
-                    <td>Row 3</td>
-                    <td dir="ltr" class="mono var-cell">n-i = 1, z &lt; 6</td>
-                    <td>1 بۆشایی + 5 ستێر</td>
-                  </tr>
-                  <tr>
-                    <td>Row 4</td>
-                    <td dir="ltr" class="mono var-cell">n-i = 0, z &lt; 8</td>
-                    <td>0 بۆشایی + 7 ستێر</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-14" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 14 · <span class="diff-hard">زحمەت</span> · تەڵا هەرەمێ (&lt;= vs &lt;) · <span class="trap-text">نیشانا یەکسانیێ</span></div>
-          <div class="q-status" id="status-14"></div>
-        </div>
-        <h3>چ دقەومیت ئەگەر z &lt; i*2 بکەینە z &lt;= i*2؟</h3>
-        <p>هژمارا ستێران د رێزا ١، ٢، و ٣ دا دێ چنە بن؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 3; i++)
-{
-    for (int z = 1; z &lt;= i * 2; z++)
-        Console.Write(&quot;*&quot;);
-    Console.WriteLine();
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="14" data-idx="0" onclick="pickOpt(14, 0, 1, this)">1) 1, 3, 5</button><button type="button" class="opt-btn" data-q="14" data-idx="1" onclick="pickOpt(14, 1, 1, this)">2) 2, 4, 6</button><button type="button" class="opt-btn" data-q="14" data-idx="2" onclick="pickOpt(14, 2, 1, this)">3) 1, 2, 3</button><button type="button" class="opt-btn" data-q="14" data-idx="3" onclick="pickOpt(14, 3, 1, this)">4) 2, 3, 4</button></div>
-        <details id="det-14">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">2, 4, 6 ستێر</code></p>
-            <p style="margin-bottom:0;">ب زێدەکرنا نیشانا `=`: بۆ `i=1` ← `z &lt;= 2` (2 ستێر). بۆ `i=2` ← `z &lt;= 4` (4 ستێر). بۆ `i=3` ← `z &lt;= 6` (6 ستێر). لەوا هژمار دبنە جووت و شێوێ هەرەما رێکوپێک تێکدچیت.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-15" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 15 · <span class="diff-hard">زحمەت</span> · break د ناڤ Nested Loop · <span class="trap-text">تەڵا Nested break</span></div>
-          <div class="q-status" id="status-15"></div>
-        </div>
-        <h3>کاریگەریا break ل سەر لۆپێ ناڤێ تنێ</h3>
-        <p>بهێ `count` ل دووماهیکێ دێ چەند بیت؟</p>
-        <pre class="code">int count = 0;
-for (int i = 1; i &lt;= 3; i++)
-{
-    for (int j = 1; j &lt;= 4; j++)
-    {
-        if (j == 3) break;
-        count++;
-    }
-}
-Console.WriteLine(count);</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="15" data-idx="0" onclick="pickOpt(15, 0, 2, this)">1) 2</button><button type="button" class="opt-btn" data-q="15" data-idx="1" onclick="pickOpt(15, 1, 2, this)">2) 4</button><button type="button" class="opt-btn" data-q="15" data-idx="2" onclick="pickOpt(15, 2, 2, this)">3) 6</button><button type="button" class="opt-btn" data-q="15" data-idx="3" onclick="pickOpt(15, 3, 2, this)">4) 9</button></div>
-        <details id="det-15">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">6</code></p>
-            <p style="margin-bottom:10px;">`break` تنێ ژ وێ لۆپێ دەردکەڤیت یا تێدایە (`j`)، لۆپێ دەرڤە (`i`) ناڕاوەستینیت! بۆ هەر ئێک ژ `i = 1, 2, 3`، لۆپێ `j` تنێ دوو جاران کار دکەت (`j = 1, 2`) و ل `j = 3` رادوەستیت. سەرجەم: `3 × 2 = 6`.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>i = 1</td>
-                    <td dir="ltr" class="mono var-cell">j = 1, 2 (break at 3)</td>
-                    <td>count += 2 → 2</td>
-                  </tr>
-                  <tr>
-                    <td>i = 2</td>
-                    <td dir="ltr" class="mono var-cell">j = 1, 2 (break at 3)</td>
-                    <td>count += 2 → 4</td>
-                  </tr>
-                  <tr>
-                    <td>i = 3</td>
-                    <td dir="ltr" class="mono var-cell">j = 1, 2 (break at 3)</td>
-                    <td>count += 2 → 6</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-16" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 16 · <span class="diff-hard">زحمەت</span> · continue د ناڤ Nested Loop</div>
-          <div class="q-status" id="status-16"></div>
-        </div>
-        <h3>بازدانا کۆردینێن یەکسان (i == j)</h3>
-        <p>Output یێ ڤی کۆدی دێ چ بیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 2; i++)
-{
-    for (int j = 1; j &lt;= 3; j++)
-    {
-        if (i == j) continue;
-        Console.Write(i + &quot;&quot; + j + &quot; &quot;);
-    }
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="16" data-idx="0" onclick="pickOpt(16, 0, 1, this)">1) 11 22</button><button type="button" class="opt-btn" data-q="16" data-idx="1" onclick="pickOpt(16, 1, 1, this)">2) 12 13 21 23</button><button type="button" class="opt-btn" data-q="16" data-idx="2" onclick="pickOpt(16, 2, 1, this)">3) 12 13 23</button><button type="button" class="opt-btn" data-q="16" data-idx="3" onclick="pickOpt(16, 3, 1, this)">4) 11 12 13 21 22 23</button></div>
-        <details id="det-16">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">12 13 21 23</code></p>
-            <p style="margin-bottom:10px;">دەمێ `i == j` (واتە `1,1` و `2,2`) فرمانا `continue` وان هەردووان دبەزێنیت و یێن مای هەمی چاپ دبن. بەس تێبینی: `&quot;&quot;` د ناڤبەرا `i` و `j` دا وان وەک دەق (String) پێکڤە دگرێدەت، نەک کۆمکرنا ماتماتیکی!</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>i = 1</td>
-                    <td dir="ltr" class="mono var-cell">j=1 (skip), j=2, j=3</td>
-                    <td>چاپ: 12 13</td>
-                  </tr>
-                  <tr>
-                    <td>i = 2</td>
-                    <td dir="ltr" class="mono var-cell">j=1, j=2 (skip), j=3</td>
-                    <td>چاپ: 21 23</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-17" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 17 · <span class="diff-hard">زحمەت</span> · سێگۆشەیا بەرڤاژی</div>
-          <div class="q-status" id="status-17"></div>
-        </div>
-        <h3>سێگۆشەیا هژماران یا سەروخوار</h3>
-        <p>رێزا ئێکێ و رێزا دووماهیکێ دێ چ بن؟</p>
-        <pre class="code">for (int i = 4; i &gt;= 1; i--)
-{
-    for (int j = 1; j &lt;= i; j++)
-    {
-        Console.Write(j);
-    }
-    Console.WriteLine();
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="17" data-idx="0" onclick="pickOpt(17, 0, 1, this)">1) ئێکێ: 4321 · دووماهیک: 1</button><button type="button" class="opt-btn" data-q="17" data-idx="1" onclick="pickOpt(17, 1, 1, this)">2) ئێکێ: 1234 · دووماهیک: 1</button><button type="button" class="opt-btn" data-q="17" data-idx="2" onclick="pickOpt(17, 2, 1, this)">3) ئێکێ: 1234 · دووماهیک: 4</button><button type="button" class="opt-btn" data-q="17" data-idx="3" onclick="pickOpt(17, 3, 1, this)">4) ئێکێ: 1 · دووماهیک: 1234</button></div>
-        <details id="det-17">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">ئێکێ: 1234 · دووماهیک: 1</code></p>
-            <p style="margin-bottom:10px;">`i` ژ `4` بەرەف `1` دهێتە خوار، بەلێ `j` هەر گاڤ ژ `1` هەتا `i` دچیت و `j` چاپ دکەت (نەک `i`). لەوا رێز دبنە: `1234`، `123`، `12`، `1`.</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>i = 4</td>
-                    <td dir="ltr" class="mono var-cell">j = 1..4</td>
-                    <td>1234</td>
-                  </tr>
-                  <tr>
-                    <td>i = 3</td>
-                    <td dir="ltr" class="mono var-cell">j = 1..3</td>
-                    <td>123</td>
-                  </tr>
-                  <tr>
-                    <td>i = 2</td>
-                    <td dir="ltr" class="mono var-cell">j = 1..2</td>
-                    <td>12</td>
-                  </tr>
-                  <tr>
-                    <td>i = 1</td>
-                    <td dir="ltr" class="mono var-cell">j = 1..1</td>
-                    <td>1</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-18" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 18 · <span class="diff-hard">زحمەت</span> · تەڵا فاریزەمەنگەل (;) · <span class="trap-text">تەڵا Semicolon</span></div>
-          <div class="q-status" id="status-18"></div>
-        </div>
-        <h3>فاریزەمەنگەل ئێکسەر پشتی سەرێ for</h3>
-        <p>گەلەک قوتابی دێ بێژن 1 هەتا 5 چاپ دبن! بەلێ ب راستی دێ چ چاپ بیت؟</p>
-        <pre class="code">int i;
-for (i = 1; i &lt;= 5; i++);
-{
-    Console.WriteLine(i);
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="18" data-idx="0" onclick="pickOpt(18, 0, 2, this)">1) 1 2 3 4 5</button><button type="button" class="opt-btn" data-q="18" data-idx="1" onclick="pickOpt(18, 1, 2, this)">2) 5</button><button type="button" class="opt-btn" data-q="18" data-idx="2" onclick="pickOpt(18, 2, 2, this)">3) 6</button><button type="button" class="opt-btn" data-q="18" data-idx="3" onclick="pickOpt(18, 3, 2, this)">4) تشتەک چاپ نابیت (Error)</button></div>
-        <details id="det-18">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">6 (تنێ ئێک جار!)</code></p>
-            <p style="margin-bottom:0;">نیشانا `;` یا ل دووماهیا `for (i = 1; i &lt;= 5; i++);` لۆپی ب لەشەکێ بەتال دگەل خۆ دقەتینیت! لۆپ ب بێدەنگی `i` زێدە دکەت هەتا `6` (چونکی `6 &lt;= 5` خەلەتە). پاشی `{ Console.WriteLine(i); }` تنێ ١ جار کار دکەت و بهێ `6` چاپ دکەت!</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-19" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 19 · <span class="diff-hard">زحمەت</span> · تەڵا دەستپێکا Factorial · <span class="trap-text">تەڵا f = 0</span></div>
-          <div class="q-status" id="status-19"></div>
-        </div>
-        <h3>ئەنجام چییە ئەگەر int f = 0 بیت؟</h3>
-        <p>سەرەڕای کو مەرج `i &lt;= x` راستە، دێ چ چاپ بیت؟</p>
-        <pre class="code">int x = 5, f = 0;
-for (int i = 1; i &lt;= x; i++)
-{
-    f = f * i;
-}
-Console.WriteLine(f);</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="19" data-idx="0" onclick="pickOpt(19, 0, 2, this)">1) 120</button><button type="button" class="opt-btn" data-q="19" data-idx="1" onclick="pickOpt(19, 1, 2, this)">2) 24</button><button type="button" class="opt-btn" data-q="19" data-idx="2" onclick="pickOpt(19, 2, 2, this)">3) 0</button><button type="button" class="opt-btn" data-q="19" data-idx="3" onclick="pickOpt(19, 3, 2, this)">4) 1</button></div>
-        <details id="det-19">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">0</code></p>
-            <p style="margin-bottom:0;">ل ڤێرێ `f` ب `0` دەستپێکرییە نەک `1`! ل زڤڕۆکا ئێکێ `0 * 1 = 0`، زڤڕۆکا دوویێ `0 * 2 = 0`... هەر هژمارەکا ل `0` بهێتە لێکدان هەر دبیتە `0`.</p>
-            
-          </div>
-        </details>
-      </article>
-      <article class="card q-card" id="q-20" data-diff="hard">
-        <div class="q-head">
-          <div class="kicker">پرسیارا 20 · <span class="diff-hard">زحمەت</span> · گوهۆڕینا i د ناڤ لەشێ لۆپی + continue · <span class="trap-text">پرسیارا پێشکەفتی</span></div>
-          <div class="q-status" id="status-20"></div>
-        </div>
-        <h3>زێدەکرنا دووجاری یا i دگەل continue</h3>
-        <p>هێل ب هێل دیڤچوونا i بکە! Output چ دێ بیت؟</p>
-        <pre class="code">for (int i = 1; i &lt;= 10; i++)
-{
-    if (i % 3 == 0) continue;
-    Console.Write(i + &quot; &quot;);
-    i++;
-}</pre>
-        <div class="opts"><button type="button" class="opt-btn" data-q="20" data-idx="0" onclick="pickOpt(20, 0, 1, this)">1) 1 2 4 5 7 8 10</button><button type="button" class="opt-btn" data-q="20" data-idx="1" onclick="pickOpt(20, 1, 1, this)">2) 1 4 7 10</button><button type="button" class="opt-btn" data-q="20" data-idx="2" onclick="pickOpt(20, 2, 1, this)">3) 1 3 5 7 9</button><button type="button" class="opt-btn" data-q="20" data-idx="3" onclick="pickOpt(20, 3, 1, this)">4) 1 4 8</button></div>
-        <details id="det-20">
-          <summary>نیشاندانا وەلاما راست و شروڤەکرنێ</summary>
-          <div class="ans-box">
-            <p style="margin-top:0;"><strong>وەلاما راست:</strong> <code dir="ltr" class="ans-code">1 4 7 10</code></p>
-            <p style="margin-bottom:10px;">دەمێ `i % 3 != 0`، دوو جاران `i++` کار دکەت (جارەک د لەشی دا و جارەک د سەرێ لۆپی دا، واتە +2). بەلێ دەمێ `i % 3 == 0`، فرمانا `continue` `i++` یا ناڤ لەشی دبەزێنیت لەوا تنێ +1 زێدە دبیت!</p>
-            
-          <div class="trace-wrap">
-            <table class="trace">
-              <thead>
-                <tr>
-                  <th>زڤڕۆک</th>
-                  <th dir="ltr" class="mono">Variables</th>
-                  <th>چ قەوما؟</th>
-                </tr>
-              </thead>
-              <tbody>
-                
-                  <tr>
-                    <td>1</td>
-                    <td dir="ltr" class="mono var-cell">i = 1</td>
-                    <td>1%3≠0 → چاپ: 1، i++ → 2، سەرێ لۆپی i++ → 3</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td dir="ltr" class="mono var-cell">i = 3</td>
-                    <td>3%3==0 → continue! (i++ یا لەشی نابیت) → i=4</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td dir="ltr" class="mono var-cell">i = 4</td>
-                    <td>4%3≠0 → چاپ: 4، i++ → 5، سەرێ لۆپی i++ → 6</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td dir="ltr" class="mono var-cell">i = 6</td>
-                    <td>6%3==0 → continue! → i=7</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td dir="ltr" class="mono var-cell">i = 7</td>
-                    <td>7%3≠0 → چاپ: 7، i++ → 8، سەرێ لۆپی i++ → 9</td>
-                  </tr>
-                  <tr>
-                    <td>6</td>
-                    <td dir="ltr" class="mono var-cell">i = 9</td>
-                    <td>9%3==0 → continue! → i=10</td>
-                  </tr>
-                  <tr>
-                    <td>7</td>
-                    <td dir="ltr" class="mono var-cell">i = 10</td>
-                    <td>10%3≠0 → چاپ: 10، i++ → 11، سەرێ لۆپی i++ → 12 (خلاس)</td>
-                  </tr>
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </details>
-      </article></div>
+  </header>
 
-    <footer>ئامادەکری بۆ ئەزموونا C# — For Loop ب زمانێ کوردی (بادینی)</footer>
+  <div class="nav-wrapper">
+    <div class="lecture-tabs" id="lectureTabs">
+      <button class="tab-btn active" onclick="openLecture(1, this)">
+        <span class="tab-num">L1</span> پێشەکی و گۆڕاو (Variables)
+      </button>
+      <button class="tab-btn" onclick="openLecture(2, this)">
+        <span class="tab-num">L2</span> داتا تایپ و ئۆپەرەیتەر
+      </button>
+      <button class="tab-btn" onclick="openLecture(3, this)">
+        <span class="tab-num">L3</span> کۆنسۆڵ و خواندن (Input)
+      </button>
+      <button class="tab-btn" onclick="openLecture(4, this)">
+        <span class="tab-num">L4</span> ماتماتیک و تێکست (Math & String)
+      </button>
+      <button class="tab-btn" onclick="openLecture(5, this)">
+        <span class="tab-num">L5</span> مەرج (Conditions & Switch)
+      </button>
+      <button class="tab-btn" onclick="openLecture(6, this)">
+        <span class="tab-num">L6</span> لووپ و دووبارەبوون (Loops)
+      </button>
+    </div>
   </div>
 
+  <main>
+    <!-- ==================== LECTURE 1 ==================== -->
+    <section id="lec-1" class="lecture-section active">
+      <div class="lecture-hero">
+        <h2>لێکچەر ١: پێشەکی ل سەر C#، پێکهاتا کۆدی، گۆڕاو و نەگۆڕ (Intro, Syntax, Variables)</h2>
+        <p>د ڤی لێکچەریدا دێ فێربی C# چییە، چەوا ئێکەم پرۆگرامێ خۆ بنڤیسی، و چەوا گۆڕاو (Variables) و نەگۆڕان (Constants) دروست بکەی.</p>
+      </div>
+
+      <div class="card">
+        <h3>١. C# چییە و بۆچی دهێتە بکارئینان؟</h3>
+        <ul>
+          <li><b>C# (دهێتە خواندن C-Sharp یان C-Hash):</b> زمانەکێ پرۆگرامسازییە یێ جۆرێ Object-Oriented (OOP) ژ لایێ کۆمپانیا <b>Microsoft</b> ڤە ل سالا <b>2002</b> هاتییە دروستکرن و ل سەر <b>.NET Framework</b> کار دکەت.</li>
+          <li>ئەڤ زمانە ژ خێزانا زمانێ <b>C</b>ـیە و گەلەک نێزیکی زمانێن <b>C++</b> و <b>Java</b>ـیە، لەورا فێربوونا وی گەلەک یا ب ساناهییە.</li>
+          <li><b>بکارئینانێن C#:</b> ئەپێن موبایلێ، بەرنامێن کۆمپیوتەری (Desktop)، ماڵپەڕ (Websites &amp; Web Services)، یاری (Games)، VR، و پرۆگرامێن داتابەیسێ.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>٢. پێکهاتا گشتی یا پرۆگرامێ C# (General Syntax)</h3>
+        <p>هەر پرۆگرامەکێ C# ئەڤ پێکهاتەیا سەرەکی تێدایە:</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>C# Program Structure</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>using System;
+
+namespace test
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Hello World!");
+        }
+    }
+}</pre>
+          <div class="output-box"><span class="output-label">Output (ئەنجام)</span>Hello World!</div>
+        </div>
+        <ul>
+          <li><span class="inline-code">using System;</span>: ب کار دهێت دا بشێین کلاسێن ناڤ کتابخانا <span class="inline-code">System</span> بکاربینین (وەکی <span class="inline-code">Console</span>).</li>
+          <li><span class="inline-code">namespace</span>: وەک قودیکەکێ یە بۆ ڕێکخستنا کۆدی و هەلگرتنا کلاسان.</li>
+          <li><span class="inline-code">{ }</span>: کێلۆنێن لوول (Curly Braces) دەستپێک و دووماهیا بلۆکەکێ کۆدی دیار دکەن.</li>
+          <li><span class="inline-code">class Program</span>: هەر کۆدەکێ د C# دا کار بکەت دڤێت د ناڤ کلاسان دا بیت.</li>
+          <li><span class="inline-code">Main()</span>: دەرگەهێ دەستپێکرنا پرۆگرامییە! پرۆگرام هەردەم ژ ناڤ <span class="inline-code">Main</span> دەست پێ دکەت.</li>
+        </ul>
+        <div class="note-box">
+          <b>تێبینیێن گەلەک گرنگ:</b><br>
+          1. زمانێ C# <b>Case Sensitive</b>ـە: پیتا مەزن و بچووک جودانە (بۆ نموونە <span class="inline-code">a</span> و <span class="inline-code">A</span> جودانە).<br>
+          2. هەمی ڕستە دڤێت ب خاڵ-کۆما <span class="inline-code">;</span> (semicolon) ب دووماهی بهێن.<br>
+          3. بەروڤاژی Java، ناڤێ فایلی مەرج نینە وەک ناڤێ کلاسی بیت.<br>
+          4. ل دووماهیێ <span class="inline-code">Console.ReadKey();</span> دهێتە دانان دا شاشا ڕەش زوو نەهێتە گرتن هەتا ئێک کلیلا نەپەستینیت.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٣. جوداهیا د ناڤبەرا WriteLine() و Write()</h3>
+        <ul>
+          <li><span class="inline-code">Console.WriteLine()</span>: تێکستی چاپ دکەت و پاشان دچیتە <b>ڕێزا نوو (New Line)</b>.</li>
+          <li><span class="inline-code">Console.Write()</span>: تێکستی چاپ دکەت و د <b>هەمان ڕێزێ دا</b> دمینیت.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>WriteLine vs Write</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>Console.WriteLine("Hello World!");
+Console.WriteLine("I will print on a new line.");
+Console.Write("Hello World! ");
+Console.Write("I will print on the same line.");</pre>
+          <div class="output-box"><span class="output-label">Output</span>Hello World!
+I will print on a new line.
+Hello World! I will print on the same line.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٤. کۆمێنت (C# Comments)</h3>
+        <p>کۆمێنت بۆ ڕوونکرنا کۆدی دهێنە نڤیسین و کۆمپیوتەر وان جێبەجێ ناکەت:</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Single &amp; Multi-line Comments</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// ئەڤە کۆمێنتا ئێک ڕێزی یە (Single-line)
+Console.WriteLine("Hello World!"); // کۆمێنت ل دووماهیا ڕێزێ
+
+/* ئەڤە کۆمێنتا چەند ڕێزی یە
+   هەر چەند ڕێزان بنڤیسی د ناڤبەرا ئەڤان دا جێبەجێ نابیت */
+Console.WriteLine("Hello World!");</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٥. گۆڕاو و نەگۆڕ (Variables &amp; Constants)</h3>
+        <p>گۆڕاو قودیکەکە بۆ هەلگرتنا بها و داتایان د مێشکێ کۆمپیوتەری دا. جۆرێن سەرەکی:</p>
+        <ul>
+          <li><span class="inline-code">int</span>: ژمارێن تمام بێ پۆینت (وەکی <span class="inline-code">123</span> یان <span class="inline-code">-123</span>).</li>
+          <li><span class="inline-code">double</span>: ژمارێن پۆینت (وەکی <span class="inline-code">19.99</span> یان <span class="inline-code">5.99D</span>).</li>
+          <li><span class="inline-code">char</span>: ئێک پیت یان هێما د ناڤ تاک-کۆتێشنێ دا <span class="inline-code">'a'</span>، <span class="inline-code">'B'</span>.</li>
+          <li><span class="inline-code">string</span>: ڕستە و تێکست د ناڤ جوت-کۆتێشنێ دا <span class="inline-code">"Kurdistan"</span>.</li>
+          <li><span class="inline-code">bool</span>: تنێ دوو بها هەنە: <span class="inline-code">true</span> (ڕاست) یان <span class="inline-code">false</span> (خەلەت).</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Variables, Overwrite, Concatenation &amp; Constants</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>string name = "Kurdistan";
+Console.WriteLine(name);
+
+int age = 25;
+age = 20; // بها دهێتە گۆهارین بۆ 20 (Overwrite)
+Console.WriteLine(age);
+
+// نەگۆڕ (Constant): بهایێ وێ ناهێتە گۆهارین و دڤێت هەر ل دەستپێکێ بها بدەیێ
+const int myAge = 25;
+// myAge = 30; // ❌ Error! ناهێتە گۆهارین
+
+// پێکڤەگرێدانا تێکستی (Concatenation) ب +
+string firstName = "Salar";
+string lastName = "Raman";
+string fullName = firstName + " " + lastName;
+Console.WriteLine("Hello " + fullName);
+
+// کۆمکرنا ژماران ب +
+int x = 5, y = 6, z = 50; // ناساندنا چەند گۆڕاوان د ئێک ڕێز دا
+Console.WriteLine(x + y + z); // 61</pre>
+        </div>
+        <div class="note-box">
+          <b>ئاگەهداری:</b> ئەگەر گۆڕاوەکێ بکاربینی بێی کو بها دابیتێ، دێ خەلەتی دەرکەڤیت:<br>
+          <span class="inline-code">int age; int j = age; // Compile-time Error!</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٦. پەیڤێن پاراستی و ناڤێن گۆڕاوان (Keywords &amp; Identifiers)</h3>
+        <ul>
+          <li><b>Keywords:</b> پەیڤێن تایبەتن یێن زمانێ C# (وەکی <span class="inline-code">int</span>، <span class="inline-code">class</span>، <span class="inline-code">for</span>، <span class="inline-code">const</span>، <span class="inline-code">if</span>) و چێنابیت وەک ناڤێ گۆڕاوی بهێنە بکارئینان (تنێ ئەگەر نیشانا <span class="inline-code">@</span> بەری بێخی وەکی <span class="inline-code">@int</span>).</li>
+          <li><b>یاسایێن ناڤدانانا گۆڕاوان (Identifiers):</b>
+            <ul>
+              <li>دشێت پیت، ژمارە، و هێلا خوارێ (<span class="inline-code">_</span>) تێدا بن.</li>
+              <li>دڤێت ب پیتەکێ دەست پێ بکەت (نابیت ب ژمارە دەست پێ بکەت).</li>
+              <li>نابیت بۆشایی (Space) تێدا هەبیت و باشترە ب پیتا بچووک دەست پێ بکەت.</li>
+              <li>پیتا مەزن و بچووک جودانە (<span class="inline-code">myVar</span> و <span class="inline-code">myvar</span> دوو گۆڕاوێن جودانە).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-section" id="quiz-1">
+        <div class="quiz-header">
+          <h3>📝 تاقیکرنا لێکچەر ١ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <span class="score-pill" id="score-1">نمرە: 0 / 10</span>
+        </div>
+        <div id="quiz-container-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LECTURE 2 ==================== -->
+    <section id="lec-2" class="lecture-section">
+      <div class="lecture-hero">
+        <h2>لێکچەر ٢: جۆرێن داتایان، ئۆپەرەیتەر، گۆهارینا جۆری و دەربڕین (Data Types, Operators, Casting, Expressions)</h2>
+        <p>د ڤی لێکچەریدا هەمی جۆرێن ژماران، هەمی ئۆپەرەیتەرێن ژمێرەیی، بەراوردکاری، لۆژیکی، بیتوایز، و گۆهارینا جۆرێن داتایان ب تێر و تەسەلی دێ فێربی.</p>
+      </div>
+
+      <div class="card">
+        <h3>١. جۆرێن داتایان (C# Data Types) و قەبارێ وان</h3>
+        <p>زمانێ C# زمانەکێ <b>Strongly-typed</b>ـە، ئانکو دڤێت جۆرێ هەر گۆڕاوەکێ دیار بکەی بەری بکاربینی:</p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>جۆر (Type)</th><th>قەبارە (Size)</th><th>بکارئینان و پاشگر (Suffix)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ltr-cell">byte / sbyte</td><td>1 byte (8-bit)</td><td>byte: 0..255 | sbyte: -128..127</td></tr>
+              <tr><td class="ltr-cell">short / ushort</td><td>2 bytes (16-bit)</td><td>short: -32,768..32,767 | ushort: 0..65,535</td></tr>
+              <tr><td class="ltr-cell">int / uint</td><td>4 bytes (32-bit)</td><td>ژمارێن تمام (پتر دهێتە بکارئینان)، uint پاشگرێ <span class="inline-code">u</span> هەیە</td></tr>
+              <tr><td class="ltr-cell">long / ulong</td><td>8 bytes (64-bit)</td><td>ژمارێن تمام یێن زۆر مەزن، پاشگر <span class="inline-code">l</span> / <span class="inline-code">ul</span></td></tr>
+              <tr><td class="ltr-cell">float</td><td>4 bytes (32-bit)</td><td>پۆینت (6-7 رقم)، پاشگرێ <span class="inline-code">f</span> دڤێت (وەکی <span class="inline-code">3.14f</span>)</td></tr>
+              <tr><td class="ltr-cell">double</td><td>8 bytes (64-bit)</td><td>پۆینت (15 رقم)، جۆرێ بنەڕەتی بۆ پۆینتان، پاشگر <span class="inline-code">d</span></td></tr>
+              <tr><td class="ltr-cell">decimal</td><td>16 bytes (128-bit)</td><td>بۆ پارە و کارێن دارایی، پاشگرێ <span class="inline-code">m</span></td></tr>
+              <tr><td class="ltr-cell">bool</td><td>1 bit</td><td><span class="inline-code">true</span> یان <span class="inline-code">false</span> (بنەڕەت: <span class="inline-code">false</span>)</td></tr>
+              <tr><td class="ltr-cell">char</td><td>2 bytes</td><td>ئێک پیت د ناڤ <span class="inline-code">' '</span> دا (بنەڕەت: <span class="inline-code">'\0'</span>)</td></tr>
+              <tr><td class="ltr-cell">string</td><td>2 bytes / char</td><td>تێکست د ناڤ <span class="inline-code">" "</span> دا (بنەڕەت: <span class="inline-code">null</span>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Example: Integers &amp; PI Precision</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>byte centuries = 20;
+ushort years = 2000;
+uint days = 730480;
+ulong hours = 17531520;
+Console.WriteLine("{0} centuries is {1} years, or {2} days, or {3} hours.", centuries, years, days, hours);
+
+float floatPI = 3.141592653589793238f;   // 6-7 رقم دپارێزیت
+double doublePI = 3.141592653589793238;  // 15 رقم دپارێزیت
+Console.WriteLine("Float PI is: {0}", floatPI);
+Console.WriteLine("Double PI is: {0}", doublePI);</pre>
+          <div class="output-box"><span class="output-label">Output</span>20 centuries is 2000 years, or 730480 days, or 17531520 hours.
+Float PI is: 3.141593
+Double PI is: 3.14159265358979</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٢. ئۆپەرەیتەرێن ژمێرەیی و یەکسانی (Arithmetic &amp; Assignment)</h3>
+        <ul>
+          <li><b>Arithmetic:</b> <span class="inline-code">+</span>، <span class="inline-code">-</span>، <span class="inline-code">*</span>، <span class="inline-code">/</span> (دابەش)، <span class="inline-code">%</span> (ماوە / Remainder)، <span class="inline-code">++</span> (زێدەکرن ب ١)، <span class="inline-code">--</span> (کێمکرن ب ١).</li>
+          <li><b>جوداهیا <span class="inline-code">b++</span> و <span class="inline-code">++b</span>:</b>
+            <span class="inline-code">b++</span> پێشێ بهایێ کەڤن بکاردهێت و پاشێ زێدە دبیت، بەلێ <span class="inline-code">++b</span> پێشێ زێدە دبیت و پاشێ بکاردهێت!</li>
+          <li><b>دابەشا ژمارێن تمام:</b> <span class="inline-code">11 / 3</span> د C# دا دبیتە <span class="inline-code">3</span> (پۆینتێ دهاڤێژیت)، بەلێ <span class="inline-code">11 % 3</span> ماوە ددەت کو <span class="inline-code">2</span>ـە.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Arithmetic &amp; Increment Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int a = 5, b = 4;
+Console.WriteLine(a + b);     // 9
+Console.WriteLine(a + b++);   // 9 (پاشان b دبیتە 5)
+Console.WriteLine(a + b);     // 10
+Console.WriteLine(a + (++b)); // 11 (پێشێ b دبیتە 6، پاشان 5+6=11)
+Console.WriteLine(11 / 3);    // 3
+Console.WriteLine(11 % 3);    // 2</pre>
+        </div>
+        <h4>ئۆپەرەیتەرێن دانانا بهای (Assignment Operators)</h4>
+        <p><span class="inline-code">x += 3</span> هەمان تشتە وەکی <span class="inline-code">x = x + 3</span>. هەروەسا <span class="inline-code">-=</span>، <span class="inline-code">*=</span>، <span class="inline-code">/=</span>، <span class="inline-code">%=</span> هەمان شێوەنە.</p>
+      </div>
+
+      <div class="card">
+        <h3>٣. ئۆپەرەیتەرێن بەراوردکاری، لۆژیکی و بیتوایز (Comparison, Logical &amp; Bitwise)</h3>
+        <ul>
+          <li><b>Comparison (ئەنجام هەردەم true یان falseـە):</b> <span class="inline-code">==</span> (یەکسانە)، <span class="inline-code">!=</span> (یەکسان نینە)، <span class="inline-code">&gt;</span>، <span class="inline-code">&lt;</span>، <span class="inline-code">&gt;=</span>، <span class="inline-code">&lt;=</span>.</li>
+          <li><b>Logical:</b>
+            <ul>
+              <li><span class="inline-code">&amp;&amp;</span> (AND): تنێ دەمێ <b>هەردوو</b> مەرج ڕاست بن دێ بیتە <span class="inline-code">true</span>.</li>
+              <li><span class="inline-code">||</span> (OR): ئەگەر <b>بتنێ ئێک</b> ژ مەرجان ڕاست بیت دێ بیتە <span class="inline-code">true</span>.</li>
+              <li><span class="inline-code">^</span> (XOR): تنێ دەمێ هەردوو مەرج <b>ژێک جودا</b> بن (<span class="inline-code">true ^ false</span>) دبیتە <span class="inline-code">true</span>.</li>
+              <li><span class="inline-code">!</span> (NOT): بەرۆڤاژی دکەت (<span class="inline-code">!true</span> دبیتە <span class="inline-code">false</span>).</li>
+            </ul>
+          </li>
+          <li><b>Bitwise (<span class="inline-code">&amp;</span>، <span class="inline-code">|</span>، <span class="inline-code">^</span>، <span class="inline-code">~</span>، <span class="inline-code">&lt;&lt;</span>، <span class="inline-code">&gt;&gt;</span>):</b> ل سەر بیتێن (0 و 1) ژمارێن تمام کار دکەن.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Bitwise Example (from Slide 24)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>ushort a = 3; // 00000000 00000011
+ushort b = 5; // 00000000 00000101
+Console.WriteLine(a | b);  // 7  (00000111)
+Console.WriteLine(a &amp; b);  // 1  (00000001)
+Console.WriteLine(a ^ b);  // 6  (00000110)
+Console.WriteLine(~a &amp; b); // 4  (00000100)
+Console.WriteLine(a &lt;&lt; 1); // 6  (شەفت بۆ چەپێ *2)
+Console.WriteLine(a &gt;&gt; 1); // 1  (شەفت بۆ ڕاستێ /2)</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٤. گۆهارینا جۆرێ داتایان و دەربڕین (Type Casting, Conversion &amp; Expressions)</h3>
+        <ul>
+          <li><b>Implicit Casting (ئۆتۆماتیکی):</b> ژ جۆرێ بچووک بۆ مەزن: <span class="inline-code">char -&gt; int -&gt; long -&gt; float -&gt; double</span></li>
+          <li><b>Explicit Casting (دەستی):</b> ژ جۆرێ مەزن بۆ بچووک: <span class="inline-code">double -&gt; float -&gt; long -&gt; int -&gt; char</span></li>
+          <li><b>Type Conversion:</b> بکارئینانا مێسۆدێن <span class="inline-code">Convert.ToInt32()</span>، <span class="inline-code">Convert.ToDouble()</span>، <span class="inline-code">Convert.ToString()</span>، <span class="inline-code">Convert.ToBoolean()</span>، <span class="inline-code">Convert.ToInt64()</span>.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Casting, Convert &amp; Expressions</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Implicit &amp; Explicit Casting
+int myInt = 9;
+double myDouble = myInt;         // Automatic: 9
+double d = 9.78;
+int x = (int)d;                  // Manual: 9 (پۆینت دچیت!)
+
+// Convert Class
+Console.WriteLine(Convert.ToString(10));    // "10"
+Console.WriteLine(Convert.ToInt32(5.25));   // 5
+
+// Expressions
+int a = 2 + 3; // a = 5
+int b = (a + 3) * (a - 4) + (2 * a + 7) / 4; // 8 * 1 + 17 / 4 = 8 + 4 = 12
+bool g = (a &gt; b) || ((a == 0) &amp;&amp; (b == 0));   // False || False = False</pre>
+        </div>
+      </div>
+
+      <!-- QUIZ 2 -->
+      <div class="quiz-section" id="quiz-2">
+        <div class="quiz-header">
+          <h3>📝 تاقیکرنا لێکچەر ٢ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <span class="score-pill" id="score-2">نمرە: 0 / 10</span>
+        </div>
+        <div id="quiz-container-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LECTURE 3 ==================== -->
+    <section id="lec-3" class="lecture-section">
+      <div class="lecture-hero">
+        <h2>لێکچەر ٣: کۆنسۆڵ و وەرگرتنا داتایان ژ بکارهێنەری (Console I/O &amp; Parsing)</h2>
+        <p>د ڤی لێکچەریدا دێ فێربی چەوا تێکست، پیت، و ژمارەیان ژ بکارهێنەری بخوینی (<span class="inline-code">Read</span>, <span class="inline-code">ReadLine</span>) و بگۆهۆڕی بۆ ژمارە (<span class="inline-code">Parse</span>, <span class="inline-code">Convert</span>).</p>
+      </div>
+
+      <div class="card">
+        <h3>١. شێوازێن چاپکرنێ ب ڕێکخستن (Formatted Output)</h3>
+        <p>دشێین ژمارەیان د ناڤ کێلۆنێن <span class="inline-code">{0}</span>، <span class="inline-code">{1}</span>، <span class="inline-code">{2}</span> دا بکاربینین دا بهایێن گۆڕاوان تێدا دیار بن:</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>String Formatting with Placeholders</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>double x = 5.5;
+int y = 10;
+double z = x + y;
+Console.WriteLine("{0} + {1} = {2}", x, y, z);
+
+string name = "Ahmed";
+int dob = 1990;
+Console.WriteLine("{0} was born in {1}", name, dob);</pre>
+          <div class="output-box"><span class="output-label">Output</span>5.5 + 10 = 15.5
+Ahmed was born in 1990</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٢. خواندن ژ کۆنسۆڵی: Read() و ReadLine()</h3>
+        <ul>
+          <li><span class="inline-code">Console.Read()</span>: تنێ <b>ئێک پیت</b> دخوینیت و کۆدێ وێ یێ ژمارەیی وەک <span class="inline-code">int</span> دزڤڕینیت. دا ببیتە پیت دڤێت ب <span class="inline-code">(char)</span> بگۆهۆڕی.</li>
+          <li><span class="inline-code">Console.ReadKey()</span>: چاڤەڕێی پەستاندنا کلیلا دکەت.</li>
+          <li><span class="inline-code">Console.ReadLine()</span>: <b>هەمی ڕێزێ</b> دخوینیت و هەردەم وەک <span class="inline-code">string</span> دزڤڕینیت!</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Console.Read() vs Console.ReadLine()</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// خواندنا پیتەکێ و کۆدێ وێ
+int i = Console.Read();
+char ch = (char)i;
+Console.WriteLine("The code of {0} is {1}", i, ch);
+
+// خواندنا ناڤی ب ReadLine()
+Console.Write("Please enter your first name: ");
+string firstName = Console.ReadLine();
+Console.Write("Please enter your last name: ");
+string lastName = Console.ReadLine();
+Console.WriteLine("Hello, {0} {1}!", firstName, lastName);</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٣. خواندنا ژماران ژ کۆنسۆڵی (Parse &amp; Convert)</h3>
+        <p>چونکی <span class="inline-code">Console.ReadLine()</span> هەردەم <span class="inline-code">string</span> دزڤڕینیت، ژمارە ڕاستەوخۆ ناهێنە خواندن! دڤێت بگۆهۆڕین ب:</p>
+        <ol>
+          <li><span class="inline-code">int.Parse(Console.ReadLine())</span> یان <span class="inline-code">float.Parse(...)</span> یان <span class="inline-code">long.Parse(...)</span></li>
+          <li>یان بکارئینانا <span class="inline-code">Convert.ToInt32(...)</span>، <span class="inline-code">Convert.ToSingle(...)</span>، <span class="inline-code">Convert.ToInt64(...)</span></li>
+        </ol>
+        <div class="note-box">
+          <b>خەلەتیا FormatException:</b> ئەگەر تێکستەکێ نە-ژمارە وەکی <span class="inline-code">"Ahmed255"</span> بدەیە <span class="inline-code">int.Parse()</span> یان <span class="inline-code">Convert.ToInt32()</span>، پرۆگرام دێ ڕاوەستیت و <b>FormatException</b> دەرکەڤیت!
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Example: Area of Rectangle or Triangle (Slide 16)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>Console.WriteLine("This program calculates the area of a Rectangle or a Triangle");
+Console.WriteLine("Enter a and b (Rectangle) or a and h (Triangle):");
+int a = int.Parse(Console.ReadLine());
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine("Enter 1 for a Rectangle or 2 for a Triangle:");
+int choose = int.Parse(Console.ReadLine());
+double area = (double)a * b / choose;
+Console.WriteLine("The area of the selected figure is {0}", area);</pre>
+        </div>
+        <div class="tip-box">
+          <b>فێلبازیا زیرەک د ئەڤێ نموونێ دا:</b> ئەگەر بکارهێنەر <span class="inline-code">1</span> هەلبژێریت، <span class="inline-code">(a * b) / 1</span> دبیتە ڕووبەرێ لاکێشەی (Rectangle). ئەگەر <span class="inline-code">2</span> هەلبژێریت، <span class="inline-code">(a * b) / 2</span> دبیتە ڕووبەرێ سێگۆشەی (Triangle)!
+        </div>
+      </div>
+
+      <!-- QUIZ 3 -->
+      <div class="quiz-section" id="quiz-3">
+        <div class="quiz-header">
+          <h3>📝 تاقیکرنا لێکچەر ٣ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <span class="score-pill" id="score-3">نمرە: 0 / 10</span>
+        </div>
+        <div id="quiz-container-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LECTURE 4 ==================== -->
+    <section id="lec-4" class="lecture-section">
+      <div class="lecture-hero">
+        <h2>لێکچەر ٤: کلاسا ماتماتیکێ و کارکرن ل سەر تێکستان (C# Math &amp; Strings)</h2>
+        <p>د ڤی لێکچەریدا دێ فێری مێسۆدێن گرنگ یێن <span class="inline-code">Math</span> و هەمی تایبەتمەندیێن <span class="inline-code">string</span> و هێمایێن هەلاتنێ (Escape Characters) بی.</p>
+      </div>
+
+      <div class="card">
+        <h3>١. کلاسا ماتماتیکێ (C# Math)</h3>
+        <ul>
+          <li><span class="inline-code">Math.Max(x, y)</span>: مەزنترین بها ژ ناڤبەرا x و y دزڤڕینیت.</li>
+          <li><span class="inline-code">Math.Min(x, y)</span>: بچووکترین بها ژ ناڤبەرا x و y دزڤڕینیت.</li>
+          <li><span class="inline-code">Math.Sqrt(x)</span>: ڕەهێ دووجا (Square Root) یێ ژمارە x دزڤڕینیت (جۆرێ <span class="inline-code">double</span>).</li>
+          <li><span class="inline-code">Math.Abs(x)</span>: بهایێ ڕەها (Absolute / ئەرێنی) یێ x دزڤڕینیت.</li>
+          <li><span class="inline-code">Math.Round(x)</span>: ژمارا پۆینت خڕ دکەتە نێزیکترین ژمارا تمام.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>C# Math Examples</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>Console.WriteLine(Math.Max(5, 10));   // 10
+Console.WriteLine(Math.Min(5, 10));   // 5
+Console.WriteLine(Math.Sqrt(16));     // 4
+Console.WriteLine(Math.Abs(-5));      // 5
+Console.WriteLine(Math.Round(9.6));   // 10
+Console.WriteLine(Math.Round(9.4));   // 9</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٢. تێکست و مێسۆدێن وێ (C# Strings)</h3>
+        <ul>
+          <li><span class="inline-code">txt.Length</span>: درێژاهیا تێکستی (ژمارا پیتان) دزڤڕینیت.</li>
+          <li><span class="inline-code">txt.ToUpper()</span>: هەمی پیتان دکەتە <b>پیتێن مەزن (UPPERCASE)</b>.</li>
+          <li><span class="inline-code">txt.ToLower()</span>: هەمی پیتان دکەتە <b>پیتێن بچووک (lowercase)</b>.</li>
+          <li><span class="inline-code">str[index]</span>: گەهشتن ب پیتەکێ ب ڕێکا ژمارا وێ (Index). <b>هەردەم ژ 0 دەست پێ دکەت!</b></li>
+          <li><span class="inline-code">txt.IndexOf("e")</span>: شوێنێ (Index) پیتا دیارکری دبینیت.</li>
+          <li><span class="inline-code">txt.Substring(startIndex)</span>: پشکەکێ ژ تێکستی دقەتینیت ژ شوێنێ دیارکری هەتا دووماهیێ.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>String Properties &amp; Methods</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>string txt = "Hello World";
+Console.WriteLine(txt.Length);     // 11
+Console.WriteLine(txt.ToUpper());  // HELLO WORLD
+Console.WriteLine(txt.ToLower());  // hello world
+
+string str = "Hello";
+Console.WriteLine(str[0]);         // H
+Console.WriteLine(str[1]);         // e
+Console.WriteLine(str.IndexOf("e")); // 1
+
+// بڕینا پاشناڤی ب Substring و IndexOf
+string name = "Salar Ahmed";
+int charPos = name.IndexOf("A");          // 6
+string lastName = name.Substring(charPos);
+Console.WriteLine(lastName);              // Ahmed</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٣. هێمایێن تایبەت و هەلاتنێ (Escape Characters)</h3>
+        <p>ب ڕێکا <span class="inline-code">\</span> (Backslash) دشێین کۆتێشن و کۆنتڕۆلێن تایبەت بکاربینین:</p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>کۆد</th><th>ئەنجام</th><th>شڕۆڤە</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ltr-cell">\'</td><td class="ltr-cell">'</td><td>تاک-کۆتێشن</td></tr>
+              <tr><td class="ltr-cell">\"</td><td class="ltr-cell">"</td><td>جوت-کۆتێشن د ناڤ تێکستیدا</td></tr>
+              <tr><td class="ltr-cell">\\</td><td class="ltr-cell">\</td><td>پاش-هێل (Backslash)</td></tr>
+              <tr><td class="ltr-cell">\n</td><td>New Line</td><td>دچیتە ڕێزا نوو</td></tr>
+              <tr><td class="ltr-cell">\t</td><td>Tab</td><td>بۆشاییەکا مەزن (Tab) دئێخیت</td></tr>
+              <tr><td class="ltr-cell">\b</td><td>Backspace</td><td>پیتا بەری خۆ ژێ دبەت</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Escape Characters Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>Console.WriteLine("Welcome to \"Shekhan\" city.");
+Console.WriteLine("It\'s alright.");
+Console.WriteLine("The character \\ is called backslash.");
+Console.WriteLine("Hello\nWorld!");
+Console.WriteLine("Hel\blo World!"); // پیتا دووەم یا l ژێ دچیت -> Helo World!
+Console.WriteLine("Hello\tWorld!");</pre>
+        </div>
+
+        <div class="hw-box">
+          <h4>💡 شیکارکرنا ئەرکێ مالێ (Homework - Slide 12):</h4>
+          <p><b>پرسیار:</b> پرۆگرامەکێ ب C# بنڤیسە کو <b>دووماهیک پیت (last character)</b> ژ هەر تێکستەکێ بکارهێنەر داخڵ دکەت چاپ بکەت.</p>
+          <div class="code-wrapper">
+            <div class="code-header"><span>HW Solution: Last Character</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>Console.Write("Enter any string: ");
+string text = Console.ReadLine();
+char lastChar = text[text.Length - 1];
+Console.WriteLine("The last character is: " + lastChar);</pre>
+          </div>
+          <p style="font-size:0.88rem; color:#cbd5e1;">ڕوونکرن: چونکی ژماردنا پیتان ژ 0 دەست پێ دکەت، دووماهیک پیت هەردەم ل شوێنێ <span class="inline-code">Length - 1</span> یە.</p>
+        </div>
+      </div>
+
+      <!-- QUIZ 4 -->
+      <div class="quiz-section" id="quiz-4">
+        <div class="quiz-header">
+          <h3>📝 تاقیکرنا لێکچەر ٤ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <span class="score-pill" id="score-4">نمرە: 0 / 10</span>
+        </div>
+        <div id="quiz-container-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LECTURE 5 ==================== -->
+    <section id="lec-5" class="lecture-section">
+      <div class="lecture-hero">
+        <h2>لێکچەر ٥: ڕستێن مەرجی و بڕیاردان (C# Conditions: if, else, Ternary, Switch)</h2>
+        <p>د ڤی لێکچەریدا دێ فێربی چەوا کۆدێ خۆ بکەیە خۆدان بڕیار ل دویڤ مەرجان بکارئینانا <span class="inline-code">if</span>، <span class="inline-code">else if</span>، <span class="inline-code">Ternary</span>، و <span class="inline-code">switch</span>.</p>
+      </div>
+
+      <div class="card">
+        <h3>١. ڕستێن if، else، و else if</h3>
+        <ul>
+          <li><span class="inline-code">if</span>: بلۆکێ کۆدی جێبەجێ دکەت ئەگەر مەرج <span class="inline-code">true</span> بیت. (هەردەم ب پیتێن بچووک <span class="inline-code">if</span> بنڤیسە؛ <span class="inline-code">If</span> یان <span class="inline-code">IF</span> خەلەتییە!).</li>
+          <li>ئەگەر تەنێ <b>ئێک ڕێز</b> ل بن <span class="inline-code">if</span> هەبیت، پێتڤی ب <span class="inline-code">{ }</span> ناکەت، بەلێ بۆ زێدەتر ژ ئێک ڕێز دڤێت <span class="inline-code">{ }</span> دابنێی.</li>
+          <li><span class="inline-code">else</span>: جێبەجێ دبیت ئەگەر مەرجێ <span class="inline-code">if</span> <span class="inline-code">false</span> بیت.</li>
+          <li><span class="inline-code">else if</span>: بۆ تاقیکرنا مەرجەکێ نوو ئەگەر مەرجێ ئێکێ <span class="inline-code">false</span> بیت.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>if / else if / else Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int i = 50, j = 70;
+if (i &gt; j)
+{
+    Console.WriteLine("i is greater than j");
+}
+else if (i &lt; j)
+{
+    Console.WriteLine("j is greater than i");
+}
+else
+{
+    Console.WriteLine("i is equal to j");
+}</pre>
+          <div class="output-box"><span class="output-label">Output</span>j is greater than i</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٢. ئۆپەرەیتەرێ سێیانی (Ternary Operator ?:) و Nested if</h3>
+        <p><b>Ternary Operator</b> کورتکرنا <span class="inline-code">if...else</span> د ئێک ڕێزێ دا:</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Ternary Operator &amp; Nested if</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Ternary Operator
+int csharp = 70;
+string result = (csharp &gt;= 50) ? "Congratulations, you passed" : "Sorry, you failed";
+Console.WriteLine(result);
+
+// Nested if (if د ناڤ if یان else دا)
+int first = 50, second = 70;
+if (first == second)
+{
+    Console.WriteLine("The two numbers are equal");
+}
+else
+{
+    if (first &gt; second)
+    {
+        Console.WriteLine("The first number is greater");
+    }
+    else
+    {
+        Console.WriteLine("The second number is greater");
+    }
+}</pre>
+        </div>
+        <div class="tip-box">
+          <b>تێبینی بۆ Nested if:</b> هەر <span class="inline-code">else</span>ـەک سەر ب نێزیکترین <span class="inline-code">if</span> یا بەری خۆ یە.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٣. ڕستا Switch Case</h3>
+        <p>ب کار دهێت بۆ هەلبژارتنا ئێک ژ چەندین بلۆکێن کۆدی ل دویڤ بهایێ گۆڕاوەکێ:</p>
+        <ul>
+          <li><span class="inline-code">break</span>: کۆدی ژ ناڤ <span class="inline-code">switch</span> دەرئێخیت پاشی کو ئێک ژ <span class="inline-code">case</span>ـان گونجیا.</li>
+          <li><span class="inline-code">default</span>: ئارەزوومەندانەیە؛ جێبەجێ دبیت ئەگەر چ <span class="inline-code">case</span>ـەک نەگونجیت.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Switch Statement Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int day = 4;
+switch (day)
+{
+    case 6:
+        Console.WriteLine("Today is Thursday.");
+        break;
+    case 7:
+        Console.WriteLine("Today is Friday.");
+        break;
+    default:
+        Console.WriteLine("Looking forward to the Weekend.");
+        break;
+}</pre>
+          <div class="output-box"><span class="output-label">Output</span>Looking forward to the Weekend.</div>
+        </div>
+      </div>
+
+      <!-- QUIZ 5 -->
+      <div class="quiz-section" id="quiz-5">
+        <div class="quiz-header">
+          <h3>📝 تاقیکرنا لێکچەر ٥ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <span class="score-pill" id="score-5">نمرە: 0 / 10</span>
+        </div>
+        <div id="quiz-container-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LECTURE 6 ==================== -->
+    <section id="lec-6" class="lecture-section">
+      <div class="lecture-hero">
+        <h2>لێکچەر ٦: لووپ و دووبارەبوون (C# Loops: for, while, do/while, foreach, Nested)</h2>
+        <p>د ڤی لێکچەریدا دێ فێربی چەوا کۆدەکێ چەند جاران دووبارە بکەی ب هەر چوار جۆرێن لووپان و لووپێن د ناڤ ئێک دا (Nested Loops).</p>
+      </div>
+
+      <div class="card">
+        <h3>١. لووپ چییە؟ و لووپا For</h3>
+        <p>لووپ ڕستەیەکا کۆنتڕۆلێ یە کو ڕێکێ ددەت بلۆکەکێ کۆدی چەند جاران بهێتە دووبارەکرن. ئەگەر لووپ چ جاران نەڕاوەستیت، دبێژنێ <b>Infinite Loop</b>.</p>
+        <p><b>لووپا <span class="inline-code">for</span>:</b> دەمێ ئەم ب دروستی دزانین چەند جاران دڤێت لووپ بزڤڕیت:</p>
+        <ul>
+          <li><b>Statement 1:</b> دەستپێکرن (Initialization) — تەنێ ئێک جار بەری لووپێ کار دکەت.</li>
+          <li><b>Statement 2:</b> مەرج (Condition) — هەتا ڕاست بیت لووپ دێ بەردەوام بیت.</li>
+          <li><b>Statement 3:</b> گۆهارین (Update) — پشتی هەر جارەکێ کار دکەت.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>For Loop Examples (Factorial &amp; Power N^M)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// نموونا ٣: هەژمارتنا فاکتۆریال !n (بۆ n=5)
+int factorial = 1, n = 5;
+for (int i = 1; i &lt;= n; i++)
+{
+    factorial *= i;
+}
+Console.WriteLine(factorial); // 120
+
+// نموونا ٦: هەژمارتنا N^M (بۆ نموونە 2^3)
+int baseNum = 2, m = 3, result = 1;
+for (int i = 0; i &lt; m; i++)
+{
+    result *= baseNum;
+}
+Console.WriteLine("The result is = " + result); // 8</pre>
+        </div>
+        <div class="note-box">
+          <b>تێبینی ل سەر نموونا ٤ و ١٣ یا سلایدان:</b><br>
+          د سلایدا ٦ دا: <span class="inline-code">for (int i = 5; i &gt;= 0; i--)</span> د ڕاستیدا <b>٦ جاران</b> دزڤڕیت (5, 4, 3, 2, 1, 0)، ئەگەر چی ل سلایدێ ٥ ستێر هاتینە نڤیسین.<br>
+          د سلایدا ١٣ دا: <span class="inline-code">i &lt; 5</span> و <span class="inline-code">j &lt; 5</span> پێنج ڕێز و پێنج ستوونان (5×5) چاپ دکەت.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٢. لووپا While و Do/While</h3>
+        <ul>
+          <li><span class="inline-code">while</span>: بەری هەر جارەکێ مەرجی تاقی دکەت؛ ئەگەر ل دەستپێکێ <span class="inline-code">false</span> بیت، چ جاران کار ناکەت.</li>
+          <li><span class="inline-code">do/while</span>: پێشێ کۆدی <b>ئێک جار</b> جێبەجێ دکەت و پاشان مەرجی تاقی دکەت! ئانکو <b>هەردەم ب کێمی ئێک جار کار دکەت</b> خۆ ئەگەر مەرج هەر ژ دەستپێکێ خەلەت ژی بیت (ل بیر نەکە ل دووماهیا <span class="inline-code">while(condition);</span> خاڵ-کۆما هەیە).</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>While &amp; Do/While Examples</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// While: کۆمکرنا ژماران ژ 1 تا 5
+int i = 1, sum = 0;
+while (i &lt;= 5)
+{
+    sum = sum + i;
+    i++;
+}
+Console.WriteLine("The sum is: " + sum); // 15
+
+// Do/While: چاپکرنا 0 تا 9
+int k = 0;
+do
+{
+    Console.WriteLine(k);
+    k++;
+} while (k &lt; 10);</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>٣. لووپا Foreach و Nested Loops</h3>
+        <ul>
+          <li><span class="inline-code">foreach</span>: ب تایبەت بۆ زڤڕین د ناڤ هەمی ئەندامێن ئارەیەکێ (Array) یان کۆمەڵەیەکێ دا دهێتە بکارئینان.</li>
+          <li><b>Nested Loop:</b> لووپەک د ناڤ لووپەکا دیدا (لووپا دەرڤە بۆ ڕێزان و لووپا ناڤێ بۆ ستوونان).</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Foreach &amp; Nested Loop</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Foreach Example
+string[] cars = { "BMW", "Ford", "Mazda" };
+foreach (string c in cars)
+{
+    Console.WriteLine(c);
+}
+
+// Nested Loop: چوارگۆشەیێ 5x5 ژ ستێران
+for (int i = 0; i &lt; 5; i++)
+{
+    for (int j = 0; j &lt; 5; j++)
+    {
+        Console.Write(" * ");
+    }
+    Console.WriteLine("");
+}</pre>
+        </div>
+
+        <div class="hw-box">
+          <h4>💡 شیکارکرنا ئەرکێ مالێ (Homework - Slide 14):</h4>
+          <p><b>پرسیار:</b> بکارئینانا <span class="inline-code">nested for loops</span> ئەڤێ سێگۆشا ستێران چاپ بکە (* تا 5 ستێران):</p>
+          <div class="code-wrapper">
+            <div class="code-header"><span>HW Solution: Star Triangle</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>for (int i = 1; i &lt;= 5; i++)
+{
+    for (int j = 1; j &lt;= i; j++)
+    {
+        Console.Write("* ");
+    }
+    Console.WriteLine();
+}</pre>
+            <div class="output-box"><span class="output-label">Output</span>* 
+* * 
+* * * 
+* * * * 
+* * * * * </div>
+          </div>
+          <p style="font-size:0.88rem; color:#cbd5e1;">ڕوونکرن: ل ڕێزا ١ێ (<span class="inline-code">i=1</span>) لووپا ناڤێ ١ جار دزڤڕیت، ل ڕێزا ٢ێ (<span class="inline-code">i=2</span>) ٢ جاران، تا ڕێزا ٥ێ!</p>
+        </div>
+      </div>
+
+      <!-- QUIZ 6 -->
+      <div class="quiz-section" id="quiz-6">
+        <div class="quiz-header">
+          <h3>📝 تاقیکرنا لێکچەر ٦ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <span class="score-pill" id="score-6">نمرە: 0 / 10</span>
+        </div>
+        <div id="quiz-container-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    هاتییە ئامادەکرن بۆ قوتابیێن زانکۆیا ئاکرێ بۆ زانستێن کرداری (AUAS) • کۆد ب تەمامی ل سەر موبایل و لاپتۆپێ کار دکەت 🚀
+  </footer>
+
   <script>
-    var userResults = {};
-    function filterQ(level, btn) {
-      var btns = document.querySelectorAll('.filters button');
-      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    // Switch Lecture Tabs
+    function openLecture(num, btn) {
+      document.querySelectorAll('.lecture-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('lec-' + num).classList.add('active');
       btn.classList.add('active');
-      var cards = document.querySelectorAll('.q-card');
-      for (var j = 0; j < cards.length; j++) {
-        var c = cards[j];
-        c.style.display = (level === 'all' || c.getAttribute('data-diff') === level) ? 'block' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Copy Code Button
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'کۆپی بوو ✓';
+        setTimeout(() => btn.innerText = old, 1500);
+      });
+    }
+
+    // All 60 Exam Questions (10 per Lecture)
+    const quizzes = {
+      1: [
+        {
+          q: "1. Where does execution always start in a C# program?",
+          opts: ["namespace", "using System", "Main() method", "class Program"],
+          ans: 2,
+          exp: "د C# دا، جێبەجێکرنا پرۆگرامی هەردەم ژ مێسۆدا Main() دەست پێ دکەت."
+        },
+        {
+          q: "2. Which statement is TRUE about C# syntax?",
+          opts: [
+            "C# is not case-sensitive",
+            "Every statement must end with a semicolon (;)",
+            "File name must match the class name like Java",
+            "Code does not need to be inside a class"
+          ],
+          ans: 1,
+          exp: "د C# دا هەمی ڕستە دڤێت ب خاڵ-کۆما (;) ب دووماهی بهێن، و C# هەستیارە بۆ پیتێن مەزن و بچووک."
+        },
+        {
+          q: "3. What is the difference between Console.WriteLine() and Console.Write()?",
+          opts: [
+            "WriteLine() prints on the same line",
+            "Write() moves the cursor to a new line",
+            "WriteLine() prints and moves to a new line, while Write() stays on the same line",
+            "There is no difference"
+          ],
+          ans: 2,
+          exp: "WriteLine() تێکستی چاپ دکەت و دچیتە ڕێزا نوو، بەلێ Write() ل هەمان ڕێزێ دمینیت."
+        },
+        {
+          q: "4. What is the output of the following code?",
+          code: "int x = 5, y = 6, z = 50;\nConsole.WriteLine(x + y + z);",
+          opts: ["5650", "61", "Error", "x + y + z"],
+          ans: 1,
+          exp: "چونکی هەر سێ گۆڕاو ژ جۆرێ intـن، نیشانا + وان کۆم دکەت: 5 + 6 + 50 = 61."
+        },
+        {
+          q: "5. What happens when you compile this code?",
+          code: "const int age = 25;\nage = 30;\nConsole.WriteLine(age);",
+          opts: ["Outputs 30", "Outputs 25", "Compile-time error", "Outputs 55"],
+          ans: 2,
+          exp: "گۆڕاوێ const (نەگۆڕ) بهایێ وێ پشتی ناساندنێ ناهێتە گۆهارین، لەورا Error ددەت."
+        },
+        {
+          q: "6. Which of the following is a VALID C# variable identifier?",
+          opts: ["2ndValue", "my var", "_totalVolume", "double"],
+          ans: 2,
+          exp: "ناڤێ گۆڕاوی نابیت ب ژمارە دەست پێ بکەت، نابیت space تێدا بیت، و نابیت پەیڤا پاراستی بیت؛ _totalVolume دروستە."
+        },
+        {
+          q: "7. How do you write a multi-line comment in C#?",
+          opts: ["// comment //", "/* comment */", "# comment #", "<!-- comment -->"],
+          ans: 1,
+          exp: "کۆمێنتا چەند ڕێزی ب /* دەست پێ دکەت و ب */ ب دووماهی دهێت."
+        },
+        {
+          q: "8. What will happen with the following code?",
+          code: "int age;\nint j = age;",
+          opts: ["j becomes 0", "j becomes null", "Compile-time error (unassigned local variable)", "Outputs age"],
+          ans: 2,
+          exp: "د C# دا، نابیت گۆڕاوێ ناڤ مێسۆدێ بکاربینی بەری بها بدەیێ، دێ Compile-time error دەرکەڤیت."
+        },
+        {
+          q: "9. How can you use a C# reserved keyword as an identifier?",
+          opts: ["Prefix it with $", "Prefix it with @", "Write it in uppercase", "It is completely impossible"],
+          ans: 1,
+          exp: "ئەگەر نیشانا @ ل پێش keyword دابنێی (وەکی @int)، دشێی وەک ناڤێ گۆڕاوی بکاربینی."
+        },
+        {
+          q: "10. What is the output of:",
+          code: "string firstName = \"Salar\";\nstring lastName = \"Raman\";\nConsole.WriteLine(firstName + lastName);",
+          opts: ["Salar Raman", "SalarRaman", "firstNamelastName", "Error"],
+          ans: 1,
+          exp: "بێی دانانا بۆشایی د ناڤبەرا وان دا، هەردوو تێکست پێکڤە دبنە SalarRaman."
+        }
+      ],
+      2: [
+        {
+          q: "1. Which data type is recommended for financial and monetary calculations?",
+          opts: ["float", "double", "decimal", "long"],
+          ans: 2,
+          exp: "جۆرێ decimal (128-bit) ب تایبەت بۆ کارێن دارایی و پارەی دهێتە بکارئینان."
+        },
+        {
+          q: "2. What is the default value of a bool variable in C#?",
+          opts: ["true", "false", "0", "null"],
+          ans: 1,
+          exp: "بهایێ بنەڕەتی (default) یێ جۆرێ bool هەردەم falseـە."
+        },
+        {
+          q: "3. What is the output of the following code?",
+          code: "int a = 5;\nint b = 4;\nConsole.WriteLine(a + b++);\nConsole.WriteLine(a + (++b));",
+          opts: ["9 and 10", "9 and 11", "10 and 11", "9 and 12"],
+          ans: 1,
+          exp: "ل ڕێزا ئێکێ b++ بهایێ 4 بکاردهێت (5+4=9) و پاشی b دبیتە 5. ل ڕێزا دووەم ++b پێشێ b دکەتە 6 و پاشی 5+6=11."
+        },
+        {
+          q: "4. What is the result of: Console.WriteLine(11 / 3); in C#?",
+          opts: ["3.666", "3.6", "3", "2"],
+          ans: 2,
+          exp: "دابەشکرنا دوو ژمارێن تمام (int) د C# دا تنێ پشکا تمام دزڤڕینیت کو 3ـیە."
+        },
+        {
+          q: "5. Which type casting is performed AUTOMATICALLY (implicit) in C#?",
+          opts: ["double to int", "float to long", "int to double", "double to char"],
+          ans: 2,
+          exp: "گۆهارینا ژ بچووک بۆ مەزن (وەکی int بۆ double) ب شێوەیەکێ ئۆتۆماتیکی دهێتە کرن."
+        },
+        {
+          q: "6. What is the output of:",
+          code: "double myDouble = 9.78;\nint myInt = (int) myDouble;\nConsole.WriteLine(myInt);",
+          opts: ["10", "9.78", "9", "Error"],
+          ans: 2,
+          exp: "Explicit casting ژ double بۆ int پشکا پۆینتی ژێ دبەت، لەورا 9 چاپ دبیت."
+        },
+        {
+          q: "7. What is the value of g in the following code?",
+          code: "int a = 2 + 3;\nint b = (a + 3) * (a - 4) + (2 * a + 7) / 4;\nbool g = (a > b) || ((a == 0) && (b == 0));",
+          opts: ["True", "False", "12", "5"],
+          ans: 1,
+          exp: "a=5 و b=12. مەرجێ (5 > 12) Falseـە و مەرجێ دی ژی Falseـە، لەورا g دبیتە False."
+        },
+        {
+          q: "8. What is the output of the bitwise operation?",
+          code: "ushort a = 3; // 0011\nushort b = 5; // 0101\nConsole.WriteLine(a & b);",
+          opts: ["7", "6", "1", "4"],
+          ans: 2,
+          exp: "0011 & 0101 = 0001 کو د سیستەمێ دەهی دا دبیتە 1."
+        },
+        {
+          q: "9. What does (true ^ false) evaluate to in C#?",
+          opts: ["True", "False", "1", "Error"],
+          ans: 0,
+          exp: "ئۆپەرەیتەرێ XOR (^) دەمێ هەردوو لای ژێک جودا بن، True دزڤڕینیت."
+        },
+        {
+          q: "10. Which suffix is required when assigning a decimal literal to a float variable?",
+          opts: ["d", "m", "f", "l"],
+          ans: 2,
+          exp: "ژمارێن پۆینت ب بنەڕەت وەک double دهێنە هەژمارتن، بۆ float دڤێت پاشگرێ f ل دووماهیێ بهێتە دانان."
+        }
+      ],
+      3: [
+        {
+          q: "1. What data type does Console.ReadLine() return?",
+          opts: ["int", "char", "string", "double"],
+          ans: 2,
+          exp: "Console.ReadLine() هەمی ڕێزێ وەک string دزڤڕینیت."
+        },
+        {
+          q: "2. What data type does Console.Read() return?",
+          opts: ["char", "string", "int", "bool"],
+          ans: 2,
+          exp: "Console.Read() کۆدێ پیتا خواندی وەک int دزڤڕینیت؛ بۆ دەستڤەئینانا پیتێ دڤێت cast بکەیە (char)."
+        },
+        {
+          q: "3. What exception occurs when you execute: int.Parse(\"Ahmed255\")?",
+          opts: ["NullReferenceException", "FormatException", "ArithmeticException", "No exception"],
+          ans: 1,
+          exp: "چونکی \"Ahmed255\" ژمارەکا دروست نینە، دێ FormatException دەرکەڤیت."
+        },
+        {
+          q: "4. What is the output of:",
+          code: "double x = 5.5;\nint y = 10;\nConsole.Write(\"{0} + {1} = {2}\", x, y, x + y);",
+          opts: ["0 + 1 = 2", "5.5 + 10 = 15.5", "x + y = x + y", "Error"],
+          ans: 1,
+          exp: "{0} شوێنێ x، {1} شوێنێ y، و {2} شوێنێ x+y دگریت."
+        },
+        {
+          q: "5. Which Convert method converts a string to a 32-bit integer (int)?",
+          opts: ["Convert.ToInt64()", "Convert.ToSingle()", "Convert.ToInt32()", "Convert.ToDouble()"],
+          ans: 2,
+          exp: "Convert.ToInt32() بۆ گۆهارینا بۆ جۆرێ int (32-bit) ب کار دهێت."
+        },
+        {
+          q: "6. Which Convert method is used to convert a string to float?",
+          opts: ["Convert.ToFloat()", "Convert.ToSingle()", "Convert.ToDouble()", "Convert.ToDecimal()"],
+          ans: 1,
+          exp: "د کلاسا Convert دا، مێسۆدا Convert.ToSingle() تێکستی دگۆهۆڕیت بۆ float."
+        },
+        {
+          q: "7. In the Rectangle/Triangle area program, why did we write (double)a * b / choose?",
+          opts: [
+            "To convert the result into a string",
+            "To prevent integer division truncation when choose = 2",
+            "Because a and b are strings",
+            "To round the number"
+          ],
+          ans: 1,
+          exp: "دا دابەشکرنا سەر 2 ژمارا پۆینت (وەکی 7.5) نەهێتە بڕین، پێشێ a دهێتە گۆهارین بۆ double."
+        },
+        {
+          q: "8. What is the output of the code if the user enters 4, 2, and 2.0?",
+          code: "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nfloat f = float.Parse(Console.ReadLine());\nConsole.WriteLine(\"{0} * {1} / {2} = {3}\", a, b, f, a*b/f);",
+          opts: ["4 * 2 / 2 = 4", "4 * 2 / 2.0 = 4", "4 * 2 / 2 = 4.0", "FormatException"],
+          ans: 0,
+          exp: "4 * 2 / 2 = 4؛ د چاپکرنا float دا ئەگەر پۆینت سفر بیت وەک 4 دیار دبیت."
+        },
+        {
+          q: "9. Which Console method reads a combination of keys (a single key press)?",
+          opts: ["Console.ReadLine()", "Console.ReadKey()", "Console.Write()", "Console.GetKey()"],
+          ans: 1,
+          exp: "Console.ReadKey() پەستاندنا کلیلا دخوینیت."
+        },
+        {
+          q: "10. If int i = Console.Read(); reads 'A', how do you get the character 'A' from i?",
+          opts: ["string ch = i;", "char ch = (char) i;", "char ch = int.Parse(i);", "char ch = i;"],
+          ans: 1,
+          exp: "پشتی خواندنا کۆدی وەک int، دڤێت ب (char) i بگۆهۆڕی بۆ پیتێ."
+        }
+      ],
+      4: [
+        {
+          q: "1. What is the output of: Console.WriteLine(Math.Abs(-5));",
+          opts: ["-5", "5", "0", "25"],
+          ans: 1,
+          exp: "Math.Abs() بهایێ ڕەها (ئەرێنی) دزڤڕینیت، لەورا -5 دبیتە 5."
+        },
+        {
+          q: "2. What is the output of: Console.WriteLine(Math.Round(9.4));",
+          opts: ["10", "9", "9.5", "9.4"],
+          ans: 1,
+          exp: "9.4 نێزیکترە بۆ 9، لەورا Math.Round(9.4) دێ 9 دەرئێخیت."
+        },
+        {
+          q: "3. What does Math.Sqrt(16) return?",
+          opts: ["8", "4", "256", "2"],
+          ans: 1,
+          exp: "Math.Sqrt(16) ڕەهێ دووجا یێ 16 دزڤڕینیت کو 4ـە."
+        },
+        {
+          q: "4. What is the output of:",
+          code: "string str = \"Hello\";\nConsole.WriteLine(str[1]);",
+          opts: ["H", "e", "l", "1"],
+          ans: 1,
+          exp: "Index ژ 0 دەست پێ دکەت: [0] = H و [1] = e."
+        },
+        {
+          q: "5. What is the output of:",
+          code: "string txt = \"Hello\";\nConsole.WriteLine(txt.IndexOf(\"e\"));",
+          opts: ["0", "1", "2", "e"],
+          ans: 1,
+          exp: "پیتا 'e' د ناڤ \"Hello\" دا ل شوێنێ (index) 1ـێ یە."
+        },
+        {
+          q: "6. What is the output of the following code?",
+          code: "string name = \"Salar Ahmed\";\nint charPos = name.IndexOf(\"A\");\nstring lastName = name.Substring(charPos);\nConsole.WriteLine(lastName);",
+          opts: ["Salar", "Ahmed", "A", "Salar Ahmed"],
+          ans: 1,
+          exp: "IndexOf(\"A\") شوێنێ 6 دبینیت، و Substring(6) ژ وێرێ تا دووماهیێ دقەتینیت کو دبیتە Ahmed."
+        },
+        {
+          q: "7. Which escape sequence creates a New Line in a string?",
+          opts: ["\\t", "\\b", "\\n", "\\\\"],
+          ans: 2,
+          exp: "\\n بۆ چوونا سەر ڕێزا نوو (New Line) ب کار دهێت."
+        },
+        {
+          q: "8. What is the output of: Console.WriteLine(\"Hel\\blo World!\");",
+          opts: ["Hello World!", "Hel\\blo World!", "Helo World!", "Heo World!"],
+          ans: 2,
+          exp: "\\b وەک Backspace کار دکەت و پیتا 'l' یا بەری خۆ ژێ دبەت، لەورا دبیتە Helo World!."
+        },
+        {
+          q: "9. How do you print the last character of any non-empty string txt?",
+          opts: ["txt[txt.Length]", "txt[txt.Length - 1]", "txt[0]", "txt.Last()"],
+          ans: 1,
+          exp: "دووماهیک پیت هەردەم ل indexـێ Length - 1 یە چونکی ژماردن ژ 0 دەست پێ دکەت."
+        },
+        {
+          q: "10. Which method returns a copy of a string converted to lowercase?",
+          opts: ["ToLower()", "LowerCase()", "ToSmall()", "ToUpper()"],
+          ans: 0,
+          exp: "مێسۆدا ToLower() هەمی پیتێن تێکستی دکەتە بچووک."
+        }
+      ],
+      5: [
+        {
+          q: "1. What will happen if you write 'If (20 > 18)' with a capital 'I' in C#?",
+          opts: ["It works normally", "It generates a compile error", "It is treated as else", "It skips the condition"],
+          ans: 1,
+          exp: "زمانێ C# Case-sensitiveـە؛ دڤێت if ب پیتێن بچووک بهێتە نڤیسین."
+        },
+        {
+          q: "2. Which operator means 'Not Equal to' in C#?",
+          opts: ["<>", "==", "!=", "=!"],
+          ans: 2,
+          exp: "نیشانا != بۆ پشکنینا نە-یەکسانیێ (Not Equal to) ب کار دهێت."
+        },
+        {
+          q: "3. What is the output of:",
+          code: "int csharp = 70;\nstring result = (csharp >= 50) ? \"Passed\" : \"Failed\";\nConsole.WriteLine(result);",
+          opts: ["Failed", "Passed", "70", "Error"],
+          ans: 1,
+          exp: "چونکی 70 >= 50 ڕاستە (true)، بەشێ ئێکێ پشتی ? دهێتە هەلبژارتن کو Passedـە."
+        },
+        {
+          q: "4. In a nested if-else structure, an 'else' statement always belongs to:",
+          opts: [
+            "The very first 'if' in the program",
+            "Its closest preceding 'if' (that does not already have an else)",
+            "The last 'if' in the entire file",
+            "The switch block"
+          ],
+          ans: 1,
+          exp: "هەر elseـەک سەر ب نێزیکترین if یا بەری خۆ یە."
+        },
+        {
+          q: "5. What is the purpose of the 'break' keyword inside a switch statement?",
+          opts: [
+            "To pause the computer",
+            "To exit the switch block and stop testing more cases",
+            "To repeat the switch block",
+            "To jump to the default case"
+          ],
+          ans: 1,
+          exp: "break ل ناڤ switch ڕێگرە ژ بەردەوامبوونا کۆدی و ڕاستەوخۆ ژ switch دەردئێخیت."
+        },
+        {
+          q: "6. When does the 'default' block in a switch statement execute?",
+          opts: [
+            "Always at the beginning",
+            "When there is no case match",
+            "After every case",
+            "Only if break is missing"
+          ],
+          ans: 1,
+          exp: "بلۆکا default تنێ دەمێ کار دکەت کو چ caseـەک ل گەل بهای نەگونجیت."
+        },
+        {
+          q: "7. What is the output of:",
+          code: "int x = 10, y = 5;\nif (x < y)\n    Console.WriteLine(\"A\");\nConsole.WriteLine(\"B\");",
+          opts: ["A", "B", "A and B", "Nothing"],
+          ans: 1,
+          exp: "چونکی { } نینە، تنێ ڕێزا ئێکێ سەر ب ifـێ یە. مەرج خەلەتە لەورا A چاپ نابیت، بەلێ B دەرڤەی ifـێ یە و چاپ دبیت!"
+        },
+        {
+          q: "8. What is the output of:",
+          code: "int day = 4;\nswitch (day) {\n  case 6: Console.Write(\"Thu\"); break;\n  case 7: Console.Write(\"Fri\"); break;\n  default: Console.Write(\"Weekend\"); break;\n}",
+          opts: ["Thu", "Fri", "Weekend", "Nothing"],
+          ans: 2,
+          exp: "day = 4 نە 6ـە و نە 7ـە، لەورا default جێبەجێ دبیت و Weekend چاپ دکەت."
+        },
+        {
+          q: "9. What is the correct syntax for the Ternary operator?",
+          opts: [
+            "variable = (condition) : trueExpr ? falseExpr;",
+            "variable = (condition) ? trueExpr : falseExpr;",
+            "variable = ? (condition) trueExpr : falseExpr;",
+            "(condition) ? variable = trueExpr : falseExpr;"
+          ],
+          ans: 1,
+          exp: "ڕێسایێ دروست: variable = (condition) ? expressionTrue : expressionFalse;"
+        },
+        {
+          q: "10. What is the output of:",
+          code: "int first = 50, second = 70;\nif (first == second) Console.Write(\"Equal\");\nelse if (first > second) Console.Write(\"First\");\nelse Console.Write(\"Second\");",
+          opts: ["Equal", "First", "Second", "Error"],
+          ans: 2,
+          exp: "50 یەکسان نینە ب 70 و مەزنتر ژی نینە ژ 70، لەورا else یا دووماهیێ کار دکەت و Second چاپ دبیت."
+        }
+      ],
+      6: [
+        {
+          q: "1. Which loop is guaranteed to execute its code block AT LEAST ONCE, even if the condition is false?",
+          opts: ["for loop", "while loop", "do/while loop", "foreach loop"],
+          ans: 2,
+          exp: "لووپا do/while پێشێ کۆدی جێبەجێ دکەت و پاشان مەرجی تاقی دکەت، لەورا ب کێمی جارەکێ کار دکەت."
+        },
+        {
+          q: "2. Which loop is used exclusively to loop through elements in an array or collection?",
+          opts: ["for", "while", "do/while", "foreach"],
+          ans: 3,
+          exp: "لووپا foreach ب تایبەت بۆ ئەندامێن ئارەی (Array) هاتییە دروستکرن."
+        },
+        {
+          q: "3. In a for loop: for (Statement 1; Statement 2; Statement 3), how many times does Statement 1 execute?",
+          opts: ["Every iteration", "One time before the loop starts", "Only when the loop ends", "Twice"],
+          ans: 1,
+          exp: "Statement 1 (ناساندن/Initialization) تنێ ئێک جار بەری دەستپێکرنا بلۆکێ لووپێ کار دکەت."
+        },
+        {
+          q: "4. What is the output of:",
+          code: "for (int i = 0; i <= 10; i = i + 2)\n{\n    Console.Write(i + \" \");\n}",
+          opts: ["0 2 4 6 8", "0 2 4 6 8 10", "2 4 6 8 10", "0 1 2 3 4 5"],
+          ans: 1,
+          exp: "ژ 0 دەست پێ دکەت و ب 2 زێدە دبیت هەتا <= 10، لەورا 0 2 4 6 8 10 چاپ دبیت."
+        },
+        {
+          q: "5. What is the output of:",
+          code: "int factorial = 1, n = 5;\nfor (int i = 1; i <= n; i++) { factorial *= i; }\nConsole.Write(factorial);",
+          opts: ["15", "24", "120", "60"],
+          ans: 2,
+          exp: "1 * 1 * 2 * 3 * 4 * 5 = 120."
+        },
+        {
+          q: "6. How many stars (*) will this loop print?",
+          code: "for (int i = 5; i >= 0; i--)\n{\n    Console.Write(\"*\");\n}",
+          opts: ["4", "5", "6", "Infinite"],
+          ans: 2,
+          exp: "بهایێن i بریتینە ژ: 5, 4, 3, 2, 1, 0 -> کو دبنە 6 جار!"
+        },
+        {
+          q: "7. What is the output of:",
+          code: "int n = 2, m = 3, result = 1;\nfor (int i = 0; i < m; i++) { result *= n; }\nConsole.Write(result);",
+          opts: ["6", "8", "9", "5"],
+          ans: 1,
+          exp: "2^3 = 1 * 2 * 2 * 2 = 8."
+        },
+        {
+          q: "8. What is a loop that never ends called?",
+          opts: ["Nested loop", "Foreach loop", "Infinite loop", "Closed loop"],
+          ans: 2,
+          exp: "لووپەکێ کو چ جاران نەڕاوەستیت دبێژنێ Infinite loop."
+        },
+        {
+          q: "9. What is the output of:",
+          code: "int i = 10;\ndo {\n    Console.Write(i);\n    i++;\n} while (i < 5);",
+          opts: ["Nothing", "10", "10 11 12...", "Error"],
+          ans: 1,
+          exp: "هەرچەندە 10 < 5 خەلەتە، بەلێ do/while جارەکێ 10 چاپ دکەت و پاشان دڕاوەستیت."
+        },
+        {
+          q: "10. In a nested loop printing a 5x5 grid of stars, how many total times does Console.Write(\"*\") execute?",
+          code: "for (int i = 0; i < 5; i++)\n    for (int j = 0; j < 5; j++)\n        Console.Write(\"*\");",
+          opts: ["5", "10", "25", "20"],
+          ans: 2,
+          exp: "لووپا دەرڤە 5 جاران و بۆ هەر جارەکێ لووپا ناڤێ 5 جاران دزڤڕیت: 5 × 5 = 25."
+        }
+      ]
+    };
+
+    const scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+
+    function renderQuizzes() {
+      for (let lec = 1; lec <= 6; lec++) {
+        const container = document.getElementById('quiz-container-' + lec);
+        quizzes[lec].forEach((item, idx) => {
+          const qCard = document.createElement('div');
+          qCard.className = 'q-card';
+
+          const enWrap = document.createElement('div');
+          enWrap.className = 'q-en';
+
+          const title = document.createElement('div');
+          title.className = 'q-title';
+          title.textContent = item.q;
+          enWrap.appendChild(title);
+
+          if (item.code) {
+            const codeEl = document.createElement('div');
+            codeEl.className = 'q-code';
+            codeEl.textContent = item.code;
+            enWrap.appendChild(codeEl);
+          }
+
+          const grid = document.createElement('div');
+          grid.className = 'options-grid';
+
+          const expDiv = document.createElement('div');
+          expDiv.className = 'q-explain';
+          expDiv.innerHTML = `<b>شڕۆڤەکرنا بەرسڤێ:</b> ${item.exp}`;
+
+          item.opts.forEach((optText, optIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.textContent = String.fromCharCode(65 + optIdx) + ") " + optText;
+            btn.onclick = () => {
+              const allBtns = grid.querySelectorAll('.opt-btn');
+              allBtns.forEach(b => b.disabled = true);
+              if (optIdx === item.ans) {
+                btn.classList.add('correct');
+                scores[lec]++;
+                document.getElementById('score-' + lec).textContent = `نمرە: ${scores[lec]} / 10`;
+              } else {
+                btn.classList.add('wrong');
+                allBtns[item.ans].classList.add('correct');
+              }
+              expDiv.classList.add('show');
+            };
+            grid.appendChild(btn);
+          });
+
+          enWrap.appendChild(grid);
+          qCard.appendChild(enWrap);
+          qCard.appendChild(expDiv);
+          container.appendChild(qCard);
+        });
       }
     }
-    function pickOpt(qId, pickedIdx, correctIdx, btn) {
-      var buttons = document.querySelectorAll('.opt-btn[data-q="' + qId + '"]');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove('correct', 'wrong');
-        var bIdx = parseInt(buttons[i].getAttribute('data-idx'), 10);
-        if (bIdx === correctIdx) buttons[i].classList.add('correct');
-      }
-      var statusEl = document.getElementById('status-' + qId);
-      if (pickedIdx === correctIdx) {
-        userResults[qId] = true;
-        if (statusEl) { statusEl.textContent = '✓ بەرسڤا راستە'; statusEl.className = 'q-status ok'; }
-      } else {
-        userResults[qId] = false;
-        btn.classList.add('wrong');
-        if (statusEl) { statusEl.textContent = '✕ خەلەتە'; statusEl.className = 'q-status bad'; }
-      }
-      var det = document.getElementById('det-' + qId);
-      if (det) det.open = true;
-      updateScore();
-    }
-    function updateScore() {
-      var keys = Object.keys(userResults);
-      var correct = 0;
-      for (var i = 0; i < keys.length; i++) {
-        if (userResults[keys[i]]) correct++;
-      }
-      var box = document.getElementById('score-box');
-      if (box) box.textContent = 'وەلامدای: ' + keys.length + '/20 · راست: ' + correct;
-    }
-    function resetQuiz() {
-      userResults = {};
-      var buttons = document.querySelectorAll('.opt-btn');
-      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('correct', 'wrong');
-      var statuses = document.querySelectorAll('.q-status');
-      for (var j = 0; j < statuses.length; j++) { statuses[j].textContent = ''; statuses[j].className = 'q-status'; }
-      var dets = document.querySelectorAll('.q-card details');
-      for (var k = 0; k < dets.length; k++) dets[k].open = false;
-      updateScore();
-    }
+
+    renderQuizzes();
   </script>
 </body>
 </html>
