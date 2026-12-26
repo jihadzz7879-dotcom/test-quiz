@@ -1,18 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنەمایێن پرۆگرامسازیێ ب C# | هەمی لێکچەر ب بادینی</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>بنەمایێن پرۆگرامسازیێ ب C# | هەمی ٦ لێکچەر + ٦٠ پرسیارێن حەلکرنێ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #070b19;
-      --bg-card: rgba(17, 25, 48, 0.72);
-      --bg-card-solid: #111930;
-      --border-glass: rgba(148, 163, 184, 0.16);
+      --bg-base: #060916;
+      --bg-surface: rgba(15, 23, 46, 0.78);
+      --bg-surface-strong: rgba(12, 18, 38, 0.94);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.42);
       --primary: #38bdf8;
       --secondary: #818cf8;
       --accent: #34d399;
@@ -20,7 +22,8 @@
       --danger: #fb7185;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --code-bg: #0b1020;
+      --code-bg: #070b18;
+      --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -29,100 +32,164 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, rgba(129, 140, 248, 0.18) 0px, transparent 50%),
-        radial-gradient(at 50% 85%, rgba(52, 211, 153, 0.12) 0px, transparent 55%),
-        linear-gradient(160deg, #050814 0%, #0b132b 50%, #090d1f 100%);
+        radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.20) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(52, 211, 153, 0.13) 0%, transparent 48%),
+        linear-gradient(155deg, #040711 0%, #0a1229 52%, #070b1c 100%);
       background-attachment: fixed;
       color: var(--text-main);
-      line-height: 1.85;
+      line-height: 1.88;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Animated subtle floating background blobs */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(90px);
       z-index: -1;
-      opacity: 0.45;
+      opacity: 0.4;
       pointer-events: none;
     }
+
     .orb-1 {
-      width: 340px;
-      height: 340px;
+      width: 360px;
+      height: 360px;
       background: #0284c7;
-      top: -80px;
-      right: -80px;
-    }
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      background: #6366f1;
-      bottom: -100px;
-      left: -100px;
+      top: -90px;
+      right: -90px;
     }
 
-    /* Header */
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: #6366f1;
+      bottom: -120px;
+      left: -120px;
+    }
+
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: #10b981;
+      top: 45%;
+      left: 42%;
+      opacity: 0.18;
+    }
+
     header {
-      background: rgba(10, 16, 34, 0.8);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-glass);
-      padding: 1.4rem 1.2rem;
-      text-align: center;
+      background: rgba(8, 13, 28, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.2rem 1rem 1rem;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
-    .header-inner {
-      max-width: 1150px;
+    .header-container {
+      max-width: 1200px;
       margin: 0 auto;
     }
 
-    .badge-uni {
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .uni-badge {
       display: inline-block;
+      width: fit-content;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       color: var(--primary);
-      padding: 0.25rem 0.9rem;
+      padding: 0.2rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     header h1 {
-      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
       font-weight: 800;
       background: linear-gradient(90deg, #ffffff, #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 0.3rem;
     }
 
-    header p {
-      font-size: 0.9rem;
+    .header-subtitle {
       color: var(--text-muted);
+      font-size: 0.86rem;
     }
 
-    /* Navigation Tabs */
+    .global-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .search-box {
+      position: relative;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
     .nav-wrapper {
-      max-width: 1150px;
-      margin: 1.3rem auto 0;
+      max-width: 1200px;
+      margin: 1.1rem auto 0;
       padding: 0 1rem;
     }
 
     .lecture-tabs {
       display: flex;
-      gap: 0.65rem;
+      gap: 0.6rem;
       overflow-x: auto;
       padding-bottom: 0.5rem;
       scrollbar-width: thin;
@@ -132,6 +199,7 @@
     .lecture-tabs::-webkit-scrollbar {
       height: 6px;
     }
+
     .lecture-tabs::-webkit-scrollbar-thumb {
       background: rgba(56, 189, 248, 0.4);
       border-radius: 10px;
@@ -139,14 +207,14 @@
 
     .tab-btn {
       flex: 0 0 auto;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glass);
+      border: 1px solid var(--border-soft);
       color: var(--text-muted);
-      padding: 0.7rem 1.15rem;
+      padding: 0.7rem 1.05rem;
       border-radius: 14px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -156,61 +224,83 @@
     }
 
     .tab-btn:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #fff;
+      border-color: var(--border-glow);
+      color: #ffffff;
       transform: translateY(-2px);
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.28));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.26));
       border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.22);
     }
 
     .tab-num {
       background: rgba(255, 255, 255, 0.12);
-      padding: 0.1rem 0.5rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
       color: var(--primary);
+      padding: 0.1rem 0.48rem;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
-    /* Main Container */
     main {
-      max-width: 1150px;
-      margin: 1.2rem auto 3.5rem;
+      max-width: 1200px;
+      margin: 1.15rem auto 3.5rem;
       padding: 0 1rem;
     }
 
     .lecture-section {
       display: none;
-      animation: fadeIn 0.35s ease;
+      animation: fadeSlide 0.35s ease;
     }
 
     .lecture-section.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Lecture Hero Card */
     .lecture-hero {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.15));
+      border: 1px solid rgba(56, 189, 248, 0.34);
       border-radius: 20px;
       padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      backdrop-filter: blur(14px);
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .meta-chip {
+      background: rgba(7, 11, 25, 0.65);
+      border: 1px solid var(--border-soft);
+      color: #cbd5e1;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
     }
 
     .lecture-hero h2 {
-      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
-      color: #fff;
-      margin-bottom: 0.4rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.72rem);
+      color: #ffffff;
+      margin-bottom: 0.45rem;
     }
 
     .lecture-hero p {
@@ -218,44 +308,92 @@
       font-size: 0.96rem;
     }
 
-    /* Content Cards */
+    .toc-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc-label {
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-left: 0.4rem;
+    }
+
+    .toc-link {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 0.22rem 0.68rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      transition: 0.2s;
+    }
+
+    .toc-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--border-soft);
       border-radius: 18px;
-      padding: 1.4rem;
-      margin-bottom: 1.3rem;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      padding: 1.45rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
     }
 
     .card h3 {
       color: var(--primary);
       font-size: 1.18rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.5rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      padding-bottom: 0.5rem;
+    }
+
+    .slide-tag {
+      font-size: 0.74rem;
+      background: rgba(129, 140, 248, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
     }
 
     .card h4 {
       color: var(--accent);
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       margin: 1rem 0 0.45rem;
     }
 
-    .card p, .card li {
+    .card p,
+    .card li {
       color: #e2e8f0;
-      font-size: 0.96rem;
-      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.48rem;
     }
 
-    .card ul, .card ol {
-      padding-right: 1.35rem;
-      margin-bottom: 0.7rem;
+    .card ul,
+    .card ol {
+      padding-right: 1.4rem;
+      margin-bottom: 0.75rem;
     }
 
     .inline-code {
@@ -265,18 +403,17 @@
       font-family: 'Fira Code', monospace;
       background: rgba(56, 189, 248, 0.13);
       color: #7dd3fc;
-      padding: 0.08rem 0.42rem;
+      padding: 0.06rem 0.42rem;
       border-radius: 6px;
-      font-size: 0.86rem;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.22);
     }
 
-    /* Alert / Note Boxes */
     .note-box {
       background: rgba(251, 191, 36, 0.1);
       border-right: 4px solid var(--warning);
       border-radius: 10px;
-      padding: 0.9rem 1rem;
+      padding: 0.9rem 1.05rem;
       margin: 0.9rem 0;
       font-size: 0.92rem;
       color: #fef3c7;
@@ -286,26 +423,35 @@
       background: rgba(52, 211, 153, 0.1);
       border-right: 4px solid var(--accent);
       border-radius: 10px;
-      padding: 0.9rem 1rem;
+      padding: 0.9rem 1.05rem;
       margin: 0.9rem 0;
       font-size: 0.92rem;
       color: #d1fae5;
     }
 
+    .danger-box {
+      background: rgba(251, 113, 133, 0.1);
+      border-right: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 0.9rem 1.05rem;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+      color: #ffe4e6;
+    }
+
     .hw-box {
       background: rgba(129, 140, 248, 0.12);
-      border: 1px dashed rgba(129, 140, 248, 0.5);
-      border-radius: 14px;
-      padding: 1.1rem;
+      border: 1px dashed rgba(129, 140, 248, 0.55);
+      border-radius: 15px;
+      padding: 1.2rem;
       margin-top: 1rem;
     }
 
-    /* Code Blocks (Strictly LTR) */
     .code-wrapper {
       direction: ltr;
       text-align: left;
       background: var(--code-bg);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
       margin: 0.85rem 0;
       overflow: hidden;
@@ -326,10 +472,10 @@
     .copy-btn {
       background: rgba(56, 189, 248, 0.15);
       color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.34);
       padding: 0.2rem 0.65rem;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       cursor: pointer;
       font-family: 'Vazirmatn', sans-serif;
       transition: 0.2s;
@@ -337,15 +483,15 @@
 
     .copy-btn:hover {
       background: var(--primary);
-      color: #070b19;
+      color: #060916;
     }
 
     pre {
       padding: 1rem;
       overflow-x: auto;
       font-family: 'Fira Code', monospace;
-      font-size: 0.86rem;
-      line-height: 1.6;
+      font-size: 0.85rem;
+      line-height: 1.62;
       color: #e2e8f0;
       margin: 0;
     }
@@ -353,40 +499,41 @@
     .output-box {
       direction: ltr;
       text-align: left;
-      background: #04070f;
+      background: #03060e;
       border-top: 1px dashed rgba(148, 163, 184, 0.25);
       padding: 0.75rem 1rem;
       font-family: 'Fira Code', monospace;
       font-size: 0.83rem;
       color: #34d399;
+      white-space: pre-wrap;
     }
 
     .output-label {
       color: #94a3b8;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       display: block;
       margin-bottom: 0.25rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
-    /* Tables */
     .table-responsive {
       overflow-x: auto;
       margin: 0.9rem 0;
       border-radius: 12px;
-      border: 1px solid var(--border-glass);
+      border: 1px solid var(--border-soft);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      min-width: 520px;
+      font-size: 0.89rem;
+      min-width: 540px;
     }
 
-    th, td {
-      padding: 0.7rem 0.9rem;
+    th,
+    td {
+      padding: 0.68rem 0.9rem;
       text-align: right;
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
@@ -405,16 +552,38 @@
       direction: ltr;
       text-align: left;
       font-family: 'Fira Code', monospace;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
+    }
+
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin: 0.9rem 0;
+    }
+
+    .trace-step {
+      background: rgba(7, 11, 25, 0.68);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    .trace-step strong {
+      color: var(--warning);
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
     }
 
     /* Quiz Section */
     .quiz-section {
       margin-top: 2rem;
-      background: linear-gradient(145deg, rgba(17, 25, 48, 0.88), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(129, 140, 248, 0.35);
+      background: var(--bg-surface-strong);
+      border: 1px solid rgba(129, 140, 248, 0.38);
       border-radius: 20px;
       padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
     }
 
     .quiz-header {
@@ -424,32 +593,51 @@
       align-items: center;
       gap: 0.8rem;
       margin-bottom: 1.2rem;
-      border-bottom: 1px solid var(--border-glass);
-      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 0.9rem;
     }
 
     .quiz-header h3 {
       color: #c7d2fe;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       margin: 0;
     }
 
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
     .score-pill {
-      background: rgba(52, 211, 153, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
       color: var(--accent);
       padding: 0.3rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
     }
 
+    .reset-btn {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--warning);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .q-card {
-      background: rgba(7, 11, 25, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 1.15rem;
-      margin-bottom: 1rem;
+      background: rgba(6, 9, 22, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px;
+      padding: 1.2rem;
+      margin-bottom: 1.05rem;
     }
 
     .q-en {
@@ -458,50 +646,72 @@
       font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 
+    .q-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-type-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.12rem 0.58rem;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
     .q-title {
       font-weight: 700;
       color: #f8fafc;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
       font-size: 0.98rem;
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     .q-code {
-      background: #050814;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 8px;
-      padding: 0.7rem 0.9rem;
+      background: #040712;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
       font-family: 'Fira Code', monospace;
       font-size: 0.84rem;
       color: #7dd3fc;
       margin: 0.5rem 0 0.85rem;
       overflow-x: auto;
       white-space: pre;
+      line-height: 1.58;
     }
 
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.55rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
     }
 
     .opt-btn {
       direction: ltr;
       text-align: left;
-      background: rgba(30, 41, 59, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       color: #e2e8f0;
-      padding: 0.65rem 0.9rem;
+      padding: 0.68rem 0.9rem;
       border-radius: 10px;
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       cursor: pointer;
       transition: all 0.2s;
+      line-height: 1.45;
     }
 
     .opt-btn:hover:not(:disabled) {
       border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .opt-btn.correct {
@@ -512,48 +722,103 @@
     }
 
     .opt-btn.wrong {
-      background: rgba(251, 113, 133, 0.2);
+      background: rgba(251, 113, 133, 0.22);
       border-color: var(--danger);
       color: #ffe4e6;
     }
 
     .q-explain {
       display: none;
-      margin-top: 0.8rem;
-      padding: 0.75rem 0.95rem;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1);
-      border-right: 3px solid var(--primary);
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.09);
+      border-right: 4px solid var(--primary);
       color: #e0f2fe;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       direction: rtl;
       text-align: right;
     }
 
     .q-explain.show {
       display: block;
-      animation: fadeIn 0.25s ease;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .q-steps-list {
+      margin: 0.45rem 1.2rem 0.5rem 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .q-sol-code {
+      direction: ltr;
+      text-align: left;
+      background: #03060e;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.81rem;
+      color: #6ee7b7;
+      margin-top: 0.55rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .lec-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-step-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #ffffff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-step-btn:hover {
+      background: var(--primary);
+      color: #060916;
     }
 
     footer {
       text-align: center;
-      padding: 1.5rem 1rem;
+      padding: 1.6rem 1rem;
       color: var(--text-muted);
       font-size: 0.86rem;
-      border-top: 1px solid var(--border-glass);
-      background: rgba(7, 11, 25, 0.7);
+      border-top: 1px solid var(--border-soft);
+      background: rgba(6, 9, 22, 0.82);
     }
 
-    /* Mobile tweaks */
-    @media (max-width: 640px) {
-      .card, .lecture-hero, .quiz-section {
+    @media (max-width: 680px) {
+      .card,
+      .lecture-hero,
+      .quiz-section {
         padding: 1.05rem;
         border-radius: 15px;
       }
+
+      .search-box {
+        width: 100%;
+      }
+
       pre {
-        font-size: 0.8rem;
+        font-size: 0.79rem;
         padding: 0.8rem;
       }
+
       .options-grid {
         grid-template-columns: 1fr;
       }
@@ -563,225 +828,374 @@
 <body>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
 
   <header>
-    <div class="header-inner">
-      <div class="badge-uni">AUAS • زانکۆیا ئاکرێ بۆ زانستێن کرداری • بەشێ IT</div>
-      <h1>بنەمایێن پرۆگرامسازیێ ب زمانێ C#</h1>
-      <p>شڕۆڤەکرنا هەمی ٦ لێکچەران ب بادینیەکا سادە و جوان + ٦٠ پرسیارێن تاقیکرنان ب ئینگلیزی</p>
+    <div class="header-container">
+      <div class="header-top">
+        <div class="brand-area">
+          <span class="uni-badge">AUAS • زانکۆیا ئاکرێ بۆ زانستێن کرداری • پشکا IT (2024 - 2025)</span>
+          <h1>بنەمایێن پرۆگرامسازیێ ب زمانێ C# — شڕۆڤەکرنا تەمام</h1>
+          <p class="header-subtitle">هەمی ٦ لێکچەرێن مامۆستا کازین ب بادینیا پاقژ + هەمی خشتە و نموونە + ٦٠ پرسیارێن حەلکرنێ ب ئینگلیزی</p>
+        </div>
+        <div class="global-stats">
+          <div class="search-box">
+            <input type="text" id="globalSearch" placeholder="ل ناڤ لێکچەرێ نوکە بگەڕێ..." oninput="filterCards()" />
+          </div>
+          <div class="stat-pill" id="totalScorePill">کۆمێ نمران: 0 / 60</div>
+        </div>
+      </div>
     </div>
   </header>
 
   <div class="nav-wrapper">
     <div class="lecture-tabs" id="lectureTabs">
-      <button class="tab-btn active" onclick="openLecture(1, this)">
-        <span class="tab-num">L1</span> پێشەکی و گۆڕاو (Variables)
+      <button class="tab-btn active" data-lec="1" onclick="openLecture(1, this)">
+        <span class="tab-num">L1</span> پێشەکی، پێکهاتە و گۆڕاو (19 سلاید)
       </button>
-      <button class="tab-btn" onclick="openLecture(2, this)">
-        <span class="tab-num">L2</span> داتا تایپ و ئۆپەرەیتەر
+      <button class="tab-btn" data-lec="2" onclick="openLecture(2, this)">
+        <span class="tab-num">L2</span> داتا تایپ، ئۆپەرەیتەر و کاستینگ (29 سلاید)
       </button>
-      <button class="tab-btn" onclick="openLecture(3, this)">
-        <span class="tab-num">L3</span> کۆنسۆڵ و خواندن (Input)
+      <button class="tab-btn" data-lec="3" onclick="openLecture(3, this)">
+        <span class="tab-num">L3</span> کۆنسۆڵ، خواندن و گۆهارین (16 سلاید)
       </button>
-      <button class="tab-btn" onclick="openLecture(4, this)">
-        <span class="tab-num">L4</span> ماتماتیک و تێکست (Math & String)
+      <button class="tab-btn" data-lec="4" onclick="openLecture(4, this)">
+        <span class="tab-num">L4</span> ماتماتیک و تێکست Math &amp; Strings (12 سلاید)
       </button>
-      <button class="tab-btn" onclick="openLecture(5, this)">
-        <span class="tab-num">L5</span> مەرج (Conditions & Switch)
+      <button class="tab-btn" data-lec="5" onclick="openLecture(5, this)">
+        <span class="tab-num">L5</span> مەرج، Ternary و Switch (17 سلاید)
       </button>
-      <button class="tab-btn" onclick="openLecture(6, this)">
-        <span class="tab-num">L6</span> لووپ و دووبارەبوون (Loops)
+      <button class="tab-btn" data-lec="6" onclick="openLecture(6, this)">
+        <span class="tab-num">L6</span> لووپ و Nested Loops (15 سلاید)
       </button>
     </div>
   </div>
 
   <main>
-    <!-- ==================== LECTURE 1 ==================== -->
+    <!-- ========================================================= -->
+    <!-- LECTURE 1: INTRO, SYNTAX, VARIABLES, CONSTANTS, KEYWORDS   -->
+    <!-- ========================================================= -->
     <section id="lec-1" class="lecture-section active">
       <div class="lecture-hero">
-        <h2>لێکچەر ١: پێشەکی ل سەر C#، پێکهاتا کۆدی، گۆڕاو و نەگۆڕ (Intro, Syntax, Variables)</h2>
-        <p>د ڤی لێکچەریدا دێ فێربی C# چییە، چەوا ئێکەم پرۆگرامێ خۆ بنڤیسی، و چەوا گۆڕاو (Variables) و نەگۆڕان (Constants) دروست بکەی.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">PDF 1 (19 Slides)</span>
+          <span class="meta-chip">مامۆستا: Kazheen Ismael Taher</span>
+          <span class="meta-chip">١٠ پرسیارێن حەلکرنێ</span>
+        </div>
+        <h2>لێکچەر ١: پێشەکی ل سەر C#، پێکهاتا کۆدی، گۆڕاو، نەگۆڕ، پەیڤێن پاراستی و ناسێنەر</h2>
+        <p>د ڤی لێکچەریدا هەمی سلایدێن پێشەکیێ ب تمامەتی هاتینە شڕۆڤەکرن: ژ پێناسەیا C# تا پێکهاتا <span class="inline-code">Main</span>، جوداهیا <span class="inline-code">Write</span> و <span class="inline-code">WriteLine</span>، کۆمێنت، گۆڕاو، نەگۆڕ (<span class="inline-code">const</span>)، پێکڤەگرێدان، پەیڤێن پاراستی، و یاسایێن ناڤدانانێ.</p>
       </div>
 
-      <div class="card">
-        <h3>١. C# چییە و بۆچی دهێتە بکارئینان؟</h3>
+      <div class="toc-bar">
+        <span class="toc-label">ناڤەرۆکا لێکچەر ١:</span>
+        <a href="#l1-s1" class="toc-link">١. C# چییە و بکارئینان</a>
+        <a href="#l1-s2" class="toc-link">٢. پێکهاتا گشتی</a>
+        <a href="#l1-s3" class="toc-link">٣. تێبینیێن گشتی</a>
+        <a href="#l1-s4" class="toc-link">٤. Write vs WriteLine</a>
+        <a href="#l1-s5" class="toc-link">٥. کۆمێنت</a>
+        <a href="#l1-s6" class="toc-link">٦. گۆڕاو و نەگۆڕ</a>
+        <a href="#l1-s7" class="toc-link">٧. چاپکرنا گۆڕاوان</a>
+        <a href="#l1-s8" class="toc-link">٨. Keywords و Identifiers</a>
+        <a href="#quiz-1" class="toc-link">📝 پرسیارێن حەلکرنێ</a>
+      </div>
+
+      <div class="card" id="l1-s1">
+        <h3><span>١. C# چییە، بکارئینانێن وێ و بۆچی بکاردهێت؟</span><span class="slide-tag">Slides 2 - 5</span></h3>
+        <h4>C# چییە؟</h4>
         <ul>
-          <li><b>C# (دهێتە خواندن C-Sharp یان C-Hash):</b> زمانەکێ پرۆگرامسازییە یێ جۆرێ Object-Oriented (OOP) ژ لایێ کۆمپانیا <b>Microsoft</b> ڤە ل سالا <b>2002</b> هاتییە دروستکرن و ل سەر <b>.NET Framework</b> کار دکەت.</li>
-          <li>ئەڤ زمانە ژ خێزانا زمانێ <b>C</b>ـیە و گەلەک نێزیکی زمانێن <b>C++</b> و <b>Java</b>ـیە، لەورا فێربوونا وی گەلەک یا ب ساناهییە.</li>
-          <li><b>بکارئینانێن C#:</b> ئەپێن موبایلێ، بەرنامێن کۆمپیوتەری (Desktop)، ماڵپەڕ (Websites &amp; Web Services)، یاری (Games)، VR، و پرۆگرامێن داتابەیسێ.</li>
+          <li><b>خواندنا ناڤی:</b> ب ئینگلیزی دهێتە خواندن <b>"C-Sharp"</b> یان <b>"C-Hash"</b>.</li>
+          <li><b>جۆر و دروستکەر:</b> زمانەکێ پرۆگرامسازییە یێ جۆرێ <b>Object-Oriented Programming (OOP)</b> ژ لایێ کۆمپانیا <b>Microsoft</b> ڤە هاتییە دروستکرن و ل سەر <b>.NET Framework</b> کار دکەت.</li>
+          <li><b>بنەچە:</b> ڕەگ و ڕیشێن وێ ژ خێزانا زمانێ <b>C</b>ـیە و گەلەک نێزیکی زمانێن بەرنیاس یێن وەکی <b>C++</b> و <b>Java</b>ـیە.</li>
+          <li><b>ساڵا دەرچوونێ:</b> ئێکەم وەشان (Version) ل سالا <b>2002</b> هاتە دەرێخستن.</li>
+        </ul>
+        <h4>بکارئینانێن C# (C# Applications):</h4>
+        <ul>
+          <li>ئەپێن موبایلێ (Mobile applications)</li>
+          <li>بەرنامێن کۆمپیوتەری (Desktop applications)</li>
+          <li>ئەپێن وێبێ و خزمەتگوزاریێن وێبێ (Web applications &amp; Web services)</li>
+          <li>ماڵپەڕ (Web sites)</li>
+          <li>یاری و ڕاستیا مەجازی (Games &amp; VR)</li>
+          <li>بەرنامێن داتابەیسێ (Database applications) و گەلەکێن دی!</li>
+        </ul>
+        <h4>بۆچی C# بکاربینین؟ (Why Use C#?)</h4>
+        <ul>
+          <li>ئێکە ژ بەربەلاڤترین زمانێن پرۆگرامسازیێ ل جیهانێ.</li>
+          <li>فێربوونا وێ یا ب ساناهییە و بکارئینانا وێ یا سادەیە.</li>
+          <li>پشتەڤانیەکا مەزن یا کۆمەڵگەها پرۆگرامسازان (Huge community support) هەیە.</li>
+          <li>زمانەکێ Object-Orientedـە کو پێکهاتەیەکا ڕوون ددەتە پرۆگرامان و ڕێکێ ددەت کۆد دووبارە بهێتە بکارئینان (Code Reuse)، ئەڤە ژی تێچوونا گەشەپێدانێ کێم دکەت.</li>
+          <li>ژ بەر کو نێزیکی C، C++ و Javaـیە، گەلەک ب ساناهییە پرۆگرامساز ژ وان زمانان بهێنە سەر C# یان بەروڤاژی.</li>
         </ul>
       </div>
 
-      <div class="card">
-        <h3>٢. پێکهاتا گشتی یا پرۆگرامێ C# (General Syntax)</h3>
-        <p>هەر پرۆگرامەکێ C# ئەڤ پێکهاتەیا سەرەکی تێدایە:</p>
+      <div class="card" id="l1-s2">
+        <h3><span>٢. پێکهاتا گشتی یا کۆدێ C# و ئێکەم نموونە</span><span class="slide-tag">Slides 6 - 8</span></h3>
+        <p>هەر بەرنامەیەکێ C# ئەڤ شەش پشکە تێدانە کو د سلایدێن ٦ و ٧ دا هاتینە ڕوونکرن:</p>
         <div class="code-wrapper">
-          <div class="code-header"><span>C# Program Structure</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>using System;
+          <div class="code-header"><span>First C# Program (Slide 6 &amp; 8)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>using System;                 // 1. ئیمپۆرتکرنا کتابخانا System
 
-namespace test
+namespace test                // 2. ناڤێ Namespace
 {
-    class Program
+    class Program             // 3. ناڤێ Class
     {
-        static void Main(string[] args)
+        static void Main(string[] args)   // 4. مێسۆدا سەرەکی Main
         {
-            Console.WriteLine("Hello World!");
+            Console.WriteLine("Hello World!");  // 5. ڕستێن C#
         }
     }
-}</pre>
-          <div class="output-box"><span class="output-label">Output (ئەنجام)</span>Hello World!</div>
+}                             // 6. دووماهیا Namespace</pre>
+          <div class="output-box"><span class="output-label">Output (Slide 8)</span>Hello World!</div>
         </div>
         <ul>
-          <li><span class="inline-code">using System;</span>: ب کار دهێت دا بشێین کلاسێن ناڤ کتابخانا <span class="inline-code">System</span> بکاربینین (وەکی <span class="inline-code">Console</span>).</li>
-          <li><span class="inline-code">namespace</span>: وەک قودیکەکێ یە بۆ ڕێکخستنا کۆدی و هەلگرتنا کلاسان.</li>
+          <li><span class="inline-code">using System;</span>: ئانکو ئەم دشێین کلاسێن ناڤ <span class="inline-code">System</span> بکاربینین (بۆ نموونە <span class="inline-code">Console</span>).</li>
+          <li><span class="inline-code">namespace</span>: بۆ ڕێکخستنا کۆدی ب کار دهێت و وەک قودیکەکێ یە بۆ هەلگرتنا کلاس و namespaceـێن دی.</li>
           <li><span class="inline-code">{ }</span>: کێلۆنێن لوول (Curly Braces) دەستپێک و دووماهیا بلۆکەکێ کۆدی دیار دکەن.</li>
-          <li><span class="inline-code">class Program</span>: هەر کۆدەکێ د C# دا کار بکەت دڤێت د ناڤ کلاسان دا بیت.</li>
-          <li><span class="inline-code">Main()</span>: دەرگەهێ دەستپێکرنا پرۆگرامییە! پرۆگرام هەردەم ژ ناڤ <span class="inline-code">Main</span> دەست پێ دکەت.</li>
+          <li><span class="inline-code">class</span>: قودیکەکە بۆ داتا و مێسۆدان کو کارایی ددەنە پرۆگرامی. هەر ڕێزەکا کۆدی د C# دا کار بکەت دڤێت د ناڤ کلاسان دا بیت (د نموونا مە دا ناڤێ وێ <span class="inline-code">Program</span>ـە).</li>
+          <li><span class="inline-code">Main</span>: هەردەم د ناڤ پرۆگرامێ C# دا هەیە؛ هەر کۆدەکێ د ناڤ کێلۆنێن <span class="inline-code">{ }</span> یێن <span class="inline-code">Main</span> دا بیت دێ هێتە جێبەجێکرن.</li>
         </ul>
+      </div>
+
+      <div class="card" id="l1-s3">
+        <h3><span>٣. تێبینیێن گشتی و گرنگ</span><span class="slide-tag">Slide 9</span></h3>
         <div class="note-box">
-          <b>تێبینیێن گەلەک گرنگ:</b><br>
-          1. زمانێ C# <b>Case Sensitive</b>ـە: پیتا مەزن و بچووک جودانە (بۆ نموونە <span class="inline-code">a</span> و <span class="inline-code">A</span> جودانە).<br>
-          2. هەمی ڕستە دڤێت ب خاڵ-کۆما <span class="inline-code">;</span> (semicolon) ب دووماهی بهێن.<br>
-          3. بەروڤاژی Java، ناڤێ فایلی مەرج نینە وەک ناڤێ کلاسی بیت.<br>
-          4. ل دووماهیێ <span class="inline-code">Console.ReadKey();</span> دهێتە دانان دا شاشا ڕەش زوو نەهێتە گرتن هەتا ئێک کلیلا نەپەستینیت.
+          <ul>
+            <li>زمانێ C# <b>Case Sensitive</b>ـە: پیتا بچووک <span class="inline-code">a</span> ژ پیتا مەزن <span class="inline-code">A</span> جودایە.</li>
+            <li>هەمی ڕستە و دەربڕین (Statements &amp; Expressions) دڤێت ب خاڵ-کۆما <span class="inline-code">;</span> ب دووماهی بهێن.</li>
+            <li>جێبەجێکرنا پرۆگرامی هەردەم ژ مێسۆدا <span class="inline-code">Main</span> دەست پێ دکەت.</li>
+            <li>بەروڤاژی Java، ناڤێ فایلی دشێت جودا بیت ژ ناڤێ کلاسی.</li>
+            <li>دشێی <span class="inline-code">Console.ReadKey();</span> ل دووماهیێ زێدە بکەی: ئەڤە پرۆگرامی ڕادگریت هەتا کلیلا بهێتە پەستاندن و ڕێکێ ناگریت شاشە ب لەز بهێتە گرتن دەمێ ژ Visual Studio .NET دهێتە ڤەکرن.</li>
+          </ul>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٣. جوداهیا د ناڤبەرا WriteLine() و Write()</h3>
-        <ul>
-          <li><span class="inline-code">Console.WriteLine()</span>: تێکستی چاپ دکەت و پاشان دچیتە <b>ڕێزا نوو (New Line)</b>.</li>
-          <li><span class="inline-code">Console.Write()</span>: تێکستی چاپ دکەت و د <b>هەمان ڕێزێ دا</b> دمینیت.</li>
-        </ul>
+      <div class="card" id="l1-s4">
+        <h3><span>٤. جوداهیا د ناڤبەرا WriteLine() و Write()</span><span class="slide-tag">Slide 10</span></h3>
+        <p><span class="inline-code">WriteLine()</span> ئەنجامی ل سەر <b>ڕێزەکا نوو</b> چاپ دکەت هەر جار، بەلێ <span class="inline-code">Write()</span> ل سەر <b>هەمان ڕێزێ</b> چاپ دکەت:</p>
         <div class="code-wrapper">
-          <div class="code-header"><span>WriteLine vs Write</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+          <div class="code-header"><span>WriteLine vs Write (Slide 10)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
 <pre>Console.WriteLine("Hello World!");
 Console.WriteLine("I will print on a new line.");
 Console.Write("Hello World! ");
 Console.Write("I will print on the same line.");</pre>
-          <div class="output-box"><span class="output-label">Output</span>Hello World!
+          <div class="output-box"><span class="output-label">Result</span>Hello World!
 I will print on a new line.
 Hello World! I will print on the same line.</div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٤. کۆمێنت (C# Comments)</h3>
-        <p>کۆمێنت بۆ ڕوونکرنا کۆدی دهێنە نڤیسین و کۆمپیوتەر وان جێبەجێ ناکەت:</p>
+      <div class="card" id="l1-s5">
+        <h3><span>٥. کۆمێنت د C# دا (Comments)</span><span class="slide-tag">Slide 11</span></h3>
+        <p>کۆمێنت بۆ ڕوونکرنا کۆدی و خواندنا ب ساناهی دهێنە بکارئینان، هەروەسا بۆ ڕاگرتنا جێبەجێکرنا کۆدەکێ دەمێ تاقیکرنا کۆدێن دی:</p>
         <div class="code-wrapper">
-          <div class="code-header"><span>Single &amp; Multi-line Comments</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>// ئەڤە کۆمێنتا ئێک ڕێزی یە (Single-line)
-Console.WriteLine("Hello World!"); // کۆمێنت ل دووماهیا ڕێزێ
+          <div class="code-header"><span>Single-line &amp; Multi-line Comments (Slide 11)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// This is a comment (کۆمێنتا ئێک ڕێزی ب // دەست پێ دکەت)
+Console.WriteLine("Hello World!"); // This is another comment
 
-/* ئەڤە کۆمێنتا چەند ڕێزی یە
-   هەر چەند ڕێزان بنڤیسی د ناڤبەرا ئەڤان دا جێبەجێ نابیت */
+/* The code below will print the words Hello World to the 
+   screen, and it is amazing */
 Console.WriteLine("Hello World!");</pre>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٥. گۆڕاو و نەگۆڕ (Variables &amp; Constants)</h3>
-        <p>گۆڕاو قودیکەکە بۆ هەلگرتنا بها و داتایان د مێشکێ کۆمپیوتەری دا. جۆرێن سەرەکی:</p>
-        <ul>
-          <li><span class="inline-code">int</span>: ژمارێن تمام بێ پۆینت (وەکی <span class="inline-code">123</span> یان <span class="inline-code">-123</span>).</li>
-          <li><span class="inline-code">double</span>: ژمارێن پۆینت (وەکی <span class="inline-code">19.99</span> یان <span class="inline-code">5.99D</span>).</li>
-          <li><span class="inline-code">char</span>: ئێک پیت یان هێما د ناڤ تاک-کۆتێشنێ دا <span class="inline-code">'a'</span>، <span class="inline-code">'B'</span>.</li>
-          <li><span class="inline-code">string</span>: ڕستە و تێکست د ناڤ جوت-کۆتێشنێ دا <span class="inline-code">"Kurdistan"</span>.</li>
-          <li><span class="inline-code">bool</span>: تنێ دوو بها هەنە: <span class="inline-code">true</span> (ڕاست) یان <span class="inline-code">false</span> (خەلەت).</li>
-        </ul>
+      <div class="card" id="l1-s6">
+        <h3><span>٦. گۆڕاو و نەگۆڕ (Variables &amp; Constants)</span><span class="slide-tag">Slides 12 - 15</span></h3>
+        <p>گۆڕاو (Variables) قودیکن بۆ هەلگرتنا بهایێن داتایان. جۆرێن بنەڕەتی (Basic Value Types):</p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>جۆر</th><th>چ دپارێزیت</th><th>نموونە</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ltr-cell">int</td><td>ژمارێن تمام بێ پۆینت</td><td class="ltr-cell">123, -123, 15</td></tr>
+              <tr><td class="ltr-cell">double</td><td>ژمارێن پۆینت</td><td class="ltr-cell">19.99, -19.99, 5.99D</td></tr>
+              <tr><td class="ltr-cell">char</td><td>تەنێ ئێک پیت د ناڤ تاک-کۆتێشنێ دا</td><td class="ltr-cell">'a', 'B', 'D'</td></tr>
+              <tr><td class="ltr-cell">string</td><td>تێکست د ناڤ جوت-کۆتێشنێ دا</td><td class="ltr-cell">"Hello World", "Kurdistan"</td></tr>
+              <tr><td class="ltr-cell">bool</td><td>تەنێ دوو حالەت هەنە</td><td class="ltr-cell">true, false</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>ڕێسایا دروستکرنا گۆڕاوی:</b> <span class="inline-code">type variableName = value;</span></p>
         <div class="code-wrapper">
-          <div class="code-header"><span>Variables, Overwrite, Concatenation &amp; Constants</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>string name = "Kurdistan";
+          <div class="code-header"><span>Variables, Declaration Later, Overwrite &amp; Constants (Slides 13-15)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Example (1):
+string name = "Kurdistan";
 Console.WriteLine(name);
 
+// Example (2):
 int age = 25;
-age = 20; // بها دهێتە گۆهارین بۆ 20 (Overwrite)
 Console.WriteLine(age);
 
-// نەگۆڕ (Constant): بهایێ وێ ناهێتە گۆهارین و دڤێت هەر ل دەستپێکێ بها بدەیێ
-const int myAge = 25;
-// myAge = 30; // ❌ Error! ناهێتە گۆهارین
+// ناساندن پاشی بها دانان (Declare then initialize later)
+int age2;       // declaration
+age2 = 25;      // initialization
+Console.WriteLine(age2);
 
-// پێکڤەگرێدانا تێکستی (Concatenation) ب +
-string firstName = "Salar";
-string lastName = "Raman";
-string fullName = firstName + " " + lastName;
-Console.WriteLine("Hello " + fullName);
+// گۆهارینا بهایێ گۆڕاوەکێ هەی (Overwrite)
+int myAge = 25;
+myAge = 20;     // نوکە بوو 20
+Console.WriteLine(myAge);
 
-// کۆمکرنا ژماران ب +
-int x = 5, y = 6, z = 50; // ناساندنا چەند گۆڕاوان د ئێک ڕێز دا
-Console.WriteLine(x + y + z); // 61</pre>
+// نەگۆڕ (Constants): ناهێتە گۆهارین و Read-Only یە
+const int fixedAge = 25;
+// fixedAge = 30; // ❌ Error: cannot be changed
+
+// نموونێن دی یێن جۆران (Slide 15)
+int num = 15;
+double myDoubleNum = 5.99D;
+char myLetter = 'D';
+bool myBool = true;
+string myText = "Hello";</pre>
         </div>
-        <div class="note-box">
-          <b>ئاگەهداری:</b> ئەگەر گۆڕاوەکێ بکاربینی بێی کو بها دابیتێ، دێ خەلەتی دەرکەڤیت:<br>
-          <span class="inline-code">int age; int j = age; // Compile-time Error!</span>
+        <div class="danger-box">
+          <b>دوو یاسایێن گرنگ ژ سلایدێن ١٤ و ١٥:</b><br>
+          1. دڤێت گۆڕاو بها وەربگریت بەری بهێتە بکارئینان، ئەگەر نە دێ خەلەتی دەرکەڤیت:<br>
+          <span class="inline-code">int age; int j = age; // Compile-time error: Use of unassigned local variable 'age'</span><br>
+          2. نەگۆڕ (<span class="inline-code">const</span>) چێنابیت بهێتە ناساندن بێی دانانا بهای: <i>"A const field requires a value to be provided."</i>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٦. پەیڤێن پاراستی و ناڤێن گۆڕاوان (Keywords &amp; Identifiers)</h3>
+      <div class="card" id="l1-s7">
+        <h3><span>٧. چەوانیا نیشاندانا گۆڕاوان و پێکڤەگرێدان (Display Variables)</span><span class="slide-tag">Slides 16 - 17</span></h3>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Concatenation &amp; Numeric Addition (Slides 16-17)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// پێکڤەگرێدانا تێکست و گۆڕاوی
+string name = "Aram";
+Console.WriteLine("Hello " + name); // Hello Aram
+
+// پێکڤەگرێدانا دوو گۆڕاوێن تێکستی (تێبینی: ل سلایدێ بۆشایی نینە لەورا دبنە ئێک)
+string firstName = "Salar";
+string lastName = "Raman";
+string fullName = firstName + lastName;
+Console.WriteLine(fullName); // SalarRaman
+
+// بۆ ژماران، نیشانا + وەک کۆمکرنا ماتماتیکی کار دکەت
+int x = 10;
+int y = 5;
+Console.WriteLine(x + y); // 15
+
+// ناساندنا زێدەتر ژ گۆڕاوەکێ ژ هەمان جۆری ب کۆمایێ (,)
+int a = 5, b = 6, c = 50;
+Console.WriteLine(a + b + c); // 61</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l1-s8">
+        <h3><span>٨. پەیڤێن پاراستی و ناسێنەر (C# Keywords &amp; Identifiers)</span><span class="slide-tag">Slides 18 - 19</span></h3>
+        <h4>پەیڤێن پاراستی (Reserved Keywords):</h4>
+        <p>ئەو پەیڤن یێن کو پێشوەخت بۆ کۆمپایلەرێ C# هاتینە دیارکرن و چێنابیت وەک ناڤێ گۆڕاوی بهێنە بکارئینان (تەنێ ئەگەر نیشانا <span class="inline-code">@</span> بەری بێخی وەکی <span class="inline-code">@class</span>):</p>
+        <div class="table-responsive">
+          <table>
+            <tbody>
+              <tr>
+                <td class="ltr-cell">abstract</td><td class="ltr-cell">as</td><td class="ltr-cell">base</td><td class="ltr-cell">bool</td><td class="ltr-cell">break</td><td class="ltr-cell">byte</td><td class="ltr-cell">case</td>
+              </tr>
+              <tr>
+                <td class="ltr-cell">catch</td><td class="ltr-cell">char</td><td class="ltr-cell">checked</td><td class="ltr-cell">class</td><td class="ltr-cell">const</td><td class="ltr-cell">continue</td><td class="ltr-cell">decimal</td>
+              </tr>
+              <tr>
+                <td class="ltr-cell">default</td><td class="ltr-cell">delegate</td><td class="ltr-cell">do</td><td class="ltr-cell">double</td><td class="ltr-cell">else</td><td class="ltr-cell">enum</td><td class="ltr-cell">event</td>
+              </tr>
+              <tr>
+                <td class="ltr-cell">explicit</td><td class="ltr-cell">extern</td><td class="ltr-cell">false</td><td class="ltr-cell">finally</td><td class="ltr-cell">fixed</td><td class="ltr-cell">float</td><td class="ltr-cell">for</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>یاسایێن گشتی بۆ ناڤێن گۆڕاوان (Identifiers - Slide 19):</h4>
         <ul>
-          <li><b>Keywords:</b> پەیڤێن تایبەتن یێن زمانێ C# (وەکی <span class="inline-code">int</span>، <span class="inline-code">class</span>، <span class="inline-code">for</span>، <span class="inline-code">const</span>، <span class="inline-code">if</span>) و چێنابیت وەک ناڤێ گۆڕاوی بهێنە بکارئینان (تنێ ئەگەر نیشانا <span class="inline-code">@</span> بەری بێخی وەکی <span class="inline-code">@int</span>).</li>
-          <li><b>یاسایێن ناڤدانانا گۆڕاوان (Identifiers):</b>
-            <ul>
-              <li>دشێت پیت، ژمارە، و هێلا خوارێ (<span class="inline-code">_</span>) تێدا بن.</li>
-              <li>دڤێت ب پیتەکێ دەست پێ بکەت (نابیت ب ژمارە دەست پێ بکەت).</li>
-              <li>نابیت بۆشایی (Space) تێدا هەبیت و باشترە ب پیتا بچووک دەست پێ بکەت.</li>
-              <li>پیتا مەزن و بچووک جودانە (<span class="inline-code">myVar</span> و <span class="inline-code">myvar</span> دوو گۆڕاوێن جودانە).</li>
-            </ul>
-          </li>
+          <li>ناڤ دشێن پیت، ژمارە، و هێلا خوارێ (<span class="inline-code">_</span>) تێدا بن.</li>
+          <li>ناڤ دڤێت ب پیتەکێ دەست پێ بکەن (نابیت ب ژمارە دەست پێ بکەت؛ د C# دا <span class="inline-code">_</span> ژی ل دەستپێکێ کار دکەت).</li>
+          <li>باشترە ناڤ ب پیتەکا بچووک دەست پێ بکەن و نابیت بۆشایی (Whitespace) تێدا هەبیت.</li>
+          <li>ناڤ هەستیارن بۆ پیتا مەزن و بچووک (<span class="inline-code">myVar</span> و <span class="inline-code">myvar</span> دوو گۆڕاوێن جودانە).</li>
+          <li>پەیڤێن پاراستی (وەکی <span class="inline-code">int</span> یان <span class="inline-code">double</span>) نابیت وەک ناڤ بهێنە بکارئینان.</li>
         </ul>
       </div>
 
       <!-- QUIZ 1 -->
       <div class="quiz-section" id="quiz-1">
         <div class="quiz-header">
-          <h3>📝 تاقیکرنا لێکچەر ١ (١٠ پرسیار ب ئینگلیزی)</h3>
-          <span class="score-pill" id="score-1">نمرە: 0 / 10</span>
+          <h3>📝 تاقیکرن و پرسیارێن حەلکرنێ — لێکچەر ١ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <div class="quiz-controls">
+            <span class="score-pill" id="score-1">نمرە: 0 / 10</span>
+            <button class="reset-btn" onclick="resetQuiz(1)">دووبارە دەستپێکرن ↻</button>
+          </div>
         </div>
         <div id="quiz-container-1"></div>
       </div>
+
+      <div class="lec-nav-footer">
+        <span></span>
+        <button class="nav-step-btn" onclick="switchToLecture(2)">لێکچەرێ دویڤدا: لێکچەر ٢ ⬅</button>
+      </div>
     </section>
 
-    <!-- ==================== LECTURE 2 ==================== -->
+    <!-- ========================================================= -->
+    <!-- LECTURE 2: DATA TYPES, OPERATORS, CASTING, EXPRESSIONS    -->
+    <!-- ========================================================= -->
     <section id="lec-2" class="lecture-section">
       <div class="lecture-hero">
-        <h2>لێکچەر ٢: جۆرێن داتایان، ئۆپەرەیتەر، گۆهارینا جۆری و دەربڕین (Data Types, Operators, Casting, Expressions)</h2>
-        <p>د ڤی لێکچەریدا هەمی جۆرێن ژماران، هەمی ئۆپەرەیتەرێن ژمێرەیی، بەراوردکاری، لۆژیکی، بیتوایز، و گۆهارینا جۆرێن داتایان ب تێر و تەسەلی دێ فێربی.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">PDF 2 (29 Slides)</span>
+          <span class="meta-chip">مامۆستا: Kazheen Ismael Taher</span>
+          <span class="meta-chip">١٠ پرسیارێن حەلکرنێ</span>
+        </div>
+        <h2>لێکچەر ٢: جۆرێن داتایان، هەمی ئۆپەرەیتەر، گۆهارینا جۆری و دەربڕین</h2>
+        <p>ئەڤ لێکچەرە مەزنترین لێکچەرە (٢٩ سلاید) و هەمی تشتان ل سەر جۆرێن ژماران، <span class="inline-code">bool/char/string</span>، ئۆپەرەیتەرێن ژمێرەیی، بەراوردکاری، لۆژیکی، بیتوایز، کاستینگ، <span class="inline-code">Convert</span>، و دەربڕینان (<span class="inline-code">Expressions</span>) ب تڕەیسکرنا تەمام تێدا هەنە.</p>
       </div>
 
-      <div class="card">
-        <h3>١. جۆرێن داتایان (C# Data Types) و قەبارێ وان</h3>
-        <p>زمانێ C# زمانەکێ <b>Strongly-typed</b>ـە، ئانکو دڤێت جۆرێ هەر گۆڕاوەکێ دیار بکەی بەری بکاربینی:</p>
+      <div class="toc-bar">
+        <span class="toc-label">ناڤەرۆکا لێکچەر ٢:</span>
+        <a href="#l2-s1" class="toc-link">١. جۆرێن داتایان و ژمارە</a>
+        <a href="#l2-s2" class="toc-link">٢. Bool, Char, String</a>
+        <a href="#l2-s3" class="toc-link">٣. ئۆپەرەیتەرێن ژمێرەیی</a>
+        <a href="#l2-s4" class="toc-link">٤. Assignment (تڕەیسکرنا ١١ ڕێزان)</a>
+        <a href="#l2-s5" class="toc-link">٥. Comparison &amp; Logical</a>
+        <a href="#l2-s6" class="toc-link">٦. Bitwise &amp; Others</a>
+        <a href="#l2-s7" class="toc-link">٧. Casting, Convert &amp; Expressions</a>
+        <a href="#quiz-2" class="toc-link">📝 پرسیارێن حەلکرنێ</a>
+      </div>
+
+      <div class="card" id="l2-s1">
+        <h3><span>١. جۆرێن داتایان و ژمارە (Data Types &amp; Numbers)</span><span class="slide-tag">Slides 3 - 8</span></h3>
+        <p><b>C# زمانەکێ Strongly-Typedـە:</b> ئانکو دڤێت جۆرێ گۆڕاوی دیار بکەی. هەلبژارتنا جۆرێ دروست دێ ڕێگر بیت ژ خەلەتییان، دەم و مێمۆریێ دپارێزیت، و کۆدی پتر خواندنی و ڕێکخستی دکەت.</p>
         <div class="table-responsive">
           <table>
             <thead>
-              <tr><th>جۆر (Type)</th><th>قەبارە (Size)</th><th>بکارئینان و پاشگر (Suffix)</th></tr>
+              <tr><th>جۆر (Type)</th><th>وەسف (Description)</th><th>سنوور (Range)</th><th>پاشگر (Suffix)</th></tr>
             </thead>
             <tbody>
-              <tr><td class="ltr-cell">byte / sbyte</td><td>1 byte (8-bit)</td><td>byte: 0..255 | sbyte: -128..127</td></tr>
-              <tr><td class="ltr-cell">short / ushort</td><td>2 bytes (16-bit)</td><td>short: -32,768..32,767 | ushort: 0..65,535</td></tr>
-              <tr><td class="ltr-cell">int / uint</td><td>4 bytes (32-bit)</td><td>ژمارێن تمام (پتر دهێتە بکارئینان)، uint پاشگرێ <span class="inline-code">u</span> هەیە</td></tr>
-              <tr><td class="ltr-cell">long / ulong</td><td>8 bytes (64-bit)</td><td>ژمارێن تمام یێن زۆر مەزن، پاشگر <span class="inline-code">l</span> / <span class="inline-code">ul</span></td></tr>
-              <tr><td class="ltr-cell">float</td><td>4 bytes (32-bit)</td><td>پۆینت (6-7 رقم)، پاشگرێ <span class="inline-code">f</span> دڤێت (وەکی <span class="inline-code">3.14f</span>)</td></tr>
-              <tr><td class="ltr-cell">double</td><td>8 bytes (64-bit)</td><td>پۆینت (15 رقم)، جۆرێ بنەڕەتی بۆ پۆینتان، پاشگر <span class="inline-code">d</span></td></tr>
-              <tr><td class="ltr-cell">decimal</td><td>16 bytes (128-bit)</td><td>بۆ پارە و کارێن دارایی، پاشگرێ <span class="inline-code">m</span></td></tr>
-              <tr><td class="ltr-cell">bool</td><td>1 bit</td><td><span class="inline-code">true</span> یان <span class="inline-code">false</span> (بنەڕەت: <span class="inline-code">false</span>)</td></tr>
-              <tr><td class="ltr-cell">char</td><td>2 bytes</td><td>ئێک پیت د ناڤ <span class="inline-code">' '</span> دا (بنەڕەت: <span class="inline-code">'\0'</span>)</td></tr>
-              <tr><td class="ltr-cell">string</td><td>2 bytes / char</td><td>تێکست د ناڤ <span class="inline-code">" "</span> دا (بنەڕەت: <span class="inline-code">null</span>)</td></tr>
+              <tr><td class="ltr-cell">byte</td><td>8-bit unsigned integer</td><td class="ltr-cell">0 to 255</td><td class="ltr-cell">-</td></tr>
+              <tr><td class="ltr-cell">sbyte</td><td>8-bit signed integer</td><td class="ltr-cell">-128 to 127</td><td class="ltr-cell">-</td></tr>
+              <tr><td class="ltr-cell">short</td><td>16-bit signed integer</td><td class="ltr-cell">-32,768 to 32,767</td><td class="ltr-cell">-</td></tr>
+              <tr><td class="ltr-cell">ushort</td><td>16-bit unsigned integer</td><td class="ltr-cell">0 to 65,535</td><td class="ltr-cell">-</td></tr>
+              <tr><td class="ltr-cell">int</td><td>32-bit signed integer (4 bytes)</td><td class="ltr-cell">-2,147,483,648 to 2,147,483,647</td><td class="ltr-cell">-</td></tr>
+              <tr><td class="ltr-cell">uint</td><td>32-bit unsigned integer</td><td class="ltr-cell">0 to 4,294,967,295</td><td class="ltr-cell">u</td></tr>
+              <tr><td class="ltr-cell">long</td><td>64-bit signed integer (8 bytes)</td><td class="ltr-cell">-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807</td><td class="ltr-cell">l</td></tr>
+              <tr><td class="ltr-cell">ulong</td><td>64-bit unsigned integer</td><td class="ltr-cell">0 to 18,446,744,073,709,551,615</td><td class="ltr-cell">ul</td></tr>
+              <tr><td class="ltr-cell">float</td><td>32-bit Single-precision (6-7 digits)</td><td class="ltr-cell">-3.402823e38 to 3.402823e38</td><td class="ltr-cell">f</td></tr>
+              <tr><td class="ltr-cell">double</td><td>64-bit Double-precision (15 digits)</td><td class="ltr-cell">-1.79769313486232e308 to 1.79769313486232e308</td><td class="ltr-cell">d</td></tr>
+              <tr><td class="ltr-cell">decimal</td><td>128-bit (financial &amp; monetary)</td><td class="ltr-cell">(+/-)1.0e-28 to 7.9e28</td><td class="ltr-cell">m</td></tr>
             </tbody>
           </table>
         </div>
+        <div class="note-box">
+          <b>بهایێن بنەڕەتی (Default Values - Slide 6):</b><br>
+          • بۆ هەمی جۆرێن ژمارێن تمام <span class="inline-code">0</span> یە، ژ بلی <span class="inline-code">long</span> کو <span class="inline-code">0L</span> یە.<br>
+          • بۆ <span class="inline-code">float</span> دبیتە <span class="inline-code">0.0F</span> و بۆ <span class="inline-code">double</span> دبیتە <span class="inline-code">0.0D</span>.
+        </div>
         <div class="code-wrapper">
-          <div class="code-header"><span>Example: Integers &amp; PI Precision</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>byte centuries = 20;
+          <div class="code-header"><span>Examples: Measuring Time &amp; PI Precision (Slides 7 &amp; 8)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 7: Measuring Time
+byte centuries = 20;
 ushort years = 2000;
 uint days = 730480;
 ulong hours = 17531520;
-Console.WriteLine("{0} centuries is {1} years, or {2} days, or {3} hours.", centuries, years, days, hours);
+Console.WriteLine("{0} centuries is {1} years, or {2} days, or {3} hours.",
+    centuries, years, days, hours);
 
-float floatPI = 3.141592653589793238f;   // 6-7 رقم دپارێزیت
-double doublePI = 3.141592653589793238;  // 15 رقم دپارێزیت
+// Slide 8: PI Precision (بۆ float دڤێت f ل دووماهیێ بیت چونکی ب بنەڕەت doubleـە)
+float floatPI = 3.141592653589793238f;
+double doublePI = 3.141592653589793238;
 Console.WriteLine("Float PI is: {0}", floatPI);
 Console.WriteLine("Double PI is: {0}", doublePI);</pre>
           <div class="output-box"><span class="output-label">Output</span>20 centuries is 2000 years, or 730480 days, or 17531520 hours.
@@ -790,131 +1204,292 @@ Double PI is: 3.14159265358979</div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٢. ئۆپەرەیتەرێن ژمێرەیی و یەکسانی (Arithmetic &amp; Assignment)</h3>
+      <div class="card" id="l2-s2">
+        <h3><span>٢. جۆرێن Boolean، Char و String</span><span class="slide-tag">Slides 9 - 11</span></h3>
         <ul>
-          <li><b>Arithmetic:</b> <span class="inline-code">+</span>، <span class="inline-code">-</span>، <span class="inline-code">*</span>، <span class="inline-code">/</span> (دابەش)، <span class="inline-code">%</span> (ماوە / Remainder)، <span class="inline-code">++</span> (زێدەکرن ب ١)، <span class="inline-code">--</span> (کێمکرن ب ١).</li>
-          <li><b>جوداهیا <span class="inline-code">b++</span> و <span class="inline-code">++b</span>:</b>
-            <span class="inline-code">b++</span> پێشێ بهایێ کەڤن بکاردهێت و پاشێ زێدە دبیت، بەلێ <span class="inline-code">++b</span> پێشێ زێدە دبیت و پاشێ بکاردهێت!</li>
-          <li><b>دابەشا ژمارێن تمام:</b> <span class="inline-code">11 / 3</span> د C# دا دبیتە <span class="inline-code">3</span> (پۆینتێ دهاڤێژیت)، بەلێ <span class="inline-code">11 % 3</span> ماوە ددەت کو <span class="inline-code">2</span>ـە.</li>
+          <li><b>bool (1 bit):</b> بهایێن وێ <span class="inline-code">true</span> یان <span class="inline-code">false</span> نە. بهایێ بنەڕەتی <span class="inline-code">false</span> یە.</li>
+          <li><b>char (2 bytes):</b> ئێک پیت د ناڤ تاک-کۆتێشنێ دا <span class="inline-code">'B'</span>. بهایێ بنەڕەتی <span class="inline-code">'\0'</span> یە.</li>
+          <li><b>string (2 bytes per char):</b> زنجیرەیا پیتان د ناڤ جوت-کۆتێشنێ دا. بهایێ بنەڕەتی <span class="inline-code">null</span> یە.</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>Arithmetic &amp; Increment Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>int a = 5, b = 4;
-Console.WriteLine(a + b);     // 9
-Console.WriteLine(a + b++);   // 9 (پاشان b دبیتە 5)
-Console.WriteLine(a + b);     // 10
-Console.WriteLine(a + (++b)); // 11 (پێشێ b دبیتە 6، پاشان 5+6=11)
-Console.WriteLine(11 / 3);    // 3
-Console.WriteLine(11 % 3);    // 2</pre>
+          <div class="code-header"><span>Boolean, Char &amp; String Examples (Slides 9-11)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Boolean Example (Slide 9)
+int a = 1, b = 2;
+bool greaterAB = (a &gt; b);
+Console.WriteLine(greaterAB); // False
+bool equalA1 = (a == 1);
+Console.WriteLine(equalA1);   // True
+
+// Char Example (Slide 10)
+char myGrade = 'B';
+Console.WriteLine(myGrade);   // B
+
+// String Example (Slide 11)
+string firstName = "Dareen";
+string lastName = "Muhammed";
+Console.WriteLine("Hello, {0}!\n", firstName);
+string fullName = firstName + " " + lastName;
+Console.WriteLine("Your full name is {0}.", fullName);</pre>
+          <div class="output-box"><span class="output-label">Output</span>False
+True
+B
+Hello, Dareen!
+
+Your full name is Dareen Muhammed.</div>
         </div>
-        <h4>ئۆپەرەیتەرێن دانانا بهای (Assignment Operators)</h4>
-        <p><span class="inline-code">x += 3</span> هەمان تشتە وەکی <span class="inline-code">x = x + 3</span>. هەروەسا <span class="inline-code">-=</span>، <span class="inline-code">*=</span>، <span class="inline-code">/=</span>، <span class="inline-code">%=</span> هەمان شێوەنە.</p>
       </div>
 
-      <div class="card">
-        <h3>٣. ئۆپەرەیتەرێن بەراوردکاری، لۆژیکی و بیتوایز (Comparison, Logical &amp; Bitwise)</h3>
+      <div class="card" id="l2-s3">
+        <h3><span>٣. کۆمەڵێن ئۆپەرەیتەران و ئۆپەرەیتەرێن ژمێرەیی (Arithmetic)</span><span class="slide-tag">Slides 12 - 14</span></h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>جۆر (Category)</th><th>ئۆپەرەیتەر</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Arithmetic</td><td class="ltr-cell">+ - * / % ++ --</td></tr>
+              <tr><td>Logical</td><td class="ltr-cell">&amp;&amp; || ^ !</td></tr>
+              <tr><td>Binary (Bitwise)</td><td class="ltr-cell">&amp; | ^ ~ &lt;&lt; &gt;&gt;</td></tr>
+              <tr><td>Comparison</td><td class="ltr-cell">== != &lt; &gt; &lt;= &gt;=</td></tr>
+              <tr><td>Assignment</td><td class="ltr-cell">= += -= *= /= %= &amp;= |= ^= &lt;&lt;= &gt;&gt;=</td></tr>
+              <tr><td>String Concatenation</td><td class="ltr-cell">+</td></tr>
+              <tr><td>Type Conversion &amp; Others</td><td class="ltr-cell">is as typeof | . [] () ?: new</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Arithmetic Operators Example (Slide 14)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int squarePerimeter = 17;
+double squareSide = squarePerimeter / 4.0; // دابەشکرنا سەر 4.0 پۆینت دپارێزیت
+double squareArea = squareSide * squareSide;
+Console.WriteLine(squareSide);  // 4.25
+Console.WriteLine(squareArea);  // 18.0625
+
+int a = 5;
+int b = 4;
+Console.WriteLine(a + b);       // 9
+Console.WriteLine(a + b++);     // 9  (Post-increment: پێشێ 5+4=9 چاپ دبیت، پاشی b=5)
+Console.WriteLine(a + b);       // 10 (5 + 5)
+Console.WriteLine(a + (++b));   // 11 (Pre-increment: پێشێ b=6، پاشی 5+6=11)
+Console.WriteLine(a + b);       // 11
+Console.WriteLine(11 / 3);      // 3  (دابەشا int پۆینت دهاڤێژیت)
+Console.WriteLine(11 % 3);      // 2  (ماوێ دابەشکرنێ)
+Console.WriteLine(12 / 3);      // 4</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l2-s4">
+        <h3><span>٤. ئۆپەرەیتەرێن دانانا بهای (Assignment) — تڕەیسکرنا تەمام</span><span class="slide-tag">Slides 15 - 18</span></h3>
+        <p>خشتێ ئۆپەرەیتەران: <span class="inline-code">c += a</span> ئانکو <span class="inline-code">c = c + a</span>، و هەروەسا بۆ <span class="inline-code">-=</span>، <span class="inline-code">*=</span>، <span class="inline-code">/=</span>، <span class="inline-code">%=</span>، <span class="inline-code">&lt;&lt;=</span>، <span class="inline-code">&gt;&gt;=</span>، <span class="inline-code">&amp;=</span>، <span class="inline-code">^=</span>، <span class="inline-code">|=</span>.</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Assignment Operators Full Trace (Slide 16)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int a = 21;
+int c;
+c = a;    Console.WriteLine("Line 1 - =   Value of c = {0}", c); // 21
+c += a;   Console.WriteLine("Line 2 - +=  Value of c = {0}", c); // 21 + 21 = 42
+c -= a;   Console.WriteLine("Line 3 - -=  Value of c = {0}", c); // 42 - 21 = 21
+c *= a;   Console.WriteLine("Line 4 - *=  Value of c = {0}", c); // 21 * 21 = 441
+c /= a;   Console.WriteLine("Line 5 - /=  Value of c = {0}", c); // 441 / 21 = 21
+c = 200;
+c %= a;   Console.WriteLine("Line 6 - %=  Value of c = {0}", c); // 200 % 21 = 11
+c &lt;&lt;= 2;  Console.WriteLine("Line 7 - &lt;&lt;= Value of c = {0}", c); // 11 * 4 = 44
+c &gt;&gt;= 2;  Console.WriteLine("Line 8 - &gt;&gt;= Value of c = {0}", c); // 44 / 4 = 11
+c &amp;= 2;   Console.WriteLine("Line 9 - &amp;=  Value of c = {0}", c); // 1011 &amp; 0010 = 2
+c ^= 2;   Console.WriteLine("Line 10 - ^= Value of c = {0}", c); // 0010 ^ 0010 = 0
+c |= 2;   Console.WriteLine("Line 11 - |= Value of c = {0}", c); // 0000 | 0010 = 2</pre>
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Assignment Example 2 (Slide 18 - Cleaned)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int x = 6;
+int y = 4;
+Console.WriteLine(y *= 2); // 8
+int z = 3;
+y = 3; // تێبینی: د سلایدێ دا دوو جاران int y نڤیسیبوو، لێرە مە ڕاستکر
+Console.WriteLine(z);      // 3
+Console.WriteLine(x += 3); // 9
+Console.WriteLine(x -= 3); // 6
+Console.WriteLine(x /= 2); // 3
+Console.WriteLine(x *= 3); // 9</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l2-s5">
+        <h3><span>٥. ئۆپەرەیتەرێن بەراوردکاری و لۆژیکی (Comparison &amp; Logical)</span><span class="slide-tag">Slides 19 - 22</span></h3>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Comparison Operators (Slide 20)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int a = 5;
+int b = 4;
+Console.WriteLine(a &gt;= b);   // True  (5 &gt;= 4)
+Console.WriteLine(a != b);   // True  (5 != 4)
+Console.WriteLine(a == b);   // False (5 == 4)
+Console.WriteLine(a != ++b); // False (پێشێ b دبیتە 5، پاشی 5 != 5 خەلەتە)
+Console.WriteLine(a &gt; b);    // False (نوکە 5 &gt; 5 خەلەتە)</pre>
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Logical Operators (Slide 22)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>bool a = true;
+bool b = false;
+Console.WriteLine(a &amp;&amp; b);                // False (هەردوو true نینن)
+Console.WriteLine(a || b);                // True  (ئێک ژ وان trueـە)
+Console.WriteLine(a ^ b);                 // True  (XOR: ژێک جودانە)
+Console.WriteLine(!b);                    // True  (پێچەوانەیا false)
+Console.WriteLine(b || true);             // True
+Console.WriteLine(b &amp;&amp; true);             // False
+Console.WriteLine(a || true);             // True
+Console.WriteLine(a &amp;&amp; true);             // True
+Console.WriteLine(!a);                    // False
+Console.WriteLine((5 &gt; 7) ^ (a == b));    // False (False ^ False = False)</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l2-s6">
+        <h3><span>٦. ئۆپەرەیتەرێن بیتوایز و یێن دی (Bitwise &amp; Other Operators)</span><span class="slide-tag">Slides 23 - 26</span></h3>
         <ul>
-          <li><b>Comparison (ئەنجام هەردەم true یان falseـە):</b> <span class="inline-code">==</span> (یەکسانە)، <span class="inline-code">!=</span> (یەکسان نینە)، <span class="inline-code">&gt;</span>، <span class="inline-code">&lt;</span>، <span class="inline-code">&gt;=</span>، <span class="inline-code">&lt;=</span>.</li>
-          <li><b>Logical:</b>
-            <ul>
-              <li><span class="inline-code">&amp;&amp;</span> (AND): تنێ دەمێ <b>هەردوو</b> مەرج ڕاست بن دێ بیتە <span class="inline-code">true</span>.</li>
-              <li><span class="inline-code">||</span> (OR): ئەگەر <b>بتنێ ئێک</b> ژ مەرجان ڕاست بیت دێ بیتە <span class="inline-code">true</span>.</li>
-              <li><span class="inline-code">^</span> (XOR): تنێ دەمێ هەردوو مەرج <b>ژێک جودا</b> بن (<span class="inline-code">true ^ false</span>) دبیتە <span class="inline-code">true</span>.</li>
-              <li><span class="inline-code">!</span> (NOT): بەرۆڤاژی دکەت (<span class="inline-code">!true</span> دبیتە <span class="inline-code">false</span>).</li>
-            </ul>
-          </li>
-          <li><b>Bitwise (<span class="inline-code">&amp;</span>، <span class="inline-code">|</span>، <span class="inline-code">^</span>، <span class="inline-code">~</span>، <span class="inline-code">&lt;&lt;</span>، <span class="inline-code">&gt;&gt;</span>):</b> ل سەر بیتێن (0 و 1) ژمارێن تمام کار دکەن.</li>
+          <li><b>Bitwise:</b> ل سەر ژمارێن تمام (<span class="inline-code">byte, sbyte, int, uint, long, ulong, ushort</span>) بیت ب بیت (bit by bit) کار دکەن.</li>
+          <li><span class="inline-code">~</span> هەمی <span class="inline-code">0</span> دکەتە <span class="inline-code">1</span> و <span class="inline-code">1</span> دکەتە <span class="inline-code">0</span>.</li>
+          <li><span class="inline-code">&lt;&lt;</span> بیتان بۆ چەپێ دتەحلینیت (جارانی 2 دکەت) و <span class="inline-code">&gt;&gt;</span> بۆ ڕاستێ دتەحلینیت (دابەشی 2 دکەت).</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>Bitwise Example (from Slide 24)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>ushort a = 3; // 00000000 00000011
+          <div class="code-header"><span>Bitwise &amp; Conditional Operators (Slides 24 - 26)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Bitwise Example (Slide 24)
+ushort a = 3; // 00000000 00000011
 ushort b = 5; // 00000000 00000101
-Console.WriteLine(a | b);  // 7  (00000111)
-Console.WriteLine(a &amp; b);  // 1  (00000001)
-Console.WriteLine(a ^ b);  // 6  (00000110)
-Console.WriteLine(~a &amp; b); // 4  (00000100)
-Console.WriteLine(a &lt;&lt; 1); // 6  (شەفت بۆ چەپێ *2)
-Console.WriteLine(a &gt;&gt; 1); // 1  (شەفت بۆ ڕاستێ /2)</pre>
+Console.WriteLine(a | b);   // 7 -> 00000111
+Console.WriteLine(a &amp; b);   // 1 -> 00000001
+Console.WriteLine(a ^ b);   // 6 -> 00000110
+Console.WriteLine(~a &amp; b);  // 4 -> 00000100
+Console.WriteLine(a &lt;&lt; 1);  // 6 -> 00000110
+Console.WriteLine(a &gt;&gt; 1);  // 1 -> 00000001
+
+// String + Number Auto Conversion (Slide 25)
+string output = "The number is : ";
+int number = 5;
+Console.WriteLine(output + number); // The number is : 5
+
+// Conditional Operator ?: (Slide 26)
+int x = 20, y = 10;
+var result = x &gt; y ? "x is greater than y" : "x is less than y";
+Console.WriteLine(result); // x is greater than y</pre>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٤. گۆهارینا جۆرێ داتایان و دەربڕین (Type Casting, Conversion &amp; Expressions)</h3>
+      <div class="card" id="l2-s7">
+        <h3><span>٧. Type Casting، Type Conversion و Expressions</span><span class="slide-tag">Slides 27 - 29</span></h3>
         <ul>
-          <li><b>Implicit Casting (ئۆتۆماتیکی):</b> ژ جۆرێ بچووک بۆ مەزن: <span class="inline-code">char -&gt; int -&gt; long -&gt; float -&gt; double</span></li>
-          <li><b>Explicit Casting (دەستی):</b> ژ جۆرێ مەزن بۆ بچووک: <span class="inline-code">double -&gt; float -&gt; long -&gt; int -&gt; char</span></li>
-          <li><b>Type Conversion:</b> بکارئینانا مێسۆدێن <span class="inline-code">Convert.ToInt32()</span>، <span class="inline-code">Convert.ToDouble()</span>، <span class="inline-code">Convert.ToString()</span>، <span class="inline-code">Convert.ToBoolean()</span>، <span class="inline-code">Convert.ToInt64()</span>.</li>
+          <li><b>Implicit Casting (ئۆتۆماتیکی):</b> <span class="inline-code">char -&gt; int -&gt; long -&gt; float -&gt; double</span></li>
+          <li><b>Explicit Casting (دەستی):</b> <span class="inline-code">double -&gt; float -&gt; long -&gt; int -&gt; char</span></li>
+          <li><b>Type Conversion (Convert class):</b> <span class="inline-code">Convert.ToBoolean</span>، <span class="inline-code">Convert.ToDouble</span>، <span class="inline-code">Convert.ToString</span>، <span class="inline-code">Convert.ToInt32</span>، <span class="inline-code">Convert.ToInt64</span>.</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>Casting, Convert &amp; Expressions</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>// Implicit &amp; Explicit Casting
+          <div class="code-header"><span>Casting, Convert &amp; Expressions (Slides 27 - 29)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Casting (Slide 27)
 int myInt = 9;
-double myDouble = myInt;         // Automatic: 9
-double d = 9.78;
-int x = (int)d;                  // Manual: 9 (پۆینت دچیت!)
+double myDouble = myInt;       // 9 (Implicit)
+double d2 = 9.78;
+int i2 = (int)d2;              // 9 (Explicit)
 
-// Convert Class
-Console.WriteLine(Convert.ToString(10));    // "10"
-Console.WriteLine(Convert.ToInt32(5.25));   // 5
+// Convert (Slide 28)
+int mInt = 10;
+double mDouble = 5.25;
+bool mBool = true;
+Console.WriteLine(Convert.ToString(mInt));    // "10"
+Console.WriteLine(Convert.ToDouble(mInt));    // 10
+Console.WriteLine(Convert.ToInt32(mDouble));  // 5
+Console.WriteLine(Convert.ToString(mBool));   // "True"
 
-// Expressions
-int a = 2 + 3; // a = 5
-int b = (a + 3) * (a - 4) + (2 * a + 7) / 4; // 8 * 1 + 17 / 4 = 8 + 4 = 12
-bool g = (a &gt; b) || ((a == 0) &amp;&amp; (b == 0));   // False || False = False</pre>
+// Expressions (Slide 29)
+int r = (150 - 20) / 2 + 5; // 130 / 2 + 5 = 70
+int a = 2 + 3;              // 5
+int b = (a + 3) * (a - 4) + (2 * a + 7) / 4; // 8*1 + 17/4 = 8 + 4 = 12
+bool g = (a &gt; b) || ((a == 0) &amp;&amp; (b == 0));   // False
+Console.WriteLine(" a is= " + a);
+Console.WriteLine(" b is= " + b);
+Console.WriteLine(" g is= " + g);</pre>
         </div>
       </div>
 
       <!-- QUIZ 2 -->
       <div class="quiz-section" id="quiz-2">
         <div class="quiz-header">
-          <h3>📝 تاقیکرنا لێکچەر ٢ (١٠ پرسیار ب ئینگلیزی)</h3>
-          <span class="score-pill" id="score-2">نمرە: 0 / 10</span>
+          <h3>📝 تاقیکرن و پرسیارێن حەلکرنێ — لێکچەر ٢ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <div class="quiz-controls">
+            <span class="score-pill" id="score-2">نمرە: 0 / 10</span>
+            <button class="reset-btn" onclick="resetQuiz(2)">دووبارە دەستپێکرن ↻</button>
+          </div>
         </div>
         <div id="quiz-container-2"></div>
       </div>
+
+      <div class="lec-nav-footer">
+        <button class="nav-step-btn" onclick="switchToLecture(1)">➡ لێکچەر ١</button>
+        <button class="nav-step-btn" onclick="switchToLecture(3)">لێکچەر ٣ ⬅</button>
+      </div>
     </section>
 
-    <!-- ==================== LECTURE 3 ==================== -->
+    <!-- ========================================================= -->
+    <!-- LECTURE 3: CONSOLE INPUT/OUTPUT, PARSING & EXAMPLES       -->
+    <!-- ========================================================= -->
     <section id="lec-3" class="lecture-section">
       <div class="lecture-hero">
-        <h2>لێکچەر ٣: کۆنسۆڵ و وەرگرتنا داتایان ژ بکارهێنەری (Console I/O &amp; Parsing)</h2>
-        <p>د ڤی لێکچەریدا دێ فێربی چەوا تێکست، پیت، و ژمارەیان ژ بکارهێنەری بخوینی (<span class="inline-code">Read</span>, <span class="inline-code">ReadLine</span>) و بگۆهۆڕی بۆ ژمارە (<span class="inline-code">Parse</span>, <span class="inline-code">Convert</span>).</p>
+        <div class="hero-meta">
+          <span class="meta-chip">PDF 3 (16 Slides)</span>
+          <span class="meta-chip">مامۆستا: Kazheen Ismael Taher</span>
+          <span class="meta-chip">١٠ پرسیارێن حەلکرنێ</span>
+        </div>
+        <h2>لێکچەر ٣: کۆنسۆڵ، خواندنا پیت و تێکستان و گۆهارینا تێکستی بۆ ژمارە</h2>
+        <p>د ڤی لێکچەریدا پێداچوونا Casting/Conversion و Expressions هەیە، و پاشان ب تەمامی کارکرن ل سەر <span class="inline-code">System.Console</span>، <span class="inline-code">Read()</span>، <span class="inline-code">ReadKey()</span>، <span class="inline-code">ReadLine()</span>، <span class="inline-code">Parse()</span>، <span class="inline-code">Convert</span>، و نموونێن ڕووبەرێ لاکێشە و سێگۆشە دهێنە شڕۆڤەکرن.</p>
       </div>
 
-      <div class="card">
-        <h3>١. شێوازێن چاپکرنێ ب ڕێکخستن (Formatted Output)</h3>
-        <p>دشێین ژمارەیان د ناڤ کێلۆنێن <span class="inline-code">{0}</span>، <span class="inline-code">{1}</span>، <span class="inline-code">{2}</span> دا بکاربینین دا بهایێن گۆڕاوان تێدا دیار بن:</p>
+      <div class="toc-bar">
+        <span class="toc-label">ناڤەرۆکا لێکچەر ٣:</span>
+        <a href="#l3-s1" class="toc-link">١. کلاسا Console و چاپکرن</a>
+        <a href="#l3-s2" class="toc-link">٢. Console.Read و ReadLine</a>
+        <a href="#l3-s3" class="toc-link">٣. Parse و FormatException</a>
+        <a href="#l3-s4" class="toc-link">٤. Convert Class</a>
+        <a href="#l3-s5" class="toc-link">٥. نموونێن ڕووبەری (Area)</a>
+        <a href="#quiz-3" class="toc-link">📝 پرسیارێن حەلکرنێ</a>
+      </div>
+
+      <div class="card" id="l3-s1">
+        <h3><span>١. کلاسا Console و شێوازێن دەرئێخستنێ (Output)</span><span class="slide-tag">Slides 5 - 7</span></h3>
+        <p>کلاسا <span class="inline-code">System.Console</span> بۆ نیشاندان و وەرگرتنا داتایان د پەنجەرا تێکستێ دا ب کار دهێت. مێسۆدێن وێ:</p>
+        <ul>
+          <li><b>Input:</b> <span class="inline-code">Read()</span> (ئێک پیت)، <span class="inline-code">ReadKey()</span> (پەستاندنا کلیلا)، <span class="inline-code">ReadLine()</span> (ڕێزەکا پیتان).</li>
+          <li><b>Output:</b> <span class="inline-code">Write()</span> (ل سەر هەمان ڕێزێ)، <span class="inline-code">WriteLine()</span> (دچیتە ڕێزا نوو).</li>
+        </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>String Formatting with Placeholders</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>double x = 5.5;
+          <div class="code-header"><span>Formatted Output Examples (Slide 7)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int x1 = 5;
+string place = "Kurdistan";
+Console.Write(x1);       // 5
+Console.Write(place);    // Kurdistan (ل سەر هەمان ڕێزێ -> 5Kurdistan)
+
+double x = 5.5;
 int y = 10;
 double z = x + y;
-Console.WriteLine("{0} + {1} = {2}", x, y, z);
+Console.WriteLine("{0} + {1} = {2}", x, y, z); // 5.5 + 10 = 15.5
 
 string name = "Ahmed";
 int dob = 1990;
-Console.WriteLine("{0} was born in {1}", name, dob);</pre>
-          <div class="output-box"><span class="output-label">Output</span>5.5 + 10 = 15.5
-Ahmed was born in 1990</div>
+Console.WriteLine("{0} was born in {1} ", name, dob); // Ahmed was born in 1990</pre>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٢. خواندن ژ کۆنسۆڵی: Read() و ReadLine()</h3>
+      <div class="card" id="l3-s2">
+        <h3><span>٢. خواندن ژ کۆنسۆڵی: Read() و ReadLine()</span><span class="slide-tag">Slides 8 - 10</span></h3>
         <ul>
-          <li><span class="inline-code">Console.Read()</span>: تنێ <b>ئێک پیت</b> دخوینیت و کۆدێ وێ یێ ژمارەیی وەک <span class="inline-code">int</span> دزڤڕینیت. دا ببیتە پیت دڤێت ب <span class="inline-code">(char)</span> بگۆهۆڕی.</li>
-          <li><span class="inline-code">Console.ReadKey()</span>: چاڤەڕێی پەستاندنا کلیلا دکەت.</li>
-          <li><span class="inline-code">Console.ReadLine()</span>: <b>هەمی ڕێزێ</b> دخوینیت و هەردەم وەک <span class="inline-code">string</span> دزڤڕینیت!</li>
+          <li><span class="inline-code">Console.Read()</span>: پیتا داهاتی ژ ستاندارد ئینپوتێ دخوینیت و ئەنجامەکێ جۆرێ <span class="inline-code">int</span> دزڤڕینیت (کۆدێ ASCII/Unicode). بۆ وەرگرتنا پیتێ ب خۆ دڤێت بگۆهۆڕی بۆ <span class="inline-code">(char)</span>.</li>
+          <li><span class="inline-code">Console.ReadLine()</span>: ڕێزەکا تەمام یا پیتان دخوینیت و بهایەکێ <span class="inline-code">string</span> دزڤڕینیت.</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>Console.Read() vs Console.ReadLine()</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>// خواندنا پیتەکێ و کۆدێ وێ
+          <div class="code-header"><span>Read() and ReadLine() (Slides 9 &amp; 10)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 9: Console.Read()
 int i = Console.Read();
-char ch = (char)i;
-Console.WriteLine("The code of {0} is {1}", i, ch);
+char ch = (char) i; // گۆهارینا ژمارێ بۆ پیتێ
+Console.WriteLine("The code of {0} is {1} ", i, ch);
+// بۆ نموونە ئەگەر 'A' بنڤیسی: The code of 65 is A
 
-// خواندنا ناڤی ب ReadLine()
+// Slide 10: Console.ReadLine()
 Console.Write("Please enter your first name: ");
 string firstName = Console.ReadLine();
 Console.Write("Please enter your last name: ");
@@ -923,169 +1498,356 @@ Console.WriteLine("Hello, {0} {1}!", firstName, lastName);</pre>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٣. خواندنا ژماران ژ کۆنسۆڵی (Parse &amp; Convert)</h3>
-        <p>چونکی <span class="inline-code">Console.ReadLine()</span> هەردەم <span class="inline-code">string</span> دزڤڕینیت، ژمارە ڕاستەوخۆ ناهێنە خواندن! دڤێت بگۆهۆڕین ب:</p>
-        <ol>
-          <li><span class="inline-code">int.Parse(Console.ReadLine())</span> یان <span class="inline-code">float.Parse(...)</span> یان <span class="inline-code">long.Parse(...)</span></li>
-          <li>یان بکارئینانا <span class="inline-code">Convert.ToInt32(...)</span>، <span class="inline-code">Convert.ToSingle(...)</span>، <span class="inline-code">Convert.ToInt64(...)</span></li>
-        </ol>
-        <div class="note-box">
-          <b>خەلەتیا FormatException:</b> ئەگەر تێکستەکێ نە-ژمارە وەکی <span class="inline-code">"Ahmed255"</span> بدەیە <span class="inline-code">int.Parse()</span> یان <span class="inline-code">Convert.ToInt32()</span>، پرۆگرام دێ ڕاوەستیت و <b>FormatException</b> دەرکەڤیت!
-        </div>
+      <div class="card" id="l3-s3">
+        <h3><span>٣. خواندنا ژماران ب Parse() و خەلەتیا FormatException</span><span class="slide-tag">Slides 11 - 13</span></h3>
+        <p>جۆرێن ژمارەیی ڕاستەوخۆ ژ کۆنسۆڵی ناهێنە خواندن؛ دڤێت ب دوو پێنگاڤان بهێتە کرن: <b>١)</b> خواندنا تێکستەکێ (<span class="inline-code">string</span>) ب <span class="inline-code">ReadLine()</span>، <b>٢)</b> گۆهارینا وێ ب <span class="inline-code">Parse()</span>.</p>
         <div class="code-wrapper">
-          <div class="code-header"><span>Example: Area of Rectangle or Triangle (Slide 16)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>Console.WriteLine("This program calculates the area of a Rectangle or a Triangle");
-Console.WriteLine("Enter a and b (Rectangle) or a and h (Triangle):");
+          <div class="code-header"><span>Parse Methods &amp; FormatException (Slides 11 - 13)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 12:
+string s = "25";
+int i = int.Parse(s);      // i = 25
+long g = int.Parse(s);     // g = 25L (چونکی int ئۆتۆماتیکی دبیتە long)
+string err = "Ahmed255";   // تێبینی: د سلایدێ دا = = ب خەلەتی نڤیسیبوو، ئێک = دروستە
+// int v = int.Parse(err); // ❌ FormatException (نە ژمارەیە!)
+
+// Slide 13: Reading Numbers &amp; Arithmetic
+int a = int.Parse(Console.ReadLine());
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine(" {0} + {1} = {2} ", a, b, a + b);
+Console.WriteLine(" {0} * {1} = {2} ", a, b, a * b);
+float f = float.Parse(Console.ReadLine());
+Console.WriteLine(" {0} * {1} / {2}= {3} ", a, b, f, a * b / f);</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l3-s4">
+        <h3><span>٤. گۆهارین ب ڕێکا کلاسا Convert</span><span class="slide-tag">Slide 14</span></h3>
+        <p>هەروەسا دشێین مێسۆدێن <span class="inline-code">Convert</span> بکاربینین (کو د ناڤخۆ دا هەمان مێسۆدێن <span class="inline-code">Parse</span> بکاردهێنن):</p>
+        <ul>
+          <li><span class="inline-code">Convert.ToInt32(string)</span>: <span class="inline-code">string -&gt; int</span></li>
+          <li><span class="inline-code">Convert.ToSingle(string)</span>: <span class="inline-code">string -&gt; float</span></li>
+          <li><span class="inline-code">Convert.ToInt64(string)</span>: <span class="inline-code">string -&gt; long</span></li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Convert Example (Slide 14)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>string s = "25";
+int i = Convert.ToInt32(s);   // i = 25
+long g = Convert.ToInt64(s);  // g = 25L
+string err = "Ahmed255";
+// int v = Convert.ToInt32(err); // ❌ FormatException</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l3-s5">
+        <h3><span>٥. نموونێن پراکتیکی: هەژمارتنا ڕووبەرێ لاکێشە و سێگۆشە</span><span class="slide-tag">Slides 15 - 16</span></h3>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Rectangle Area &amp; Rectangle/Triangle Area (Slides 15 &amp; 16)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 15: Rectangle Area
+Console.WriteLine(" This program calculates the area of a Rectangle");
+int a1 = int.Parse(Console.ReadLine());
+int b1 = int.Parse(Console.ReadLine());
+int area1 = a1 * b1;
+Console.WriteLine(" The area of the selected rectangle is {0}", area1);
+
+// Slide 16: Rectangle OR Triangle Area
+Console.WriteLine(" This program calculates the area of a Rectangle or a Triangle ");
+Console.WriteLine("Enter a and b(Rectangle) or a and h(Triangle):");
 int a = int.Parse(Console.ReadLine());
 int b = int.Parse(Console.ReadLine());
 Console.WriteLine("Enter 1 for a Rectangle or 2 for a Triangle:");
 int choose = int.Parse(Console.ReadLine());
 double area = (double)a * b / choose;
-Console.WriteLine("The area of the selected figure is {0}", area);</pre>
+Console.WriteLine(" The area of the selected figure is {0}", area);</pre>
         </div>
         <div class="tip-box">
-          <b>فێلبازیا زیرەک د ئەڤێ نموونێ دا:</b> ئەگەر بکارهێنەر <span class="inline-code">1</span> هەلبژێریت، <span class="inline-code">(a * b) / 1</span> دبیتە ڕووبەرێ لاکێشەی (Rectangle). ئەگەر <span class="inline-code">2</span> هەلبژێریت، <span class="inline-code">(a * b) / 2</span> دبیتە ڕووبەرێ سێگۆشەی (Triangle)!
+          <b>شڕۆڤەکرنا زیرەکانە یا سلاید ١٦:</b> بۆچی <span class="inline-code">(double)a * b / choose</span> نڤیسییە؟<br>
+          ئەگەر <span class="inline-code">a=5, b=3</span> و بکارهێنەر <span class="inline-code">2</span> (سێگۆشە) هەلبژێریت، بێی <span class="inline-code">(double)</span> دابەشا <span class="inline-code">15 / 2</span> دێ ببا <span class="inline-code">7</span> (خەلەت!)، بەلێ ب <span class="inline-code">(double)</span> دێ بیتە <span class="inline-code">7.5</span> (دروست!).
         </div>
       </div>
 
       <!-- QUIZ 3 -->
       <div class="quiz-section" id="quiz-3">
         <div class="quiz-header">
-          <h3>📝 تاقیکرنا لێکچەر ٣ (١٠ پرسیار ب ئینگلیزی)</h3>
-          <span class="score-pill" id="score-3">نمرە: 0 / 10</span>
+          <h3>📝 تاقیکرن و پرسیارێن حەلکرنێ — لێکچەر ٣ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <div class="quiz-controls">
+            <span class="score-pill" id="score-3">نمرە: 0 / 10</span>
+            <button class="reset-btn" onclick="resetQuiz(3)">دووبارە دەستپێکرن ↻</button>
+          </div>
         </div>
         <div id="quiz-container-3"></div>
       </div>
+
+      <div class="lec-nav-footer">
+        <button class="nav-step-btn" onclick="switchToLecture(2)">➡ لێکچەر ٢</button>
+        <button class="nav-step-btn" onclick="switchToLecture(4)">لێکچەر ٤ ⬅</button>
+      </div>
     </section>
 
-    <!-- ==================== LECTURE 4 ==================== -->
+    <!-- ========================================================= -->
+    <!-- LECTURE 4: C# MATH & STRINGS + HOMEWORK                   -->
+    <!-- ========================================================= -->
     <section id="lec-4" class="lecture-section">
       <div class="lecture-hero">
-        <h2>لێکچەر ٤: کلاسا ماتماتیکێ و کارکرن ل سەر تێکستان (C# Math &amp; Strings)</h2>
-        <p>د ڤی لێکچەریدا دێ فێری مێسۆدێن گرنگ یێن <span class="inline-code">Math</span> و هەمی تایبەتمەندیێن <span class="inline-code">string</span> و هێمایێن هەلاتنێ (Escape Characters) بی.</p>
-      </div>
-
-      <div class="card">
-        <h3>١. کلاسا ماتماتیکێ (C# Math)</h3>
-        <ul>
-          <li><span class="inline-code">Math.Max(x, y)</span>: مەزنترین بها ژ ناڤبەرا x و y دزڤڕینیت.</li>
-          <li><span class="inline-code">Math.Min(x, y)</span>: بچووکترین بها ژ ناڤبەرا x و y دزڤڕینیت.</li>
-          <li><span class="inline-code">Math.Sqrt(x)</span>: ڕەهێ دووجا (Square Root) یێ ژمارە x دزڤڕینیت (جۆرێ <span class="inline-code">double</span>).</li>
-          <li><span class="inline-code">Math.Abs(x)</span>: بهایێ ڕەها (Absolute / ئەرێنی) یێ x دزڤڕینیت.</li>
-          <li><span class="inline-code">Math.Round(x)</span>: ژمارا پۆینت خڕ دکەتە نێزیکترین ژمارا تمام.</li>
-        </ul>
-        <div class="code-wrapper">
-          <div class="code-header"><span>C# Math Examples</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>Console.WriteLine(Math.Max(5, 10));   // 10
-Console.WriteLine(Math.Min(5, 10));   // 5
-Console.WriteLine(Math.Sqrt(16));     // 4
-Console.WriteLine(Math.Abs(-5));      // 5
-Console.WriteLine(Math.Round(9.6));   // 10
-Console.WriteLine(Math.Round(9.4));   // 9</pre>
+        <div class="hero-meta">
+          <span class="meta-chip">PDF 4 (12 Slides)</span>
+          <span class="meta-chip">مامۆستا: Kazheen Ismael Taher</span>
+          <span class="meta-chip">١٠ پرسیارێن حەلکرنێ + شیکارکرنا HW</span>
         </div>
+        <h2>لێکچەر ٤: کلاسا ماتماتیکێ (C# Math)، تێکست (C# Strings) و هێمایێن تایبەت</h2>
+        <p>د ڤی لێکچەریدا هەمی مێسۆدێن <span class="inline-code">Math</span>، تایبەتمەندی و مێسۆدێن <span class="inline-code">string</span>، هێمایێن هەلاتنێ (Escape Characters)، و شیکارکرنا تەمام یا ئەرکێ مالێ هەنە.</p>
       </div>
 
-      <div class="card">
-        <h3>٢. تێکست و مێسۆدێن وێ (C# Strings)</h3>
-        <ul>
-          <li><span class="inline-code">txt.Length</span>: درێژاهیا تێکستی (ژمارا پیتان) دزڤڕینیت.</li>
-          <li><span class="inline-code">txt.ToUpper()</span>: هەمی پیتان دکەتە <b>پیتێن مەزن (UPPERCASE)</b>.</li>
-          <li><span class="inline-code">txt.ToLower()</span>: هەمی پیتان دکەتە <b>پیتێن بچووک (lowercase)</b>.</li>
-          <li><span class="inline-code">str[index]</span>: گەهشتن ب پیتەکێ ب ڕێکا ژمارا وێ (Index). <b>هەردەم ژ 0 دەست پێ دکەت!</b></li>
-          <li><span class="inline-code">txt.IndexOf("e")</span>: شوێنێ (Index) پیتا دیارکری دبینیت.</li>
-          <li><span class="inline-code">txt.Substring(startIndex)</span>: پشکەکێ ژ تێکستی دقەتینیت ژ شوێنێ دیارکری هەتا دووماهیێ.</li>
-        </ul>
-        <div class="code-wrapper">
-          <div class="code-header"><span>String Properties &amp; Methods</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>string txt = "Hello World";
-Console.WriteLine(txt.Length);     // 11
-Console.WriteLine(txt.ToUpper());  // HELLO WORLD
-Console.WriteLine(txt.ToLower());  // hello world
-
-string str = "Hello";
-Console.WriteLine(str[0]);         // H
-Console.WriteLine(str[1]);         // e
-Console.WriteLine(str.IndexOf("e")); // 1
-
-// بڕینا پاشناڤی ب Substring و IndexOf
-string name = "Salar Ahmed";
-int charPos = name.IndexOf("A");          // 6
-string lastName = name.Substring(charPos);
-Console.WriteLine(lastName);              // Ahmed</pre>
-        </div>
+      <div class="toc-bar">
+        <span class="toc-label">ناڤەرۆکا لێکچەر ٤:</span>
+        <a href="#l4-s1" class="toc-link">١. کلاسا Math</a>
+        <a href="#l4-s2" class="toc-link">٢. Length, ToUpper, ToLower</a>
+        <a href="#l4-s3" class="toc-link">٣. Index, IndexOf, Substring</a>
+        <a href="#l4-s4" class="toc-link">٤. Escape Characters</a>
+        <a href="#l4-s5" class="toc-link">٥. شیکارکرنا HW</a>
+        <a href="#quiz-4" class="toc-link">📝 پرسیارێن حەلکرنێ</a>
       </div>
 
-      <div class="card">
-        <h3>٣. هێمایێن تایبەت و هەلاتنێ (Escape Characters)</h3>
-        <p>ب ڕێکا <span class="inline-code">\</span> (Backslash) دشێین کۆتێشن و کۆنتڕۆلێن تایبەت بکاربینین:</p>
+      <div class="card" id="l4-s1">
+        <h3><span>١. کلاسا ماتماتیکێ (C# Math Class)</span><span class="slide-tag">Slides 2 - 4</span></h3>
         <div class="table-responsive">
           <table>
             <thead>
-              <tr><th>کۆد</th><th>ئەنجام</th><th>شڕۆڤە</th></tr>
+              <tr><th>مێسۆد</th><th>کار</th><th>نموونە و ئەنجام</th></tr>
             </thead>
             <tbody>
-              <tr><td class="ltr-cell">\'</td><td class="ltr-cell">'</td><td>تاک-کۆتێشن</td></tr>
-              <tr><td class="ltr-cell">\"</td><td class="ltr-cell">"</td><td>جوت-کۆتێشن د ناڤ تێکستیدا</td></tr>
-              <tr><td class="ltr-cell">\\</td><td class="ltr-cell">\</td><td>پاش-هێل (Backslash)</td></tr>
-              <tr><td class="ltr-cell">\n</td><td>New Line</td><td>دچیتە ڕێزا نوو</td></tr>
-              <tr><td class="ltr-cell">\t</td><td>Tab</td><td>بۆشاییەکا مەزن (Tab) دئێخیت</td></tr>
+              <tr><td class="ltr-cell">Math.Max(x, y)</td><td>بلندترین بهایێ د ناڤبەرا x و y</td><td class="ltr-cell">Math.Max(5, 10) -&gt; 10</td></tr>
+              <tr><td class="ltr-cell">Math.Min(x, y)</td><td>نزمترین بهایێ د ناڤبەرا x و y</td><td class="ltr-cell">Math.Min(5, 10) -&gt; 5</td></tr>
+              <tr><td class="ltr-cell">Math.Sqrt(x)</td><td>ڕەهێ دووجا (جۆرێ double دزڤڕینیت)</td><td class="ltr-cell">Math.Sqrt(16) -&gt; 4</td></tr>
+              <tr><td class="ltr-cell">Math.Abs(x)</td><td>بهایێ ڕەها (ئەرێنی)</td><td class="ltr-cell">Math.Abs(-5) -&gt; 5</td></tr>
+              <tr><td class="ltr-cell">Math.Round(x)</td><td>خڕکرن بۆ نێزیکترین ژمارا تمام</td><td class="ltr-cell">Round(9.6) -&gt; 10 | Round(9.4) -&gt; 9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper">
+          <div class="code-header"><span>C# Math All Examples (Slides 2 - 4)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int rMax = Math.Max(5, 10);
+Console.WriteLine("The max value is: " + rMax);  // 10
+
+int rMin = Math.Min(5, 10);
+Console.WriteLine("The min value is: " + rMin);  // 5
+
+int x = 16;
+double rSqrt = Math.Sqrt(x);
+Console.WriteLine("The Sqrt value is: " + rSqrt); // 4
+
+Console.WriteLine(Math.Abs(-5));                  // 5
+Console.WriteLine(Math.Round(9.6));               // 10
+Console.WriteLine(Math.Round(9.4));               // 9</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l4-s2">
+        <h3><span>٢. تێکست، درێژاهی و گۆهارینا پیتان (Length, ToUpper, ToLower)</span><span class="slide-tag">Slides 5 - 6</span></h3>
+        <p>د C# دا، <span class="inline-code">string</span> د ڕاستیدا ئۆبجێکتەکە (Object) کو تایبەتمەندی (Property) و مێسۆدان (Methods) تێدانە:</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Length, ToUpper &amp; ToLower (Slides 5 - 6)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>string greeting = "Hello";
+string txt = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+Console.WriteLine("The length of the string is: " + txt.Length); // 26
+
+string txt2 = "Hello World";
+Console.WriteLine(txt2.ToUpper()); // Outputs "HELLO WORLD"
+Console.WriteLine(txt2.ToLower()); // Outputs "hello world"</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l4-s3">
+        <h3><span>٣. گەهشتن ب پیتان، IndexOf() و Substring()</span><span class="slide-tag">Slides 7 - 8</span></h3>
+        <ul>
+          <li>دشێی پیتەکا ناڤ تێکستی بینییە دەر ب ڕێکا کێلۆنێن چوارگۆشە <span class="inline-code">[]</span>. <b>ژماردنا Index هەردەم ژ 0 دەست پێ دکەت!</b> (<span class="inline-code">[0]</span> پیتا ئێکێ یە، <span class="inline-code">[1]</span> پیتا دووەمە).</li>
+          <li><span class="inline-code">IndexOf("x")</span>: شوێنێ (index) پیتەکا دیارکری دبینیت.</li>
+          <li><span class="inline-code">Substring(startIndex)</span>: پشکەکێ ژ تێکستی دقەتینیت ژ شوێنێ دیارکری تا دووماهیێ و تێکستەکێ نوو دزڤڕینیت. گەلەک جاران ل گەل <span class="inline-code">IndexOf()</span> ب کار دهێت.</li>
+        </ul>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Access Strings, IndexOf &amp; Substring (Slides 7 - 8)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>string str = "Hello";
+Console.WriteLine(str[0]); // Outputs "H"
+Console.WriteLine(str[1]); // Outputs "e"
+
+string txt = "Hello";
+Console.WriteLine(txt.IndexOf("e")); // Outputs 1
+
+// Slide 8: جوداکرنا پاشناڤی ژ ناڤێ تەمام
+string name = "Salar Ahmed";          // Full name
+int charPos = name.IndexOf("A");      // Location of 'A' -> index 6
+string lastName = name.Substring(charPos); // ژ index 6 تا دووماهیێ
+Console.WriteLine(lastName);          // Outputs "Ahmed"</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l4-s4">
+        <h3><span>٤. پیتێن تایبەت و هێمایێن هەلاتنێ (Escape Characters)</span><span class="slide-tag">Slides 9 - 11</span></h3>
+        <p>ئەگەر د ناڤ جوت-کۆتێشنێ دا جوت-کۆتێشنەکا دی بنڤیسی وەکی <span class="inline-code">"Welcome to "Shekhan" city."</span> دێ خەلەتی دەرکەڤیت. چارەسەر بکارئینانا <b>Backslash (<span class="inline-code">\</span>)</b> یە:</p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>کۆد (Code)</th><th>ئەنجام (Result)</th><th>وەسف (Description)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ltr-cell">\'</td><td class="ltr-cell">'</td><td>Single quote</td></tr>
+              <tr><td class="ltr-cell">\"</td><td class="ltr-cell">"</td><td>Double quote</td></tr>
+              <tr><td class="ltr-cell">\\</td><td class="ltr-cell">\</td><td>Backslash</td></tr>
+              <tr><td class="ltr-cell">\n</td><td>New Line</td><td>ڕێزا نوو</td></tr>
+              <tr><td class="ltr-cell">\t</td><td>Tab</td><td>بۆشاییەکا درێژ (Tab)</td></tr>
               <tr><td class="ltr-cell">\b</td><td>Backspace</td><td>پیتا بەری خۆ ژێ دبەت</td></tr>
             </tbody>
           </table>
         </div>
         <div class="code-wrapper">
-          <div class="code-header"><span>Escape Characters Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>Console.WriteLine("Welcome to \"Shekhan\" city.");
-Console.WriteLine("It\'s alright.");
-Console.WriteLine("The character \\ is called backslash.");
-Console.WriteLine("Hello\nWorld!");
-Console.WriteLine("Hel\blo World!"); // پیتا دووەم یا l ژێ دچیت -> Helo World!
-Console.WriteLine("Hello\tWorld!");</pre>
-        </div>
+          <div class="code-header"><span>Escape Characters All Examples (Slides 10 &amp; 11)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 10
+string txt1 = "Welcome to \"Shekhan\" city.";
+string txt2 = "It\'s alright.";
+string txt3 = "The character \\ is called backslash.";
+Console.WriteLine(txt1);
+Console.WriteLine(txt2);
+Console.WriteLine(txt3);
 
+// Slide 11
+string s1 = "Hello\nWorld!";
+string s2 = "Hel\blo World!";
+string s3 = "Hello\tWorld!";
+Console.WriteLine(s1);
+Console.WriteLine(s2);
+Console.WriteLine(s3);</pre>
+          <div class="output-box"><span class="output-label">Result (Slides 10 &amp; 11)</span>Welcome to "Shekhan" city.
+It's alright.
+The character \ is called backslash.
+Hello
+World!
+Helo World!
+Hello   World!</div>
+        </div>
+      </div>
+
+      <div class="card" id="l4-s5">
+        <h3><span>٥. شیکارکرنا ئەرکێ مالێ (Home Work - Slide 12)</span><span class="slide-tag">Slide 12</span></h3>
         <div class="hw-box">
-          <h4>💡 شیکارکرنا ئەرکێ مالێ (Homework - Slide 12):</h4>
-          <p><b>پرسیار:</b> پرۆگرامەکێ ب C# بنڤیسە کو <b>دووماهیک پیت (last character)</b> ژ هەر تێکستەکێ بکارهێنەر داخڵ دکەت چاپ بکەت.</p>
+          <h4>💡 پرسیارا مامۆستای: Write a program using C# to print the last character from any input string</h4>
           <div class="code-wrapper">
-            <div class="code-header"><span>HW Solution: Last Character</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>Console.Write("Enter any string: ");
-string text = Console.ReadLine();
-char lastChar = text[text.Length - 1];
-Console.WriteLine("The last character is: " + lastChar);</pre>
+            <div class="code-header"><span>Complete Solution for HW (Slide 12)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>Console.Write("Enter any text: ");
+string input = Console.ReadLine();
+
+if (input.Length &gt; 0)
+{
+    char lastChar = input[input.Length - 1];
+    Console.WriteLine("The last character is: " + lastChar);
+}
+else
+{
+    Console.WriteLine("The string is empty!");
+}</pre>
           </div>
-          <p style="font-size:0.88rem; color:#cbd5e1;">ڕوونکرن: چونکی ژماردنا پیتان ژ 0 دەست پێ دکەت، دووماهیک پیت هەردەم ل شوێنێ <span class="inline-code">Length - 1</span> یە.</p>
+          <div class="trace-grid">
+            <div class="trace-step">
+              <strong>هەنگاڤ ١:</strong>
+              بکارهێنەر تێکستەکێ داخڵ دکەت، بۆ نموونە <span class="inline-code">"Akre"</span>.
+            </div>
+            <div class="trace-step">
+              <strong>هەنگاڤ ٢:</strong>
+              <span class="inline-code">input.Length</span> دبیتە <span class="inline-code">4</span> (پیتێن A, k, r, e ل شوێنێن 0, 1, 2, 3 نە).
+            </div>
+            <div class="trace-step">
+              <strong>هەنگاڤ ٣:</strong>
+              دووماهیک شوێن بریتییە ژ <span class="inline-code">4 - 1 = 3</span>، لەورا <span class="inline-code">input[3]</span> پیتا <span class="inline-code">'e'</span> چاپ دکەت.
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- QUIZ 4 -->
       <div class="quiz-section" id="quiz-4">
         <div class="quiz-header">
-          <h3>📝 تاقیکرنا لێکچەر ٤ (١٠ پرسیار ب ئینگلیزی)</h3>
-          <span class="score-pill" id="score-4">نمرە: 0 / 10</span>
+          <h3>📝 تاقیکرن و پرسیارێن حەلکرنێ — لێکچەر ٤ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <div class="quiz-controls">
+            <span class="score-pill" id="score-4">نمرە: 0 / 10</span>
+            <button class="reset-btn" onclick="resetQuiz(4)">دووبارە دەستپێکرن ↻</button>
+          </div>
         </div>
         <div id="quiz-container-4"></div>
       </div>
+
+      <div class="lec-nav-footer">
+        <button class="nav-step-btn" onclick="switchToLecture(3)">➡ لێکچەر ٣</button>
+        <button class="nav-step-btn" onclick="switchToLecture(5)">لێکچەر ٥ ⬅</button>
+      </div>
     </section>
 
-    <!-- ==================== LECTURE 5 ==================== -->
+    <!-- ========================================================= -->
+    <!-- LECTURE 5: CONDITIONS, TERNARY, NESTED IF, SWITCH         -->
+    <!-- ========================================================= -->
     <section id="lec-5" class="lecture-section">
       <div class="lecture-hero">
-        <h2>لێکچەر ٥: ڕستێن مەرجی و بڕیاردان (C# Conditions: if, else, Ternary, Switch)</h2>
-        <p>د ڤی لێکچەریدا دێ فێربی چەوا کۆدێ خۆ بکەیە خۆدان بڕیار ل دویڤ مەرجان بکارئینانا <span class="inline-code">if</span>، <span class="inline-code">else if</span>، <span class="inline-code">Ternary</span>، و <span class="inline-code">switch</span>.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">PDF 5 (17 Slides)</span>
+          <span class="meta-chip">مامۆستا: Kazheen Ismael Taher</span>
+          <span class="meta-chip">١٠ پرسیارێن حەلکرنێ</span>
+        </div>
+        <h2>لێکچەر ٥: ڕستێن مەرجی (if، else، else if، Ternary، Nested if، Switch)</h2>
+        <p>د ڤی لێکچەریدا هەمی شێوازێن بڕیاردانێ د C# دا، یاسایێن کێلۆنێن <span class="inline-code">{ }</span>، یاسایا پەیڤەندیا <span class="inline-code">else</span> د <span class="inline-code">Nested if</span> دا، ئۆپەرەیتەرێ سێیانی <span class="inline-code">?:</span>، و <span class="inline-code">switch-case</span> ب <span class="inline-code">break</span> و <span class="inline-code">default</span> هاتینە شڕۆڤەکرن.</p>
       </div>
 
-      <div class="card">
-        <h3>١. ڕستێن if، else، و else if</h3>
-        <ul>
-          <li><span class="inline-code">if</span>: بلۆکێ کۆدی جێبەجێ دکەت ئەگەر مەرج <span class="inline-code">true</span> بیت. (هەردەم ب پیتێن بچووک <span class="inline-code">if</span> بنڤیسە؛ <span class="inline-code">If</span> یان <span class="inline-code">IF</span> خەلەتییە!).</li>
-          <li>ئەگەر تەنێ <b>ئێک ڕێز</b> ل بن <span class="inline-code">if</span> هەبیت، پێتڤی ب <span class="inline-code">{ }</span> ناکەت، بەلێ بۆ زێدەتر ژ ئێک ڕێز دڤێت <span class="inline-code">{ }</span> دابنێی.</li>
-          <li><span class="inline-code">else</span>: جێبەجێ دبیت ئەگەر مەرجێ <span class="inline-code">if</span> <span class="inline-code">false</span> بیت.</li>
-          <li><span class="inline-code">else if</span>: بۆ تاقیکرنا مەرجەکێ نوو ئەگەر مەرجێ ئێکێ <span class="inline-code">false</span> بیت.</li>
-        </ul>
+      <div class="toc-bar">
+        <span class="toc-label">ناڤەرۆکا لێکچەر ٥:</span>
+        <a href="#l5-s1" class="toc-link">١. مەرجێن لۆژیکی و if</a>
+        <a href="#l5-s2" class="toc-link">٢. else و else if</a>
+        <a href="#l5-s3" class="toc-link">٣. Ternary Operator</a>
+        <a href="#l5-s4" class="toc-link">٤. Nested if</a>
+        <a href="#l5-s5" class="toc-link">٥. Switch Case</a>
+        <a href="#quiz-5" class="toc-link">📝 پرسیارێن حەلکرنێ</a>
+      </div>
+
+      <div class="card" id="l5-s1">
+        <h3><span>١. مەرجێن ماتماتیکی و ڕستا if (تاک ڕێز و چەند ڕێز)</span><span class="slide-tag">Slides 2 - 5</span></h3>
+        <p>مەرجێن C# بریتینە ژ: <span class="inline-code">a &lt; b</span>، <span class="inline-code">a &lt;= b</span>، <span class="inline-code">a &gt; b</span>، <span class="inline-code">a &gt;= b</span>، <span class="inline-code">a == b</span>، <span class="inline-code">a != b</span>.</p>
+        <div class="note-box">
+          <b>ئاگەهداری (Slide 4):</b> پەیڤا <span class="inline-code">if</span> دڤێت هەردەم ب پیتێن بچووک بیت! نڤیسینا <span class="inline-code">If</span> یان <span class="inline-code">IF</span> دێ خەلەتیێ چێکەت.
+        </div>
         <div class="code-wrapper">
-          <div class="code-header"><span>if / else if / else Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>int i = 50, j = 70;
+          <div class="code-header"><span>Single-line vs Multi-line if (Slides 4 &amp; 5)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 4:
+if (20 &gt; 18) {
+    Console.WriteLine("20 is greater than 18");
+}
+
+// Slide 5 - Single line statement (تەنێ ڕێزا ئێکێ د ناڤ مەرجێ دا یە):
+int x = 10, y = 5;
+if (x &gt; y)
+    Console.WriteLine("x is greater than y");
+Console.WriteLine("Single line statement example"); // ئەڤە هەردەم چاپ دبیت!
+
+// Slide 5 - Multiple lines statements (ب کێلۆنێن { } هەردوو ڕێز د ناڤ مەرجێ دا نە):
+if (x &gt; y) {
+    Console.WriteLine("x is greater than y");
+    Console.WriteLine("The value of x is:" + x);
+}
+Console.WriteLine("Multi line statements example");</pre>
+        </div>
+      </div>
+
+      <div class="card" id="l5-s2">
+        <h3><span>٢. ڕستێن else و else if</span><span class="slide-tag">Slides 6 - 9</span></h3>
+        <div class="code-wrapper">
+          <div class="code-header"><span>else &amp; else if Examples (Slides 7 &amp; 9)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 7: else statement
+int csharp = 70;
+if (csharp &gt;= 50)
+{
+    Console.WriteLine("Congratulations, you passed");
+}
+else
+{
+    Console.WriteLine("Sorry, you failed");
+} // Output: Congratulations, you passed
+
+// Slide 9: else if statement
+int i = 50, j = 70;
 if (i &gt; j)
 {
     Console.WriteLine("i is greater than j");
@@ -1097,23 +1859,29 @@ else if (i &lt; j)
 else
 {
     Console.WriteLine("i is equal to j");
-}</pre>
-          <div class="output-box"><span class="output-label">Output</span>j is greater than i</div>
+} // Output: j is greater than i</pre>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٢. ئۆپەرەیتەرێ سێیانی (Ternary Operator ?:) و Nested if</h3>
-        <p><b>Ternary Operator</b> کورتکرنا <span class="inline-code">if...else</span> د ئێک ڕێزێ دا:</p>
+      <div class="card" id="l5-s3">
+        <h3><span>٣. ئۆپەرەیتەرێ سێیانی (Ternary Operator)</span><span class="slide-tag">Slide 10</span></h3>
+        <p>ڕێسا: <span class="inline-code">variable = (condition) ? expressionTrue : expressionFalse;</span></p>
         <div class="code-wrapper">
-          <div class="code-header"><span>Ternary Operator &amp; Nested if</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>// Ternary Operator
-int csharp = 70;
+          <div class="code-header"><span>Solving Exam Pass/Fail with Ternary (Slide 10)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int csharp = 70;
 string result = (csharp &gt;= 50) ? "Congratulations, you passed" : "Sorry, you failed";
-Console.WriteLine(result);
+Console.WriteLine(result);</pre>
+          <div class="output-box"><span class="output-label">Output</span>Congratulations, you passed</div>
+        </div>
+      </div>
 
-// Nested if (if د ناڤ if یان else دا)
-int first = 50, second = 70;
+      <div class="card" id="l5-s4">
+        <h3><span>٤. ڕستا Nested if (مەرج د ناڤ مەرجیدا)</span><span class="slide-tag">Slides 11 - 12</span></h3>
+        <p>دشێین <span class="inline-code">if</span> و <span class="inline-code">if-else</span> د ناڤ <span class="inline-code">if</span> یان <span class="inline-code">else</span>ـەکا دیدا بکاربینین. <b>یاسا:</b> هەر <span class="inline-code">else</span>ـەک سەر ب نێزیکترین <span class="inline-code">if</span> یا بەری خۆ یە.</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Nested if Example (Slide 12)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int first = 50;
+int second = 70;
 if (first == second)
 {
     Console.WriteLine("The two numbers are equal");
@@ -1129,24 +1897,34 @@ else
         Console.WriteLine("The second number is greater");
     }
 }</pre>
-        </div>
-        <div class="tip-box">
-          <b>تێبینی بۆ Nested if:</b> هەر <span class="inline-code">else</span>ـەک سەر ب نێزیکترین <span class="inline-code">if</span> یا بەری خۆ یە.
+          <div class="output-box"><span class="output-label">Output</span>The second number is greater</div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٣. ڕستا Switch Case</h3>
-        <p>ب کار دهێت بۆ هەلبژارتنا ئێک ژ چەندین بلۆکێن کۆدی ل دویڤ بهایێ گۆڕاوەکێ:</p>
+      <div class="card" id="l5-s5">
+        <h3><span>٥. ڕستا Switch، پەیڤا break و default</span><span class="slide-tag">Slides 13 - 16</span></h3>
         <ul>
-          <li><span class="inline-code">break</span>: کۆدی ژ ناڤ <span class="inline-code">switch</span> دەرئێخیت پاشی کو ئێک ژ <span class="inline-code">case</span>ـان گونجیا.</li>
-          <li><span class="inline-code">default</span>: ئارەزوومەندانەیە؛ جێبەجێ دبیت ئەگەر چ <span class="inline-code">case</span>ـەک نەگونجیت.</li>
+          <li><span class="inline-code">switch(expression)</span>: بهایێ دەربڕینێ د گەل هەر <span class="inline-code">case</span>ـەکێ دهێتە بەراوردکرن.</li>
+          <li><span class="inline-code">break</span>: دەمێ C# دگەهیتە <span class="inline-code">break</span>، ژ بلۆکێ <span class="inline-code">switch</span> دەردکەڤیت و پشکنینا کەیسێن دی دڕاوەستینیت.</li>
+          <li><span class="inline-code">default</span>: ئارەزوومەندانەیە؛ کۆدێ ناڤ وێ کار دکەت ئەگەر چ <span class="inline-code">case</span>ـەک نەگونجیت.</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>Switch Statement Example</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>int day = 4;
-switch (day)
-{
+          <div class="code-header"><span>Switch Examples (Slides 14 &amp; 16)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 14: Days of Week
+int day = 6;
+switch (day) {
+    case 1: Console.WriteLine("Saturday"); break;
+    case 2: Console.WriteLine("Sunday"); break;
+    case 3: Console.WriteLine("Monday"); break;
+    case 4: Console.WriteLine("Tuesday"); break;
+    case 5: Console.WriteLine("Wednesday"); break;
+    case 6: Console.WriteLine("Thursday"); break;
+    case 7: Console.WriteLine("Friday"); break;
+} // Outputs "Thursday"
+
+// Slide 16: default keyword
+int day2 = 4;
+switch (day2) {
     case 6:
         Console.WriteLine("Today is Thursday.");
         break;
@@ -1156,105 +1934,157 @@ switch (day)
     default:
         Console.WriteLine("Looking forward to the Weekend.");
         break;
-}</pre>
-          <div class="output-box"><span class="output-label">Output</span>Looking forward to the Weekend.</div>
+} // Outputs "Looking forward to the Weekend."</pre>
         </div>
       </div>
 
       <!-- QUIZ 5 -->
       <div class="quiz-section" id="quiz-5">
         <div class="quiz-header">
-          <h3>📝 تاقیکرنا لێکچەر ٥ (١٠ پرسیار ب ئینگلیزی)</h3>
-          <span class="score-pill" id="score-5">نمرە: 0 / 10</span>
+          <h3>📝 تاقیکرن و پرسیارێن حەلکرنێ — لێکچەر ٥ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <div class="quiz-controls">
+            <span class="score-pill" id="score-5">نمرە: 0 / 10</span>
+            <button class="reset-btn" onclick="resetQuiz(5)">دووبارە دەستپێکرن ↻</button>
+          </div>
         </div>
         <div id="quiz-container-5"></div>
       </div>
+
+      <div class="lec-nav-footer">
+        <button class="nav-step-btn" onclick="switchToLecture(4)">➡ لێکچەر ٤</button>
+        <button class="nav-step-btn" onclick="switchToLecture(6)">لێکچەر ٦ ⬅</button>
+      </div>
     </section>
 
-    <!-- ==================== LECTURE 6 ==================== -->
+    <!-- ========================================================= -->
+    <!-- LECTURE 6: LOOPS (FOR, WHILE, DO/WHILE, FOREACH, NESTED)  -->
+    <!-- ========================================================= -->
     <section id="lec-6" class="lecture-section">
       <div class="lecture-hero">
-        <h2>لێکچەر ٦: لووپ و دووبارەبوون (C# Loops: for, while, do/while, foreach, Nested)</h2>
-        <p>د ڤی لێکچەریدا دێ فێربی چەوا کۆدەکێ چەند جاران دووبارە بکەی ب هەر چوار جۆرێن لووپان و لووپێن د ناڤ ئێک دا (Nested Loops).</p>
+        <div class="hero-meta">
+          <span class="meta-chip">PDF 6 (15 Slides)</span>
+          <span class="meta-chip">مامۆستا: Kazheen Ismael Taher</span>
+          <span class="meta-chip">١٠ پرسیارێن حەلکرنێ + شیکارکرنا HW</span>
+        </div>
+        <h2>لێکچەر ٦: لووپ و دووبارەبوون (For, While, Do/While, Foreach, Nested Loops)</h2>
+        <p>د ڤی لێکچەریدا هەمی نموونێن <span class="inline-code">for</span> (ژماردن، ژمارێن جووت، فاکتۆریال، ستێر، کۆمکرن، توانا <span class="inline-code">N^M</span> ب تڕەیسکرن)، <span class="inline-code">while</span>، <span class="inline-code">do/while</span>، <span class="inline-code">foreach</span>، <span class="inline-code">Nested Loops</span>، و شیکارکرنا ئەرکێ مالێ (سێگۆشا ستێران) هەنە.</p>
       </div>
 
-      <div class="card">
-        <h3>١. لووپ چییە؟ و لووپا For</h3>
-        <p>لووپ ڕستەیەکا کۆنتڕۆلێ یە کو ڕێکێ ددەت بلۆکەکێ کۆدی چەند جاران بهێتە دووبارەکرن. ئەگەر لووپ چ جاران نەڕاوەستیت، دبێژنێ <b>Infinite Loop</b>.</p>
-        <p><b>لووپا <span class="inline-code">for</span>:</b> دەمێ ئەم ب دروستی دزانین چەند جاران دڤێت لووپ بزڤڕیت:</p>
-        <ul>
-          <li><b>Statement 1:</b> دەستپێکرن (Initialization) — تەنێ ئێک جار بەری لووپێ کار دکەت.</li>
-          <li><b>Statement 2:</b> مەرج (Condition) — هەتا ڕاست بیت لووپ دێ بەردەوام بیت.</li>
-          <li><b>Statement 3:</b> گۆهارین (Update) — پشتی هەر جارەکێ کار دکەت.</li>
-        </ul>
-        <div class="code-wrapper">
-          <div class="code-header"><span>For Loop Examples (Factorial &amp; Power N^M)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>// نموونا ٣: هەژمارتنا فاکتۆریال !n (بۆ n=5)
-int factorial = 1, n = 5;
-for (int i = 1; i &lt;= n; i++)
-{
-    factorial *= i;
-}
-Console.WriteLine(factorial); // 120
+      <div class="toc-bar">
+        <span class="toc-label">ناڤەرۆکا لێکچەر ٦:</span>
+        <a href="#l6-s1" class="toc-link">١. لووپ چییە و For Loop</a>
+        <a href="#l6-s2" class="toc-link">٢. هەمی ٦ نموونێن For Loop</a>
+        <a href="#l6-s3" class="toc-link">٣. While و Do/While</a>
+        <a href="#l6-s4" class="toc-link">٤. Foreach و Nested Loops</a>
+        <a href="#l6-s5" class="toc-link">٥. شیکارکرنا HW (سێگۆشا ستێران)</a>
+        <a href="#quiz-6" class="toc-link">📝 پرسیارێن حەلکرنێ</a>
+      </div>
 
-// نموونا ٦: هەژمارتنا N^M (بۆ نموونە 2^3)
-int baseNum = 2, m = 3, result = 1;
+      <div class="card" id="l6-s1">
+        <h3><span>١. لووپ چییە و ڕێسایێ For Loop</span><span class="slide-tag">Slides 2 - 4</span></h3>
+        <ul>
+          <li>لووپ ڕستەیەکا کۆنتڕۆلێ یە کو ڕێکێ ددەت بلۆکەکێ کۆدی چەند جاران بهێتە دووبارەکرن: ژمارەکا دیارکری، یان هەتا مەرجەک ڕاست بیت، یان بۆ هەر ئەندامەکێ کۆمەڵەیەکێ.</li>
+          <li><b>Infinite Loop:</b> ئەو لووپە کو چ جاران نەڕاوەستیت.</li>
+          <li><b>For Loop (<span class="inline-code">for (statement 1; statement 2; statement 3)</span>):</b> دەمێ ب دروستی دزانین چەند جاران دڤێت لووپ بزڤڕیت:
+            <ul>
+              <li><b>Statement 1:</b> تەنێ ئێک جار بەری جێبەجێکرنا بلۆکێ کۆدی کار دکەت (Initialization).</li>
+              <li><b>Statement 2:</b> مەرجێ جێبەجێکرنا بلۆکێ کۆدی دیار دکەت (Condition).</li>
+              <li><b>Statement 3:</b> هەر جار پشتی جێبەجێکرنا بلۆکێ کۆدی کار دکەت (Increment/Decrement).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" id="l6-s2">
+        <h3><span>٢. هەمی ٦ نموونێن For Loop د سلایدان دا</span><span class="slide-tag">Slides 5 - 7</span></h3>
+        <div class="code-wrapper">
+          <div class="code-header"><span>For Loop Examples 1 to 5 (Slides 5 &amp; 6)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Example 1: ژ 0 تا 4
+for (int i = 0; i &lt; 5; i++) { Console.WriteLine(i); } // 0, 1, 2, 3, 4
+
+// Example 2: ژمارێن جووت ژ 0 تا 10
+for (int i = 0; i &lt;= 10; i = i + 2) { Console.Write(i + ", "); } // 0, 2, 4, 6, 8, 10,
+
+// Example 3: Calculate n! (Factorial of 5)
+int factorial = 1; int n = 5;
+for (int i = 1; i &lt;= n; i++) { factorial *= i; }
+Console.Write(factorial); // 120
+
+// Example 4: (تێبینی: i ژ 5 تا 0 شەش جاران دزڤڕیت، ئەگەر چی سلاید 5 ستێران دیار دکەت)
+for (int i = 5; i &gt;= 0; i--) { Console.Write(" * "); }
+
+// Example 5: Sum from 1 to 5
+int sum = 0;
+for (int i = 1; i &lt;= 5; i++) { sum = sum + i; }
+Console.Write("The sum is = " + sum); // The sum is = 15</pre>
+        </div>
+
+        <h4>نموونا ٦: هەژمارتنا توانا N^M ل گەل هەنگاڤێن تڕەیسکرنێ (Slide 7)</h4>
+        <div class="code-wrapper">
+          <div class="code-header"><span>Example 6: Calculating N^M (Slide 7)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>int n = int.Parse(Console.ReadLine()); // Input: 2
+int m = int.Parse(Console.ReadLine()); // Input: 3
+int result = 1;
 for (int i = 0; i &lt; m; i++)
 {
-    result *= baseNum;
+    result *= n;
 }
-Console.WriteLine("The result is = " + result); // 8</pre>
-        </div>
-        <div class="note-box">
-          <b>تێبینی ل سەر نموونا ٤ و ١٣ یا سلایدان:</b><br>
-          د سلایدا ٦ دا: <span class="inline-code">for (int i = 5; i &gt;= 0; i--)</span> د ڕاستیدا <b>٦ جاران</b> دزڤڕیت (5, 4, 3, 2, 1, 0)، ئەگەر چی ل سلایدێ ٥ ستێر هاتینە نڤیسین.<br>
-          د سلایدا ١٣ دا: <span class="inline-code">i &lt; 5</span> و <span class="inline-code">j &lt; 5</span> پێنج ڕێز و پێنج ستوونان (5×5) چاپ دکەت.
+Console.Write("The result is = " + result);</pre>
+          <div class="output-box"><span class="output-label">Loop Steps Trace (for n=2, m=3)</span>i = 0 -&gt; result = 1 * 2 = 2
+i = 1 -&gt; result = 2 * 2 = 4
+i = 2 -&gt; result = 4 * 2 = 8
+i = 3 -&gt; 3 is not less than m(3) -&gt; terminate loop
+Output: The result is = 8</div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>٢. لووپا While و Do/While</h3>
+      <div class="card" id="l6-s3">
+        <h3><span>٣. لووپێن While و Do/While</span><span class="slide-tag">Slides 8 - 11</span></h3>
         <ul>
-          <li><span class="inline-code">while</span>: بەری هەر جارەکێ مەرجی تاقی دکەت؛ ئەگەر ل دەستپێکێ <span class="inline-code">false</span> بیت، چ جاران کار ناکەت.</li>
-          <li><span class="inline-code">do/while</span>: پێشێ کۆدی <b>ئێک جار</b> جێبەجێ دکەت و پاشان مەرجی تاقی دکەت! ئانکو <b>هەردەم ب کێمی ئێک جار کار دکەت</b> خۆ ئەگەر مەرج هەر ژ دەستپێکێ خەلەت ژی بیت (ل بیر نەکە ل دووماهیا <span class="inline-code">while(condition);</span> خاڵ-کۆما هەیە).</li>
+          <li><b>while (condition):</b> هەتا مەرج <span class="inline-code">True</span> بیت بلۆکێ کۆدی دووبارە دکەت.</li>
+          <li><b>do { ... } while (condition);:</b> پێشێ بلۆکێ کۆدی <b>ئێک جار</b> جێبەجێ دکەت بەری پشکنینا مەرجی؛ لەورا هەردەم ب کێمی ئێک جار کار دکەت خۆ ئەگەر مەرج هەر ژ دەستپێکێ <span class="inline-code">false</span> ژی بیت!</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>While &amp; Do/While Examples</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
-<pre>// While: کۆمکرنا ژماران ژ 1 تا 5
-int i = 1, sum = 0;
+          <div class="code-header"><span>While &amp; Do/While Examples (Slides 9 &amp; 11)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+<pre>// Slide 9: While Loop (Sum 1 to 5)
+int i = 0;
+int sum = 0;
 while (i &lt;= 5)
 {
     sum = sum + i;
     i++;
 }
-Console.WriteLine("The sum is: " + sum); // 15
+Console.WriteLine("The sum is: " + sum); // The sum is: 15
 
-// Do/While: چاپکرنا 0 تا 9
+// Slide 11: Do/While Loop (0 to 9)
 int k = 0;
 do
 {
     Console.WriteLine(k);
     k++;
-} while (k &lt; 10);</pre>
+} while (k &lt; 10); // دڤێت خاڵ-کۆما ل دووماهیێ هەبیت</pre>
+        </div>
+        <div class="note-box">
+          <b>تێبینی ل سەر سلایدا ١١:</b> د وێنێ سلایدێ دا ب خەلەتی ژمارە <span class="inline-code">5</span> ژ ئەنجامێ دەستنڤیسی کێم بوو (0,1,2,3,4,6,7,8,9)، بەلێ کۆد ب دروستی ژ <b>0 تا 9</b> چاپ دکەت و ل دووماهیا <span class="inline-code">while (k &lt; 10);</span> پێتڤی ب <span class="inline-code">;</span> هەیە.
         </div>
       </div>
 
-      <div class="card">
-        <h3>٣. لووپا Foreach و Nested Loops</h3>
+      <div class="card" id="l6-s4">
+        <h3><span>٤. لووپا Foreach و لووپێن تێکهەل (Nested Loops)</span><span class="slide-tag">Slides 12 - 13</span></h3>
         <ul>
-          <li><span class="inline-code">foreach</span>: ب تایبەت بۆ زڤڕین د ناڤ هەمی ئەندامێن ئارەیەکێ (Array) یان کۆمەڵەیەکێ دا دهێتە بکارئینان.</li>
-          <li><b>Nested Loop:</b> لووپەک د ناڤ لووپەکا دیدا (لووپا دەرڤە بۆ ڕێزان و لووپا ناڤێ بۆ ستوونان).</li>
+          <li><span class="inline-code">foreach (type variableName in arrayName)</span>: تایبەت ب کار دهێت بۆ گەڕیان د ناڤ هەمی ئەندامێن ئارەیەکێ (Array) دا.</li>
+          <li><b>Nested Loop:</b> لووپەک د ناڤ لووپەکا دیدا. بۆ هەر جارەکا لووپا دەرڤە، لووپا ناڤێ هەمی زڤڕینێن خۆ تەمام دکەت!</li>
         </ul>
         <div class="code-wrapper">
-          <div class="code-header"><span>Foreach &amp; Nested Loop</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+          <div class="code-header"><span>Foreach &amp; Nested Loop (Slides 12 &amp; 13)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
 <pre>// Foreach Example
-string[] cars = { "BMW", "Ford", "Mazda" };
-foreach (string c in cars)
+int[] nums = { 10, 20, 30, 40 };
+foreach (int num in nums)
 {
-    Console.WriteLine(c);
+    Console.WriteLine(num);
 }
 
-// Nested Loop: چوارگۆشەیێ 5x5 ژ ستێران
+// Slide 13: Nested Loop (5 rows x 5 stars)
 for (int i = 0; i &lt; 5; i++)
 {
     for (int j = 0; j &lt; 5; j++)
@@ -1263,13 +2093,20 @@ for (int i = 0; i &lt; 5; i++)
     }
     Console.WriteLine("");
 }</pre>
+          <div class="output-box"><span class="output-label">Actual Output of 5x5 Nested Loop (Slide 13 image had 6 stars typo)</span> *  *  *  *  * 
+ *  *  *  *  * 
+ *  *  *  *  * 
+ *  *  *  *  * 
+ *  *  *  *  * </div>
         </div>
+      </div>
 
+      <div class="card" id="l6-s5">
+        <h3><span>٥. شیکارکرنا ئەرکێ مالێ (HW - Slide 14): سێگۆشا ستێران</span><span class="slide-tag">Slide 14</span></h3>
         <div class="hw-box">
-          <h4>💡 شیکارکرنا ئەرکێ مالێ (Homework - Slide 14):</h4>
-          <p><b>پرسیار:</b> بکارئینانا <span class="inline-code">nested for loops</span> ئەڤێ سێگۆشا ستێران چاپ بکە (* تا 5 ستێران):</p>
+          <h4>💡 پرسیارا مامۆستای: Use C# nested for loops to print the star triangle shape</h4>
           <div class="code-wrapper">
-            <div class="code-header"><span>HW Solution: Star Triangle</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
+            <div class="code-header"><span>Complete HW Solution (Slide 14)</span><button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div>
 <pre>for (int i = 1; i &lt;= 5; i++)
 {
     for (int j = 1; j &lt;= i; j++)
@@ -1284,539 +2121,1100 @@ for (int i = 0; i &lt; 5; i++)
 * * * * 
 * * * * * </div>
           </div>
-          <p style="font-size:0.88rem; color:#cbd5e1;">ڕوونکرن: ل ڕێزا ١ێ (<span class="inline-code">i=1</span>) لووپا ناڤێ ١ جار دزڤڕیت، ل ڕێزا ٢ێ (<span class="inline-code">i=2</span>) ٢ جاران، تا ڕێزا ٥ێ!</p>
+          <div class="trace-grid">
+            <div class="trace-step"><strong>i = 1:</strong> لووپا ناڤێ <span class="inline-code">j</span> ژ 1 تا 1 دزڤڕیت -> 1 ستێر.</div>
+            <div class="trace-step"><strong>i = 2:</strong> لووپا ناڤێ <span class="inline-code">j</span> ژ 1 تا 2 دزڤڕیت -> 2 ستێر.</div>
+            <div class="trace-step"><strong>i = 3..5:</strong> ب هەمان شێوە 3، پاشی 4، پاشی 5 ستێران چاپ دکەت.</div>
+          </div>
         </div>
       </div>
 
       <!-- QUIZ 6 -->
       <div class="quiz-section" id="quiz-6">
         <div class="quiz-header">
-          <h3>📝 تاقیکرنا لێکچەر ٦ (١٠ پرسیار ب ئینگلیزی)</h3>
-          <span class="score-pill" id="score-6">نمرە: 0 / 10</span>
+          <h3>📝 تاقیکرن و پرسیارێن حەلکرنێ — لێکچەر ٦ (١٠ پرسیار ب ئینگلیزی)</h3>
+          <div class="quiz-controls">
+            <span class="score-pill" id="score-6">نمرە: 0 / 10</span>
+            <button class="reset-btn" onclick="resetQuiz(6)">دووبارە دەستپێکرن ↻</button>
+          </div>
         </div>
         <div id="quiz-container-6"></div>
+      </div>
+
+      <div class="lec-nav-footer">
+        <button class="nav-step-btn" onclick="switchToLecture(5)">➡ لێکچەر ٥</button>
+        <span>دووماهیا هەمی لێکچەران 🎉</span>
       </div>
     </section>
   </main>
 
   <footer>
-    هاتییە ئامادەکرن بۆ قوتابیێن زانکۆیا ئاکرێ بۆ زانستێن کرداری (AUAS) • کۆد ب تەمامی ل سەر موبایل و لاپتۆپێ کار دکەت 🚀
+    هاتییە ئامادەکرن ب تمامەتی بۆ قوتابیێن زانکۆیا ئاکرێ بۆ زانستێن کرداری (AUAS) • هەمی ٦ لێکچەر + ٦٠ پرسیارێن حەلکرنێ ب هەنگاڤان ڤە 🚀
   </footer>
 
   <script>
-    // Switch Lecture Tabs
+    const scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    const answered = { 1: new Set(), 2: new Set(), 3: new Set(), 4: new Set(), 5: new Set(), 6: new Set() };
+
     function openLecture(num, btn) {
       document.querySelectorAll('.lecture-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('lec-' + num).classList.add('active');
       btn.classList.add('active');
+      document.getElementById('globalSearch').value = '';
+      filterCards();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Copy Code Button
+    function switchToLecture(num) {
+      const btn = document.querySelector(`.tab-btn[data-lec="${num}"]`);
+      if (btn) openLecture(num, btn);
+    }
+
     function copyCode(btn) {
       const pre = btn.closest('.code-wrapper').querySelector('pre');
       navigator.clipboard.writeText(pre.innerText).then(() => {
         const old = btn.innerText;
         btn.innerText = 'کۆپی بوو ✓';
-        setTimeout(() => btn.innerText = old, 1500);
+        setTimeout(() => btn.innerText = old, 1400);
       });
     }
 
-    // All 60 Exam Questions (10 per Lecture)
+    function filterCards() {
+      const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+      const activeSec = document.querySelector('.lecture-section.active');
+      if (!activeSec) return;
+      activeSec.querySelectorAll('.card').forEach(card => {
+        const txt = card.innerText.toLowerCase();
+        card.style.display = (!q || txt.includes(q)) ? 'block' : 'none';
+      });
+    }
+
+    function updateGlobalScore() {
+      let total = 0;
+      for (let i = 1; i <= 6; i++) total += scores[i];
+      document.getElementById('totalScorePill').textContent = `کۆمێ نمران: ${total} / 60`;
+    }
+
+    // 60 DEEP PROBLEM-SOLVING EXAM QUESTIONS (10 PER LECTURE)
     const quizzes = {
       1: [
         {
-          q: "1. Where does execution always start in a C# program?",
-          opts: ["namespace", "using System", "Main() method", "class Program"],
-          ans: 2,
-          exp: "د C# دا، جێبەجێکرنا پرۆگرامی هەردەم ژ مێسۆدا Main() دەست پێ دکەت."
+          type: "Trace Output",
+          q: "Q1. Trace the following C# code carefully and determine the exact output:",
+          code: "int x = 10;\nint y = 5;\nx = x + y;\ny = x - y;\nx = x - y;\nConsole.WriteLine(x + \"-\" + y);",
+          opts: ["10-5", "5-10", "15-5", "5-15"],
+          ans: 1,
+          steps: [
+            "دەستپێک: x = 10 و y = 5.",
+            "x = 10 + 5 -> x دبیتە 15.",
+            "y = 15 - 5 -> y دبیتە 10.",
+            "x = 15 - 10 -> x دبیتە 5.",
+            "دووماهی: 5-10 چاپ دبیت (ئەڤە لێکگۆهارینا دوو ژمارانە بێ گۆڕاوێ سێیەم!)."
+          ],
+          exp: "بها یێن x و y هاتنە گۆهارین د ناڤ ئێک دا (Swap)، لەورا ئەنجام 5-10ـیە."
         },
         {
-          q: "2. Which statement is TRUE about C# syntax?",
+          type: "Trace Output",
+          q: "Q2. What will be printed on the console screen?",
+          code: "Console.Write(\"A\");\nConsole.WriteLine(\"B\");\nConsole.Write(\"C\");\nConsole.Write(\"D\");",
           opts: [
-            "C# is not case-sensitive",
-            "Every statement must end with a semicolon (;)",
-            "File name must match the class name like Java",
-            "Code does not need to be inside a class"
+            "AB on line 1, CD on line 2",
+            "A on line 1, B on line 2, CD on line 3",
+            "ABCD on one line",
+            "ABC on line 1, D on line 2"
+          ],
+          ans: 0,
+          steps: [
+            "Console.Write(\"A\") پیتا A چاپ دکەت و د هەمان ڕێزێ دا دمینیت.",
+            "Console.WriteLine(\"B\") پیتا B ل تەنشت A چاپ دکەت (AB) و دچیتە ڕێزا دووەم.",
+            "Console.Write(\"C\") و Console.Write(\"D\") پێکڤە CD ل سەر ڕێزا دووەم چاپ دکەن."
+          ],
+          exp: "ڕێزا ئێکێ AB و ڕێزا دووەم CD چاپ دبیت."
+        },
+        {
+          type: "Find the Error",
+          q: "Q3. Which line in the following code causes a compile-time error?",
+          code: "1: const int maxScore = 100;\n2: int current;\n3: current = maxScore;\n4: maxScore = 200;\n5: Console.WriteLine(current);",
+          opts: ["Line 2", "Line 3", "Line 4", "Line 5"],
+          ans: 2,
+          steps: [
+            "ڕێزا 1: نەگۆڕا maxScore ب بهایێ 100 هاتە ناساندن.",
+            "ڕێزا 2 و 3: current هاتە ناساندن و بهایێ 100 وەرگرت (دروستە).",
+            "ڕێزا 4: هەول ددەت بهایێ const بگۆهۆڕیت بۆ 200، ئەڤە قەدەغەیە!"
+          ],
+          exp: "نەگۆڕ (const) پشتی ناساندنێ ناهێتە گۆهارین، لەورا ڕێزا 4 خەلەتیێ ددەت."
+        },
+        {
+          type: "Find the Error",
+          q: "Q4. Identify why this C# snippet fails to compile:",
+          code: "int a;\nint b = 10;\nint sum = a + b;\nConsole.WriteLine(sum);",
+          opts: [
+            "sum cannot hold a + b",
+            "Local variable 'a' is unassigned before use",
+            "Console.WriteLine cannot print int",
+            "b must be const"
           ],
           ans: 1,
-          exp: "د C# دا هەمی ڕستە دڤێت ب خاڵ-کۆما (;) ب دووماهی بهێن، و C# هەستیارە بۆ پیتێن مەزن و بچووک."
-        },
-        {
-          q: "3. What is the difference between Console.WriteLine() and Console.Write()?",
-          opts: [
-            "WriteLine() prints on the same line",
-            "Write() moves the cursor to a new line",
-            "WriteLine() prints and moves to a new line, while Write() stays on the same line",
-            "There is no difference"
+          steps: [
+            "گۆڕاوێ a هاتییە ناساندن بەلێ چ بها نەهاتییە دانانێ.",
+            "د ڕێزا سێیەم دا دڤێت a + b هەژمار بکەت، بەلێ C# ڕێکێ نادەت گۆڕاوێ بێ بها بکاربینی."
           ],
-          ans: 2,
-          exp: "WriteLine() تێکستی چاپ دکەت و دچیتە ڕێزا نوو، بەلێ Write() ل هەمان ڕێزێ دمینیت."
+          exp: "هەر گۆڕاوەکێ د ناڤ مێسۆدێ دا دڤێت بها هەبیت بەری بکارئینانێ."
         },
         {
-          q: "4. What is the output of the following code?",
-          code: "int x = 5, y = 6, z = 50;\nConsole.WriteLine(x + y + z);",
-          opts: ["5650", "61", "Error", "x + y + z"],
+          type: "Trace Output",
+          q: "Q5. Trace the string concatenation vs arithmetic addition:",
+          code: "int a = 5, b = 10;\nstring s = \"Result: \";\nConsole.WriteLine(s + a + b);\nConsole.WriteLine(a + b + s);",
+          opts: [
+            "Result: 15 and 15Result: ",
+            "Result: 510 and 15Result: ",
+            "Result: 510 and 510Result: ",
+            "Result: 15 and 510Result: "
+          ],
           ans: 1,
-          exp: "چونکی هەر سێ گۆڕاو ژ جۆرێ intـن، نیشانا + وان کۆم دکەت: 5 + 6 + 50 = 61."
+          steps: [
+            "ل ڕێزا ئێکێ ژ چەپێ بۆ ڕاستێ: \"Result: \" + 5 دبیتە تێکست \"Result: 5\"، پاشی + 10 دبیتە \"Result: 510\".",
+            "ل ڕێزا دووەم ژ چەپێ بۆ ڕاستێ: 5 + 10 ژمارەنە و کۆم دبنە 15، پاشی + \"Result: \" دبیتە \"15Result: \"."
+          ],
+          exp: "ڕێزبەندا جێبەجێکرنێ ژ چەپێ بۆ ڕاستێ یە! تێکست ل چەپێ هەمی تشتێ پشتی خۆ دکەتە تێکست."
         },
         {
-          q: "5. What happens when you compile this code?",
-          code: "const int age = 25;\nage = 30;\nConsole.WriteLine(age);",
-          opts: ["Outputs 30", "Outputs 25", "Compile-time error", "Outputs 55"],
-          ans: 2,
-          exp: "گۆڕاوێ const (نەگۆڕ) بهایێ وێ پشتی ناساندنێ ناهێتە گۆهارین، لەورا Error ددەت."
-        },
-        {
-          q: "6. Which of the following is a VALID C# variable identifier?",
-          opts: ["2ndValue", "my var", "_totalVolume", "double"],
-          ans: 2,
-          exp: "ناڤێ گۆڕاوی نابیت ب ژمارە دەست پێ بکەت، نابیت space تێدا بیت، و نابیت پەیڤا پاراستی بیت؛ _totalVolume دروستە."
-        },
-        {
-          q: "7. How do you write a multi-line comment in C#?",
-          opts: ["// comment //", "/* comment */", "# comment #", "<!-- comment -->"],
+          type: "Find the Error",
+          q: "Q6. Which set of variable declarations is 100% VALID in C#?",
+          opts: [
+            "int 1num = 5; string _name = \"Ali\";",
+            "int num1 = 5; string @class = \"IT\";",
+            "double my var = 2.5; char c = 'A';",
+            "const int x; x = 10;"
+          ],
           ans: 1,
-          exp: "کۆمێنتا چەند ڕێزی ب /* دەست پێ دکەت و ب */ ب دووماهی دهێت."
+          steps: [
+            "A خەلەتە چونکی 1num ب ژمارە دەست پێ دکەت.",
+            "C خەلەتە چونکی my var بۆشایی تێدایە.",
+            "D خەلەتە چونکی const دڤێت ل هەمان ڕێزێ بها وەربگریت.",
+            "B دروستە: num1 دروستە و @class پێشگرێ @ ل پێش keyword بکارئینایە."
+          ],
+          exp: "ناسێنەرێن num1 و @class ب تەمامی ل گەل یاسایێن C# دگونجن."
         },
         {
-          q: "8. What will happen with the following code?",
-          code: "int age;\nint j = age;",
-          opts: ["j becomes 0", "j becomes null", "Compile-time error (unassigned local variable)", "Outputs age"],
+          type: "Trace Output",
+          q: "Q7. What does the following code print?",
+          code: "int x = 4;\n/*\nx = 10;\nConsole.WriteLine(x);\n*/\n// x = 20;\nConsole.WriteLine(x + 2);",
+          opts: ["12", "22", "6", "10"],
           ans: 2,
-          exp: "د C# دا، نابیت گۆڕاوێ ناڤ مێسۆدێ بکاربینی بەری بها بدەیێ، دێ Compile-time error دەرکەڤیت."
+          steps: [
+            "x = 4 دهێتە دانان.",
+            "ڕێزێن x = 10 و x = 20 د ناڤ کۆمێنتان دا نە، لەورا جێبەجێ نابن!",
+            "ل دووماهیێ x هەر 4ـە، کەواتە x + 2 = 6."
+          ],
+          exp: "هەر تشتێ د ناڤ // یان /* */ دا بیت کۆمپایلەر پێڤە دچیت و جێبەجێ ناکەت."
         },
         {
-          q: "9. How can you use a C# reserved keyword as an identifier?",
-          opts: ["Prefix it with $", "Prefix it with @", "Write it in uppercase", "It is completely impossible"],
+          type: "Problem Solving",
+          q: "Q8. Which code correctly swaps two string variables 'a' and 'b' using a third variable 'temp'?",
+          opts: [
+            "a = b; b = a;",
+            "temp = a; a = b; b = temp;",
+            "temp = a; b = temp; a = b;",
+            "a = temp; temp = b; b = a;"
+          ],
           ans: 1,
-          exp: "ئەگەر نیشانا @ ل پێش keyword دابنێی (وەکی @int)، دشێی وەک ناڤێ گۆڕاوی بکاربینی."
+          steps: [
+            "پێشێ بهایێ a د ناڤ temp دا دپارێزین (temp = a).",
+            "پاشان بهایێ b دئێخینە ناڤ a (a = b).",
+            "ل دووماهیێ بهایێ پاراستی ژ temp دئێخینە ناڤ b (b = temp)."
+          ],
+          exp: "ئەڤە ڕێکا ستانداردە بۆ گۆهارینا دوو گۆڕاوان ب کارئینانا گۆڕاوێ سێیەم.",
+          solCode: "string a = \"Hello\", b = \"World\";\nstring temp = a;\na = b;\nb = temp;\nConsole.WriteLine(a + \" \" + b); // World Hello"
         },
         {
-          q: "10. What is the output of:",
-          code: "string firstName = \"Salar\";\nstring lastName = \"Raman\";\nConsole.WriteLine(firstName + lastName);",
-          opts: ["Salar Raman", "SalarRaman", "firstNamelastName", "Error"],
+          type: "Problem Solving",
+          q: "Q9. What is the final value of 'total' after executing these statements?",
+          code: "int price = 15;\nint qty = 3;\nint total = price * qty;\nprice = 20;\nConsole.WriteLine(total);",
+          opts: ["60", "45", "18", "20"],
           ans: 1,
-          exp: "بێی دانانا بۆشایی د ناڤبەرا وان دا، هەردوو تێکست پێکڤە دبنە SalarRaman."
+          steps: [
+            "total = 15 * 3 = 45.",
+            "گۆهارینا price بۆ 20 پشتی هەژمارتنا total چ کاریگەریێ ل سەر total ناکەت."
+          ],
+          exp: "بهایێ total ل دەمێ هەژمارتنێ 45 وەرگرت، و پاشان نەهاتە نویکرن."
+        },
+        {
+          type: "Find the Error",
+          q: "Q10. Why will this code fail to compile in C#?",
+          code: "char grade = \"A\";\nstring city = 'Akre';",
+          opts: [
+            "char uses single quotes ('A') and string uses double quotes (\"Akre\")",
+            "grade and city must be int",
+            "Akre is too short for string",
+            "Both need const keyword"
+          ],
+          ans: 0,
+          steps: [
+            "د C# دا، جۆرێ char هەردەم تاک-کۆتێشن 'A' دڤێت.",
+            "جۆرێ string هەردەم جوت-کۆتێشن \"Akre\" دڤێت."
+          ],
+          exp: "کۆتێشنێن char و string هاتبونە بەروڤاژیکرن."
         }
       ],
       2: [
         {
-          q: "1. Which data type is recommended for financial and monetary calculations?",
-          opts: ["float", "double", "decimal", "long"],
-          ans: 2,
-          exp: "جۆرێ decimal (128-bit) ب تایبەت بۆ کارێن دارایی و پارەی دهێتە بکارئینان."
-        },
-        {
-          q: "2. What is the default value of a bool variable in C#?",
-          opts: ["true", "false", "0", "null"],
-          ans: 1,
-          exp: "بهایێ بنەڕەتی (default) یێ جۆرێ bool هەردەم falseـە."
-        },
-        {
-          q: "3. What is the output of the following code?",
-          code: "int a = 5;\nint b = 4;\nConsole.WriteLine(a + b++);\nConsole.WriteLine(a + (++b));",
-          opts: ["9 and 10", "9 and 11", "10 and 11", "9 and 12"],
-          ans: 1,
-          exp: "ل ڕێزا ئێکێ b++ بهایێ 4 بکاردهێت (5+4=9) و پاشی b دبیتە 5. ل ڕێزا دووەم ++b پێشێ b دکەتە 6 و پاشی 5+6=11."
-        },
-        {
-          q: "4. What is the result of: Console.WriteLine(11 / 3); in C#?",
-          opts: ["3.666", "3.6", "3", "2"],
-          ans: 2,
-          exp: "دابەشکرنا دوو ژمارێن تمام (int) د C# دا تنێ پشکا تمام دزڤڕینیت کو 3ـیە."
-        },
-        {
-          q: "5. Which type casting is performed AUTOMATICALLY (implicit) in C#?",
-          opts: ["double to int", "float to long", "int to double", "double to char"],
-          ans: 2,
-          exp: "گۆهارینا ژ بچووک بۆ مەزن (وەکی int بۆ double) ب شێوەیەکێ ئۆتۆماتیکی دهێتە کرن."
-        },
-        {
-          q: "6. What is the output of:",
-          code: "double myDouble = 9.78;\nint myInt = (int) myDouble;\nConsole.WriteLine(myInt);",
-          opts: ["10", "9.78", "9", "Error"],
-          ans: 2,
-          exp: "Explicit casting ژ double بۆ int پشکا پۆینتی ژێ دبەت، لەورا 9 چاپ دبیت."
-        },
-        {
-          q: "7. What is the value of g in the following code?",
-          code: "int a = 2 + 3;\nint b = (a + 3) * (a - 4) + (2 * a + 7) / 4;\nbool g = (a > b) || ((a == 0) && (b == 0));",
-          opts: ["True", "False", "12", "5"],
-          ans: 1,
-          exp: "a=5 و b=12. مەرجێ (5 > 12) Falseـە و مەرجێ دی ژی Falseـە، لەورا g دبیتە False."
-        },
-        {
-          q: "8. What is the output of the bitwise operation?",
-          code: "ushort a = 3; // 0011\nushort b = 5; // 0101\nConsole.WriteLine(a & b);",
-          opts: ["7", "6", "1", "4"],
-          ans: 2,
-          exp: "0011 & 0101 = 0001 کو د سیستەمێ دەهی دا دبیتە 1."
-        },
-        {
-          q: "9. What does (true ^ false) evaluate to in C#?",
-          opts: ["True", "False", "1", "Error"],
+          type: "Trace Output",
+          q: "Q1. Trace the exact output of the following increment/decrement expression:",
+          code: "int a = 5, b = 4;\nint c = a++ + ++b;\nConsole.WriteLine(a + \" \" + b + \" \" + c);",
+          opts: ["6 5 10", "5 5 9", "6 5 9", "6 4 10"],
           ans: 0,
-          exp: "ئۆپەرەیتەرێ XOR (^) دەمێ هەردوو لای ژێک جودا بن، True دزڤڕینیت."
+          steps: [
+            "a++: بهایێ کەڤن یێ a (5) بکاردهێت، پاشی a دبیتە 6.",
+            "++b: پێشێ b زێدە دبیتە 5، پاشی 5 بکاردهێت.",
+            "c = 5 + 5 = 10.",
+            "ئەنجام: a=6, b=5, c=10."
+          ],
+          exp: "a++ پاشی زێدە دبیت، ++b پێشێ زێدە دبیت، لەورا 5 + 5 = 10."
         },
         {
-          q: "10. Which suffix is required when assigning a decimal literal to a float variable?",
-          opts: ["d", "m", "f", "l"],
+          type: "Trace Output",
+          q: "Q2. Trace the value of 'c' in this assignment sequence:",
+          code: "int a = 21;\nint c = 200;\nc %= a;\nc <<= 2;\nConsole.WriteLine(c);",
+          opts: ["11", "22", "44", "88"],
           ans: 2,
-          exp: "ژمارێن پۆینت ب بنەڕەت وەک double دهێنە هەژمارتن، بۆ float دڤێت پاشگرێ f ل دووماهیێ بهێتە دانان."
+          steps: [
+            "200 / 21 = 9 (21 * 9 = 189) -> ماوە 200 - 189 = 11.",
+            "کەواتە c %= a دبیتە 11.",
+            "c <<= 2 بیتان 2 جاران بۆ چەپێ دتەحلینیت (جارانی 4): 11 * 4 = 44."
+          ],
+          exp: "200 % 21 = 11 و 11 << 2 = 44."
+        },
+        {
+          type: "Trace Output",
+          q: "Q3. Evaluate the expression and find the output:",
+          code: "int r = (150 - 20) / 2 + 5;\nint x = 17 / 5 + 17 % 5;\nConsole.WriteLine(r + \" \" + x);",
+          opts: ["70 5", "70 5.4", "65 5", "70 6"],
+          ans: 0,
+          steps: [
+            "r = 130 / 2 + 5 = 65 + 5 = 70.",
+            "17 / 5 = 3 (دابەشا تمام) و 17 % 5 = 2 (ماوە).",
+            "x = 3 + 2 = 5."
+          ],
+          exp: "r دبیتە 70 و x دبیتە 5."
+        },
+        {
+          type: "Trace Output",
+          q: "Q4. What is the exact output of the bitwise operations below?",
+          code: "ushort a = 3; // 0011\nushort b = 5; // 0101\nConsole.WriteLine((a | b) + \",\" + (~a & b));",
+          opts: ["7,4", "1,4", "7,6", "6,1"],
+          ans: 0,
+          steps: [
+            "a | b = 0011 | 0101 = 0111 -> 7.",
+            "~a بیتێن a بەرۆڤاژی دکەت (...11111100).",
+            "~a & b = (...1100) & (0101) = 0100 -> 4."
+          ],
+          exp: "a | b = 7 و ~a & b = 4 (هەمان نموونا سلایدا ٢٤)."
+        },
+        {
+          type: "Trace Output",
+          q: "Q5. Trace the boolean variable 'g' step by step:",
+          code: "int a = 2 + 3;\nint b = (a + 3) * (a - 4) + (2 * a + 7) / 4;\nbool g = (a > b) || ((a == 0) && (b == 0));\nConsole.WriteLine(b + \" \" + g);",
+          opts: ["12 True", "12 False", "12.25 False", "16 False"],
+          ans: 1,
+          steps: [
+            "a = 5.",
+            "b = (8) * (1) + (17) / 4 = 8 + 4 = 12 (چونکی 17/4 ب int دبیتە 4).",
+            "a > b -> 5 > 12 (False).",
+            "a == 0 && b == 0 -> False.",
+            "False || False -> False."
+          ],
+          exp: "b = 12 و g = False (ئەڤە نموونا سلایدا ٢٩ـێ یە)."
+        },
+        {
+          type: "Trace Output",
+          q: "Q6. What is printed by the following comparison statements?",
+          code: "int a = 5, b = 4;\nConsole.Write(a != ++b);\nConsole.Write(\" \");\nConsole.Write(a > b);",
+          opts: ["True True", "True False", "False True", "False False"],
+          ans: 3,
+          steps: [
+            "پێشێ ++b بهایێ b دکەتە 5.",
+            "a != 5 -> 5 != 5 دبیتە False.",
+            "پاشی a > b -> 5 > 5 دیسان دبیتە False."
+          ],
+          exp: "هەردوو بەراوردکاری False ددەن چونکی b ب ++b بوو 5."
+        },
+        {
+          type: "Trace Output",
+          q: "Q7. What does this logical XOR expression evaluate to?",
+          code: "bool a = true, b = false;\nConsole.WriteLine((5 > 7) ^ (a == b));",
+          opts: ["True", "False", "1", "Compile Error"],
+          ans: 1,
+          steps: [
+            "5 > 7 -> False.",
+            "a == b -> true == false -> False.",
+            "False ^ False -> False (د XOR دا هەردوو لای یەکسان بن دبیتە False)."
+          ],
+          exp: "چونکی هەردوو لای False نە، XOR دبیتە False."
+        },
+        {
+          type: "Problem Solving",
+          q: "Q8. A student wants to calculate the exact average of two integers x = 5 and y = 2. Which line gives 3.5?",
+          opts: [
+            "double avg = (x + y) / 2;",
+            "double avg = (double)(x + y) / 2;",
+            "int avg = (x + y) / 2;",
+            "double avg = x + y / 2.0;"
+          ],
+          ans: 1,
+          steps: [
+            "A: (5+2)/2 = 7/2 = 3 (دابەشا int).",
+            "B: (double)7 / 2 = 7.0 / 2 = 3.5 (دروست!).",
+            "D: 5 + 2/2.0 = 5 + 1 = 6.0 (خەلەت ژ بەر نەبوونا کەوانان!)."
+          ],
+          exp: "پێدڤییە کەوانە ل سەر (x + y) بن و کاستینگ بۆ double بهێتە کرن.",
+          solCode: "int x = 5, y = 2;\ndouble avg = (double)(x + y) / 2;\nConsole.WriteLine(avg); // 3.5"
+        },
+        {
+          type: "Trace Output",
+          q: "Q9. Trace the Convert methods output:",
+          code: "double d = 5.75;\nint i = Convert.ToInt32(d);\nint j = (int)d;\nConsole.WriteLine(i + \" \" + j);",
+          opts: ["5 5", "6 5", "6 6", "5 6"],
+          ans: 1,
+          steps: [
+            "Convert.ToInt32(5.75) ژمارێ خڕ دکەتە نێزیکترین تمام -> 6.",
+            "(int)5.75 پشکا پۆینتی دهاڤێژیت -> 5."
+          ],
+          exp: "Convert.ToInt32 خڕ دکەت (6)، بەلێ Explicit cast (int) پۆینتی دبڕیت (5)!"
+        },
+        {
+          type: "Find the Error",
+          q: "Q10. Why does the line 'float pi = 3.14;' produce a compile error in C#?",
+          opts: [
+            "3.14 is treated as double by default; it needs 'f' suffix (3.14f)",
+            "float cannot store negative or decimal numbers",
+            "pi is a reserved keyword",
+            "float is 64-bit"
+          ],
+          ans: 0,
+          steps: [
+            "هەر ژمارەکا پۆینت د C# دا ب بنەڕەت وەک double (64-bit) دهێتە ناسین.",
+            "دا بچیتە ناڤ float (32-bit) دڤێت 3.14f بنڤیسی."
+          ],
+          exp: "ژمارێن پۆینت بێ پاشگرێ f جۆرێ doubleـن و ئۆتۆماتیکی ناچنە ناڤ float."
         }
       ],
       3: [
         {
-          q: "1. What data type does Console.ReadLine() return?",
-          opts: ["int", "char", "string", "double"],
-          ans: 2,
-          exp: "Console.ReadLine() هەمی ڕێزێ وەک string دزڤڕینیت."
-        },
-        {
-          q: "2. What data type does Console.Read() return?",
-          opts: ["char", "string", "int", "bool"],
-          ans: 2,
-          exp: "Console.Read() کۆدێ پیتا خواندی وەک int دزڤڕینیت؛ بۆ دەستڤەئینانا پیتێ دڤێت cast بکەیە (char)."
-        },
-        {
-          q: "3. What exception occurs when you execute: int.Parse(\"Ahmed255\")?",
-          opts: ["NullReferenceException", "FormatException", "ArithmeticException", "No exception"],
-          ans: 1,
-          exp: "چونکی \"Ahmed255\" ژمارەکا دروست نینە، دێ FormatException دەرکەڤیت."
-        },
-        {
-          q: "4. What is the output of:",
-          code: "double x = 5.5;\nint y = 10;\nConsole.Write(\"{0} + {1} = {2}\", x, y, x + y);",
-          opts: ["0 + 1 = 2", "5.5 + 10 = 15.5", "x + y = x + y", "Error"],
-          ans: 1,
-          exp: "{0} شوێنێ x، {1} شوێنێ y، و {2} شوێنێ x+y دگریت."
-        },
-        {
-          q: "5. Which Convert method converts a string to a 32-bit integer (int)?",
-          opts: ["Convert.ToInt64()", "Convert.ToSingle()", "Convert.ToInt32()", "Convert.ToDouble()"],
-          ans: 2,
-          exp: "Convert.ToInt32() بۆ گۆهارینا بۆ جۆرێ int (32-bit) ب کار دهێت."
-        },
-        {
-          q: "6. Which Convert method is used to convert a string to float?",
-          opts: ["Convert.ToFloat()", "Convert.ToSingle()", "Convert.ToDouble()", "Convert.ToDecimal()"],
-          ans: 1,
-          exp: "د کلاسا Convert دا، مێسۆدا Convert.ToSingle() تێکستی دگۆهۆڕیت بۆ float."
-        },
-        {
-          q: "7. In the Rectangle/Triangle area program, why did we write (double)a * b / choose?",
+          type: "Trace Output",
+          q: "Q1. Suppose the user enters 4, then 5, then 2.5. What is the exact output?",
+          code: "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nfloat f = float.Parse(Console.ReadLine());\nConsole.WriteLine(\"{0} * {1} / {2} = {3}\", a, b, f, a * b / f);",
           opts: [
-            "To convert the result into a string",
-            "To prevent integer division truncation when choose = 2",
-            "Because a and b are strings",
-            "To round the number"
+            "4 * 5 / 2.5 = 8",
+            "4 * 5 / 2.5 = 10",
+            "4 * 5 / 2.5 = 8.5",
+            "FormatException"
+          ],
+          ans: 0,
+          steps: [
+            "a = 4, b = 5 -> a * b = 20.",
+            "f = 2.5f.",
+            "20 / 2.5f = 8.",
+            "چاپکرن: 4 * 5 / 2.5 = 8."
+          ],
+          exp: "20 دابەشی 2.5 یەکسانە ب 8."
+        },
+        {
+          type: "Trace Output",
+          q: "Q2. In the Rectangle/Triangle area program, if the user enters a = 5, b = 3, choose = 2, what is printed?",
+          code: "int a = 5, b = 3, choose = 2;\ndouble area = (double)a * b / choose;\nConsole.WriteLine(\"Area = {0}\", area);",
+          opts: ["Area = 7", "Area = 7.5", "Area = 15", "Area = 8"],
+          ans: 1,
+          steps: [
+            "(double)a دبیتە 5.0.",
+            "5.0 * 3 = 15.0.",
+            "15.0 / 2 = 7.5."
+          ],
+          exp: "چونکی (double) ل پێش a دانایە، دابەشا پۆینتێ دپارێزیت و 7.5 چاپ دکەت."
+        },
+        {
+          type: "Find the Error",
+          q: "Q3. What happens when the user types \"25.5\" for int.Parse(Console.ReadLine())?",
+          code: "int x = int.Parse(Console.ReadLine());",
+          opts: [
+            "x becomes 25",
+            "x becomes 26",
+            "FormatException at runtime",
+            "x becomes 0"
+          ],
+          ans: 2,
+          steps: [
+            "int.Parse تنێ تێکستێن ژمارا تمام وەردگریت (وەکی \"25\").",
+            "پۆینت د \"25.5\" دا بۆ int نە دروستە و FormatException دروست دکەت."
+          ],
+          exp: "بۆ خواندنا \"25.5\" دڤێت double.Parse یان float.Parse بکاربینی."
+        },
+        {
+          type: "Trace Output",
+          q: "Q4. If the user types the letter 'B' (ASCII code 66) and presses Enter, what does this print?",
+          code: "int i = Console.Read();\nchar ch = (char) i;\nConsole.WriteLine(\"Code {0} is {1}\", i, ch);",
+          opts: [
+            "Code B is 66",
+            "Code 66 is B",
+            "Code 66 is 66",
+            "Compile error"
           ],
           ans: 1,
-          exp: "دا دابەشکرنا سەر 2 ژمارا پۆینت (وەکی 7.5) نەهێتە بڕین، پێشێ a دهێتە گۆهارین بۆ double."
+          steps: [
+            "Console.Read() کۆدێ پیتا 'B' دخوینیت کو 66ـە.",
+            "(char)66 دگۆهۆڕیتە پیتا 'B'.",
+            "{0} دبیتە 66 و {1} دبیتە B."
+          ],
+          exp: "Console.Read() ژمارێ (66) دزڤڕینیت و (char) دکەتە پیت ('B')."
         },
         {
-          q: "8. What is the output of the code if the user enters 4, 2, and 2.0?",
-          code: "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nfloat f = float.Parse(Console.ReadLine());\nConsole.WriteLine(\"{0} * {1} / {2} = {3}\", a, b, f, a*b/f);",
-          opts: ["4 * 2 / 2 = 4", "4 * 2 / 2.0 = 4", "4 * 2 / 2 = 4.0", "FormatException"],
+          type: "Problem Solving",
+          q: "Q5. You want to read a user's age and print their age after 5 years. Which code works properly?",
+          opts: [
+            "string age = Console.ReadLine(); Console.WriteLine(age + 5);",
+            "int age = int.Parse(Console.ReadLine()); Console.WriteLine(age + 5);",
+            "int age = Console.Read(); Console.WriteLine(age + 5);",
+            "int age = Console.ReadLine(); Console.WriteLine(age + 5);"
+          ],
+          ans: 1,
+          steps: [
+            "A: ئەگەر \"20\" بنڤیسی دێ \"205\" چاپ کەت (پێکڤەگرێدانا تێکستێ!).",
+            "C: Console.Read() کۆدێ ASCII یێ پیتا ئێکێ دزڤڕینیت نە ژمارێ!",
+            "D: Compile error ددەت چونکی ReadLine() string دزڤڕینیت نە int.",
+            "B: دروستە!"
+          ],
+          exp: "دڤێت ب int.Parse(Console.ReadLine()) بگۆهۆڕی بۆ ژمارە و پاشی + 5 بکەی.",
+          solCode: "Console.Write(\"Enter your age: \");\nint age = int.Parse(Console.ReadLine());\nConsole.WriteLine(\"In 5 years you will be: {0}\", age + 5);"
+        },
+        {
+          type: "Trace Output",
+          q: "Q6. What is the output of this formatting example?",
+          code: "string a = \"Akre\";\nint b = 2025;\nConsole.WriteLine(\"{1} - {0} - {1}\", a, b);",
+          opts: [
+            "Akre - 2025 - Akre",
+            "2025 - Akre - 2025",
+            "{1} - {0} - {1}",
+            "IndexOutOfRangeException"
+          ],
+          ans: 1,
+          steps: [
+            "ئارگومێنتێ {0} بریتییە ژ a (\"Akre\").",
+            "ئارگومێنتێ {1} بریتییە ژ b (2025).",
+            "قالبێ \"{1} - {0} - {1}\" دبیتە: 2025 - Akre - 2025."
+          ],
+          exp: "دشێی {0} و {1} ب هەر ڕێزبەندیەکێ و چەند جاران بکاربینی."
+        },
+        {
+          type: "Find the Error",
+          q: "Q7. Spot the bug in the following slide-inspired code:",
+          code: "string s = \"25\";\nlong g = long.Parse(s);\nstring err = = \"Ahmed255\";\nint v = Convert.ToInt32(err);",
+          opts: [
+            "There are TWO bugs: double '=' (= =) on line 3 AND FormatException on line 4",
+            "long.Parse cannot parse \"25\"",
+            "Convert.ToInt32 returns a string",
+            "No bugs at all"
+          ],
           ans: 0,
-          exp: "4 * 2 / 2 = 4؛ د چاپکرنا float دا ئەگەر پۆینت سفر بیت وەک 4 دیار دبیت."
+          steps: [
+            "ل ڕێزا 3: نڤیسینا = = ب بۆشایی خەلەتییا سینتاکسێ یە (Syntax Error).",
+            "ل ڕێزا 4: ئەگەر ڕێزا 3 ڕاست ژی بکەی، \"Ahmed255\" د Convert.ToInt32 دا FormatException ددەت."
+          ],
+          exp: "هەردوو خەلەتی تێدانە: = = ل ڕێزا 3 و FormatException ل ڕێزا 4."
         },
         {
-          q: "9. Which Console method reads a combination of keys (a single key press)?",
-          opts: ["Console.ReadLine()", "Console.ReadKey()", "Console.Write()", "Console.GetKey()"],
+          type: "Problem Solving",
+          q: "Q8. Write the expression to read a float price from the console using the Convert class:",
+          opts: [
+            "float price = Convert.ToFloat(Console.ReadLine());",
+            "float price = Convert.ToSingle(Console.ReadLine());",
+            "float price = Convert.ToInt32(Console.ReadLine());",
+            "float price = Console.ReadFloat();"
+          ],
           ans: 1,
-          exp: "Console.ReadKey() پەستاندنا کلیلا دخوینیت."
+          steps: [
+            "د کلاسا Convert دا، ناڤێ فەرمی یێ جۆرێ float بریتییە ژ Single.",
+            "لەورا Convert.ToSingle() دهێتە بکارئینان."
+          ],
+          exp: "Convert.ToSingle() تێکستی دگۆهۆڕیت بۆ float.",
+          solCode: "float price = Convert.ToSingle(Console.ReadLine());\nConsole.WriteLine(\"Price: \" + price);"
         },
         {
-          q: "10. If int i = Console.Read(); reads 'A', how do you get the character 'A' from i?",
-          opts: ["string ch = i;", "char ch = (char) i;", "char ch = int.Parse(i);", "char ch = i;"],
+          type: "Trace Output",
+          q: "Q9. What is printed if the user enters 10 and 20?",
+          code: "string x = Console.ReadLine();\nstring y = Console.ReadLine();\nConsole.WriteLine(x + y);",
+          opts: ["30", "1020", "10 + 20", "Error"],
           ans: 1,
-          exp: "پشتی خواندنا کۆدی وەک int، دڤێت ب (char) i بگۆهۆڕی بۆ پیتێ."
+          steps: [
+            "x و y هەردوو جۆرێ stringـن چونکی Parse نەهاتییە کرن.",
+            "\"10\" + \"20\" پێکڤە دبنە \"1020\"."
+          ],
+          exp: "بێی Parse یان Convert، کۆمکرنا دوو ReadLine() وان دکەتە ئێک تێکست!"
+        },
+        {
+          type: "Problem Solving",
+          q: "Q10. Which code calculates the perimeter of a rectangle (2 * (width + height)) from user input?",
+          opts: [
+            "int p = 2 * width + height;",
+            "int w = int.Parse(Console.ReadLine()); int h = int.Parse(Console.ReadLine()); int p = 2 * (w + h);",
+            "string w = Console.ReadLine(); int p = 2 * w;",
+            "int p = (w + h) / 2;"
+          ],
+          ans: 1,
+          steps: [
+            "پێدڤییە w و h ب int.Parse بخوینین.",
+            "چوارگۆشێ دەوروبەرێ لاکێشەی = 2 * (پانی + درێژی)."
+          ],
+          exp: "بکارئینانا int.Parse و کەوانان ل سەر (w + h) دروستە.",
+          solCode: "int w = int.Parse(Console.ReadLine());\nint h = int.Parse(Console.ReadLine());\nint p = 2 * (w + h);\nConsole.WriteLine(\"Perimeter = {0}\", p);"
         }
       ],
       4: [
         {
-          q: "1. What is the output of: Console.WriteLine(Math.Abs(-5));",
-          opts: ["-5", "5", "0", "25"],
+          type: "Trace Output",
+          q: "Q1. Trace the combined Math expression:",
+          code: "double res = Math.Max(Math.Abs(-12), Math.Sqrt(81)) + Math.Round(4.4);\nConsole.WriteLine(res);",
+          opts: ["13", "16", "25", "17"],
           ans: 1,
-          exp: "Math.Abs() بهایێ ڕەها (ئەرێنی) دزڤڕینیت، لەورا -5 دبیتە 5."
+          steps: [
+            "Math.Abs(-12) = 12.",
+            "Math.Sqrt(81) = 9.",
+            "Math.Max(12, 9) = 12.",
+            "Math.Round(4.4) = 4.",
+            "12 + 4 = 16."
+          ],
+          exp: "مەزنترێ 12 و 9 دبیتە 12، و خڕکرنا 4.4 دبیتە 4، کۆم دبیتە 16."
         },
         {
-          q: "2. What is the output of: Console.WriteLine(Math.Round(9.4));",
-          opts: ["10", "9", "9.5", "9.4"],
-          ans: 1,
-          exp: "9.4 نێزیکترە بۆ 9، لەورا Math.Round(9.4) دێ 9 دەرئێخیت."
-        },
-        {
-          q: "3. What does Math.Sqrt(16) return?",
-          opts: ["8", "4", "256", "2"],
-          ans: 1,
-          exp: "Math.Sqrt(16) ڕەهێ دووجا یێ 16 دزڤڕینیت کو 4ـە."
-        },
-        {
-          q: "4. What is the output of:",
-          code: "string str = \"Hello\";\nConsole.WriteLine(str[1]);",
-          opts: ["H", "e", "l", "1"],
-          ans: 1,
-          exp: "Index ژ 0 دەست پێ دکەت: [0] = H و [1] = e."
-        },
-        {
-          q: "5. What is the output of:",
-          code: "string txt = \"Hello\";\nConsole.WriteLine(txt.IndexOf(\"e\"));",
-          opts: ["0", "1", "2", "e"],
-          ans: 1,
-          exp: "پیتا 'e' د ناڤ \"Hello\" دا ل شوێنێ (index) 1ـێ یە."
-        },
-        {
-          q: "6. What is the output of the following code?",
-          code: "string name = \"Salar Ahmed\";\nint charPos = name.IndexOf(\"A\");\nstring lastName = name.Substring(charPos);\nConsole.WriteLine(lastName);",
-          opts: ["Salar", "Ahmed", "A", "Salar Ahmed"],
-          ans: 1,
-          exp: "IndexOf(\"A\") شوێنێ 6 دبینیت، و Substring(6) ژ وێرێ تا دووماهیێ دقەتینیت کو دبیتە Ahmed."
-        },
-        {
-          q: "7. Which escape sequence creates a New Line in a string?",
-          opts: ["\\t", "\\b", "\\n", "\\\\"],
-          ans: 2,
-          exp: "\\n بۆ چوونا سەر ڕێزا نوو (New Line) ب کار دهێت."
-        },
-        {
-          q: "8. What is the output of: Console.WriteLine(\"Hel\\blo World!\");",
-          opts: ["Hello World!", "Hel\\blo World!", "Helo World!", "Heo World!"],
-          ans: 2,
-          exp: "\\b وەک Backspace کار دکەت و پیتا 'l' یا بەری خۆ ژێ دبەت، لەورا دبیتە Helo World!."
-        },
-        {
-          q: "9. How do you print the last character of any non-empty string txt?",
-          opts: ["txt[txt.Length]", "txt[txt.Length - 1]", "txt[0]", "txt.Last()"],
-          ans: 1,
-          exp: "دووماهیک پیت هەردەم ل indexـێ Length - 1 یە چونکی ژماردن ژ 0 دەست پێ دکەت."
-        },
-        {
-          q: "10. Which method returns a copy of a string converted to lowercase?",
-          opts: ["ToLower()", "LowerCase()", "ToSmall()", "ToUpper()"],
+          type: "Trace Output",
+          q: "Q2. What is the exact output of the following string operations?",
+          code: "string s = \"Hello World\";\nint pos = s.IndexOf(\"W\");\nConsole.WriteLine(s.Substring(pos).ToUpper());",
+          opts: ["WORLD", "HELLO", "W", "hello world"],
           ans: 0,
-          exp: "مێسۆدا ToLower() هەمی پیتێن تێکستی دکەتە بچووک."
+          steps: [
+            "IndexOf(\"W\") شوێنێ پیتا W دبینیت: H(0) e(1) l(2) l(3) o(4) ' '(5) W(6) -> pos = 6.",
+            "s.Substring(6) تێکستێ ژ 6 تا دووماهیێ دئینیت: \"World\".",
+            ".ToUpper() دکەتە پیتێن مەزن: \"WORLD\"."
+          ],
+          exp: "ئەنجام WORLDـە."
+        },
+        {
+          type: "Trace Output",
+          q: "Q3. Trace the escape sequences carefully:",
+          code: "Console.WriteLine(\"C#\\b\\bJava\\nCode\");",
+          opts: [
+            "C#Java Code",
+            "Java\nCode",
+            "CJava\nCode",
+            "C#\\b\\bJava\\nCode"
+          ],
+          ans: 1,
+          steps: [
+            "پێشێ \"C#\" دهێتە چاپکرن (2 پیت).",
+            "دوو \\b هەنە، لەورا هەردوو پیتێن 'C' و '#' ژێ دچن!",
+            "پاشی \"Java\" دهێتە چاپکرن و \\n دچیتە ڕێزا نوو و \"Code\" چاپ دکەت."
+          ],
+          exp: "دوو Backspace (\\b\\b) هەردوو پیتێن C# ژێ برن، لەورا تەنێ Java و ل ڕێزا نوو Code دەرکەفت."
+        },
+        {
+          type: "Trace Output",
+          q: "Q4. What is printed by the following code?",
+          code: "string txt = \"Shekhan\";\nConsole.WriteLine(txt[0] + \"\" + txt[txt.Length - 1]);",
+          opts: ["Sn", "Sa", "Sh", "Error"],
+          ans: 0,
+          steps: [
+            "txt[0] پیتا ئێکێ یە = 'S'.",
+            "txt.Length = 7 -> txt[6] پیتا دووماهیێ یە = 'n'.",
+            "چونکی \"\" د ناڤبەرا وان دا یە، دبنە تێکست \"Sn\"."
+          ],
+          exp: "تێبینی: ئەگەر \"\" نەبا، 'S' + 'n' دا کۆدێن وان یێن ژمارەیی کۆم بن! ب بوونا \"\" دبیتە \"Sn\"."
+        },
+        {
+          type: "Find the Error",
+          q: "Q5. Why does txt[txt.Length] throw an IndexOutOfRangeException?",
+          code: "string txt = \"Akre\";\nConsole.WriteLine(txt[txt.Length]);",
+          opts: [
+            "Because Length is 4, and valid indexes are only 0, 1, 2, 3",
+            "Because strings are read-only",
+            "Because Length returns 0",
+            "Because Akre has no spaces"
+          ],
+          ans: 0,
+          steps: [
+            "\"Akre\" درێژاهیا وێ 4ـە.",
+            "Index ژ 0 دەست پێ دکەت، کەواتە پیتان ل 0, 1, 2, 3 نە.",
+            "txt[4] ل دەرڤەی سنوورێ تێکستێ یە!"
+          ],
+          exp: "بۆ دووماهیک پیت هەردەم دڤێت txt[txt.Length - 1] بکاربینی."
+        },
+        {
+          type: "Problem Solving",
+          q: "Q6. Given string email = \"student@auas.edu\", which code extracts \"auas.edu\"?",
+          opts: [
+            "email.Substring(email.IndexOf(\"@\"))",
+            "email.Substring(email.IndexOf(\"@\") + 1)",
+            "email.IndexOf(\"auas\")",
+            "email.Substring(0, 7)"
+          ],
+          ans: 1,
+          steps: [
+            "email.IndexOf(\"@\") شوێنێ '@' دبینیت (index 7).",
+            "ئەگەر + 1 نەکەی، دێ \"@auas.edu\" ب خۆ ژی هێتە بڕین!",
+            "ب + 1، ژ پیتا پشتی '@' دەست پێ دکەت و \"auas.edu\" دزڤڕینیت."
+          ],
+          exp: "زێدەکرنا + 1 نیشانا @ ژێ ددەتە لایەکێ.",
+          solCode: "string email = \"student@auas.edu\";\nint atPos = email.IndexOf(\"@\");\nstring domain = email.Substring(atPos + 1);\nConsole.WriteLine(domain); // auas.edu"
+        },
+        {
+          type: "Trace Output",
+          q: "Q7. What is the output of:",
+          code: "string s = \"Kurdistan\";\nConsole.WriteLine(s.IndexOf(\"z\"));",
+          opts: ["0", "null", "-1", "Error"],
+          ans: 2,
+          steps: [
+            "د C# دا، دەمێ IndexOf پیتەکێ نەبینیت، ژمارا -1 دزڤڕینیت."
+          ],
+          exp: "پیتا 'z' د ناڤ \"Kurdistan\" دا نینە، لەورا IndexOf(\"-1\") دزڤڕینیت."
+        },
+        {
+          type: "Trace Output",
+          q: "Q8. What will be printed by this line?",
+          code: "Console.WriteLine(\"She said: \\\"Hi!\\\"\\nPath: C:\\\\Docs\");",
+          opts: [
+            "She said: \"Hi!\" on line 1, Path: C:\\Docs on line 2",
+            "She said: \\\"Hi!\\\"\\nPath: C:\\\\Docs",
+            "She said: \"Hi!\" Path: C:Docs",
+            "Compile error"
+          ],
+          ans: 0,
+          steps: [
+            "\\\" دبیتە \".",
+            "\\n دچیتە ڕێزا نوو.",
+            "\\\\ دبیتە ئێک \\."
+          ],
+          exp: "هەر escape sequence ئەرکێ خۆ دگەهینیت و ئەنجام ل سەر دوو ڕێزان دەردکەڤیت."
+        },
+        {
+          type: "Problem Solving",
+          q: "Q9. Write a snippet that prints the smaller of two user-entered numbers using Math.Min:",
+          opts: [
+            "Console.WriteLine(Math.Min(a, b));",
+            "Console.WriteLine(Math.Max(a, b));",
+            "Console.WriteLine(a.Min(b));",
+            "Console.WriteLine(Math.Small(a, b));"
+          ],
+          ans: 0,
+          steps: [
+            "پشتی خواندنا دوو ژماران a و b، Math.Min(a, b) بچووکترینا وان دزڤڕینیت."
+          ],
+          exp: "Math.Min(a, b) مێسۆدا دروستە.",
+          solCode: "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nConsole.WriteLine(\"Smaller is: \" + Math.Min(a, b));"
+        },
+        {
+          type: "Trace Output",
+          q: "Q10. Trace the output of Math.Sqrt and Math.Round together:",
+          code: "double x = Math.Sqrt(10); // ~3.162\nConsole.WriteLine(Math.Round(x));",
+          opts: ["3.16", "3", "4", "10"],
+          ans: 1,
+          steps: [
+            "Math.Sqrt(10) نێزیکی 3.162ـە.",
+            "Math.Round(3.162) خڕ دکەتە نێزیکترین ژمارا تمام کو 3ـیە."
+          ],
+          exp: "3.162 نێزیکترە بۆ 3 ژ 4، لەورا ئەنجام 3ـیە."
         }
       ],
       5: [
         {
-          q: "1. What will happen if you write 'If (20 > 18)' with a capital 'I' in C#?",
-          opts: ["It works normally", "It generates a compile error", "It is treated as else", "It skips the condition"],
-          ans: 1,
-          exp: "زمانێ C# Case-sensitiveـە؛ دڤێت if ب پیتێن بچووک بهێتە نڤیسین."
-        },
-        {
-          q: "2. Which operator means 'Not Equal to' in C#?",
-          opts: ["<>", "==", "!=", "=!"],
+          type: "Trace Output",
+          q: "Q1. Trace this tricky single-line if statement carefully!",
+          code: "int x = 5, y = 10;\nif (x > y)\n    x = x + 10;\n    y = y + 10;\nConsole.WriteLine(x + \" \" + y);",
+          opts: ["5 10", "15 20", "5 20", "15 10"],
           ans: 2,
-          exp: "نیشانا != بۆ پشکنینا نە-یەکسانیێ (Not Equal to) ب کار دهێت."
-        },
-        {
-          q: "3. What is the output of:",
-          code: "int csharp = 70;\nstring result = (csharp >= 50) ? \"Passed\" : \"Failed\";\nConsole.WriteLine(result);",
-          opts: ["Failed", "Passed", "70", "Error"],
-          ans: 1,
-          exp: "چونکی 70 >= 50 ڕاستە (true)، بەشێ ئێکێ پشتی ? دهێتە هەلبژارتن کو Passedـە."
-        },
-        {
-          q: "4. In a nested if-else structure, an 'else' statement always belongs to:",
-          opts: [
-            "The very first 'if' in the program",
-            "Its closest preceding 'if' (that does not already have an else)",
-            "The last 'if' in the entire file",
-            "The switch block"
+          steps: [
+            "چونکی کێلۆنێن { } نینن، تەنێ ڕێزا 'x = x + 10;' سەر ب ifـێ یە!",
+            "مەرجێ (5 > 10) Falseـە، لەورا x هەر 5 دمینیت.",
+            "بەلێ ڕێزا 'y = y + 10;' دەرڤەی ifـێ یە! لەورا جێبەجێ دبیت و y دبیتە 20."
           ],
-          ans: 1,
-          exp: "هەر elseـەک سەر ب نێزیکترین if یا بەری خۆ یە."
+          exp: "خاپاندنا بێ-{ }! تنێ ڕێزا ئێکێ د ناڤ if دا یە، ڕێزا دووەم هەردەم کار دکەت!"
         },
         {
-          q: "5. What is the purpose of the 'break' keyword inside a switch statement?",
-          opts: [
-            "To pause the computer",
-            "To exit the switch block and stop testing more cases",
-            "To repeat the switch block",
-            "To jump to the default case"
+          type: "Trace Output",
+          q: "Q2. Trace the nested if-else carefully (remember: else belongs to the closest if):",
+          code: "int a = 10, b = 20;\nif (a > 5)\n    if (b < 10)\n        Console.WriteLine(\"X\");\n    else\n        Console.WriteLine(\"Y\");",
+          opts: ["X", "Y", "Nothing", "Compile Error"],
+          ans: 1,
+          steps: [
+            "مەرجێ دەرڤە a > 5 (10 > 5) ڕاستە، دچیتە ناڤێ.",
+            "مەرجێ ناڤێ b < 10 (20 < 10) خەلەتە.",
+            "else سەر ب نێزیکترین if (یا b < 10)ـیە، لەورا Y چاپ دکەت!"
           ],
-          ans: 1,
-          exp: "break ل ناڤ switch ڕێگرە ژ بەردەوامبوونا کۆدی و ڕاستەوخۆ ژ switch دەردئێخیت."
+          exp: "else سەر ب if (b < 10)ـیە و دەمێ ئەو خەلەت دبیت، Y چاپ دبیت."
         },
         {
-          q: "6. When does the 'default' block in a switch statement execute?",
-          opts: [
-            "Always at the beginning",
-            "When there is no case match",
-            "After every case",
-            "Only if break is missing"
+          type: "Trace Output",
+          q: "Q3. What is the output of this switch statement (Notice missing break in case 1)?",
+          code: "int n = 1;\nswitch (n) {\n    case 1:\n    case 2:\n        Console.WriteLine(\"Low\");\n        break;\n    case 3:\n        Console.WriteLine(\"Mid\");\n        break;\n    default:\n        Console.WriteLine(\"Other\");\n        break;\n}",
+          opts: ["Compile error", "Low", "Low and Mid", "Other"],
+          ans: 1,
+          steps: [
+            "case 1 چ کۆد تێدا نینە (Empty case)، لەورا د C# دا ئۆتۆماتیکی دچیتە case 2.",
+            "case 2 پەیڤا \"Low\" چاپ دکەت و ب break دەردکەڤیت."
           ],
-          ans: 1,
-          exp: "بلۆکا default تنێ دەمێ کار دکەت کو چ caseـەک ل گەل بهای نەگونجیت."
+          exp: "دەمێ caseـەک یا ڤالا بیت، د C# دا ڕێگەپێدایە بچیتە caseـا پشتی خۆ."
         },
         {
-          q: "7. What is the output of:",
-          code: "int x = 10, y = 5;\nif (x < y)\n    Console.WriteLine(\"A\");\nConsole.WriteLine(\"B\");",
-          opts: ["A", "B", "A and B", "Nothing"],
-          ans: 1,
-          exp: "چونکی { } نینە، تنێ ڕێزا ئێکێ سەر ب ifـێ یە. مەرج خەلەتە لەورا A چاپ نابیت، بەلێ B دەرڤەی ifـێ یە و چاپ دبیت!"
+          type: "Find the Error",
+          q: "Q4. Why will this switch statement fail to compile in C#?",
+          code: "int x = 2;\nswitch (x) {\n    case 1:\n        Console.WriteLine(\"One\");\n    case 2:\n        Console.WriteLine(\"Two\");\n        break;\n}",
+          opts: [
+            "case 1 has code inside it and is missing a break statement",
+            "x cannot be int in switch",
+            "default is mandatory",
+            "case 2 needs no break"
+          ],
+          ans: 0,
+          steps: [
+            "د C# دا بەروڤاژی C++، ئەگەر caseـەک کۆد تێدا هەبیت، ناهێلیت بێی break بچیتە caseـا دویڤدا (No fall-through)."
+          ],
+          exp: "case 1 کۆد تێدایە و break نینە، لەورا C# ڕێکێ نادەتێ."
         },
         {
-          q: "8. What is the output of:",
-          code: "int day = 4;\nswitch (day) {\n  case 6: Console.Write(\"Thu\"); break;\n  case 7: Console.Write(\"Fri\"); break;\n  default: Console.Write(\"Weekend\"); break;\n}",
-          opts: ["Thu", "Fri", "Weekend", "Nothing"],
+          type: "Trace Output",
+          q: "Q5. Trace the nested Ternary operator:",
+          code: "int num = 0;\nstring res = (num > 0) ? \"Positive\" : (num < 0) ? \"Negative\" : \"Zero\";\nConsole.WriteLine(res);",
+          opts: ["Positive", "Negative", "Zero", "Error"],
           ans: 2,
-          exp: "day = 4 نە 6ـە و نە 7ـە، لەورا default جێبەجێ دبیت و Weekend چاپ دکەت."
+          steps: [
+            "num > 0 -> 0 > 0 (False) -> دچیتە پشکا پشتی : .",
+            "num < 0 -> 0 < 0 (False) -> دچیتە پشکا دووماهیێ \"Zero\"."
+          ],
+          exp: "ئەنجام Zero چاپ دبیت."
         },
         {
-          q: "9. What is the correct syntax for the Ternary operator?",
+          type: "Problem Solving",
+          q: "Q6. Which C# condition checks whether an integer 'n' is BOTH even AND positive?",
           opts: [
-            "variable = (condition) : trueExpr ? falseExpr;",
-            "variable = (condition) ? trueExpr : falseExpr;",
-            "variable = ? (condition) trueExpr : falseExpr;",
-            "(condition) ? variable = trueExpr : falseExpr;"
+            "if (n % 2 == 0 || n > 0)",
+            "if (n % 2 == 0 && n > 0)",
+            "if (n / 2 == 0 && n > 0)",
+            "if (n % 2 != 0 && n >= 0)"
           ],
           ans: 1,
-          exp: "ڕێسایێ دروست: variable = (condition) ? expressionTrue : expressionFalse;"
+          steps: [
+            "ژمارا جووت (Even) ئەوە یا ماوێ دابەشا سەر 2 سفر بیت: n % 2 == 0.",
+            "ژمارا ئەرێنی (Positive): n > 0.",
+            "هەردوو پێکڤە ب && دهێنە گرێدان."
+          ],
+          exp: "n % 2 == 0 && n > 0 هەردوو مەرجان پێکڤە تاقی دکەت.",
+          solCode: "int n = int.Parse(Console.ReadLine());\nif (n % 2 == 0 && n > 0)\n    Console.WriteLine(\"Positive Even\");"
         },
         {
-          q: "10. What is the output of:",
-          code: "int first = 50, second = 70;\nif (first == second) Console.Write(\"Equal\");\nelse if (first > second) Console.Write(\"First\");\nelse Console.Write(\"Second\");",
-          opts: ["Equal", "First", "Second", "Error"],
+          type: "Trace Output",
+          q: "Q7. What is the output if score = 75?",
+          code: "int score = 75;\nif (score >= 90) Console.Write(\"A\");\nelse if (score >= 70) Console.Write(\"B\");\nelse if (score >= 50) Console.Write(\"C\");\nelse Console.Write(\"F\");",
+          opts: ["BC", "B", "C", "A"],
+          ans: 1,
+          steps: [
+            "75 >= 90 False.",
+            "75 >= 70 True -> \"B\" چاپ دکەت و هەمی else ifـێن پشتی وێ ناخوینیت!"
+          ],
+          exp: "د زنجیرەیا else if دا، تەنێ ئێکەم مەرجێ ڕاست جێبەجێ دبیت."
+        },
+        {
+          type: "Problem Solving",
+          q: "Q8. Find the bug in this grade-checking code:",
+          code: "int mark = 85;\nIf (mark >= 50) {\n    Console.WriteLine(\"Passed\");\n}",
+          opts: [
+            "'If' starts with a capital 'I'; C# requires lowercase 'if'",
+            "mark must be double",
+            "50 must be in quotes",
+            "No bug"
+          ],
+          ans: 0,
+          steps: [
+            "وەکی ل سلایدا 4 هاتیە گۆتن: If ب پیتا مەزن خەلەتییە د C# دا."
+          ],
+          exp: "دڤێت if ب پیتێن بچووک بهێتە نڤیسین."
+        },
+        {
+          type: "Problem Solving",
+          q: "Q9. Write a program logic to find the LARGEST of three integers a, b, and c:",
+          opts: [
+            "if (a >= b && a >= c) max = a; else if (b >= c) max = b; else max = c;",
+            "if (a > b || a > c) max = a;",
+            "if (a > b) max = a; if (b > c) max = b;",
+            "max = a + b + c;"
+          ],
+          ans: 0,
+          steps: [
+            "ئەگەر a >= b و a >= c، مەزنترین aـیە.",
+            "ئەگەر نە، تەنێ b و c ماینە: ئەگەر b >= c، مەزنترین bـیە، ئەگەر نە cـیە."
+          ],
+          exp: "ئەڤە ڕێکا دروستا مەرجی یە بۆ دۆزینا مەزنترین ژمارە ژ سێ ژماران.",
+          solCode: "int a = 12, b = 45, c = 30, max;\nif (a >= b && a >= c) max = a;\nelse if (b >= c) max = b;\nelse max = c;\nConsole.WriteLine(\"Max is: \" + max);"
+        },
+        {
+          type: "Trace Output",
+          q: "Q10. Trace this switch statement when day = 8:",
+          code: "int day = 8;\nswitch (day) {\n    case 6: Console.Write(\"Thu\"); break;\n    case 7: Console.Write(\"Fri\"); break;\n    default: Console.Write(\"Workday\"); break;\n}",
+          opts: ["Thu", "Fri", "Workday", "Nothing is printed"],
           ans: 2,
-          exp: "50 یەکسان نینە ب 70 و مەزنتر ژی نینە ژ 70، لەورا else یا دووماهیێ کار دکەت و Second چاپ دبیت."
+          steps: [
+            "day = 8 نە 6ـە و نە 7ـە.",
+            "لەورا ڕاستەوخۆ دچیتە default و Workday چاپ دکەت."
+          ],
+          exp: "هەر بهایەکێ دەرڤەی 6 و 7 دچیتە ناڤ default."
         }
       ],
       6: [
         {
-          q: "1. Which loop is guaranteed to execute its code block AT LEAST ONCE, even if the condition is false?",
-          opts: ["for loop", "while loop", "do/while loop", "foreach loop"],
-          ans: 2,
-          exp: "لووپا do/while پێشێ کۆدی جێبەجێ دکەت و پاشان مەرجی تاقی دکەت، لەورا ب کێمی جارەکێ کار دکەت."
-        },
-        {
-          q: "2. Which loop is used exclusively to loop through elements in an array or collection?",
-          opts: ["for", "while", "do/while", "foreach"],
-          ans: 3,
-          exp: "لووپا foreach ب تایبەت بۆ ئەندامێن ئارەی (Array) هاتییە دروستکرن."
-        },
-        {
-          q: "3. In a for loop: for (Statement 1; Statement 2; Statement 3), how many times does Statement 1 execute?",
-          opts: ["Every iteration", "One time before the loop starts", "Only when the loop ends", "Twice"],
+          type: "Trace Output",
+          q: "Q1. Trace the variable values inside this for loop:",
+          code: "int sum = 0;\nfor (int i = 1; i <= 7; i += 2)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);",
+          opts: ["7", "16", "28", "9"],
           ans: 1,
-          exp: "Statement 1 (ناساندن/Initialization) تنێ ئێک جار بەری دەستپێکرنا بلۆکێ لووپێ کار دکەت."
+          steps: [
+            "i = 1 -> sum = 0 + 1 = 1.",
+            "i = 3 -> sum = 1 + 3 = 4.",
+            "i = 5 -> sum = 4 + 5 = 9.",
+            "i = 7 -> sum = 9 + 7 = 16.",
+            "i = 9 -> 9 <= 7 خەلەتە، لووپ دڕاوەستیت."
+          ],
+          exp: "ژمارێن تاک ژ 1 تا 7 کۆم دبن: 1 + 3 + 5 + 7 = 16."
         },
         {
-          q: "4. What is the output of:",
-          code: "for (int i = 0; i <= 10; i = i + 2)\n{\n    Console.Write(i + \" \");\n}",
-          opts: ["0 2 4 6 8", "0 2 4 6 8 10", "2 4 6 8 10", "0 1 2 3 4 5"],
+          type: "Trace Output",
+          q: "Q2. Trace this while loop step-by-step:",
+          code: "int x = 1, count = 0;\nwhile (x < 20)\n{\n    x *= 2;\n    count++;\n}\nConsole.WriteLine(x + \" \" + count);",
+          opts: ["16 4", "32 5", "20 5", "32 4"],
           ans: 1,
-          exp: "ژ 0 دەست پێ دکەت و ب 2 زێدە دبیت هەتا <= 10، لەورا 0 2 4 6 8 10 چاپ دبیت."
+          steps: [
+            "Start: x=1, count=0.",
+            "1) 1 < 20 -> x=2, count=1.",
+            "2) 2 < 20 -> x=4, count=2.",
+            "3) 4 < 20 -> x=8, count=3.",
+            "4) 8 < 20 -> x=16, count=4.",
+            "5) 16 < 20 -> x=32, count=5.",
+            "32 < 20 False -> دڕاوەستیت. ئەنجام: 32 5."
+          ],
+          exp: "لووپ 5 جاران دزڤڕیت و دووماهیک بهایێ x دبیتە 32."
         },
         {
-          q: "5. What is the output of:",
-          code: "int factorial = 1, n = 5;\nfor (int i = 1; i <= n; i++) { factorial *= i; }\nConsole.Write(factorial);",
-          opts: ["15", "24", "120", "60"],
-          ans: 2,
-          exp: "1 * 1 * 2 * 3 * 4 * 5 = 120."
-        },
-        {
-          q: "6. How many stars (*) will this loop print?",
-          code: "for (int i = 5; i >= 0; i--)\n{\n    Console.Write(\"*\");\n}",
-          opts: ["4", "5", "6", "Infinite"],
-          ans: 2,
-          exp: "بهایێن i بریتینە ژ: 5, 4, 3, 2, 1, 0 -> کو دبنە 6 جار!"
-        },
-        {
-          q: "7. What is the output of:",
-          code: "int n = 2, m = 3, result = 1;\nfor (int i = 0; i < m; i++) { result *= n; }\nConsole.Write(result);",
-          opts: ["6", "8", "9", "5"],
+          type: "Trace Output",
+          q: "Q3. What is the exact output of this do/while loop?",
+          code: "int i = 15;\ndo\n{\n    Console.Write(i + \" \");\n    i -= 5;\n} while (i > 15);",
+          opts: ["Nothing", "15", "15 10", "Infinite loop"],
           ans: 1,
-          exp: "2^3 = 1 * 2 * 2 * 2 = 8."
+          steps: [
+            "do/while پێشێ جێبەجێ دکەت: 15 چاپ دکەت، پاشی i دبیتە 10.",
+            "مەرج (10 > 15) Falseـە، لەورا لووپ دڕاوەستیت."
+          ],
+          exp: "do/while هەردەم ب کێمی ئێک جار کار دکەت، لەورا 15 چاپ دبیت."
         },
         {
-          q: "8. What is a loop that never ends called?",
-          opts: ["Nested loop", "Foreach loop", "Infinite loop", "Closed loop"],
+          type: "Trace Output",
+          q: "Q4. Trace this nested for loop and count how many stars are printed in total:",
+          code: "for (int i = 1; i <= 4; i++)\n{\n    for (int j = 1; j <= i; j++)\n    {\n        Console.Write(\"*\");\n    }\n}",
+          opts: ["4", "8", "10", "16"],
           ans: 2,
-          exp: "لووپەکێ کو چ جاران نەڕاوەستیت دبێژنێ Infinite loop."
+          steps: [
+            "i=1: 1 ستێر.",
+            "i=2: 2 ستێر.",
+            "i=3: 3 ستێر.",
+            "i=4: 4 ستێر.",
+            "کۆم = 1 + 2 + 3 + 4 = 10 ستێر (ل سەر ئێک ڕێز چونکی WriteLine تێدا نینە)."
+          ],
+          exp: "کۆمێ گشتی 10 ستێرن."
         },
         {
-          q: "9. What is the output of:",
-          code: "int i = 10;\ndo {\n    Console.Write(i);\n    i++;\n} while (i < 5);",
-          opts: ["Nothing", "10", "10 11 12...", "Error"],
+          type: "Find the Error",
+          q: "Q5. What happens when you run this code?",
+          code: "for (int i = 1; i <= 5; i--)\n{\n    Console.WriteLine(i);\n}",
+          opts: [
+            "Prints 1 to 5",
+            "Prints nothing",
+            "Infinite loop (never ends)",
+            "Compile error"
+          ],
+          ans: 2,
+          steps: [
+            "i ژ 1 دەست پێ دکەت و هەر جار ب i-- کێم دبیت (1, 0, -1, -2, ...).",
+            "هەمی ئەڤ ژمارانە هەردەم <= 5 نە، لەورا مەرج چ جاران False نابیت!"
+          ],
+          exp: "ئەڤە Infinite loopـە؛ دڤیا i++ با نە i--."
+        },
+        {
+          type: "Trace Output",
+          q: "Q6. Trace the power loop for n = 3 and m = 4:",
+          code: "int n = 3, m = 4, result = 1;\nfor (int i = 0; i < m; i++)\n{\n    result *= n;\n}\nConsole.WriteLine(result);",
+          opts: ["12", "27", "81", "64"],
+          ans: 2,
+          steps: [
+            "i=0: result = 1 * 3 = 3.",
+            "i=1: result = 3 * 3 = 9.",
+            "i=2: result = 9 * 3 = 27.",
+            "i=3: result = 27 * 3 = 81.",
+            "i=4: terminate -> 81."
+          ],
+          exp: "3^4 = 81."
+        },
+        {
+          type: "Trace Output",
+          q: "Q7. What does this foreach loop print?",
+          code: "int[] arr = { 2, 4, 6 };\nint total = 1;\nforeach (int num in arr)\n{\n    total *= num;\n}\nConsole.WriteLine(total);",
+          opts: ["12", "48", "13", "6"],
           ans: 1,
-          exp: "هەرچەندە 10 < 5 خەلەتە، بەلێ do/while جارەکێ 10 چاپ دکەت و پاشان دڕاوەستیت."
+          steps: [
+            "total = 1 * 2 = 2.",
+            "total = 2 * 4 = 8.",
+            "total = 8 * 6 = 48."
+          ],
+          exp: "هەمی ژمارێن ئارەی لێکدان دبن: 2 * 4 * 6 = 48."
         },
         {
-          q: "10. In a nested loop printing a 5x5 grid of stars, how many total times does Console.Write(\"*\") execute?",
-          code: "for (int i = 0; i < 5; i++)\n    for (int j = 0; j < 5; j++)\n        Console.Write(\"*\");",
-          opts: ["5", "10", "25", "20"],
-          ans: 2,
-          exp: "لووپا دەرڤە 5 جاران و بۆ هەر جارەکێ لووپا ناڤێ 5 جاران دزڤڕیت: 5 × 5 = 25."
+          type: "Problem Solving",
+          q: "Q8. Which nested for loop prints an INVERTED triangle of stars (5 stars down to 1 star)?",
+          opts: [
+            "for (int i = 5; i >= 1; i--) { for (int j = 1; j <= i; j++) Console.Write(\"* \"); Console.WriteLine(); }",
+            "for (int i = 1; i <= 5; i++) { for (int j = 1; j <= i; j++) Console.Write(\"* \"); Console.WriteLine(); }",
+            "for (int i = 5; i >= 1; i++) { for (int j = 1; j <= i; j++) Console.Write(\"* \"); }",
+            "for (int i = 1; i <= 5; i--) { Console.WriteLine(\"*\"); }"
+          ],
+          ans: 0,
+          steps: [
+            "لووپا دەرڤە ژ 5 تا 1 دزڤڕیت (i = 5, 4, 3, 2, 1).",
+            "بۆ هەر ڕێزەکێ، لووپا ناڤێ ژ 1 تا i ستێران چاپ دکەت (5، پاشی 4، تا 1)."
+          ],
+          exp: "کێمکرنا i ژ 5 بۆ 1 دگەل j <= i سێگۆشا بەرۆڤاژی چاپ دکەت.",
+          solCode: "for (int i = 5; i >= 1; i--)\n{\n    for (int j = 1; j <= i; j++)\n    {\n        Console.Write(\"* \");\n    }\n    Console.WriteLine();\n}"
+        },
+        {
+          type: "Find the Error",
+          q: "Q9. Spot the syntax error in this do/while loop:",
+          code: "int i = 0;\ndo\n{\n    Console.WriteLine(i);\n    i++;\n}\nwhile (i < 5)",
+          opts: [
+            "Missing semicolon (;) after while (i < 5)",
+            "do cannot contain i++",
+            "i must start at 1",
+            "No error"
+          ],
+          ans: 0,
+          steps: [
+            "بەروڤاژی while loop، د do/while دا ل دووماهیا مەرجێ while(i < 5); خاڵ-کۆما پێتڤییە!"
+          ],
+          exp: "ل دووماهیا while (i < 5); دڤێت ; هەبیت."
+        },
+        {
+          type: "Problem Solving",
+          q: "Q10. How do you compute the factorial of any user-entered integer n (e.g., n = 6 -> 720)?",
+          opts: [
+            "int f = 0; for (int i = 1; i <= n; i++) f *= i;",
+            "int f = 1; for (int i = 1; i <= n; i++) f *= i;",
+            "int f = 1; for (int i = 0; i <= n; i++) f *= i;",
+            "int f = 1; for (int i = 1; i < n; i++) f += i;"
+          ],
+          ans: 1,
+          steps: [
+            "دڤێت f ژ 1 دەست پێ بکەت (چونکی ئەگەر 0 بیت لێکدان هەمی دبیتە 0!).",
+            "i ژ 1 تا n دزڤڕیت (ئەگەر ژ 0 دەست پێ بکەت دیسان هەمی دبیتە 0!).",
+            "بۆ n = 6: 1*1*2*3*4*5*6 = 720."
+          ],
+          exp: "دەستپێکرنا f ب 1 و لووپ ژ 1 تا <= n تاقە ڕێکا دروستە.",
+          solCode: "int n = int.Parse(Console.ReadLine());\nint f = 1;\nfor (int i = 1; i <= n; i++)\n{\n    f *= i;\n}\nConsole.WriteLine(\"Factorial = \" + f);"
         }
       ]
     };
 
-    const scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    function renderQuiz(lec) {
+      const container = document.getElementById('quiz-container-' + lec);
+      container.innerHTML = '';
+      quizzes[lec].forEach((item, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'q-card';
 
-    function renderQuizzes() {
-      for (let lec = 1; lec <= 6; lec++) {
-        const container = document.getElementById('quiz-container-' + lec);
-        quizzes[lec].forEach((item, idx) => {
-          const qCard = document.createElement('div');
-          qCard.className = 'q-card';
+        const enWrap = document.createElement('div');
+        enWrap.className = 'q-en';
 
-          const enWrap = document.createElement('div');
-          enWrap.className = 'q-en';
+        const badgeRow = document.createElement('div');
+        badgeRow.className = 'q-badge-row';
+        const badge = document.createElement('span');
+        badge.className = 'q-type-badge';
+        badge.textContent = item.type;
+        badgeRow.appendChild(badge);
+        enWrap.appendChild(badgeRow);
 
-          const title = document.createElement('div');
-          title.className = 'q-title';
-          title.textContent = item.q;
-          enWrap.appendChild(title);
+        const title = document.createElement('div');
+        title.className = 'q-title';
+        title.textContent = item.q;
+        enWrap.appendChild(title);
 
-          if (item.code) {
-            const codeEl = document.createElement('div');
-            codeEl.className = 'q-code';
-            codeEl.textContent = item.code;
-            enWrap.appendChild(codeEl);
-          }
+        if (item.code) {
+          const codeEl = document.createElement('div');
+          codeEl.className = 'q-code';
+          codeEl.textContent = item.code;
+          enWrap.appendChild(codeEl);
+        }
 
-          const grid = document.createElement('div');
-          grid.className = 'options-grid';
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
 
-          const expDiv = document.createElement('div');
-          expDiv.className = 'q-explain';
-          expDiv.innerHTML = `<b>شڕۆڤەکرنا بەرسڤێ:</b> ${item.exp}`;
+        const expDiv = document.createElement('div');
+        expDiv.className = 'q-explain';
 
-          item.opts.forEach((optText, optIdx) => {
-            const btn = document.createElement('button');
-            btn.className = 'opt-btn';
-            btn.textContent = String.fromCharCode(65 + optIdx) + ") " + optText;
-            btn.onclick = () => {
-              const allBtns = grid.querySelectorAll('.opt-btn');
-              allBtns.forEach(b => b.disabled = true);
-              if (optIdx === item.ans) {
-                btn.classList.add('correct');
-                scores[lec]++;
-                document.getElementById('score-' + lec).textContent = `نمرە: ${scores[lec]} / 10`;
-              } else {
-                btn.classList.add('wrong');
-                allBtns[item.ans].classList.add('correct');
-              }
-              expDiv.classList.add('show');
-            };
-            grid.appendChild(btn);
-          });
-
-          enWrap.appendChild(grid);
-          qCard.appendChild(enWrap);
-          qCard.appendChild(expDiv);
-          container.appendChild(qCard);
+        let stepsHtml = '<ul class="q-steps-list">';
+        item.steps.forEach(s => {
+          stepsHtml += `<li>${s}</li>`;
         });
-      }
+        stepsHtml += '</ul>';
+
+        let solHtml = '';
+        if (item.solCode) {
+          solHtml = `<div class="q-sol-code">${item.solCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
+        }
+
+        expDiv.innerHTML = `<strong>هەنگاڤێن حەلکرنێ (Step-by-Step):</strong>${stepsHtml}<strong>پوختە:</strong> ${item.exp}${solHtml}`;
+
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = String.fromCharCode(65 + optIdx) + ') ' + optText;
+          btn.onclick = () => {
+            if (answered[lec].has(idx)) return;
+            answered[lec].add(idx);
+            const allBtns = grid.querySelectorAll('.opt-btn');
+            allBtns.forEach(b => b.disabled = true);
+            if (optIdx === item.ans) {
+              btn.classList.add('correct');
+              scores[lec]++;
+              document.getElementById('score-' + lec).textContent = `نمرە: ${scores[lec]} / 10`;
+              updateGlobalScore();
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.ans].classList.add('correct');
+            }
+            expDiv.classList.add('show');
+          };
+          grid.appendChild(btn);
+        });
+
+        enWrap.appendChild(grid);
+        qCard.appendChild(enWrap);
+        qCard.appendChild(expDiv);
+        container.appendChild(qCard);
+      });
     }
 
-    renderQuizzes();
+    function resetQuiz(lec) {
+      scores[lec] = 0;
+      answered[lec].clear();
+      document.getElementById('score-' + lec).textContent = 'نمرە: 0 / 10';
+      updateGlobalScore();
+      renderQuiz(lec);
+    }
+
+    for (let i = 1; i <= 6; i++) {
+      renderQuiz(i);
+    }
   </script>
 </body>
 </html>
