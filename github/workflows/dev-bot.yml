@@ -1,0 +1,24 @@
+name: Programming Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "پرسیارا پرۆگرامینگێ"
+        required: true
+        type: string
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-genai
+      - name: Run bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PROMPT: ${{ inputs.prompt }}
+        run: python bot.py
