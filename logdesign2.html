@@ -1,724 +1,527 @@
 <!doctype html>
-<html lang="ku" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ئەلجەبرا بولینی - لێکچەرا ٥ | شیکارکرن، هاک و ١٤ پسیارێن کویزێ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F8FA;
-      --surface: #FFFFFF;
-      --soft: #EFF3F7;
-      --border: #D8E1E8;
-      --ink: #0C2334;
-      --muted: #475D6E;
-      --accent: #0E7490;
-      --accent-dark: #0B5E75;
-      --ok: #059669;
-      --ok-bg: #ECFDF5;
-      --bad: #BE123C;
-      --bad-bg: #FFF1F2;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.65;
-    }
-    .math-expr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-      font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand { font-size: 1.1rem; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
-    nav a:hover { color: var(--accent); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-dark:hover { background: #163751; }
-    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
-    .btn-outline:hover { background: var(--bg); }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 48px 0; border-bottom: 1px solid #E2E8F0; }
-    .hero {
-      padding: 52px 0 44px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F6F8FA 100%);
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-    h1 { font-size: clamp(1.9rem, 3.8vw, 2.75rem); line-height: 1.25; margin: 10px 0 14px; }
-    h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0 0 8px; }
-    h3 { font-size: 1.08rem; margin: 0; }
-    .sub { color: var(--muted); font-size: 0.8rem; }
-    .muted { color: var(--muted); font-size: 0.93rem; margin: 6px 0 0; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
-    .prec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .prec-rank { font-weight: 700; color: var(--accent); font-size: 0.85rem; }
-    .prec-sym { font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--ink); }
-    .prec-title { font-weight: 700; font-size: 0.95rem; }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-    .formula-chip { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: 3px 9px; font-size: 0.85rem; font-weight: 700; }
-    .hack-line { margin: 12px 0 0; padding: 10px 12px; background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: 10px; font-size: 0.86rem; color: var(--accent-dark); font-weight: 600; }
-    .hack-small { font-size: 0.8rem; color: var(--accent-dark); font-weight: 600; margin-top: 4px; }
-    .expr-dark { background: var(--ink); color: #fff; border-radius: 10px; padding: 12px 14px; font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
-    .steps-list { margin: 0; padding: 0 20px 0 0; display: grid; gap: 10px; }
-    .step-math { background: var(--soft); padding: 2px 8px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid #E2E8F0; text-align: right; vertical-align: top; font-size: 0.9rem; }
-    th { background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
-    .tt th, .tt td { text-align: center; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; padding: 8px 10px; }
-    .bit-1 { color: var(--accent); font-weight: 700; }
-    .bit-0 { color: #64748B; font-weight: 600; }
-    .law-eq { font-weight: 700; color: var(--ink); background: var(--soft); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
-    .sim-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .switch-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
-    .sw-btn { min-width: 92px; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--ink); font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
-    .sw-btn.on { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
-    .row-active { background: rgba(14, 116, 144, 0.14); font-weight: 700; }
-    .quiz-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-    .q-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
-    .q-dot { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-weight: 700; cursor: pointer; font-family: "IBM Plex Mono", monospace; }
-    .q-dot.current { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
-    .q-dot.ok { background: var(--ok-bg); color: var(--ok); border-color: #6EE7B7; }
-    .q-dot.bad { background: var(--bad-bg); color: var(--bad); border-color: #FDA4AF; }
-    .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-    @media (max-width: 640px) { .opts-grid { grid-template-columns: 1fr; } }
-    .opt-btn { padding: 14px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: right; }
-    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #fff; }
-    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #065F46; }
-    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #9F1239; }
-    .opt-letter { width: 26px; height: 26px; border-radius: 6px; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; text-transform: uppercase; flex-shrink: 0; }
-    .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); font-size: 0.92rem; }
-    .feedback.ok { background: var(--ok-bg); border-color: #A7F3D0; }
-    .feedback.bad { background: var(--bad-bg); border-color: #FECDD3; }
-    footer { padding: 28px 0 42px; text-align: center; color: var(--muted); font-size: 0.85rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Computer Essential — Bilingual Study Guide & Quiz (Ch 1–4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-muted: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-text: #ffffff;
+    --ok: #047857;
+    --ok-bg: #ecfdf5;
+    --ok-border: #a7f3d0;
+    --err: #b91c1c;
+    --err-bg: #fef2f2;
+    --err-border: #fecaca;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+  }
+  html.dark {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-muted: #1e293b;
+    --border: #263348;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --subtle: #94a3b8;
+    --accent: #3b82f6;
+    --accent-soft: #172554;
+    --accent-text: #ffffff;
+    --ok: #34d399;
+    --ok-bg: #064e3b;
+    --ok-border: #059669;
+    --err: #f87171;
+    --err-bg: #450a0a;
+    --err-border: #dc2626;
+    --warn: #fbbf24;
+    --warn-bg: #451a03;
+    --warn-border: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .ku {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: right;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+  nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  nav button {
+    background: transparent; border: none; color: var(--muted);
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 6px 2px; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 600;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-muted); }
+  .btn-primary {
+    background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+  }
+  .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  .hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.03em; line-height: 1.15; }
+  .meta { font-size: 13px; color: var(--subtle); }
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .tabs {
+    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+    background: var(--surface-muted); border-radius: 10px;
+  }
+  .tabs button {
+    border: none; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 600;
+    padding: 7px 12px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+  }
+  .tabs button.active {
+    background: var(--surface); color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .search {
+    padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 14px;
+    min-width: 220px; max-width: 340px; width: 100%;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .section-head h3 { margin: 0; font-size: 17px; }
+  .slide-ref { font-size: 12px; color: var(--subtle); }
+  .item-row {
+    display: grid; grid-template-columns: minmax(150px, 210px) 1fr 1fr; gap: 14px;
+    padding: 12px 0; border-bottom: 1px solid var(--border); align-items: start;
+  }
+  .item-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .term { font-weight: 700; font-size: 14px; color: var(--text); }
+  .desc-en { font-size: 14px; color: var(--muted); }
+  .desc-ku { font-size: 14px; color: var(--text); }
+  .hint {
+    display: block; margin-top: 6px; font-size: 12px; font-weight: 600;
+    color: var(--accent);
+  }
+  .diagram-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+    margin-top: 12px;
+  }
+  .diag-btn {
+    border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
+    padding: 12px; border-radius: 10px; cursor: pointer; text-align: left; font: inherit;
+  }
+  .diag-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .diag-detail {
+    margin-top: 12px; padding: 14px; border-radius: 10px;
+    background: var(--surface-muted); display: flex; flex-wrap: wrap;
+    justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .quiz-q h4 { margin: 0 0 8px; font-size: 16px; }
+  .opt-list { display: grid; gap: 8px; margin-top: 12px; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 11px 14px;
+    border: 1px solid var(--border); border-radius: 9px;
+    background: var(--surface); color: var(--text); cursor: pointer;
+    font: inherit; font-size: 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { background: var(--surface-muted); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 600; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err); font-weight: 600; }
+  .feedback {
+    margin-top: 12px; padding: 12px 14px; border-radius: 9px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--surface-muted);
+  }
+  .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+  .feedback.err { background: var(--err-bg); border-color: var(--err-border); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; color: var(--subtle); font-weight: 700; }
+  footer {
+    max-width: 1120px; margin: 0 auto; padding: 20px;
+    border-top: 1px solid var(--border); font-size: 13px; color: var(--subtle);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .stat-label { font-size: 12px; color: var(--subtle); }
+  .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  @media (max-width: 760px) {
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .item-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a href="#top" class="brand">ئەلجەبرا بولینی · لێکچەرا ٥</a>
-      <nav>
-        <a href="#hacks">هاک و ڕیزبەندی</a>
-        <a href="#laws">یاسا</a>
-        <a href="#examples">نموونە</a>
-        <a href="#lab">تاقیگەهـ</a>
-        <a href="#homework">ئەرکێ مالێ</a>
-        <a href="#quiz">کویز (١٤)</a>
-      </nav>
-      <a href="#quiz" class="btn btn-primary">دەستپێکرنا کویزێ</a>
+<header>
+  <div class="header-inner">
+    <div class="brand">Computer Essential</div>
+    <nav>
+      <button id="nav-study" class="active" onclick="setView('study')">Study Guide</button>
+      <button id="nav-keywords" onclick="setView('keywords')">Keywords</button>
+      <button id="nav-quiz" onclick="setView('quiz')">Quiz (40)</button>
+    </nav>
+    <button class="btn" id="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Computer Essential Exam Guide</h1>
+      <div class="meta">Akre Technical Institute (AUAS) · Chapters 1–4 · 58 Slides · 40 Exam Questions · English &amp; Badini</div>
     </div>
-  </header>
-
-  <main id="top">
-    <div class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="sub">پەیمانگەها تەکنیکی یا ئاکرێ · Digital Logic Design · Lecture 05</div>
-          <h1>Boolean Algebra ب زمانێ ئاسان، هاکێن کویزێ و ١٤ پسیارێن گرنگ</h1>
-          <p class="muted" style="font-size:1.02rem;max-width:560px">
-            ئەڤ ڕێبەرە ب تەمامی بۆ کویزا یەکشەمبیێ هاتییە ئامادەکرن: ژ سفرێ هەتا سادەکرن، تاقیگەها گەیتان (وەکی Multisim)، شیکاریا ئەرکێ مالێ، و ١٤ پسیارێن هەرە گرنگ ب بەرسڤ و هاکان ڤە.
-          </p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-            <a href="#quiz" class="btn btn-primary">دەستپێبکە: کویزا ١٤ پسیاری</a>
-            <a href="#laws" class="btn btn-outline">هەمی یاسا و هاک</a>
-          </div>
-        </div>
-        <div class="sim-box">
-          <div class="sub" style="margin-bottom:4px">پشکنینا زندی يا یاسایا هەرە گرنگ (سلاید ١ و ٢٦)</div>
-          <h3 style="margin-bottom:10px"><span class="math-expr">F = A + AB = A</span></h3>
-          <div class="switch-row">
-            <button type="button" class="sw-btn" id="heroBtnA" onclick="toggleHero('a')">A = 0</button>
-            <button type="button" class="sw-btn" id="heroBtnB" onclick="toggleHero('b')">B = 1</button>
-            <span class="math-expr" id="heroOut" style="font-weight:700;color:#0E7490;font-size:1.05rem">F = 0 (= A)</span>
-          </div>
-          <p class="muted" style="font-size:0.85rem">سویچێن A و B بگرە؛ دێ بینی ئەنجامێ F قەت پشت ب B نابەستیت و هەر یەکسانە ب A!</p>
-        </div>
-      </div>
+    <div class="ku" style="font-size:15px;color:var(--muted);max-width:440px;">
+      کورتکرنا تەماما هەر 4 چاپتەران ب ئینگلیزی و بادینی دگەل پەیڤێن گرنگ و 40 پرسیارێن تاقیکرنێ.
     </div>
+  </section>
 
-    <section id="hacks">
-      <div class="container">
-        <h2>١. ڕیزبەندیا کاران و ٣ کارێن سەرەکی</h2>
-        <p class="muted">بەری دەست ب هەر پسیارەکێ بکەی، دڤێت ئەڤ ڕیزبەندییە ل سەر مێشکێ تە بیت (<span class="math-expr">A + B·C'</span> = ئەوەل <span class="math-expr">C'</span> ← پاشی <span class="math-expr">B·C'</span> ← ل دویماهیێ <span class="math-expr">+ A</span>).</p>
-        <div class="grid-4" style="margin-top:18px">
-      <div class="prec-card">
-        <div class="prec-rank">١</div>
-        <div class="math-expr prec-sym">( )</div>
-        <div class="prec-title">کەوانە (Parentheses)</div>
-        <p class="muted">هەر تشتێک د ناڤ کەوانەیێ دا بیت، بەری هەر تشتەکی دهێتە حەلکرن.</p>
-      </div>
-      <div class="prec-card">
-        <div class="prec-rank">٢</div>
-        <div class="math-expr prec-sym">A&#39; / ¬A</div>
-        <div class="prec-title">پێچەوانە (NOT)</div>
-        <p class="muted">پشتی کەوانەیێ، دەملدەست نیشانا (&#39;) جێبەجێ بکە (0 دبیتە 1، 1 دبیتە 0).</p>
-      </div>
-      <div class="prec-card">
-        <div class="prec-rank">٣</div>
-        <div class="math-expr prec-sym">A·B / AB</div>
-        <div class="prec-title">لێکدان (AND)</div>
-        <p class="muted">پاشی لێکدان (AND) بکە. وەکی جەبرێ ئاسایی لێکدان بەری کۆمکرنێ یە!</p>
-      </div>
-      <div class="prec-card">
-        <div class="prec-rank">٤</div>
-        <div class="math-expr prec-sym">A + B</div>
-        <div class="prec-title">کۆمکرن (OR)</div>
-        <p class="muted">ل دویماهیێ کۆمکرن (OR) بکە. ئەڤە لاوازترین کارە د ڕیزبەندیێ دا.</p>
-      </div></div>
-        <div class="grid-3" style="margin-top:20px">
-      <div class="card">
-        <div class="card-head">
-          <h3>AND — لێکدان (تاکە ڕێک: هەردوو ببن ١)</h3>
-          <span class="math-expr formula-chip">A · B  /  AB</span>
-        </div>
-        <p class="muted">تەخەیل بکە دوو دەستکێن کارەبێ ل دویف ئێک بن؛ ئەگەر بتنێ ئێک ڤەمری بیت (0)، چرا هەڵنابیت. دڤێت هەردوو ببن 1.</p>
-        <p class="hack-line">💡 هاک: هەر جهێ تە (0) دیت د AND دا، ئەنجام ئێکسەر 0 یە!</p>
-        <div class="table-wrap">
-          <table class="tt" dir="ltr"><thead><tr><th>A</th><th>B</th><th>A·B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td class="bit-0">0</td></tr><tr><td>0</td><td>1</td><td class="bit-0">0</td></tr><tr><td>1</td><td>0</td><td class="bit-0">0</td></tr><tr><td>1</td><td>1</td><td class="bit-1">1</td></tr></tbody></table>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h3>OR — کۆمکرن (بتنێ ئێک ژی ببیتە ١ بەسە)</h3>
-          <span class="math-expr formula-chip">A + B</span>
-        </div>
-        <p class="muted">تەخەیل بکە دوو دەرگەهـ بۆ ژۆرەکێ هەبن؛ ئەگەر بتنێ ئێک ڤەکری بیت (1)، تو دشێی بچییە ژۆر.</p>
-        <p class="hack-line">💡 هاک: هەر جهێ تە (1) دیت د OR دا، ئەنجام ئێکسەر 1 یە!</p>
-        <div class="table-wrap">
-          <table class="tt" dir="ltr"><thead><tr><th>A</th><th>B</th><th>A+B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td class="bit-0">0</td></tr><tr><td>0</td><td>1</td><td class="bit-1">1</td></tr><tr><td>1</td><td>0</td><td class="bit-1">1</td></tr><tr><td>1</td><td>1</td><td class="bit-1">1</td></tr></tbody></table>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h3>NOT — پێچەوانە (بەروڤاژی دکەت)</h3>
-          <span class="math-expr formula-chip">A&#39;  /  ¬A</span>
-        </div>
-        <p class="muted">هەر تشتی قەلب دکەت: ئەگەر 0 بیت دکەتە 1، ئەگەر 1 بیت دکەتە 0.</p>
-        <p class="hack-line">💡 هاک: دوو جار NOT ئێکودو دکوژن! (A&#39;)&#39; = A</p>
-        <div class="table-wrap">
-          <table class="tt" dir="ltr"><thead><tr><th>A</th><th>A'</th></tr></thead><tbody><tr><td>0</td><td class="bit-1">1</td></tr><tr><td>1</td><td class="bit-0">0</td></tr></tbody></table>
-        </div>
-      </div></div>
-      </div>
-    </section>
+  <div class="stats-row" id="stats-row"></div>
+  <div id="app-root"></div>
+</main>
 
-    <section id="laws">
-      <div class="container">
-        <h2>٢. هەمی ٩ یاسایێن لێکچەرا ٥ دگەل هاکێن بیرهاتنێ</h2>
-        <p class="muted">هەر تشتێ ل سلاید ٨ هەتا ١٦ هاتی ل ئێک خشتێ ڕوون دا:</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ناڤێ یاسایێ</th>
-                <th>شێوێ OR (+)</th>
-                <th>شێوێ AND (·)</th>
-                <th>شیکار و هاکێ کویزێ</th>
-              </tr>
-            </thead>
-            <tbody>
-      <tr>
-        <td>
-          <strong>یاسایێن ناسنامێ (بێ کاریگەر)</strong>
-          <div class="sub">Identity Laws · سلاید ٨</div>
-        </td>
-        <td><span class="math-expr law-eq">A + 0 = A</span></td>
-        <td><span class="math-expr law-eq">A · 1 = A</span></td>
-        <td>
-          <div>٠ د OR دا و ١ د AND دا چ تشت ناگوهۆرن؛ ئەنجام هەر دمینیتە A.</div>
-          <div class="hack-small">⚡ هاکێ ئاسان: وەکی ماتماتیکا ئاسایی یە — ژمارە + 0 هەر ژمارەیە، ژمارە × 1 هەر ژمارەیە.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن خۆسەپاندنێ (زالبوون)</strong>
-          <div class="sub">Null / Domination Laws · سلاید ٩</div>
-        </td>
-        <td><span class="math-expr law-eq">A + 1 = 1</span></td>
-        <td><span class="math-expr law-eq">A · 0 = 0</span></td>
-        <td>
-          <div>د OR دا ١ هەمی تشتی دخۆت (ئەنجام هەر ١ یە). د AND دا ٠ هەمی تشتی دکوژیت (ئەنجام هەر ٠ یە).</div>
-          <div class="hack-small">⚡ هاکێ ئەلماسێ: ئەگەر ١ دگەل + هات، ئەنجام ئێکسەر 1. ئەگەر ٠ دگەل · هات، ئەنجام ئێکسەر 0.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن دووبارەبوونێ</strong>
-          <div class="sub">Idempotent Laws · سلاید ١٠</div>
-        </td>
-        <td><span class="math-expr law-eq">A + A = A</span></td>
-        <td><span class="math-expr law-eq">A · A = A</span></td>
-        <td>
-          <div>د بولینێ دا 2A یان A² نینن! هەر پیتەک چەند جاران دووبارە بیت هەر ئێک پیت دمینیت.</div>
-          <div class="hack-small">⚡ هاکێ هۆشداریێ: قەت نەنڤیسە 2A یان A²! هەر A یەکا دووبارە ب ڕەهەتی بسڕە.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن دژ و تەواوکەر</strong>
-          <div class="sub">Complement Laws · سلاید ١١</div>
-        </td>
-        <td><span class="math-expr law-eq">A + A&#39; = 1</span></td>
-        <td><span class="math-expr law-eq">A · A&#39; = 0</span></td>
-        <td>
-          <div>ئەگەر A ب خۆ و پێچەوانێ وێ (A&#39;) دگەل ئێک بن: ئێک ژ وان هەر ١ یە و ئێک ژ وان هەر ٠ یە.</div>
-          <div class="hack-small">⚡ هاکێ خێرا: A و A&#39; دگەل + (OR) دبنە 1؛ دگەل · (AND) دبنە 0.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>دوو جاران پێچەوانە و نەگۆڕ</strong>
-          <div class="sub">Involution &amp; Constants · سلاید ١٢</div>
-        </td>
-        <td><span class="math-expr law-eq">(A&#39;)&#39; = A</span></td>
-        <td><span class="math-expr law-eq">0&#39; = 1 , 1&#39; = 0</span></td>
-        <td>
-          <div>دوو پێچەوانە ل سەر ئێک ئێکودو دکوژن و پیت وەکی خۆ دزڤڕیت.</div>
-          <div class="hack-small">⚡ هاکێ ژمارەکردنێ: ئەگەر ژمارا (&#39;) جووت بیت (2, 4...) لێبدە، ئەگەر تاک بیت (1, 3...) ئێکێ بهێلە.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن گۆڕینا جهی</strong>
-          <div class="sub">Commutative Laws · سلاید ١٣</div>
-        </td>
-        <td><span class="math-expr law-eq">A + B = B + A</span></td>
-        <td><span class="math-expr law-eq">A · B = B · A</span></td>
-        <td>
-          <div>دناڤبەرا پیتان دا، جهگۆڕین چ ئەنجامی ناگوهۆریت.</div>
-          <div class="hack-small">⚡ هاک: BA هەر وەکی AB یە؛ هەر دەم ب ڕیزا ئەلفابێتێ بنڤیسە دا هاکێن Absorption زوی ببینی.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن گرۆپکرنێ</strong>
-          <div class="sub">Associative Laws · سلاید ١٤</div>
-        </td>
-        <td><span class="math-expr law-eq">(A + B) + C = A + (B + C)</span></td>
-        <td><span class="math-expr law-eq">(A · B) · C = A · (B · C)</span></td>
-        <td>
-          <div>ئەگەر هەمی نیشان وەکی ئێک بن (هەمی + یان هەمی ·)، جهێ کەوانەیێ چ جوداهی نینە.</div>
-          <div class="hack-small">⚡ هاک: نیشان وەک ئێکن؟ کەوانەیێن زێدە دەستبەجێ لاببە.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن دابەشکرنێ (زۆر گرنگ!)</strong>
-          <div class="sub">Distributive Laws · سلاید ١٥</div>
-        </td>
-        <td><span class="math-expr law-eq">A + BC = (A + B)(A + C)</span></td>
-        <td><span class="math-expr law-eq">A(B + C) = AB + AC</span></td>
-        <td>
-          <div>یاسایا چەپێ (A+BC) تایبەتە ب بولینێ! د جەبرێ ئاسایی دا نینە. گەلەک د کویزان دا دهێت.</div>
-          <div class="hack-small">⚡ هاکێ مامۆستای: هەر دەمێ تە دیت (A+X)(A+Y)، پیتا هەڤبەش (A) دەربێخە و یێن دی لێکبدە: A + XY!</div>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>یاسایێن مژینێ (قورسترین و گرنگترین!)</strong>
-          <div class="sub">Absorption Laws · سلاید ١٦</div>
-        </td>
-        <td><span class="math-expr law-eq">A + AB = A</span></td>
-        <td><span class="math-expr law-eq">A(A + B) = A</span></td>
-        <td>
-          <div>پیتا بچویک (A) تێرمێ مەزنتر یێ کو هەمان پیت تێدایە (AB یان A+B) دقوتیت و دکوژیت!</div>
-          <div class="hack-small">⚡ هاکێ زیرەک: هەمان پیت ل دەرڤە و دناڤ دا؟ پیتا دی بسڕە! بۆ نموونە A + ABC = A. و ئەگەر دژێ وێ بوو (A + A&#39;B)، بتنێ دژێ وێ بسڕە: A + B!</div>
-        </td>
-      </tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+<footer>
+  <span>Computer Essential · Chapters 1–4 (Rondik J. Hassan Slides)</span>
+  <span class="ku">ئامادە بۆ تاقیکرنێ · هەمی داتا د ناف ئێک فایلا HTML دانە</span>
+</footer>
 
-    <section id="examples">
-      <div class="container">
-        <h2>٣. نموونێن حەلکری و هاکێ پسیارێن گرنگ</h2>
-        <p class="muted">هەر ٤ نموونێن سلاید ١٧-٢٠ دگەل پسیارا ڕاهێنانێ ٤ (سلاید ٢٨-٢٩) ب پێنگاڤ و هاک ڤە:</p>
-        <div class="grid-2" style="margin-top:18px">
-      <div class="card">
-        <div class="sub">Worked Example 1 · سلاید ١٧</div>
-        <h3 style="margin:6px 0 10px">نموونا ١: مژین (Absorption)</h3>
-        <div class="expr-dark"><span class="math-expr">F = A + AB</span> &nbsp;→&nbsp; <span class="math-expr" style="color:#67E8F9">F = A</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">F = A(1 + B)</span><div class="muted">پیتا هەڤبەش A بکە دەرڤەی کەوانەیێ (ل جهێ A یا ئێکێ 1 دمینیت).</div></li><li><span class="math-expr step-math">1 + B = 1</span><div class="muted">ب یاسایا خۆسەپاندنێ (Null Law)، هەر تشت + 1 دبیتە 1.</div></li><li><span class="math-expr step-math">F = A · 1 = A</span><div class="muted">ب یاسایا ناسنامێ (Identity Law)، A · 1 دبیتە A.</div></li>
-        </ol>
-        <p class="hack-line">⚡ هاکێ ئێک چرکەیی: A هەم ل دەرڤە هەیە هەم دناڤ AB دا → B ژ ناڤ ببە، بەرسڤ هەر A یە!</p>
-      </div>
-      <div class="card">
-        <div class="sub">Worked Example 2 · سلاید ١٨</div>
-        <h3 style="margin:6px 0 10px">نموونا ٢: تەواوکەر (Complement)</h3>
-        <div class="expr-dark"><span class="math-expr">F = AB + AB&#39;</span> &nbsp;→&nbsp; <span class="math-expr" style="color:#67E8F9">F = A</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">F = A(B + B&#39;)</span><div class="muted">پیتا هەڤبەش A بکە دەرڤەی کەوانەیێ.</div></li><li><span class="math-expr step-math">B + B&#39; = 1</span><div class="muted">ب یاسایا تەواوکەری (Complement Law)، پیت + دژێ خۆ = 1.</div></li><li><span class="math-expr step-math">F = A · 1 = A</span><div class="muted">A · 1 هەر دمینیتە A.</div></li>
-        </ol>
-        <p class="hack-line">⚡ هاک: دوو تێرم وەکی ئێکن بتنێ پیتەک جودا بیت (B و B&#39;)؟ پیتا جودا ژ ناڤ ببە، یێن هەڤبەش بهێلە!</p>
-      </div>
-      <div class="card">
-        <div class="sub">Worked Example 3 · سلاید ١٩</div>
-        <h3 style="margin:6px 0 10px">نموونا ٣: دەرئێخستنا هەڤبەش (Factoring)</h3>
-        <div class="expr-dark"><span class="math-expr">F = AB + AC</span> &nbsp;→&nbsp; <span class="math-expr" style="color:#67E8F9">F = A(B + C)</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">F = A(B + C)</span><div class="muted">پیتا A د هەردوو تێرمان دا هەیە؛ دەربێخە دەرڤەی کەوانەیێ.</div></li><li><span class="math-expr step-math">1 OR -&gt; 1 AND</span><div class="muted">نەخشە پێدڤی ب ١ گەیتا OR و ١ گەیتا AND بتنێ یە ل شوینا ٢ AND و ١ OR.</div></li>
-        </ol>
-        <p class="hack-line">⚡ هاک: د ئێک چاڤپێکەتنێ دا: سێرم ل پیتا دووبارە د هەردوو تێرمان دا بکە و دەربێخە دەرڤە.</p>
-      </div>
-      <div class="card">
-        <div class="sub">Worked Example 4 · سلاید ٢٠</div>
-        <h3 style="margin:6px 0 10px">نموونا ٤: یاسایا دابەشکرنێ (Distributive)</h3>
-        <div class="expr-dark"><span class="math-expr">(A + B)(A + B&#39;)</span> &nbsp;→&nbsp; <span class="math-expr" style="color:#67E8F9">F = A</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">(X + Y)(X + Z) = X + YZ</span><div class="muted">یاسایا دابەشکرنێ یا OR ل سەر AND بکاربینە.</div></li><li><span class="math-expr step-math">F = A + B·B&#39;</span><div class="muted">پیتا هەڤبەش A بمینیت، و B و B&#39; لێکبدە.</div></li><li><span class="math-expr step-math">B·B&#39; = 0  →  F = A + 0 = A</span><div class="muted">پیت · دژێ خۆ = 0، پاشی A + 0 = A.</div></li>
-        </ol>
-        <p class="hack-line">⚡ هاکێ زێڕین: هەر گاڤا (A+B)(A+B&#39;) تە دیت، B و B&#39; د ناڤێکدا دمرن، ئێکسەر بنڤیسە A!</p>
-      </div>
-      <div class="card">
-        <div class="sub">Student Practice #4 · سلاید ٢٨-٢٩</div>
-        <h3 style="margin:6px 0 10px">هاکێ پسیارا ڕاهێنانێ ٤ (زۆر د کویزێ دا دهێت!)</h3>
-        <div class="expr-dark"><span class="math-expr">F = A + A&#39;B</span> &nbsp;→&nbsp; <span class="math-expr" style="color:#67E8F9">F = A + B</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">(A + A&#39;)(A + B)</span><div class="muted">ب یاسایا دابەشکرنێ A + XY = (A+X)(A+Y) ڤەکە.</div></li><li><span class="math-expr step-math">1 · (A + B)</span><div class="muted">چونکی A + A&#39; = 1.</div></li><li><span class="math-expr step-math">F = A + B</span><div class="muted">ئەنجامێ کۆتایی: دژێ A (واتە A&#39;) هاتە سڕین!</div></li>
-        </ol>
-        <p class="hack-line">⚡ هاکێ مەزنترین نھێنی: ئەگەر پیتەک ل دەرڤە بوو (A) و دژێ وێ (A&#39;) ل تێرمێ دووێ بوو، بتنێ دژێ وێ (A&#39;) بسڕە و یێن دی بهێلە → A + B!</p>
-      </div></div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="card">
-            <h3>SOP — Sum of Products (سلاید ٢٢)</h3>
-            <p class="muted">کۆمکرنا لێکدانانە (تێرم ب <span class="math-expr">+</span> ژ ئێک جودا دبن).</p>
-            <div class="expr-dark" style="margin-top:10px"><span class="math-expr">F = AB + A'C</span></div>
-          </div>
-          <div class="card">
-            <h3>POS — Product of Sums (سلاید ٢٢)</h3>
-            <p class="muted">لێکدانا کۆمکرنانە (کەوانە ب <span class="math-expr">·</span> لێکدایینە).</p>
-            <div class="expr-dark" style="margin-top:10px"><span class="math-expr">F = (A + B)(A' + C)</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<script>
+const DATA = {"chapters":[{"id":"c1","number":1,"shortTab":"Ch 1 · Intro","titleEn":"Introduction to Computer","titleKu":"پێناسە و کارێ کۆمپیوتەری","sourceFile":"Computer_Essential_C1_IT.pdf","slideCount":8,"summaryEn":"What a computer is, how it processes data using binary (0 & 1), 5 advantages, and 6 disadvantages.","summaryKu":"کۆمپیوتەر چییە، چاوا داتایان ب 0 و 1 پرۆسێس دکەت، 5 باشی و 6 خرابێن وێ.","sections":[{"id":"c1-what","slideRef":"Slide 2","titleEn":"What is a Computer?","titleKu":"کۆمپیوتەر چییە؟","items":[{"termEn":"Definition","shortEn":"A machine that can store and process information.","shortKu":"ئامیرەکە دشێت زانیاریان هەلبگریت (store) و پرۆسێس بکەت.","examHintKu":"ئەگەر \"store and process\" هات ← وەلام Computer یە."},{"termEn":"Basic Cycle","shortEn":"Takes data as input, processes it, gives result as output.","shortKu":"داتایان وەردگریت (Input)، پرۆسێس دکەت، و ئەنجامی ددەت (Output)."},{"termEn":"Binary System","shortEn":"Uses only two variables: 0 and 1 (store, calculate, display).","shortKu":"تەنێ ب سیستەمێ دویانەیی (0 و 1) کار دکەت.","examHintKu":"ئەگەر \"0 and 1\" یان \"two variables\" هات ← Binary system."},{"termEn":"Key Fields","shortEn":"Crucial in science, education, business, and entertainment.","shortKu":"د زانست، پەروەردە، بازرگانی و یاری/خۆشیان دا گەلەک گرنگە."}]},{"id":"c1-process","slideRef":"Slides 3–4","titleEn":"How Computer Processes Data","titleKu":"چاوا کۆمپیوتەر داتایان پرۆسێس دکەت؟","items":[{"termEn":"1. Input","shortEn":"Raw data enters via keyboard, mouse, or sensors.","shortKu":"داتایێن خام ب ڕێکا کیبۆرد، ماوس یان سێنسۆران دچنە ژوور."},{"termEn":"2. Binary Conversion","shortEn":"Raw data is converted to Boolean binary system (0, 1).","shortKu":"داتایێن خام دهێنە گوهۆڕین بۆ 0 و 1."},{"termEn":"3. Processing (CPU)","shortEn":"CPU performs arithmetic, logic, and control ops (ALU + Control Unit).","shortKu":"CPU کارێن ژمێرکاری (ALU) و کۆنترۆلێ (Control Unit) دکەت.","examHintKu":"ئەگەر \"arithmetic and logic\" هات ← ALU / CPU."},{"termEn":"4. Storage","shortEn":"Temporary in RAM while processing; long-term in HDD or SSD.","shortKu":"بۆ دەمەکێ کێم د RAM دا، و بۆ دەمەکێ درێژ د HDD یان SSD دا."},{"termEn":"5. Output","shortEn":"Processed info goes to monitor, printer, or speakers.","shortKu":"زانیاریێن ئامادە دەرکەڤنە سەر شاشە، پرینتەر یان سپیكەران."}]},{"id":"c1-adv","slideRef":"Slides 5–7","titleEn":"Main Features (5 Advantages)","titleKu":"باشیێن کۆمپیوتەری (5 خال)","items":[{"termEn":"1. Speed","shortEn":"Processes millions of instructions per second; faster than humans.","shortKu":"لەزاتی: د چرکەیەکێ دا ملیۆنان کاران دکەت."},{"termEn":"2. Accuracy","shortEn":"Error-free; 100% accurate if input and program are correct.","shortKu":"ڕاستگۆیی/دروستی: 100% بێ خەلەتییە ئەگەر داتا د درست بن."},{"termEn":"3. Storage Capacity","shortEn":"Stores huge data safely long-term (HDD, SSD, pen drive, cloud).","shortKu":"هەلگرتنا مەزن: داتایان بۆ دەمەکێ درێژ و ب ئەمین هەلدگریت."},{"termEn":"4. Automation","shortEn":"Performs tasks automatically through programs.","shortKu":"ئۆتۆماتیکی: ب ڕێکا پرۆگرامان ب خۆ کاران دکەت."},{"termEn":"5. Versatility","shortEn":"Can be used for many different types of tasks.","shortKu":"فرەکاری: بۆ گەلەک جۆرێن جیاواز یێن کاران دهێتە بکارئینان.","examHintKu":"ئەگەر \"various tasks\" هات ← Versatility."}]},{"id":"c1-dis","slideRef":"Slide 8","titleEn":"Disadvantages of Computer (6)","titleKu":"خرابیێن کۆمپیوتەری (6 خال)","items":[{"termEn":"1. Dependency","shortEn":"Over-reliance on computers reduces brain usage.","shortKu":"پشتبەستن: مرۆڤ گەلەک پشتێ پێ دبەستیت و مێشکێ خۆ کێم بکارئینیت."},{"termEn":"2. Unemployment","shortEn":"Automation causes some human jobs to be lost.","shortKu":"بێکاری: ب سەبەبێ ئۆتۆماتیکبوونێ هندەک کار دچن."},{"termEn":"3. Health Issues","shortEn":"Prolonged use causes eye strain and back pain.","shortKu":"کێشێن ساخلەمیێ: چاڤ ئێشان و پشت ئێشان."},{"termEn":"4. Cyber Threats","shortEn":"Risk of viruses, hacking, data theft, and fraud.","shortKu":"ترسێن سایبەری: ڤایرۆس، هاککردن، دزینا داتایان و فێلبازی."},{"termEn":"5. Costly","shortEn":"Computers, software, and maintenance are expensive.","shortKu":"گرانی: کۆمپیوتەر، پرۆگرام و چاککردن د گرانن."},{"termEn":"6. Social Isolation","shortEn":"Too much time online reduces real-life relationships.","shortKu":"دوورکەڤتن ژ جڤاکی: پەیوەندیێن ڕاستەقینە کێم دبن."}]}]},{"id":"c2","number":2,"shortTab":"Ch 2 · Hardware","titleEn":"Hardware: Input, Output & Storage","titleKu":"هاردوێر: ئامیرێن چوونەژوور، دەرکەفتن و هەلگرتنێ","sourceFile":"Computer_Essential_C2.pdf","slideCount":19,"summaryEn":"4 system parts, hardware definition, 7 input, 6 output, 7 both (I/O) devices, and 7 storage devices.","summaryKu":"4 بەشێن سەرەکی، 7 ئامیرێن Input، 6 ئامیرێن Output، 7 یێن هەردووکان (Both)، و 7 ئامیرێن هەلگرتنێ.","sections":[{"id":"c2-system","slideRef":"Slides 2–3","titleEn":"System Parts & Hardware Types","titleKu":"بەشێن کۆمپیوتەری و جۆرێن هاردوێری","items":[{"termEn":"4 System Parts","shortEn":"Hardware, Software, Data, and User.","shortKu":"هاردوێر (بەشێن فیزیکی)، سۆفتوێر (پرۆگرام)، داتا، و بەکارهێنەر (User)."},{"termEn":"Hardware","shortEn":"Electronic devices you can see and touch.","shortKu":"ئەو بەشێن کۆمپیوتەری یێن تو دشێی ببینی و دەستی پێ بدەی.","examHintKu":"ئەگەر \"see and touch\" هات ← Hardware."},{"termEn":"4 Hardware Types","shortEn":"Input, Output, Storage, and Internal Component.","shortKu":"4 جۆرن: Input، Output، Storage، و Internal Component."}]},{"id":"c2-input","slideRef":"Slides 4–6","titleEn":"Input Devices (7 Examples)","titleKu":"ئامیرێن چوونەژوورێ (Input — 7 نموونە)","items":[{"termEn":"1. Keyboard","shortEn":"Typewriter-like device to enter text and commands.","shortKu":"وەکی ئامیرا نڤیسینێ بۆ نڤیسینا پیت و ژماران."},{"termEn":"2. Mouse","shortEn":"Left click, right click, and center scroll wheel.","shortKu":"بۆ جوولاندنا نیشانکێ؛ دوگما چەپ، ڕاست و چەرخێ سکڕۆلێ."},{"termEn":"3. Scanner","shortEn":"Converts hard copy (paper) into digital files.","shortKu":"کاغەزێ دکەتە فایلێ دیجیتاڵی.","examHintKu":"hard copy → digital file = Scanner."},{"termEn":"4. Joystick","shortEn":"Pointing device to move cursor on screen.","shortKu":"بۆ جوولاندنا کرسۆرێ (زۆربە بۆ یاریان)."},{"termEn":"5. Light pen","shortEn":"Pen-shaped device to select menus or draw on screen.","shortKu":"قەلەمێ ڕووناهیێ؛ بۆ هەلبژارتن یان کێشانا وێنان ل سەر شاشێ."},{"termEn":"6. Bar code reader","shortEn":"Reads bar-coded data on products and books.","shortKu":"بارکۆدێ سەر کەلوپەل و پەرتوکان دخوینیت."},{"termEn":"7. Web Camera","shortEn":"Records video image in front of it (built-in or USB).","shortKu":"وێنێ ڤیدیۆیێ تۆمار دکەت."}]},{"id":"c2-output","slideRef":"Slides 7–8","titleEn":"Output Devices (6 Examples)","titleKu":"ئامیرێن دەرکەفتنێ (Output — 6 نموونە)","items":[{"termEn":"1. Monitor","shortEn":"Shows text/images using tiny dots called pixels.","shortKu":"زانیاریان نیشان ددەت ب ڕێکا خالێن بچووک (pixels).","examHintKu":"small dots = pixels → Monitor."},{"termEn":"2. Printers","shortEn":"Print information onto paper.","shortKu":"زانیاریان چاپ دکەت ل سەر کاغەزێ."},{"termEn":"3. Speakers","shortEn":"Produce sound (wired or Bluetooth wireless).","shortKu":"دەنگی دەردئێخن (سیمی یان بلوتوث)."},{"termEn":"4. Projector","shortEn":"Projects monitor image onto a large wall or screen.","shortKu":"وێنێ شاشێ ل سەر دیوار یان شاشەکا مەزن نیشان ددەت."},{"termEn":"5. Plotter","shortEn":"Prints large high-res vector graphics (architecture).","shortKu":"بۆ چاپا نەخشێن مەزن یێن ئەندازیاری (vector graphics)."},{"termEn":"6. Headphones","shortEn":"Transducers converting electrical → mechanical energy (sound).","shortKu":"کارەبێ دکەنە دەنگ بۆ گوهلێبوونا تایبەت."}]},{"id":"c2-both","slideRef":"Slides 9–11","titleEn":"Input & Output Devices (Both — 7 in Slides)","titleKu":"ئامیرێن هەردووکان (Input + Output)","items":[{"termEn":"1. USB Drive","shortEn":"Receives data from one device and sends to another.","shortKu":"داتایان وەردگریت و ددەتە ئامیرێن دی."},{"termEn":"2. Modem","shortEn":"Converts between analogue and digital for two-way network.","shortKu":"داتایان دناڤبەرا analogue و digital دا دگوهۆڕیت."},{"termEn":"3. CD and DVD","shortEn":"Saves data (out) and sends it to another PC (in).","shortKu":"داتایان هەلدگریت و بۆ کۆمپیوتەرێ دی دبەت."},{"termEn":"4. Headset","shortEn":"Speaker (output) + Microphone (input).","shortKu":"سپیكەر (Output) + مایکڕۆفۆن (Input)."},{"termEn":"5. Facsimile (Fax)","shortEn":"Scanner (input) + Printer (output).","shortKu":"سکانەر (Input) + پرینتەر (Output)."},{"termEn":"6. Touch Screen","shortEn":"Shows options (output) + finger touch selects (input).","shortKu":"شاشە (Output) + دەستلێدان ب تبلێ (Input)."},{"termEn":"7. Power Supply (PSU)","shortEn":"Converts AC (wall outlet) into DC voltage for PC. (Listed on slide 11)","shortKu":"کارەبا AC دکەتە DC بۆ کۆمپیوتەری. (د سلایدا 11 دا هاتیە)"}]},{"id":"c2-storage","slideRef":"Slides 12–19","titleEn":"Storage Devices (4 Types, 7 Examples)","titleKu":"ئامیرێن هەلگرتنێ (Storage — 4 جۆر)","items":[{"termEn":"4 Categories","shortEn":"Primary (RAM/ROM), Magnetic (Floppy/HDD), Flash (SSD/Memory Card), Optical (CD/DVD & Cloud).","shortKu":"سەرەکی، مەگناتیکی، فلاش، و ئۆپتیکال/کلاود."},{"termEn":"1. RAM","shortEn":"Random Access Memory — temporary (volatile), lost on power OFF.","shortKu":"یادگەها کاتی؛ ئەگەر کۆمپیوتەر تەمە (OFF) بیت داتا دچن.","examHintKu":"temporary / lost when off = RAM."},{"termEn":"2. ROM","shortEn":"Read-Only Memory — permanent (non-volatile).","shortKu":"یادگەها هەردەم؛ داتا ناهێنە ژێبرن دەما کارەب دچیت.","examHintKu":"non-volatile / permanent = ROM."},{"termEn":"3. Floppy Disk","shortEn":"Old plastic personal storage disk in protective case.","shortKu":"دسکێ کۆن یێ پلاستیکی بۆ هەلگرتنا کێم داتا."},{"termEn":"4. Hard Disk (HDD)","shortEn":"Magnetic non-volatile storage; edit/delete infinite times.","shortKu":"مەگناتیکی یە و داتا ب هەردەمی دمینن، دهێتە گوهۆڕین."},{"termEn":"5. SSD","shortEn":"Solid State Drive — no moving discs; faster & more reliable than HDD.","shortKu":"بێ دیسکێ زڤڕۆکە؛ ژ HDD گەلەک خێراتر و باشترە.","examHintKu":"faster & more reliable than HDD = SSD."},{"termEn":"6. Memory Card","shortEn":"Used in cameras, printers, consoles; needs a card reader.","shortKu":"بۆ کامێرا و ئامیران؛ پێدڤی ب card reader هەیە."},{"termEn":"7. Cloud Storage","shortEn":"Online storage via subscription (Amazon, Google, Microsoft).","shortKu":"هەلگرتن ل سەر ئینتەرنێتێ (Google، Amazon، Microsoft)."}]}]},{"id":"c3","number":3,"shortTab":"Ch 3 · Motherboard","titleEn":"Internal Components: CPU & Motherboard","titleKu":"بەشێن ناڤخۆیی: CPU و مەزەربۆرد","sourceFile":"Computer_Essential_C3.pdf","slideCount":17,"summaryEn":"Internal hardware, CPU brain & 4-step cycle, cooling fan, motherboard, and all 10 key motherboard parts.","summaryKu":"بەشێن ناڤخۆیی، CPU و 4 قۆناغێن کارێ وێ، فان، مەزەربۆرد و هەر 10 بەشێن وێ.","sections":[{"id":"c3-cpu","slideRef":"Slides 2–5","titleEn":"Internal Hardware & CPU (4 Steps)","titleKu":"بەشێن ناڤخۆیی و CPU (4 قۆناغ)","items":[{"termEn":"Internal Components","shortEn":"CPU, Motherboard, RAM, ROM, HDD/SSD, Video Card, Sound Card.","shortKu":"ئامیرێن گرنگ یێن ناڤ کێسێ کۆمپیوتەری."},{"termEn":"CPU (Processor)","shortEn":"Executes programs; called the \"brain of the computer\".","shortKu":"پرۆگرامێن کۆمپیوتەری جێبەجێ دکەت؛ \"مێشکێ کۆمپیوتەری\" یە.","examHintKu":"brain of the computer = CPU."},{"termEn":"Step 1: Fetch","shortEn":"Retrieves an instruction from program memory.","shortKu":"ئینان: فەرمانێ ژ یادگەهێ دئینیت."},{"termEn":"Step 2: Decode","shortEn":"Breaks instruction into meaningful parts for CPU.","shortKu":"شیکرن: فەرمانێ دکەتە پارچە دا CPU تێبگەهیت."},{"termEn":"Step 3: Execute","shortEn":"ALU and FPU perform the actual operation.","shortKu":"جێبەجێکرن: ALU و FPU کارێ حیسابێ/لۆجیکێ دکەن."},{"termEn":"Step 4: Writeback","shortEn":"Writes the result back to memory.","shortKu":"ڤەگەڕاندن: ئەنجامی دنڤیسیتەڤە د یادگەهێ دا."}]},{"id":"c3-fan-mb","slideRef":"Slides 6–7","titleEn":"Fan & Motherboard","titleKu":"فان (سارکەر) و مەزەربۆرد","items":[{"termEn":"Computer Fan","shortEn":"Active cooling device: pulls cool air in, pushes hot air out; stops overheating.","shortKu":"هەوایێ سار دئینیتە ژوور و یێ گەرم دەردئێخیت دا پارچە نەسۆژن."},{"termEn":"Motherboard","shortEn":"Body/mainframe & central circuit board connecting all components electrically.","shortKu":"لەشێ سەرەکی یێ کۆمپیوتەرییە؛ هەمی پارچان پێکڤە گرێ ددەت.","examHintKu":"central circuit board / mainframe = Motherboard."}]},{"id":"c3-mb-parts","slideRef":"Slides 8–17","titleEn":"10 Key Components of a Motherboard","titleKu":"10 بەشێن سەرەکی یێن مەزەربۆردێ","items":[{"termEn":"1. CPU Socket","shortEn":"Holds the processor; allows install, upgrade, or replace.","shortKu":"جهێ دانانا CPU یێیە."},{"termEn":"2. Chipset","shortEn":"Manages data traffic between CPU, RAM, storage & peripherals.","shortKu":"ترافیکا داتایان دناڤبەرا CPU و RAM و پارچێن دی ڕێک دئێخیت.","examHintKu":"manages data traffic = Chipset."},{"termEn":"3. RAM Slots (DIMM)","shortEn":"Long slots (usually 2–4) for dual-channel DDR4 or DDR5 RAM.","shortKu":"2 هەتا 4 سلۆتێن درێژ بۆ دانانا RAM (DDR4/DDR5)."},{"termEn":"4. PCIe Slots","shortEn":"Expansion slots for GPUs, sound cards, network cards.","shortKu":"سلۆتێن فراوانکرنێ بۆ کارتێ شاشێ (GPU)، دەنگ و نێتوۆرکێ."},{"termEn":"5. Power Connectors","shortEn":"Deliver electricity from PSU to motherboard.","shortKu":"کارەبێ ژ PSU دگەهیننە مەزەربۆردێ."},{"termEn":"6. Back Panel I/O Ports","shortEn":"Rear ports: USB, Ethernet (RJ-45 LAN), audio, HDMI/DisplayPort.","shortKu":"پۆرتێن پشتا کێسێ: USB، ئینتەرنێت (LAN)، دەنگ، HDMI."},{"termEn":"7. SATA Ports","shortEn":"Connect storage drives: HDDs, SSDs, and optical drives.","shortKu":"بۆ گرێدانا هارد (HDD)، SSD و DVD درایڤان."},{"termEn":"8. CMOS Battery","shortEn":"Keeps system date, time & settings when PC is OFF.","shortKu":"باتریەکا بچووک؛ دەمژمێر و ڕێکەفتێ دپارێزیت دەما PC تەمە.","examHintKu":"date and time when powered down = CMOS Battery."},{"termEn":"9. Fan & RGB Headers","shortEn":"Fan headers control speed/motor; RGB headers power LED lighting only.","shortKu":"Fan header بۆ فانی یە؛ RGB header تەنێ بۆ ڕووناهیێ (LED) یە."},{"termEn":"10. BIOS / UEFI Chip","shortEn":"Boots PC, runs POST hardware check, loads OS. UEFI is newer/faster.","shortKu":"PC ڤەدکەت، پشکنینا POST دکەت، و OS باردکەت. UEFI نوێتر و خێراترە."}]}]},{"id":"c4","number":4,"shortTab":"Ch 4 · Software & Types","titleEn":"Software, Data, Users & Types of Computer","titleKu":"سۆفتوێر، داتا، بەکارهێنەر و جۆرێن کۆمپیوتەری","sourceFile":"Computer_Essential_C4.pdf","slideCount":14,"summaryEn":"4 software types, Data vs Information, 7 user roles, and all computer types (Super to Wearable).","summaryKu":"4 جۆرێن سۆفتوێرێ، داتا و زانیاری، 7 جۆرێن بەکارهێنەران، و جۆرێن کۆمپیوتەری.","sections":[{"id":"c4-software","slideRef":"Slides 2–4","titleEn":"Software & 4 Types","titleKu":"سۆفتوێر و 4 جۆرێن وێ","items":[{"termEn":"Software Definition","shortEn":"Instructions, procedures, & code executed on a processor (Word, Excel, Chrome, Photoshop, MySQL).","shortKu":"کۆمەلەکا فەرمان و کۆدانە ل سەر پرۆسێسۆری کار دکەن."},{"termEn":"1. System Software","shortEn":"Directly controls hardware & internal functions (OS, Language processors, Device drivers).","shortKu":"ڕاستەوخۆ هاردوێری کۆنترۆل دکەت (وەکی Windows و درایڤەران)."},{"termEn":"2. Application Software","shortEn":"Performs specific tasks for users (Word processors, Spreadsheets).","shortKu":"بۆ کارەکێ تایبەت یێ بەکارهێنەری (Word، Excel)."},{"termEn":"3. Middleware Software","shortEn":"Mediates between app & system software, or between two apps/OSes.","shortKu":"ناڤبژیوانە دناڤبەرا پرۆگرام و سیستەمی دا (یان دوو OS یێن جیاواز).","examHintKu":"mediates between = Middleware."},{"termEn":"4. Programming Software","shortEn":"Used to write, test & debug code (assemblers, compilers, debuggers, interpreters).","shortKu":"بۆ نڤیسین و تاقیکرنا کۆدان (compiler, debugger, interpreter)."}]},{"id":"c4-data","slideRef":"Slides 5–6","titleEn":"Data vs Information","titleKu":"جوداهیا داتا و زانیاریان (Data vs Info)","items":[{"termEn":"Data","shortEn":"Raw, unprocessed figures & facts (numbers, words, images, sounds). It is the INPUT.","shortKu":"ئامار و راستییێن خام یێن نەپرۆسێسکری (Input).","examHintKu":"raw / unprocessed = Data."},{"termEn":"Information","shortEn":"Processed, organized, structured data. It is the OUTPUT.","shortKu":"داتا پشتی پرۆسێسکرن و ڕێکخستنێ (Output).","examHintKu":"processed / organized = Information."},{"termEn":"Slide Example","shortEn":"Marks (Ali 85, Sara 92, Omar 78, Huda 90) = Data → Average/Rank = Processing → Ranked list = Information.","shortKu":"نمرێن قوتابیان = داتا → حیسابکرن و ڕێزکرن = پرۆسێس → ئەنجامێ ڕێزکری = زانیاری."}]},{"id":"c4-users","slideRef":"Slide 7","titleEn":"Users (7 Types & Responsibilities)","titleKu":"بەکارهێنەر (7 جۆر و ئەرکێن وان)","items":[{"termEn":"1. End user","shortEn":"Uses applications.","shortKu":"پرۆگرامان بکارئینیت."},{"termEn":"2. Programmer","shortEn":"Develops software.","shortKu":"سۆفتوێری دروست دکەت."},{"termEn":"3. System administrator","shortEn":"Manages computer systems.","shortKu":"سیستەمێن کۆمپیوتەری ڕێڤەدبەت."},{"termEn":"4. Network administrator","shortEn":"Manages networks.","shortKu":"نێتوۆرکان ڕێڤەدبەت."},{"termEn":"5. System analyst","shortEn":"Analyzes system requirements.","shortKu":"پێدڤیێن سیستەمی شیدکەت."},{"termEn":"6. Researcher","shortEn":"Investigates new computing methods.","shortKu":"ل ڕێکێن نوو یێن کۆمپیوتەری دگەڕێت."},{"termEn":"7. Guest user","shortEn":"Uses a system with limited access.","shortKu":"ب دەستەلاتەکا سنووردار سیستەمی بکارئینیت."}]},{"id":"c4-types","slideRef":"Slides 8–14","titleEn":"Types of Computer","titleKu":"جۆرێن کۆمپیوتەری","items":[{"termEn":"1. Super Computer","shortEn":"Fastest & most powerful; scientific research, nuclear sims, weather; fills rooms.","shortKu":"خێراترین و بهێزترین؛ بۆ زانست و کەشوهەوایێ؛ هۆدەکێ دگریت.","examHintKu":"fastest and most powerful = Super Computer."},{"termEn":"2. Workstation","shortEn":"Single-user for technical/scientific apps; fast CPU, big RAM, high-speed GPU.","shortKu":"بۆ کارێن تەکنیکی و زانستی؛ یەک بەکارهێنەر، گەلەک وردە."},{"termEn":"3. Personal Computer (PC)","shortEn":"Microcomputer; general-purpose for individuals (assignments, movies, office).","shortKu":"بۆ کارێن ڕۆژانە یێن کەسەکێ (ئۆفیس، ڤیدیۆ، ئەرک)."},{"termEn":"4. Server Computer","shortEn":"Manages/delivers data to clients over network; backup PSU; often no monitor/keyboard.","shortKu":"داتایان ددەتە کلاێنتان؛ پتر بێ شاشە و کیبۆرد کار دکەت."},{"termEn":"5. Tablets & Smartphones","shortEn":"Pocket-friendly, SoCs, Android/iOS, camera + GPS + cellular all-in-one.","shortKu":"ئامیرێن بەریکێ (Android/iOS) ب کامێرا و GPS."},{"termEn":"6. Wearable Computer","shortEn":"Worn on body/clothes; hands-free health tracking (smartwatch, fitness tracker).","shortKu":"ل سەر لەشی دهێتە دانان (ساعاتا زیرەک)."},{"termEn":"Note: Analog Computer","shortEn":"Listed in Slide 8 overview outline (not given a detail slide).","shortKu":"تەنێ ناڤێ وێ د سلایدا 8 دا هاتیە."}]}]}],"keywords":[{"chapter":"c1","word":"Binary System (0, 1)","meaningKu":"سیستەمێ دویانەیی","triggerKu":"هەر پرسیارەکا باسێ 0 و 1 یان دوو نرخان بکەت ← Binary System."},{"chapter":"c1","word":"ALU","meaningKu":"یەکا ژمێرکاری و لۆجیکی","triggerKu":"arithmetic & logic operations ← ALU (ناڤ CPU)."},{"chapter":"c1","word":"Automation","meaningKu":"ئۆتۆماتیکی","triggerKu":"perform tasks automatically ← Automation."},{"chapter":"c1","word":"Versatility","meaningKu":"فرەکاری","triggerKu":"used for various tasks ← Versatility."},{"chapter":"c1","word":"Dependency","meaningKu":"پشتبەستن","triggerKu":"reducing brain usage ← Dependency (Disadvantage)."},{"chapter":"c1","word":"Unemployment","meaningKu":"بێکاری","triggerKu":"jobs lost due to automation ← Unemployment."},{"chapter":"c1","word":"Cyber Threats","meaningKu":"ترسێن سایبەری","triggerKu":"viruses, hacking, data theft ← Cyber Threats."},{"chapter":"c2","word":"Hardware","meaningKu":"بەشێن فیزیکی","triggerKu":"parts you can see and touch ← Hardware."},{"chapter":"c2","word":"Scanner","meaningKu":"سکانەر","triggerKu":"hard copy → digital file ← Scanner (Input)."},{"chapter":"c2","word":"Pixels","meaningKu":"خالێن شاشێ","triggerKu":"small dots forming image sharpness ← Monitor."},{"chapter":"c2","word":"Plotter","meaningKu":"پلۆتەر","triggerKu":"large vector graphics / architecture ← Plotter (Output)."},{"chapter":"c2","word":"Modem","meaningKu":"مۆدێم","triggerKu":"converts analogue ↔ digital ← Modem (Both I/O)."},{"chapter":"c2","word":"PSU (Power Supply)","meaningKu":"دەزگایێ کارەبێ","triggerKu":"converts AC → DC power ← PSU."},{"chapter":"c2","word":"RAM","meaningKu":"یادگەها کاتی","triggerKu":"temporary / lost when turned OFF ← RAM."},{"chapter":"c2","word":"ROM","meaningKu":"یادگەها هەردەم","triggerKu":"non-volatile / permanent memory ← ROM."},{"chapter":"c2","word":"SSD","meaningKu":"هاردێ فلاش (خێرا)","triggerKu":"faster, more reliable, no spinning disc ← SSD."},{"chapter":"c3","word":"CPU (Processor)","meaningKu":"مێشکێ کۆمپیوتەری","triggerKu":"brain of the computer / executes programs ← CPU."},{"chapter":"c3","word":"Fetch → Decode → Execute → Writeback","meaningKu":"4 قۆناغێن CPU","triggerKu":"retrieve=Fetch, break up=Decode, ALU=Execute, save result=Writeback."},{"chapter":"c3","word":"Motherboard","meaningKu":"مەزەربۆرد","triggerKu":"central circuit board / mainframe ← Motherboard."},{"chapter":"c3","word":"Chipset","meaningKu":"چیپسێت","triggerKu":"manages data traffic ← Chipset."},{"chapter":"c3","word":"DIMM Slots","meaningKu":"سلۆتێن RAM","triggerKu":"2 to 4 slots for DDR4 / DDR5 ← RAM Slots."},{"chapter":"c3","word":"PCIe Slots","meaningKu":"سلۆتێن فراوانکرنێ","triggerKu":"dedicated GPU, sound, network card ← PCIe."},{"chapter":"c3","word":"SATA Ports","meaningKu":"پۆرتێن ساتا","triggerKu":"connect HDD, SSD, optical drives ← SATA."},{"chapter":"c3","word":"CMOS Battery","meaningKu":"باتریا CMOS","triggerKu":"keeps date & time when PC is OFF ← CMOS Battery."},{"chapter":"c3","word":"BIOS / UEFI & POST","meaningKu":"چیپێ هەلکرنێ","triggerKu":"boots PC, hardware checks (POST), loads OS ← BIOS/UEFI."},{"chapter":"c3","word":"Fan vs RGB Header","meaningKu":"کێبلێ فان و ڕووناهیێ","triggerKu":"fan=speed/motor, RGB=LED lighting only."},{"chapter":"c4","word":"System Software","meaningKu":"سۆفتوێرێ سیستەمی","triggerKu":"directly controls hardware (OS, drivers) ← System Software."},{"chapter":"c4","word":"Application Software","meaningKu":"سۆفتوێرێ بکارهێنانێ","triggerKu":"specific task for user (Word, Excel) ← Application."},{"chapter":"c4","word":"Middleware","meaningKu":"سۆفتوێرێ ناڤبژیوان","triggerKu":"mediates between app & system / two apps ← Middleware."},{"chapter":"c4","word":"Programming Software","meaningKu":"سۆفتوێرێ پرۆگرامینگێ","triggerKu":"compilers, debuggers, interpreters, assemblers ← Programming."},{"chapter":"c4","word":"Data vs Information","meaningKu":"داتا بەرامبەر زانیاری","triggerKu":"raw/unprocessed = Data (Input) · processed/organized = Info (Output)."},{"chapter":"c4","word":"Super Computer","meaningKu":"سوپەر کۆمپیوتەر","triggerKu":"fastest & most powerful / weather / nuclear ← Super Computer."},{"chapter":"c4","word":"Workstation","meaningKu":"کۆمپیوتەرێ کاری","triggerKu":"single-user technical/scientific + high-speed GPU ← Workstation."},{"chapter":"c4","word":"Server Computer","meaningKu":"سێرڤەر","triggerKu":"delivers data to clients / often no monitor ← Server."},{"chapter":"c4","word":"Wearable Computer","meaningKu":"کۆمپیوتەرێ ل سەر لەشی","triggerKu":"smartwatch / fitness tracker worn on body ← Wearable."}],"questions":[{"id":"q1-1","chapter":"c1","questionEn":"What is a computer primarily defined as?","hintKu":"پێناسەیا سەرەکی یا کۆمپیوتەری چییە؟","options":["A machine that can store and process information","A machine that only prints documents on paper","A device that only displays pictures","A cable that connects networks together"],"answerIndex":0,"explanationEn":"A computer is a machine that stores and processes information.","explanationKu":"کۆمپیوتەر ئامیرەکە زانیاریان هەلدگریت و پرۆسێس دکەت."},{"id":"q1-2","chapter":"c1","questionEn":"Most computers rely on which number system using 0 and 1?","hintKu":"زۆربەیا کۆمپیوتەران پشتێ ب چ سیستەمەکی دبەستن (0 و 1)؟","options":["Decimal system","Binary system","Octal system","Roman system"],"answerIndex":1,"explanationEn":"The binary system uses only 0 and 1 to store data and process instructions.","explanationKu":"سیستەمێ دویانەیی (Binary) تەنێ 0 و 1 بکارئینیت."},{"id":"q1-3","chapter":"c1","questionEn":"Which is the correct sequence of main data processing steps in a computer?","hintKu":"ڕێزبەندیا دروست یا قۆناغێن پرۆسێسکرنا داتایان؟","options":["Output → Processing → Input → Storage","Storage → Output → Input → Processing","Input → Processing → Storage → Output","Processing → Input → Output → Storage"],"answerIndex":2,"explanationEn":"Data enters (Input), is processed (CPU), stored (RAM/HDD/SSD), and shown (Output).","explanationKu":"دەستپێکێ چوونەژوور (Input)، پاشی پرۆسێس، هەلگرتن، و دەرکەفتن (Output)."},{"id":"q1-4","chapter":"c1","questionEn":"Which two units sit inside the CPU processing diagram?","hintKu":"کیژ دوو بەش د ناڤ CPU دا کار دکەن؟","options":["Monitor and Printer","ALU (Arithmetic Logic Unit) and Control Unit","Keyboard and Mouse","HDD and Cloud Storage"],"answerIndex":1,"explanationEn":"Inside the CPU, the ALU and Control Unit work together to process binary data.","explanationKu":"د ناڤ CPU دا بەشێ ALU و Control Unit پێکڤە کار دکەن."},{"id":"q1-5","chapter":"c1","questionEn":"Where is data stored temporarily while it is being processed?","hintKu":"داتا بۆ دەمەکێ کێم د کیژێ دا دهێتە هەلگرتن؟","options":["Hard Drive (HDD)","Cloud Storage","RAM (Random Access Memory)","Printer"],"answerIndex":2,"explanationEn":"RAM holds temporary data during active processing; HDD/SSD are for long-term storage.","explanationKu":"RAM داتایان بۆ دەمەکێ کێم هەلدگریت دەما کۆمپیوتەر کار دکەت."},{"id":"q1-6","chapter":"c1","questionEn":"Which advantage means a computer can be used for various different tasks?","hintKu":"کیژ باشی مەبەست پێ فرەکاری (گەلەک جۆرێن کاران) یە؟","options":["Speed","Accuracy","Versatility","Dependency"],"answerIndex":2,"explanationEn":"Versatility means the computer can perform many different types of tasks.","explanationKu":"Versatility یانی دشێت بۆ گەلەک کارێن جیاواز بهێتە بکارئینان."},{"id":"q1-7","chapter":"c1","questionEn":"What percentage accuracy does a computer give if input and program are correct?","hintKu":"ئەگەر داتا و پرۆگرام د درست بن، ڕێژەیا دروستییا کۆمپیوتەری چەندە؟","options":["50%","75%","90%","100%"],"answerIndex":3,"explanationEn":"Computers provide 100% accuracy in math and logic when input and program are error-free.","explanationKu":"کۆمپیوتەر 100% دروستیێ ددەت ئەگەر داتا و پرۆگرام د درست بن."},{"id":"q1-8","chapter":"c1","questionEn":"The ability to perform tasks automatically through programs is called:","hintKu":"ئەنجامدانا کاران ب شێوەکێ ئۆتۆماتیکی ب ڕێکا پرۆگرامان چ پێ دهێتە گۆتن؟","options":["Automation","Versatility","Social Isolation","Accuracy"],"answerIndex":0,"explanationEn":"Automation allows computers to carry out tasks automatically via software.","explanationKu":"Automation مەبەست پێ کارێ ئۆتۆماتیکی یە ب ڕێکا پرۆگرامان."},{"id":"q1-9","chapter":"c1","questionEn":"Which of the following is a DISADVANTAGE of computers?","hintKu":"کیژ ژ ئەڤان خرابییەکا کۆمپیوتەرییە؟","options":["High Speed","Large Storage","Cyber Threats (viruses & hacking)","Accuracy"],"answerIndex":2,"explanationEn":"Cyber threats (viruses, hacking, data theft, fraud) are listed under disadvantages.","explanationKu":"ترسێن سایبەری (ڤایرۆس و هاک) خرابییا کۆمپیوتەرییە."},{"id":"q1-10","chapter":"c1","questionEn":"Prolonged use of computers causing eye strain and back pain is known as:","hintKu":"چاڤ ئێشان و پشت ئێشان ب سەبەبێ کۆمپیوتەری سەر ب کیژ خالێ ڤە یە؟","options":["Dependency","Health Issues","Unemployment","Costly"],"answerIndex":1,"explanationEn":"Eye strain and back pain from long sessions are Health Issues.","explanationKu":"ئەڤە سەر ب خالا کێشێن ساخلەمیێ (Health Issues) ڤە یە."},{"id":"q2-1","chapter":"c2","questionEn":"A complete computer system includes which four distinct parts?","hintKu":"سیستەمێ تەمام یێ کۆمپیوتەری ژ کیژ 4 بەشان پێکدهێت؟","options":["Hardware, Software, Data, User","Keyboard, Mouse, Monitor, Printer","RAM, ROM, SSD, HDD","CPU, Fan, Socket, BIOS"],"answerIndex":0,"explanationEn":"The 4 distinct parts are Hardware, Software, Data, and User.","explanationKu":"4 بەشێن سەرەکی: هاردوێر، سۆفتوێر، داتا، و بەکارهێنەر (User)."},{"id":"q2-2","chapter":"c2","questionEn":"Which statement best defines computer Hardware?","hintKu":"پێناسەیا دروست یا Hardware چییە؟","options":["Programs that run inside memory","Electronic parts you can see and touch","Raw facts and student marks","Online subscription websites"],"answerIndex":1,"explanationEn":"Hardware consists of physical electronic devices you can see and touch.","explanationKu":"هاردوێر ئەو پارچەنە یێن تو دشێی ببینی و دەستی پێ بدەی."},{"id":"q2-3","chapter":"c2","questionEn":"Which input device converts hard copy documents into digital files?","hintKu":"کیژ ئامیر کاغەزێ (hard copy) دکەتە فایلێ دیجیتاڵی؟","options":["Printer","Plotter","Scanner","Speaker"],"answerIndex":2,"explanationEn":"A scanner digitizes paper (hard copy) documents into digital computer files.","explanationKu":"Scanner کاغەزێ دکەتە فایلێ دیجیتاڵی و دکەتە ناڤ کۆمپیوتەری."},{"id":"q2-4","chapter":"c2","questionEn":"A monitor creates images by arranging small dots called:","hintKu":"شاشە وێنان چێدکەت ب ڕێکا خالێن بچووک کو ناڤێ وان چییە؟","options":["Vectors","Pixels","Drivers","Headers"],"answerIndex":1,"explanationEn":"Monitors arrange tiny dots called pixels; more pixels mean sharper images.","explanationKu":"ب وان خالێن بچووک دهێتە گۆتن Pixels."},{"id":"q2-5","chapter":"c2","questionEn":"Which output device prints large high-resolution vector graphics (e.g., for architects)?","hintKu":"کیژ ئامیر نەخشێن مەزن یێن ئەندازیاری چاپ دکەت؟","options":["Projector","Plotter","Barcode Reader","Headphones"],"answerIndex":1,"explanationEn":"A plotter works like a printer for large vector-based architectural drawings.","explanationKu":"Plotter بۆ چاپا نەخشێن مەزن یێن ئەندازیاری دهێتە بکارئینان."},{"id":"q2-6","chapter":"c2","questionEn":"Which device works as BOTH an input and an output device?","hintKu":"کیژ ئامیر هەم Input ە و هەم Output ە؟","options":["Keyboard","Scanner","Touch Screen","Printer"],"answerIndex":2,"explanationEn":"A touch screen displays options (output) and registers finger touch (input).","explanationKu":"Touch Screen د هەمان دەمدا شاشە (Output) و دەستلێدان (Input) ە."},{"id":"q2-7","chapter":"c2","questionEn":"What does a Modem convert information between for two-way communication?","hintKu":"Modem زانیاریان دناڤبەرا کیژ دوو جۆران دا دگوهۆڕیت؟","options":["AC and DC electricity","Analogue and digital formats","RAM and ROM","Paper and plastic"],"answerIndex":1,"explanationEn":"A modem converts between analogue and digital signals in real time.","explanationKu":"مۆدێم دناڤبەرا Analogue و Digital دا دگوهۆڕیت."},{"id":"q2-8","chapter":"c2","questionEn":"What is the main job of a Power Supply Unit (PSU)?","hintKu":"کارێ سەرەکی یێ PSU چییە؟","options":["Convert AC wall power to proper DC power","Store photos and videos permanently","Read barcodes on books","Cool the room around the PC"],"answerIndex":0,"explanationEn":"PSU converts incoming AC (alternating current) into DC (direct current) for components.","explanationKu":"PSU کارەبا دیوارێ (AC) دگوهۆڕیت بۆ کارەبا (DC) یا کۆمپیوتەری."},{"id":"q2-9","chapter":"c2","questionEn":"Which memory is non-volatile and keeps information permanently?","hintKu":"کیژ یادگەهـ داتایان ب هەردەمی (non-volatile) هەلدگریت؟","options":["RAM","ROM","CPU Register","Temporary Cache"],"answerIndex":1,"explanationEn":"ROM (Read-Only Memory) is non-volatile and retains data permanently without power.","explanationKu":"ROM یادگەها هەردەمە و داتا دێ تێدا مینن هەتا بێ کارەب ژی."},{"id":"q2-10","chapter":"c2","questionEn":"Why is an SSD generally preferred over a traditional HDD?","hintKu":"بۆچی SSD ژ HDD باشترە؟","options":["SSD uses spinning magnetic floppy disks","SSD is faster, more resilient, and more reliable","SSD requires a barcode reader to work","SSD loses all data when turned off"],"answerIndex":1,"explanationEn":"SSDs have no spinning discs, making them much faster, more resilient, and more reliable.","explanationKu":"SSD بێ دیسکێ زڤڕۆکە؛ لەوما گەلەک خێراتر و باشترە ژ HDD."},{"id":"q3-1","chapter":"c3","questionEn":"Which internal component is often called the \"brain of the computer\"?","hintKu":"کیژ پارچە ب \"مێشکێ کۆمپیوتەری\" دهێتە نیاسین؟","options":["RAM","CPU","CMOS Battery","SATA Cable"],"answerIndex":1,"explanationEn":"The Central Processing Unit (CPU) executes programs and is known as the brain.","explanationKu":"CPU ب مێشکێ کۆمپیوتەری دهێتە نیاسین."},{"id":"q3-2","chapter":"c3","questionEn":"Which is the correct order of the four steps in CPU operation?","hintKu":"ڕێزبەندیا دروست یا 4 قۆناغێن کارێ CPU چییە؟","options":["Decode → Fetch → Writeback → Execute","Fetch → Decode → Execute → Writeback","Execute → Fetch → Decode → Writeback","Writeback → Execute → Decode → Fetch"],"answerIndex":1,"explanationEn":"CPU instruction cycle: Fetch → Decode → Execute → Writeback.","explanationKu":"ئەڤە ڕێزبەندییەکا زۆر گرنگە: Fetch → Decode → Execute → Writeback."},{"id":"q3-3","chapter":"c3","questionEn":"Which CPU step breaks an instruction into parts understood by the rest of the CPU?","hintKu":"کیژ قۆناغ فەرمانێ پارچە پارچە دکەت؟","options":["Fetch","Decode","Execute","Writeback"],"answerIndex":1,"explanationEn":"Decode breaks the fetched instruction into meaningful parts.","explanationKu":"Decode فەرمانێ شیدکەت دا بەشێن دی یێن CPU تێبگەهن."},{"id":"q3-4","chapter":"c3","questionEn":"What is the purpose of a computer Fan inside a PC?","hintKu":"کارێ فانێ د ناڤ کۆمپیوتەری دا چییە؟","options":["Store system date and time","Pull cool air in and push hot air out to stop overheating","Connect HDDs to the motherboard","Load the operating system"],"answerIndex":1,"explanationEn":"A fan actively cools internal parts (CPU, GPU, PSU) to prevent overheating.","explanationKu":"فان هەوایێ سار دئینیت و یێ گەرم دەردئێخیت دا پارچە نەگەرم بن."},{"id":"q3-5","chapter":"c3","questionEn":"Which component manages data traffic between CPU, RAM, storage, and peripherals?","hintKu":"کیژ بەشێ مەزەربۆردێ ترافیکا داتایان ڕێک دئێخیت؟","options":["Chipset","RGB Header","CMOS Battery","CPU Socket"],"answerIndex":0,"explanationEn":"The Chipset is a set of integrated circuits that manages data traffic.","explanationKu":"Chipset ترافیکا داتایان دناڤبەرا پارچان دا ڕێک دئێخیت."},{"id":"q3-6","chapter":"c3","questionEn":"Modern motherboards typically have how many DIMM (RAM) slots supporting DDR4/DDR5?","hintKu":"مەزەربۆردێن نوو چەند سلۆتێن RAM هەنە؟","options":["1 slot only","2 to 4 slots","10 to 12 slots","16 slots"],"answerIndex":1,"explanationEn":"Modern motherboards usually include 2 to 4 DIMM slots for dual-channel DDR4 or DDR5.","explanationKu":"ب گشتی 2 هەتا 4 سلۆتێن RAM هەنە."},{"id":"q3-7","chapter":"c3","questionEn":"Which motherboard slot is primarily used to install a dedicated graphics card (GPU)?","hintKu":"کارتێ شاشێ (GPU) ل کیژ سلۆتێ دهێتە گرێدان؟","options":["SATA Port","PCIe Slot","CMOS Holder","Fan Header"],"answerIndex":1,"explanationEn":"PCIe slots (such as PCIe x16) are expansion slots for GPUs, sound, and network cards.","explanationKu":"کارتێ شاشێ (GPU) ل سلۆتا PCIe دهێتە دانان."},{"id":"q3-8","chapter":"c3","questionEn":"SATA ports on a motherboard are used to connect:","hintKu":"پۆرتێن SATA بۆ گرێدانا چ دهێنە بکارئینان؟","options":["Storage devices like HDDs, SSDs, and optical drives","Only speakers and microphones","Only LED RGB lighting strips","Monitors using HDMI"],"answerIndex":0,"explanationEn":"SATA (Serial Advanced Technology Attachment) connects HDDs, SSDs, and optical drives.","explanationKu":"SATA بۆ گرێدانا هارد (HDD)، SSD و DVD یە."},{"id":"q3-9","chapter":"c3","questionEn":"What does the CMOS battery maintain even when the computer is powered down?","hintKu":"باتریا CMOS چ دپارێزیت دەما کۆمپیوتەر تەمە (OFF) بیت؟","options":["Running games and browser tabs","System date, time, and hardware configuration settings","Internet Wi-Fi speed","Fan blade rotation"],"answerIndex":1,"explanationEn":"The CMOS battery powers the CMOS chip to keep date, time, and BIOS settings.","explanationKu":"باتریا CMOS ڕێکەفت، دەمژمێر و ڕێکخستنێن سیستەمی دپارێزیت."},{"id":"q3-10","chapter":"c3","questionEn":"Which chip boots the computer, runs hardware checks (POST), and loads the OS?","hintKu":"کیژ چیپ PC هەلدکەت و پشکنینا POST دکەت؟","options":["Chipset","RGB Header","BIOS/UEFI Firmware Chip","DIMM Slot"],"answerIndex":2,"explanationEn":"BIOS/UEFI boots the system and runs POST; UEFI is the modern faster version of BIOS.","explanationKu":"چیپێ BIOS/UEFI پشکنینا POST دکەت و OS هەلدکەت."},{"id":"q4-1","chapter":"c4","questionEn":"Operating systems, language processors, and device drivers are types of:","hintKu":"سیستەمێ کارپێکرنێ (OS) و درایڤەر سەر ب کیژ جۆرێ سۆفتوێرێ ڤەنە؟","options":["Application Software","System Software","Middleware Software","Programming Software"],"answerIndex":1,"explanationEn":"System Software directly operates and controls computer hardware.","explanationKu":"System Software ڕاستەوخۆ هاردوێری کۆنترۆل دکەت."},{"id":"q4-2","chapter":"c4","questionEn":"Which software performs a specific task for users, like Word processors and spreadsheets?","hintKu":"کیژ سۆفتوێر کارەکێ تایبەت بۆ بەکارهێنەری دکەت؟","options":["System Software","Application Software","Firmware BIOS","Device Drivers"],"answerIndex":1,"explanationEn":"Application software performs specific user tasks (MS Word, Excel, etc.).","explanationKu":"Application Software وەکی Word و Excel بۆ کارێن بەکارهێنەری نە."},{"id":"q4-3","chapter":"c4","questionEn":"Which type of software mediates between application and system software?","hintKu":"کیژ سۆفتوێر ناڤبژیوانە دناڤبەرا Application و System دا؟","options":["Middleware Software","Application Software","Wearable Software","Hardware Driver"],"answerIndex":0,"explanationEn":"Middleware acts as a bridge between apps and system software or between two apps.","explanationKu":"Middleware ناڤبژیوانیێ دکەت دناڤبەرا پرۆگرامان و سیستەمی دا."},{"id":"q4-4","chapter":"c4","questionEn":"Compilers, assemblers, debuggers, and interpreters are examples of:","hintKu":"compiler و debugger نموونێن چ نە؟","options":["System Drivers","Programming Software","Input Hardware","Optical Storage"],"answerIndex":1,"explanationEn":"Programmers use programming software (compilers, debuggers, etc.) to build code.","explanationKu":"ئەڤە سۆفتوێرێ پرۆگرامینگێ نە بۆ نڤیسین و چاککرنا کۆدان."},{"id":"q4-5","chapter":"c4","questionEn":"Raw, unprocessed figures and facts (like a list of student marks) are called:","hintKu":"ژمارە و راستییێن خام یێن نەپرۆسێسکری چ پێ دهێتە گۆتن؟","options":["Information","Data","Firmware","Output"],"answerIndex":1,"explanationEn":"Data is raw unprocessed input; after processing it becomes Information.","explanationKu":"داتایێن خام یێن نەپرۆسێسکری دبنە Data."},{"id":"q4-6","chapter":"c4","questionEn":"Calculating average marks and ranking students produces:","hintKu":"پشتی حیسابکرن و ڕێزکرنا نمران، ئەنجام دبیتە چ؟","options":["Raw Data","Hardware","Information","Middleware"],"answerIndex":2,"explanationEn":"Information is the processed, organized, understandable output produced from data.","explanationKu":"داتا پشتی پرۆسێسێ دبیتە زانیاری (Information)."},{"id":"q4-7","chapter":"c4","questionEn":"Which user type is responsible for analyzing system requirements?","hintKu":"کیژ جۆرێ بەکارهێنەری پێدڤیێن سیستەمی شیدکەت؟","options":["End user","System analyst","Guest user","Researcher"],"answerIndex":1,"explanationEn":"A System Analyst analyzes system requirements.","explanationKu":"System analyst پێدڤیێن سیستەمی شیدکەت."},{"id":"q4-8","chapter":"c4","questionEn":"Which user type uses a computer system with limited access?","hintKu":"کیژ بەکارهێنەر ب دەستەلاتەکا سنووردار سیستەمی بکارئینیت؟","options":["System administrator","Programmer","Guest user","Network administrator"],"answerIndex":2,"explanationEn":"A Guest user has limited access to the system.","explanationKu":"Guest user تەنێ دەستەلاتەکا سنووردار هەیە."},{"id":"q4-9","chapter":"c4","questionEn":"Which computer is the fastest and most powerful, used for weather forecasting?","hintKu":"کیژ کۆمپیوتەر خێراترین و بهێزترینە بۆ کەشوهەوایێ؟","options":["Personal Computer","Super Computer","Wearable Computer","Tablet"],"answerIndex":1,"explanationEn":"Super Computers are the fastest and used for weather forecasting and nuclear sims.","explanationKu":"Super Computer خێراترین و بهێزترین کۆمپیوتەرە ل جیهانێ."},{"id":"q4-10","chapter":"c4","questionEn":"Which computer delivers data/services to clients over a network and often has no monitor?","hintKu":"کیژ کۆمپیوتەر داتایان ددەتە کلاێنتان و پتر بێ شاشە کار دکەت؟","options":["Workstation","Server Computer","Smartphone","Wearable Computer"],"answerIndex":1,"explanationEn":"A Server manages, stores, and delivers data to client computers remotely.","explanationKu":"Server Computer خزمەت و داتایان ددەتە کۆمپیوتەرێن دی ل سەر نێتوۆرکێ."}],"ioDevices":[{"name":"Keyboard","type":"input","ku":"کیبۆرد — نڤیسین"},{"name":"Mouse","type":"input","ku":"ماوس — جوولاندنا کرسۆرێ"},{"name":"Scanner","type":"input","ku":"سکانەر — کاغەز بۆ فایل"},{"name":"Joystick","type":"input","ku":"جۆیستیک — یاری/نیشانک"},{"name":"Light pen","type":"input","ku":"قەلەمێ ڕووناهیێ"},{"name":"Bar code reader","type":"input","ku":"خویندەڤانێ بارکۆدێ"},{"name":"Web Camera","type":"input","ku":"کامێرایا وێبێ"},{"name":"Monitor","type":"output","ku":"شاشە — pixels"},{"name":"Printer","type":"output","ku":"پرینتەر — چاپ ل سەر کاغەزێ"},{"name":"Speakers","type":"output","ku":"سپیكەر — دەنگ"},{"name":"Projector","type":"output","ku":"پڕۆجێکتەر — دیوار"},{"name":"Plotter","type":"output","ku":"پلۆتەر — نەخشێن مەزن"},{"name":"Headphones","type":"output","ku":"هێدفۆن — دەنگێ تایبەت"},{"name":"USB Drive","type":"both","ku":"فلاش — هێنان و برن"},{"name":"Modem","type":"both","ku":"مۆدێم — Analogue ↔ Digital"},{"name":"CD / DVD","type":"both","ku":"دیسک — هەلگرتن و خواندن"},{"name":"Headset","type":"both","ku":"هێدسێت — دەنگ + مایک"},{"name":"Fax (Facsimile)","type":"both","ku":"فاکس — سکانەر + پرینتەر"},{"name":"Touch Screen","type":"both","ku":"شاشەیا تەچ — دەست + بینین"},{"name":"Power Supply (PSU)","type":"both","ku":"کارەب AC → DC (سلاید 11)"}],"mbParts":[{"id":1,"name":"CPU Socket","area":"center-top","short":"Holds processor (install/upgrade)","ku":"جهێ دانانا CPU یێ"},{"id":2,"name":"Chipset","area":"center","short":"Manages data traffic (CPU/RAM/IO)","ku":"ڕێکخستنا ترافیکا داتایان"},{"id":3,"name":"RAM Slots (DIMM)","area":"right","short":"2–4 slots for DDR4 / DDR5 RAM","ku":"2 بۆ 4 سلۆتێن RAM"},{"id":4,"name":"PCIe Slots","area":"bottom-left","short":"GPU, sound & network cards","ku":"کارتێ شاشێ و دەنگی"},{"id":5,"name":"Power Connectors","area":"far-right","short":"Electricity from PSU to board","ku":"کارەب ژ PSU دئینیت"},{"id":6,"name":"Back Panel I/O","area":"left","short":"USB, RJ-45 LAN, audio, HDMI","ku":"پۆرتێن پشتا کێسێ"},{"id":7,"name":"SATA Ports","area":"bottom-right","short":"HDD, SSD, optical drives","ku":"بۆ گرێدانا هارد و SSD"},{"id":8,"name":"CMOS Battery","area":"bottom-mid","short":"Date, time & BIOS settings","ku":"دەمژمێر و ڕێکەفت دپارێزیت"},{"id":9,"name":"Fan & RGB Headers","area":"top-right","short":"Fan speed vs LED lighting","ku":"فان و ڕووناهیێن LED"},{"id":10,"name":"BIOS / UEFI Chip","area":"mid-bottom","short":"Boot, POST check & load OS","ku":"هەلکرن و پشکنینا POST"}],"cpuSteps":[{"num":1,"title":"Fetch","ku":"ئینان","descEn":"Retrieves an instruction from program memory.","descKu":"فەرمانێ ژ یادگەهێ دئینیت."},{"num":2,"title":"Decode","ku":"شیکرن","descEn":"Breaks instruction into meaningful parts for CPU.","descKu":"فەرمانێ پارچە دکەت دا CPU تێبگەهیت."},{"num":3,"title":"Execute","ku":"جێبەجێکرن","descEn":"ALU & FPU perform the math/logic operation.","descKu":"ALU و FPU کارێ حسابێ دکەن."},{"num":4,"title":"Writeback","ku":"ڤەگەڕاندن","descEn":"Writes the final result back to memory.","descKu":"ئەنجامی دنڤیسیتەڤە د یادگەهێ دا."}],"c1Flow":[{"id":"input","title":"1. Data Input","ku":"داتا دچنە ژوور","detailEn":"Raw data enters through keyboard, mouse, or sensors.","detailKu":"داتایێن خام ب ڕێکا کیبۆرد، ماوس یان سێنسۆران دچنە ژوور."},{"id":"binary","title":"2. Binary (0, 1)","ku":"گوهۆڕین بۆ 0 و 1","detailEn":"Converted to Boolean binary system (0 and 1).","detailKu":"داتا دهێنە گوهۆڕین بۆ سیستەمێ دویانەیی (0 و 1)."},{"id":"cpu","title":"3. CPU (ALU + CU)","ku":"پرۆسێس د CPU دا","detailEn":"ALU runs arithmetic/logic; Control Unit manages instructions.","detailKu":"ALU ژمێرکاریێ دکەت و Control Unit فەرمانان ڕێک دئێخیت."},{"id":"ram","title":"4. RAM Storage","ku":"هەلگرتنا کاتی (RAM)","detailEn":"Temporarily holds data while the CPU processes it.","detailKu":"داتا بۆ دەمەکێ کێم د RAM دا دمینن هەتا پرۆسێس خلاس دبیت."},{"id":"output","title":"5. Output / Save","ku":"ئەنجام و خەزنکردن","detailEn":"Result goes to monitor/printer/speaker; optionally saved to HDD/SSD.","detailKu":"ئەنجام دەرکەڤیتە سەر شاشە/پرینتەر، و دکاریت ل HDD/SSD بهێتە پاراستن."}],"dataDemo":[{"student":"Ali","mark":85},{"student":"Sara","mark":92},{"student":"Omar","mark":78},{"student":"Huda","mark":90}]};
+const STORAGE_KEY = 'ce_github_quiz_v1';
 
-    <section id="lab">
-      <div class="container">
-        <h2>٤. تاقیگەها گەیتان (پشتڕاستکرنا <span class="math-expr">A + AB = A</span>)</h2>
-        <p class="muted">سویچێن A و B بگرە یان کلیک ل هەر ڕیزەکا خشتێ ڕاستییێ بکە:</p>
-        <div class="sim-box" style="margin-top:16px">
-          <div class="switch-row">
-            <button type="button" class="btn btn-primary" id="simSel1" onclick="setSimMode('abs')">A + AB</button>
-            <button type="button" class="btn btn-outline" id="simSel2" onclick="setSimMode('comp')">AB + AB'</button>
-            <button type="button" class="sw-btn" id="simBtnA" onclick="toggleSim('a')">A = 0</button>
-            <button type="button" class="sw-btn" id="simBtnB" onclick="toggleSim('b')">B = 0</button>
-          </div>
-          <div id="simSvgWrap" style="background:#F6F8FA;border:1px solid #E2E8F0;border-radius:12px;padding:12px;overflow-x:auto;margin-bottom:14px"></div>
-          <div class="table-wrap">
-            <table class="tt" dir="ltr">
-              <thead><tr><th>A</th><th>B</th><th id="simColHead">A + AB</th><th>A (یەکسانە!)</th></tr></thead>
-              <tbody id="simTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
+let state = {
+  view: 'study',
+  chapter: 'c1',
+  kwFilter: 'all',
+  quizFilter: 'c1',
+  search: '',
+  activeFlowIdx: 0,
+  activeCpuIdx: 0,
+  activeMbId: 1,
+  ioFilter: 'all',
+  dataDemoSorted: false,
+  answers: {},
+  bestScores: {},
+  showHints: {}
+};
 
-    <section id="homework">
-      <div class="container">
-        <h2>٥. شیکاریا ئەرکێ مالێ (سلاید ٣١)</h2>
-        <div class="grid-3" style="margin-top:16px">
-      <div class="card">
-        <div class="sub">ئەرکێ مالێ · سلاید ٣١</div>
-        <h3 style="margin:6px 0 8px">ئەرکێ ١ (F1)</h3>
-        <div class="expr-dark"><span class="math-expr">F1 = AB + AB&#39;C</span> &nbsp;=&nbsp; <span class="math-expr" style="color:#67E8F9">A(B + C)</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">F1 = A(B + B&#39;C)</span><div class="muted">پێنگاڤا ١: پیتا هەڤبەش A دەربێخە دەرڤەی کەوانەیێ.</div></li><li><span class="math-expr step-math">B + B&#39;C = B + C</span><div class="muted">پێنگاڤا ٢: هاکێ (X + X&#39;Y = X + Y) ل سەر B + B&#39;C بکاربینە؛ B&#39; دچیت!</div></li><li><span class="math-expr step-math">F1 = A(B + C) = AB + AC</span><div class="muted">ئەنجامێ کۆتایی: A(B + C) یان ب شێوێ SOP دبیتە AB + AC.</div></li>
-        </ol>
-        <p class="hack-line">💡 پشتی دەرئێخستنا A، چاوەکێ بدە ناڤ کەوانەیێ؛ هەر (پیت + دژێ وێ · تشتەک) دبیتە (پیت + تشتەک).</p>
-      </div>
-      <div class="card">
-        <div class="sub">ئەرکێ مالێ · سلاید ٣١</div>
-        <h3 style="margin:6px 0 8px">ئەرکێ ٢ (F2)</h3>
-        <div class="expr-dark"><span class="math-expr">F2 = (A + B)(A + C)</span> &nbsp;=&nbsp; <span class="math-expr" style="color:#67E8F9">A + BC</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">F2 = AA + AC + AB + BC</span><div class="muted">ڕێکا درێژ: لێکدانا کەوانەیان ب شێوێ ئاسایی (AA = A).</div></li><li><span class="math-expr step-math">F2 = A(1 + C + B) + BC</span><div class="muted">پیتا A دەربێخە: 1 + C + B هەر دبیتە 1.</div></li><li><span class="math-expr step-math">F2 = A + BC</span><div class="muted">ئەنجامێ کۆتایی! ب یاسایا دابەشکرنێ ئێک پێنگاڤ یە: (A+B)(A+C) = A + BC.</div></li>
-        </ol>
-        <p class="hack-line">💡 ئەڤە ب دروستی یاسایا دابەشکرنێ یا سلاید ١٥ یە بەروڤاژی نڤیسی!</p>
-      </div>
-      <div class="card">
-        <div class="sub">ئەرکێ مالێ · سلاید ٣١</div>
-        <h3 style="margin:6px 0 8px">ئەرکێ ٣ (F3)</h3>
-        <div class="expr-dark"><span class="math-expr">F3 = A&#39;B + AC</span> &nbsp;=&nbsp; <span class="math-expr" style="color:#67E8F9">جۆرێ SOP · ٨ ڕیز (2³)</span></div>
-        <ol class="steps-list">
-          <li><span class="math-expr step-math">NOT(A) → A&#39;</span><div class="muted">پێنگاڤا ١: ئێک گەیتا NOT بدە پیتا A دا A&#39; چێبیت.</div></li><li><span class="math-expr step-math">AND1(A&#39;, B)  ,  AND2(A, C)</span><div class="muted">پێنگاڤا ٢: دوو گەیتێن AND چێکە؛ ئێک بۆ A&#39;B و ئێک بۆ AC.</div></li><li><span class="math-expr step-math">OR(AND1, AND2) → F3</span><div class="muted">پێنگاڤا ٣: ئەنجامێ هەردوو گەیتێن AND ببە د ناڤ گەیتەکا OR دا.</div></li>
-        </ol>
-        <p class="hack-line">💡 خشتێ ڕاستییێ (Truth Table) یێ ٨ ڕیزی و وێنێ گەیتێن F3 ل بەشێ تاقیگەهێ د خوارێ دا ب شێوەکێ زندی دبینیت!</p>
-      </div></div>
-        <div class="card" style="margin-top:18px">
-          <h3>خشتێ ڕاستییێ یێ تەمام بۆ <span class="math-expr">F3 = A'B + AC</span> (٨ ڕیز · <span class="math-expr">2³ = 8</span>)</h3>
-          <div class="table-wrap">
-            <table class="tt" dir="ltr">
-              <thead><tr><th>A</th><th>B</th><th>C</th><th>A'</th><th>A'B</th><th>AC</th><th>F3</th></tr></thead>
-              <tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="bit-0">0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="bit-0">0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="bit-1">1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="bit-1">1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="bit-0">0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="bit-1">1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="bit-0">0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="bit-1">1</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (saved.bestScores) state.bestScores = saved.bestScores;
+  if (localStorage.getItem('ce_theme') === 'dark') document.documentElement.classList.add('dark');
+} catch (e) {}
 
-    <section id="quiz">
-      <div class="container">
-        <h2>٦. کویزا ١٤ پسیاری یا یەکشەمبیێ</h2>
-        <p class="muted">هەر ١٤ پسیارێن هەرە گرنگ یێن لێکچەرا ٥ ب شیکارکرن و هاکێ دەملدەست:</p>
-        <div class="quiz-box" style="margin-top:16px" id="quizContainer"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      ئامادەکری بۆ پێداچوونا لێکچەرا ٥ یا Digital Logic Design (Boolean Algebra &amp; Logic Expressions) · سەرکەفتن د کویزا یەکشەمبیێ دا!
-    </div>
-  </footer>
-
-  <script>
-    // Hero live demo: A + AB = A
-    var heroState = { a: 0, b: 1 };
-    function renderHero() {
-      var btnA = document.getElementById('heroBtnA');
-      var btnB = document.getElementById('heroBtnB');
-      var out = document.getElementById('heroOut');
-      var f = heroState.a | (heroState.a & heroState.b);
-      btnA.textContent = 'A = ' + heroState.a;
-      btnB.textContent = 'B = ' + heroState.b;
-      btnA.className = 'sw-btn' + (heroState.a === 1 ? ' on' : '');
-      btnB.className = 'sw-btn' + (heroState.b === 1 ? ' on' : '');
-      out.textContent = 'F = ' + f + ' (= A)';
+function updateThemeBtn() {
+  const btn = document.getElementById('theme-btn');
+  btn.textContent = document.documentElement.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+}
+function toggleTheme() {
+  document.documentElement.classList.toggle('dark');
+  try {
+    localStorage.setItem('ce_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  } catch (e) {}
+  updateThemeBtn();
+}
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+function setView(v) {
+  state.view = v;
+  ['study','keywords','quiz'].forEach(id => {
+    document.getElementById('nav-' + id).classList.toggle('active', id === v);
+  });
+  render();
+}
+function saveScores() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ bestScores: state.bestScores })); } catch (e) {}
+}
+function chapterScore(chId) {
+  const qs = chId === 'all' ? DATA.questions : DATA.questions.filter(q => q.chapter === chId);
+  let correct = 0, answered = 0;
+  qs.forEach(q => {
+    if (state.answers[q.id] !== undefined) {
+      answered++;
+      if (state.answers[q.id] === q.answerIndex) correct++;
     }
-    function toggleHero(key) { heroState[key] = heroState[key] ^ 1; renderHero(); }
-    renderHero();
+  });
+  return { correct, answered, total: qs.length };
+}
+function renderStats() {
+  const row = document.getElementById('stats-row');
+  row.innerHTML = DATA.chapters.map(ch => {
+    const s = chapterScore(ch.id);
+    const best = state.bestScores[ch.id] !== undefined ? state.bestScores[ch.id] : s.correct;
+    return '<div class="stat-box" style="cursor:pointer" onclick="state.quizFilter=\'' + ch.id + '\';setView(\'quiz\')">' +
+      '<div class="stat-label">' + esc(ch.shortTab) + '</div>' +
+      '<div class="stat-val mono">' + best + ' / 10</div>' +
+      '<div class="meta">Best quiz score</div>' +
+      '</div>';
+  }).join('');
+}
 
-    // Interactive Circuit Simulator
-    var sim = { mode: 'abs', a: 0, b: 0 };
-    function setSimMode(m) { sim.mode = m; renderSim(); }
-    function toggleSim(k) { sim[k] = sim[k] ^ 1; renderSim(); }
-    function setSimAB(a, b) { sim.a = a; sim.b = b; renderSim(); }
-    function wireC(v) { return v === 1 ? '#0E7490' : '#94A3B8'; }
-    function renderSim() {
-      var a = sim.a, b = sim.b;
-      document.getElementById('simSel1').className = 'btn ' + (sim.mode === 'abs' ? 'btn-primary' : 'btn-outline');
-      document.getElementById('simSel2').className = 'btn ' + (sim.mode === 'comp' ? 'btn-primary' : 'btn-outline');
-      var ba = document.getElementById('simBtnA');
-      var bb = document.getElementById('simBtnB');
-      ba.textContent = 'A = ' + a; bb.textContent = 'B = ' + b;
-      ba.className = 'sw-btn' + (a === 1 ? ' on' : '');
-      bb.className = 'sw-btn' + (b === 1 ? ' on' : '');
-      document.getElementById('simColHead').textContent = sim.mode === 'abs' ? 'A + AB' : "AB + AB'";
+function renderDiagram(chId) {
+  if (chId === 'c1') {
+    const cur = DATA.c1Flow[state.activeFlowIdx];
+    return '<div class="card">' +
+      '<div class="section-head"><h3>Interactive Data Processing Cycle</h3><span class="ku slide-ref">سەر هەر قۆناغەکێ کلیک بکە</span></div>' +
+      '<div class="diagram-grid">' +
+      DATA.c1Flow.map((s, i) =>
+        '<button class="diag-btn ' + (i === state.activeFlowIdx ? 'active' : '') + '" onclick="state.activeFlowIdx=' + i + ';render()">' +
+        '<div style="font-weight:700;font-size:13px">' + esc(s.title) + '</div>' +
+        '<div class="ku" style="font-size:12px;margin-top:4px">' + esc(s.ku) + '</div></button>'
+      ).join('') +
+      '</div>' +
+      '<div class="diag-detail"><div><strong>' + esc(cur.title) + ':</strong> ' + esc(cur.detailEn) + '</div>' +
+      '<div class="ku" style="font-weight:600">' + esc(cur.detailKu) + '</div></div></div>';
+  }
+  if (chId === 'c2') {
+    const list = state.ioFilter === 'all' ? DATA.ioDevices : DATA.ioDevices.filter(d => d.type === state.ioFilter);
+    return '<div class="card">' +
+      '<div class="section-head"><h3>Interactive Device Classifier (Input / Output / Both)</h3>' +
+      '<div class="tabs">' +
+      ['all','input','output','both'].map(f =>
+        '<button class="' + (state.ioFilter === f ? 'active' : '') + '" onclick="state.ioFilter=\'' + f + '\';render()">' +
+        (f === 'all' ? 'All (20)' : f.charAt(0).toUpperCase() + f.slice(1)) + '</button>'
+      ).join('') + '</div></div>' +
+      '<div class="diagram-grid">' +
+      list.map(d =>
+        '<div class="stat-box" style="padding:10px 12px">' +
+        '<div style="font-weight:700;font-size:13px">' + esc(d.name) + '</div>' +
+        '<div class="meta">' + esc(d.type.toUpperCase()) + '</div>' +
+        '<div class="ku" style="font-size:12px;margin-top:4px;color:var(--muted)">' + esc(d.ku) + '</div></div>'
+      ).join('') + '</div></div>';
+  }
+  if (chId === 'c3') {
+    const curCpu = DATA.cpuSteps[state.activeCpuIdx];
+    const curMb = DATA.mbParts.find(p => p.id === state.activeMbId) || DATA.mbParts[0];
+    return '<div class="card">' +
+      '<div class="section-head"><h3>CPU 4-Step Cycle (Fetch → Decode → Execute → Writeback)</h3><span class="ku slide-ref">4 قۆناغێن کارێ CPU</span></div>' +
+      '<div class="diagram-grid">' +
+      DATA.cpuSteps.map((s, i) =>
+        '<button class="diag-btn ' + (i === state.activeCpuIdx ? 'active' : '') + '" onclick="state.activeCpuIdx=' + i + ';render()">' +
+        '<div style="font-weight:700;font-size:14px">' + s.num + '. ' + esc(s.title) + '</div>' +
+        '<div class="ku" style="font-size:12px;margin-top:2px">' + esc(s.ku) + '</div></button>'
+      ).join('') +
+      '</div><div class="diag-detail"><div><strong>' + esc(curCpu.title) + ':</strong> ' + esc(curCpu.descEn) + '</div>' +
+      '<div class="ku" style="font-weight:600">' + esc(curCpu.descKu) + '</div></div>' +
+      '<div class="section-head" style="margin-top:18px"><h3>Motherboard 10-Part Inspector</h3><span class="ku slide-ref">سەر هەر بەشەکێ کلیک بکە</span></div>' +
+      '<div class="diagram-grid">' +
+      DATA.mbParts.map(p =>
+        '<button class="diag-btn ' + (p.id === state.activeMbId ? 'active' : '') + '" onclick="state.activeMbId=' + p.id + ';render()">' +
+        '<div style="font-weight:700;font-size:13px">' + p.id + '. ' + esc(p.name) + '</div></button>'
+      ).join('') +
+      '</div><div class="diag-detail"><div><strong>' + esc(curMb.name) + ':</strong> ' + esc(curMb.short) + '</div>' +
+      '<div class="ku" style="font-weight:600">' + esc(curMb.ku) + '</div></div></div>';
+  }
+  const rows = state.dataDemoSorted ? [...DATA.dataDemo].sort((a,b) => b.mark - a.mark) : DATA.dataDemo;
+  const avg = (rows.reduce((s, r) => s + r.mark, 0) / rows.length).toFixed(2);
+  return '<div class="card">' +
+    '<div class="section-head"><h3>Interactive Demo: Data vs Information (Slide 6)</h3>' +
+    '<button class="btn ' + (state.dataDemoSorted ? '' : 'btn-primary') + '" onclick="state.dataDemoSorted=!state.dataDemoSorted;render()">' +
+    (state.dataDemoSorted ? 'Reset to Raw Data' : 'Process Data → Information') + '</button></div>' +
+    '<table><thead><tr><th>Student</th><th class="mono">Marks</th><th>' + (state.dataDemoSorted ? 'Rank (Information)' : 'Status') + '</th></tr></thead><tbody>' +
+    rows.map((r, i) => '<tr><td>' + esc(r.student) + '</td><td class="mono">' + r.mark + '</td><td>' +
+      (state.dataDemoSorted ? 'Rank #' + (i + 1) : 'Raw unprocessed input (Data)') + '</td></tr>').join('') +
+    '</tbody></table><div class="meta" style="margin-top:10px">' +
+    (state.dataDemoSorted ? 'Processed Result · Average Mark: ' + avg + ' (Information = Output)' : 'Click the button above to process the raw student marks into ranked Information.') +
+    '</div></div>';
+}
 
-      var svg = '';
-      if (sim.mode === 'abs') {
-        var ab = a & b, f = a | ab;
-        svg = '<svg viewBox="0 0 460 150" style="width:100%;max-height:175px" dir="ltr">' +
-          '<path d="M58 42 L255 42" stroke="' + wireC(a) + '" stroke-width="3" fill="none"/>' +
-          '<circle cx="104" cy="42" r="4" fill="' + wireC(a) + '"/>' +
-          '<path d="M104 42 L104 96 L154 96" stroke="' + wireC(a) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M58 118 L154 118" stroke="' + wireC(b) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M204 107 L230 107 L230 64 L255 64" stroke="' + wireC(ab) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M306 53 L382 53" stroke="' + wireC(f) + '" stroke-width="3" fill="none"/>' +
-          '<rect x="16" y="28" width="42" height="28" rx="6" fill="' + (a ? '#0C2334' : '#fff') + '" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="37" y="46" text-anchor="middle" font-size="11" font-family="IBM Plex Mono" fill="' + (a ? '#fff' : '#0C2334') + '">A=' + a + '</text>' +
-          '<rect x="16" y="104" width="42" height="28" rx="6" fill="' + (b ? '#0C2334' : '#fff') + '" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="37" y="122" text-anchor="middle" font-size="11" font-family="IBM Plex Mono" fill="' + (b ? '#fff' : '#0C2334') + '">B=' + b + '</text>' +
-          '<path d="M154 86 L182 86 A21 21 0 0 1 182 128 L154 128 Z" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="176" y="111" text-anchor="middle" font-size="10" font-weight="700" font-family="IBM Plex Mono">AND</text>' +
-          '<path d="M252 32 Q264 53 252 74 L276 74 Q296 74 308 53 Q296 32 276 32 Z" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="279" y="57" text-anchor="middle" font-size="10" font-weight="700" font-family="IBM Plex Mono">OR</text>' +
-          '<circle cx="402" cy="53" r="18" fill="' + (f ? '#0E7490' : '#E2E8F0') + '" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="402" y="58" text-anchor="middle" font-size="14" font-weight="700" font-family="IBM Plex Mono" fill="' + (f ? '#fff' : '#0C2334') + '">' + f + '</text>' +
-          '<text x="402" y="88" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="#0C2334">F=' + f + '</text>' +
-          '<text x="202" y="142" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="#475D6E">AB=' + ab + '</text>' +
-        '</svg>';
-      } else {
-        var nb = b ^ 1, t1 = a & b, t2 = a & nb, f2 = t1 | t2;
-        svg = '<svg viewBox="0 0 460 175" style="width:100%;max-height:190px" dir="ltr">' +
-          '<path d="M58 38 L178 38" stroke="' + wireC(a) + '" stroke-width="2.5" fill="none"/>' +
-          '<circle cx="92" cy="38" r="4" fill="' + wireC(a) + '"/>' +
-          '<path d="M92 38 L92 114 L178 114" stroke="' + wireC(a) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M58 136 L114 136" stroke="' + wireC(b) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M104 136 L104 60 L178 60" stroke="' + wireC(b) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M150 136 L178 136" stroke="' + wireC(nb) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M228 49 L276 49 L276 76 L302 76" stroke="' + wireC(t1) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M228 125 L276 125 L276 98 L302 98" stroke="' + wireC(t2) + '" stroke-width="2.5" fill="none"/>' +
-          '<path d="M352 87 L392 87" stroke="' + wireC(f2) + '" stroke-width="3" fill="none"/>' +
-          '<rect x="16" y="24" width="42" height="28" rx="6" fill="' + (a ? '#0C2334' : '#fff') + '" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="37" y="42" text-anchor="middle" font-size="11" font-family="IBM Plex Mono" fill="' + (a ? '#fff' : '#0C2334') + '">A=' + a + '</text>' +
-          '<rect x="16" y="122" width="42" height="28" rx="6" fill="' + (b ? '#0C2334' : '#fff') + '" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="37" y="140" text-anchor="middle" font-size="11" font-family="IBM Plex Mono" fill="' + (b ? '#fff' : '#0C2334') + '">B=' + b + '</text>' +
-          '<polygon points="114,124 140,136 114,148" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<circle cx="145" cy="136" r="4" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<path d="M178 28 L206 28 A21 21 0 0 1 206 70 L178 70 Z" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="200" y="53" text-anchor="middle" font-size="10" font-weight="700" font-family="IBM Plex Mono">AND</text>' +
-          '<path d="M178 104 L206 104 A21 21 0 0 1 206 146 L178 146 Z" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="200" y="129" text-anchor="middle" font-size="10" font-weight="700" font-family="IBM Plex Mono">AND</text>' +
-          '<path d="M298 66 Q310 87 298 108 L322 108 Q342 108 354 87 Q342 66 322 66 Z" fill="#fff" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="325" y="91" text-anchor="middle" font-size="10" font-weight="700" font-family="IBM Plex Mono">OR</text>' +
-          '<circle cx="412" cy="87" r="18" fill="' + (f2 ? '#0E7490' : '#E2E8F0') + '" stroke="#0C2334" stroke-width="2"/>' +
-          '<text x="412" y="92" text-anchor="middle" font-size="14" font-weight="700" font-family="IBM Plex Mono" fill="' + (f2 ? '#fff' : '#0C2334') + '">' + f2 + '</text>' +
-          '<text x="203" y="20" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="#475D6E">AB=' + t1 + '</text>' +
-          '<text x="203" y="164" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="#475D6E">AB&#39;=' + t2 + '</text>' +
-        '</svg>';
-      }
-      document.getElementById('simSvgWrap').innerHTML = svg;
+function renderStudy() {
+  const ch = DATA.chapters.find(c => c.id === state.chapter) || DATA.chapters[0];
+  const q = state.search.trim().toLowerCase();
+  const sectionsHtml = ch.sections.map(sec => {
+    const items = q
+      ? sec.items.filter(it => (it.termEn + ' ' + it.shortEn + ' ' + it.shortKu + ' ' + (it.examHintKu || '')).toLowerCase().includes(q))
+      : sec.items;
+    if (!items.length) return '';
+    return '<div class="card">' +
+      '<div class="section-head"><div><h3>' + esc(sec.titleEn) + '</h3>' +
+      '<div class="ku" style="font-size:14px;color:var(--muted)">' + esc(sec.titleKu) + '</div></div>' +
+      '<span class="slide-ref mono">' + esc(sec.slideRef) + '</span></div>' +
+      items.map(it =>
+        '<div class="item-row">' +
+        '<div class="term">' + esc(it.termEn) + '</div>' +
+        '<div class="desc-en">' + esc(it.shortEn) + '</div>' +
+        '<div class="desc-ku ku">' + esc(it.shortKu) +
+        (it.examHintKu ? '<span class="hint">کلیل بۆ تاقیکرنێ: ' + esc(it.examHintKu) + '</span>' : '') +
+        '</div></div>'
+      ).join('') + '</div>';
+  }).join('');
 
-      var rows = [[0,0],[0,1],[1,0],[1,1]];
-      var tbody = '';
-      for (var i = 0; i < rows.length; i++) {
-        var ra = rows[i][0], rb = rows[i][1];
-        var rf = sim.mode === 'abs' ? (ra | (ra & rb)) : ((ra & rb) | (ra & (rb ^ 1)));
-        var cls = (ra === a && rb === b) ? ' class="row-active"' : '';
-        tbody += '<tr' + cls + ' style="cursor:pointer" onclick="setSimAB(' + ra + ',' + rb + ')"><td>' + ra + '</td><td>' + rb + '</td><td class="' + (rf ? 'bit-1' : 'bit-0') + '">' + rf + '</td><td style="color:#059669;font-weight:700">' + ra + '</td></tr>';
-      }
-      document.getElementById('simTableBody').innerHTML = tbody;
-    }
-    renderSim();
+  return '<div class="toolbar">' +
+    '<div class="tabs">' +
+    DATA.chapters.map(c =>
+      '<button class="' + (c.id === state.chapter ? 'active' : '') + '" onclick="state.chapter=\'' + c.id + '\';render()">' + esc(c.shortTab) + '</button>'
+    ).join('') +
+    '</div>' +
+    '<input class="search" type="search" placeholder="Search notes or Kurdish..." value="' + esc(state.search) + '" oninput="state.search=this.value;renderPreserveFocus(this)" />' +
+    '</div>' +
+    '<div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">' +
+    '<div><div class="meta">Chapter ' + ch.number + ' · ' + ch.slideCount + ' slides · ' + esc(ch.sourceFile) + '</div>' +
+    '<h2 style="margin:4px 0">' + esc(ch.titleEn) + '</h2>' +
+    '<div class="ku" style="color:var(--muted)">' + esc(ch.titleKu) + ' — ' + esc(ch.summaryKu) + '</div></div>' +
+    '<button class="btn btn-primary" onclick="state.quizFilter=\'' + ch.id + '\';setView(\'quiz\')">Take Ch ' + ch.number + ' Quiz (10)</button>' +
+    '</div>' +
+    renderDiagram(ch.id) +
+    (sectionsHtml || '<div class="card meta">No notes matched your search.</div>');
+}
 
-    // 14-Question Interactive Quiz Engine
-    var QUESTIONS = [{"id":1,"slideRef":"سلاید ٧","topicKu":"ڕیزبەندیا کاران (Precedence)","promptKu":"د ڤێ هاوکێشێ دا، کیژ کار بەری هەمی کارێن دی دهێتە جێبەجێکرن؟","formula":"A + B · C'","options":[{"id":"a","label":"A + B (OR)"},{"id":"b","label":"B · C (AND)"},{"id":"c","label":"C' (NOT)"},{"id":"d","label":"A + C (OR)"}],"correctId":"c","explanationKu":"چونکی چ کەوانە ( ) نینن، ڕیزبەندی ئەڤەیە: یەکەم NOT، دووەم AND، سێیەم OR. لەوڕا C' بەری هەمیان دهێتە حەلکرن.","hackKu":"هاکێ ڕیزبەندێ ب بیر بینە: ( ) ← NOT ← AND ← OR"},{"id":2,"slideRef":"سلاید ٩ و ٣٠","topicKu":"یاسایا خۆسەپاندنێ (Null Law)","promptKu":"ئەنجامێ ڤێ چەندێ چەندە؟","formula":"A · 0 = ?","options":[{"id":"a","label":"A","isMath":true},{"id":"b","label":"1","isMath":true},{"id":"c","label":"0","isMath":true},{"id":"d","label":"A'","isMath":true}],"correctId":"c","explanationKu":"هەر تشتەکێ ل گەل 0 ب AND لێکبدەی ئەنجام هەر 0 یە، چونکی د AND دا 0 زالە.","hackKu":"هاک: (0 · هەر تشت) = 0، وەکی لێکدانا ئاسایی!"},{"id":3,"slideRef":"سلاید ٨ و ٣٠","topicKu":"یاسایا ناسنامێ (Identity Law)","promptKu":"ئەنجامێ ڤێ چەندێ چەندە؟","formula":"A + 0 = ?","options":[{"id":"a","label":"0","isMath":true},{"id":"b","label":"1","isMath":true},{"id":"c","label":"A","isMath":true},{"id":"d","label":"A'","isMath":true}],"correctId":"c","explanationKu":"د OR دا 0 چ کاریگەری نینە؛ ئەگەر A=0 ئەنجام 0 یە و ئەگەر A=1 ئەنجام 1 یە، واتە هەر A یە.","hackKu":"هاک: A + 0 = A (هەر وەکی x + 0 = x)."},{"id":4,"slideRef":"سلاید ٩","topicKu":"یاسایا خۆسەپاندنێ (Domination)","promptKu":"ئەنجامێ کۆمکرنا هەر پیتەکێ ل گەل 1 چەندە؟","formula":"A + 1 = ?","options":[{"id":"a","label":"A","isMath":true},{"id":"b","label":"1","isMath":true},{"id":"c","label":"0","isMath":true},{"id":"d","label":"2A","isMath":true}],"correctId":"b","explanationKu":"د OR دا ئەگەر بتنێ ئێک تێکەلکەر 1 بیت، دەرهات (output) ب هەر شێوەیەکی دبیتە 1.","hackKu":"هاک: د بولینێ دا 1 د OR دا هەمی تشتی دخۆت → ئێکسەر 1!"},{"id":5,"slideRef":"سلاید ١١ و ٣٠","topicKu":"یاسایا تەواوکەری (Complement)","promptKu":"ئەگەر پیتەکێ دگەل دژێ وێ لێکبدەی (AND)، ئەنجام دبیتە چ؟","formula":"A · A' = ?","options":[{"id":"a","label":"1","isMath":true},{"id":"b","label":"A","isMath":true},{"id":"c","label":"A'","isMath":true},{"id":"d","label":"0","isMath":true}],"correctId":"d","explanationKu":"چ جاران A و A' د ئێک دەم دا نابنە 1؛ ئێک ژ وان هەر 0 یە، لەوڕا لێکدانا وان هەر 0 یە.","hackKu":"هاک: تاقیبکە ب 1 و 0 → 1 · 0 = 0!"},{"id":6,"slideRef":"سلاید ١١ و ٢٨","topicKu":"یاسایا تەواوکەری (Complement)","promptKu":"ئەنجامێ کۆمکرنا پیتەکێ دگەل دژێ وێ (OR) چەندە؟","formula":"A + A' = ?","options":[{"id":"a","label":"0","isMath":true},{"id":"b","label":"1","isMath":true},{"id":"c","label":"A","isMath":true},{"id":"d","label":"2A","isMath":true}],"correctId":"b","explanationKu":"یان A دبیتە 1 یان A' دبیتە 1، لەوڕا د OR دا ئەنجام هەمی دەمێ 1 یە.","hackKu":"هاک: تاقیبکە ب 1 و 0 → 1 + 0 = 1!"},{"id":7,"slideRef":"سلاید ١٢ و ٣٠","topicKu":"دوو جاران پێچەوانە (Involution)","promptKu":"ب دوو جاران NOT، ئەڤ هاوکێشەیە دبیتە چ؟","formula":"(A')' = ?","options":[{"id":"a","label":"A'","isMath":true},{"id":"b","label":"0","isMath":true},{"id":"c","label":"1","isMath":true},{"id":"d","label":"A","isMath":true}],"correctId":"d","explanationKu":"دوو نیشانێن NOT ئێکودو دکوژن؛ ئەگەر 0 دوو جار قەلب بکەی دزڤڕیتە 0.","hackKu":"هاک: ژمارا ( )' جووت بیت (2)، بسڕە!"},{"id":8,"slideRef":"سلاید ١٠","topicKu":"یاسایا دووبارەبوونێ (Idempotent)","promptKu":"د ئەلجەبرا بولینی دا، A + A یەکسانە ب چ؟","formula":"A + A = ?","options":[{"id":"a","label":"2A","isMath":true},{"id":"b","label":"A²","isMath":true},{"id":"c","label":"A","isMath":true},{"id":"d","label":"1","isMath":true}],"correctId":"c","explanationKu":"د لۆجیکێ دا ئەگەر هەمان ڤۆڵتیاژ A ب دەیە هەردوو دەرگەهێن OR، ئەنجام هەر A دمینیت (2A نینە!).","hackKu":"هاک: هشیاربە د خەلەتییا 2A دا نەکەڤی! د بولینێ دا A+A=A و A·A=A."},{"id":9,"slideRef":"سلاید ١٦، ١٧ و ٣٠","topicKu":"یاسایا مژینێ ١ (Absorption Rule 1)","promptKu":"ئەڤ هاوکێشەیە (کو سەرناڤێ لێکچەرێ یە!) ب سادەیی دبیتە چ؟","formula":"A + AB = ?","options":[{"id":"a","label":"AB","isMath":true},{"id":"b","label":"A","isMath":true},{"id":"c","label":"B","isMath":true},{"id":"d","label":"A + B","isMath":true}],"correctId":"b","explanationKu":"ب دەرئێخستنا A: A(1 + B) = A · 1 = A. تێرمێ AB هەمی ژ لایێ A ڤە دهێتە مژین.","hackKu":"هاک: A + (A · هەر تشت) = A! هەر دەم ب ڤێ ئەزموون دکەن."},{"id":10,"slideRef":"سلاید ١٦ و ٢٨","topicKu":"یاسایا مژینێ ٢ (Absorption Rule 2)","promptKu":"ب یاسایا مژینێ یا دووێ، ئەنجامێ ڤێ چییە؟","formula":"A(A + B) = ?","options":[{"id":"a","label":"A + B","isMath":true},{"id":"b","label":"AB","isMath":true},{"id":"c","label":"A","isMath":true},{"id":"d","label":"B","isMath":true}],"correctId":"c","explanationKu":"ئەگەر ڤەکەی: AA + AB = A + AB = A(1 + B) = A.","hackKu":"هاک: پیتا A ل دەرڤە و A دناڤ کەوانەیێ؟ یێ دی بسڕە → هەر A!"},{"id":11,"slideRef":"سلاید ٢٨ و ٢٩","topicKu":"پسیارا زێڕین (Practice #4)","promptKu":"ئەنجامێ سادەکرنا ڤێ هاوکێشەیێ چەندە؟ (زۆر گرنگ بۆ کویزێ!)","formula":"A + A'B = ?","options":[{"id":"a","label":"A","isMath":true},{"id":"b","label":"B","isMath":true},{"id":"c","label":"A + B","isMath":true},{"id":"d","label":"AB","isMath":true}],"correctId":"c","explanationKu":"ب یاسایا دابەشکرنێ: (A + A')(A + B) = 1 · (A + B) = A + B.","hackKu":"هاک: دژێ پیتا دەرڤە (A') د تێرمێ دووێ دا بمرینە، بتنێ B دمینیت → A + B!"},{"id":12,"slideRef":"سلاید ٢٠ و ٢٨","topicKu":"یاسایا دابەشکرنێ (Worked Example 4)","promptKu":"د سادەکرنا ڤێ دا، ئەنجامێ کۆتایی چ دبیت؟","formula":"(A + B)(A + B') = ?","options":[{"id":"a","label":"B","isMath":true},{"id":"b","label":"A","isMath":true},{"id":"c","label":"A + B","isMath":true},{"id":"d","label":"1","isMath":true}],"correctId":"b","explanationKu":"ب یاسایا (X+Y)(X+Z) = X + YZ: دبیتە A + BB' = A + 0 = A.","hackKu":"هاک: A هەڤبەشە و B دگەل B' دهێنە کوشتن → ئەنجام هەر A!"},{"id":13,"slideRef":"سلاید ٣١ (ئەرکێ مالێ)","topicKu":"ئەرکێ مالێ F1 (Homework)","promptKu":"نەخشێ F1 سادە بکە و ئەنجامێ دروست هەلبژێرە:","formula":"F1 = AB + AB'C","options":[{"id":"a","label":"AB","isMath":true},{"id":"b","label":"A + C","isMath":true},{"id":"c","label":"A(B + C)","isMath":true},{"id":"d","label":"BC","isMath":true}],"correctId":"c","explanationKu":"یەکەم A دەربێخە: A(B + B'C). پاشی ب هاکێ B + B'C = B + C، ئەنجام دبیتە A(B + C) یان AB + AC.","hackKu":"هاک: تێرمێن دی ب A لێکدایینە؛ A دەربێخە و دژێ B (واتە B') بکوژە!"},{"id":14,"slideRef":"سلاید ٢٢، ٢٤ و ٣١","topicKu":"خشتێ ڕاستییێ و شێوێ SOP / POS","promptKu":"بۆ نەخشێ F3، چەند ڕیز د خشتێ ڕاستییێ دا هەنە و ژ چ جۆرە؟","formula":"F3 = A'B + AC","options":[{"id":"a","label":"٤ ڕیز (2²) · جۆرێ POS"},{"id":"b","label":"٦ ڕیز (2×3) · جۆرێ SOP"},{"id":"c","label":"٨ ڕیز (2³) · جۆرێ SOP"},{"id":"d","label":"٨ ڕیز (2³) · جۆرێ POS"}],"correctId":"c","explanationKu":"سێ تێکەلکەر هەنە (A, B, C) لەوڕا 2³ = 8 ڕیزن. هەروەسا کۆمکرنا لێکدانا یە (OR of AND terms) لەوڕا جۆرێ SOP (Sum of Products) یە.","hackKu":"هاک: کەوانە لێکبدەن = POS؛ تێرم ب (+) ژ ئێک جودا بن = SOP. و هەر دەم ژمارا ڕیزان 2^n یە!"}];
-    var qState = { idx: 0, answers: {}, done: false };
-    function esc(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function pickOpt(qid, oid) {
-      if (qState.answers[qid]) return;
-      qState.answers[qid] = oid;
-      renderQuiz();
-    }
-    function goQ(i) { qState.idx = i; renderQuiz(); }
-    function finishQ() { qState.done = true; renderQuiz(); }
-    function resetQ() { qState = { idx: 0, answers: {}, done: false }; renderQuiz(); }
+function renderKeywords() {
+  const q = state.search.trim().toLowerCase();
+  const list = DATA.keywords.filter(k => {
+    const chOk = state.kwFilter === 'all' || k.chapter === state.kwFilter;
+    const sOk = !q || (k.word + ' ' + k.meaningKu + ' ' + k.triggerKu).toLowerCase().includes(q);
+    return chOk && sOk;
+  });
+  return '<div class="toolbar">' +
+    '<div class="tabs">' +
+    [['all','All (' + DATA.keywords.length + ')'],['c1','Ch 1'],['c2','Ch 2'],['c3','Ch 3'],['c4','Ch 4']].map(([id, label]) =>
+      '<button class="' + (state.kwFilter === id ? 'active' : '') + '" onclick="state.kwFilter=\'' + id + '\';render()">' + label + '</button>'
+    ).join('') +
+    '</div>' +
+    '<input class="search" type="search" placeholder="Search English word or Badini..." value="' + esc(state.search) + '" oninput="state.search=this.value;renderPreserveFocus(this)" />' +
+    '</div>' +
+    '<div class="card" style="overflow-x:auto">' +
+    '<div class="section-head"><h3>Important English Keywords &amp; Exam Triggers</h3><span class="ku slide-ref">ئەگەر ئەڤ پەیڤە هات ← وەلام ئەڤەیە</span></div>' +
+    '<table><thead><tr><th>Ch</th><th>English Keyword</th><th class="ku">مانا ب بادینی</th><th class="ku">ئەگەر ئەڤە هات د پرسیارێ دا</th></tr></thead><tbody>' +
+    list.map(k =>
+      '<tr><td class="mono">' + k.chapter.toUpperCase() + '</td>' +
+      '<td><strong>' + esc(k.word) + '</strong></td>' +
+      '<td class="ku">' + esc(k.meaningKu) + '</td>' +
+      '<td class="ku" style="color:var(--accent);font-weight:500">' + esc(k.triggerKu) + '</td></tr>'
+    ).join('') +
+    '</tbody></table></div>';
+}
 
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer');
-      if (qState.done) {
-        var score = 0;
-        for (var i = 0; i < QUESTIONS.length; i++) {
-          if (qState.answers[QUESTIONS[i].id] === QUESTIONS[i].correctId) score++;
-        }
-        var pct = Math.round((score / QUESTIONS.length) * 100);
-        var review = QUESTIONS.map(function(q) {
-          var ok = qState.answers[q.id] === q.correctId;
-          var corr = q.options.find(function(o){ return o.id === q.correctId; });
-          return '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
-            '<strong>پسیار ' + q.id + ' (' + (ok ? 'دروستە ✓' : 'خەلەتە ✗') + '): ' + esc(q.promptKu) + '</strong> ' +
-            (q.formula ? '<span class="math-expr" style="font-weight:700">' + esc(q.formula) + '</span>' : '') +
-            '<div style="margin-top:6px">بەرسڤا دروست: <strong class="' + (corr.isMath ? 'math-expr' : '') + '">' + esc(corr.label) + '</strong></div>' +
-            '<div class="muted" style="color:#0C2334">' + esc(q.explanationKu) + '</div>' +
-            '<div class="hack-small">⚡ ' + esc(q.hackKu) + '</div></div>';
-        }).join('');
-        box.innerHTML =
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid #E2E8F0">' +
-            '<div><div class="sub">ئەنجامێ کۆتایی</div><h2 style="margin:4px 0">' + score + ' / ' + QUESTIONS.length + ' (' + pct + '%)</h2></div>' +
-            '<button class="btn btn-primary" onclick="resetQ()">دوبارە تاقیبکە</button>' +
-          '</div>' + review;
-        return;
-      }
+function answerQuestion(qId, idx, chId) {
+  if (state.answers[qId] !== undefined) return;
+  state.answers[qId] = idx;
+  const s = chapterScore(chId);
+  if (state.bestScores[chId] === undefined || s.correct > state.bestScores[chId]) {
+    state.bestScores[chId] = s.correct;
+    saveScores();
+  }
+  render();
+}
+function resetQuiz(filter) {
+  const qs = filter === 'all' ? DATA.questions : DATA.questions.filter(q => q.chapter === filter);
+  qs.forEach(q => { delete state.answers[q.id]; });
+  render();
+}
 
-      var q = QUESTIONS[qState.idx];
-      var picked = qState.answers[q.id];
-      var dots = QUESTIONS.map(function(item, idx) {
-        var cls = 'q-dot';
-        if (idx === qState.idx) cls += ' current';
-        else if (qState.answers[item.id]) cls += (qState.answers[item.id] === item.correctId ? ' ok' : ' bad');
-        return '<button class="' + cls + '" onclick="goQ(' + idx + ')">' + item.id + '</button>';
-      }).join('');
-
-      var opts = q.options.map(function(o) {
-        var cls = 'opt-btn';
-        if (picked) {
-          if (o.id === q.correctId) cls += ' correct';
-          else if (o.id === picked) cls += ' wrong';
-        }
-        return '<button class="' + cls + '" ' + (picked ? 'disabled' : '') + ' data-oid="' + o.id + '" onclick="pickOpt(' + q.id + ', this.dataset.oid)">' +
-          '<span class="opt-letter">' + o.id + '</span>' +
-          '<span class="' + (o.isMath ? 'math-expr' : '') + '">' + esc(o.label) + '</span></button>';
-      }).join('');
-
-      var fb = '';
-      if (picked) {
-        var isOk = picked === q.correctId;
-        fb = '<div class="feedback ' + (isOk ? 'ok' : 'bad') + '">' +
-          '<strong>' + (isOk ? '✓ دروستە! دەستخۆش.' : '✗ خەلەتە، لێرە فێربە:') + '</strong>' +
-          '<p style="margin:6px 0">' + esc(q.explanationKu) + '</p>' +
-          '<div class="hack-small">⚡ ' + esc(q.hackKu) + '</div></div>';
-      }
-
-      box.innerHTML =
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-          '<span class="sub">' + esc(q.topicKu) + ' · ' + esc(q.slideRef) + '</span>' +
-          '<strong style="font-size:0.9rem">پسیار ' + (qState.idx + 1) + ' ژ ' + QUESTIONS.length + '</strong>' +
+function renderQuiz() {
+  const qs = state.quizFilter === 'all' ? DATA.questions : DATA.questions.filter(q => q.chapter === state.quizFilter);
+  const s = chapterScore(state.quizFilter);
+  return '<div class="toolbar">' +
+    '<div class="tabs">' +
+    [['c1','Ch 1 (10)'],['c2','Ch 2 (10)'],['c3','Ch 3 (10)'],['c4','Ch 4 (10)'],['all','All 40 Exam']].map(([id, label]) =>
+      '<button class="' + (state.quizFilter === id ? 'active' : '') + '" onclick="state.quizFilter=\'' + id + '\';render()">' + label + '</button>'
+    ).join('') +
+    '</div>' +
+    '<div style="display:flex;align-items:center;gap:12px">' +
+    '<span class="mono" style="font-weight:700;font-size:14px">Score: ' + s.correct + ' / ' + s.total + '</span>' +
+    '<button class="btn" onclick="resetQuiz(\'' + state.quizFilter + '\')">Reset Quiz</button>' +
+    '</div></div>' +
+    qs.map((q, idx) => {
+      const picked = state.answers[q.id];
+      const answered = picked !== undefined;
+      const isOk = picked === q.answerIndex;
+      const hintOpen = !!state.showHints[q.id];
+      return '<div class="card quiz-q">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">' +
+        '<span class="meta mono">Q' + (idx + 1) + ' · ' + q.chapter.toUpperCase() + '</span>' +
+        '<button class="btn" style="padding:4px 10px;font-size:12px" onclick="state.showHints[\'' + q.id + '\']=!state.showHints[\'' + q.id + '\'];render()">' +
+        (hintOpen ? 'Hide Badini' : 'مانا ب بادینی') + '</button></div>' +
+        '<h4>' + esc(q.questionEn) + '</h4>' +
+        (hintOpen ? '<div class="ku" style="font-size:14px;color:var(--accent);margin-bottom:6px">' + esc(q.hintKu) + '</div>' : '') +
+        '<div class="opt-list">' +
+        q.options.map((opt, oi) => {
+          let cls = 'opt-btn';
+          let marker = String.fromCharCode(65 + oi) + '.';
+          if (answered) {
+            if (oi === q.answerIndex) { cls += ' correct'; marker = '✓'; }
+            else if (oi === picked) { cls += ' wrong'; marker = '✕'; }
+          }
+          return '<button class="' + cls + '" ' + (answered ? 'disabled' : '') +
+            ' onclick="answerQuestion(\'' + q.id + '\',' + oi + ',\'' + q.chapter + '\')">' +
+            '<span class="mono" style="font-weight:700;min-width:20px">' + marker + '</span>' +
+            '<span>' + esc(opt) + '</span></button>';
+        }).join('') +
         '</div>' +
-        '<div class="q-dots">' + dots + '</div>' +
-        '<h3 style="font-size:1.18rem;margin:10px 0">' + q.id + '. ' + esc(q.promptKu) + '</h3>' +
-        (q.formula ? '<div class="expr-dark" style="display:inline-block;font-size:1.3rem"><span class="math-expr">' + esc(q.formula) + '</span></div>' : '') +
-        '<div class="opts-grid">' + opts + '</div>' + fb +
-        '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #E2E8F0">' +
-          '<button class="btn btn-outline" ' + (qState.idx === 0 ? 'disabled' : '') + ' onclick="goQ(' + Math.max(0, qState.idx - 1) + ')">→ پسیارا بەرێ</button>' +
-          (qState.idx < QUESTIONS.length - 1
-            ? '<button class="btn btn-dark" onclick="goQ(' + (qState.idx + 1) + ')">پسیارا دی ←</button>'
-            : '<button class="btn btn-primary" onclick="finishQ()">ئەنجامێ کۆتایی ببینە</button>') +
+        (answered ? '<div class="feedback ' + (isOk ? 'ok' : 'err') + '">' +
+          '<strong>' + (isOk ? '✓ Correct — دروستە!' : '✕ Incorrect — خەلەتە') + '</strong> · ' +
+          esc(q.explanationEn) +
+          '<div class="ku" style="margin-top:4px">' + esc(q.explanationKu) + '</div></div>' : '') +
         '</div>';
-    }
-    renderQuiz();
-  </script>
+    }).join('');
+}
+
+function renderPreserveFocus(el) {
+  const pos = el.selectionStart;
+  render();
+  const next = document.querySelector('.search');
+  if (next) {
+    next.focus();
+    try { next.setSelectionRange(pos, pos); } catch (e) {}
+  }
+}
+
+function render() {
+  renderStats();
+  const root = document.getElementById('app-root');
+  if (state.view === 'study') root.innerHTML = renderStudy();
+  else if (state.view === 'keywords') root.innerHTML = renderKeywords();
+  else root.innerHTML = renderQuiz();
+}
+
+updateThemeBtn();
+render();
+</script>
 </body>
 </html>
