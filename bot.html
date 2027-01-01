@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بۆتێ پرۆگرامینگێ — test-quiz</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 820px; margin: 24px auto; padding: 16px; }
+    .top { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    select, button, textarea { border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; padding: 10px; }
+    .chat { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; min-height: 320px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 12px; border-radius: 10px; white-space: pre-wrap; line-height: 1.6; }
+    .user { background: #1d4ed8; align-self: flex-start; }
+    .bot { background: #1f2937; align-self: stretch; border: 1px solid #374151; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    textarea { flex: 1; min-height: 56px; resize: vertical; }
+    button { background: #16a34a; border: none; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <strong>بۆتێ پرۆگرامینگێ (بادینی)</strong>
+      <select id="topic">
+        <option value="هەمی بابەتێن پرۆگرامینگێ">هەمی بابەتێن پرۆگرامینگێ</option>
+        <option value="Python">Python</option>
+        <option value="JavaScript / HTML / CSS">JavaScript / HTML / CSS</option>
+        <option value="C / C++ / Logic Gates">C / C++ / Logic Gates</option>
+        <option value="SQL / Databases">SQL / Databases</option>
+        <option value="Git / GitHub / Actions">Git / GitHub / Actions</option>
+        <option value="Algorithms & Debugging">Algorithms & Debugging</option>
+      </select>
+    </div>
+
+    <div id="chat" class="chat">
+      <div class="msg bot">سلاڤ برا! ئەز بۆتێ پرۆگرامینگێ مە؛ هەر بابەتەکێ کۆدکرن، debugging، algorithms یان GitHub هەبیت ب بادینی پرسیار بکە.</div>
+    </div>
+
+    <div class="row">
+      <textarea id="prompt" placeholder="پرسیارا خۆ ل ڤێرێ بنڤیسە..."></textarea>
+      <button id="send" type="button">بنێرە</button>
+    </div>
+  </div>
+
+  <script>
+    // لێرە URLـێ Proxyـێ خۆ یێ پاراستی دابنێ (نەک API key!)
+    const PROXY_URL = "https://YOUR-WORKER-SUBDOMAIN.workers.dev/api/chat";
+
+    const chatEl = document.getElementById("chat");
+    const promptEl = document.getElementById("prompt");
+    const topicEl = document.getElementById("topic");
+    const sendEl = document.getElementById("send");
+
+    function addMsg(text, cls) {
+      const div = document.createElement("div");
+      div.className = "msg " + cls;
+      div.textContent = text;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+      return div;
+    }
+
+    sendEl.addEventListener("click", async () => {
+      const text = promptEl.value.trim();
+      if (!text) return;
+
+      addMsg("[" + topicEl.value + "] " + text, "user");
+      promptEl.value = "";
+      sendEl.disabled = true;
+      const loading = addMsg("هزر دکەم...", "bot");
+
+      try {
+        const res = await fetch(PROXY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic: topicEl.value, message: text })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "هەڵەیەک د بەرسڤێ دا چێبوو");
+        loading.textContent = data.reply || "بەرسڤ نەهات.";
+      } catch (err) {
+        loading.textContent = "کێشە: " + err.message;
+      } finally {
+        sendEl.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
