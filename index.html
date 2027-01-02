@@ -3,1397 +3,333 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>بۆتێ زیرەک یێ پۆلا ١٢ | کویز و تێگەهشتن ب وێنەی</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>بۆتێ زیرەک یێ پۆلا ١٢</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #04091a;
-      --bg-panel: rgba(11, 21, 52, 0.82);
-      --bg-card: rgba(16, 30, 74, 0.72);
-      --border: rgba(96, 165, 250, 0.24);
-      --border-bright: rgba(56, 189, 248, 0.55);
-      --primary: #38bdf8;
-      --blue-user: #0254d8;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.16);
-      --warning: #fbbf24;
-      --danger: #fb7185;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.14) 0%, transparent 50%),
-        linear-gradient(160deg, #030714 0%, #071233 55%, #04091a 100%);
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.75;
-    }
-
-    /* LOCK SCREEN */
-    #lockScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.35), transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.25), transparent 50%),
-        #030714;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.2rem;
-    }
-
-    .lock-card {
-      width: 100%;
-      max-width: 410px;
-      background: rgba(12, 23, 56, 0.88);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border-bright);
-      border-radius: 24px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .lock-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 1rem;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(37, 99, 235, 0.35));
-      border: 1px solid var(--border-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-    }
-
-    .lock-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 0.35rem;
-      color: #ffffff;
-    }
-
-    .lock-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.3rem;
-    }
-
-    .lock-input {
-      width: 100%;
-      background: rgba(4, 9, 26, 0.88);
-      border: 1px solid var(--border);
-      color: #ffffff;
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-      font-family: 'Fira Code', monospace;
-      font-size: 1rem;
-      text-align: center;
-      letter-spacing: 1px;
-      outline: none;
-      margin-bottom: 0.9rem;
-      transition: 0.2s;
-    }
-
-    .lock-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-    }
-
-    .lock-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #ffffff;
-      border: none;
-      padding: 0.85rem;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .lock-btn:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
-    }
-
-    .lock-error {
-      color: var(--danger);
-      font-size: 0.86rem;
-      margin-top: 0.7rem;
-      min-height: 1.3rem;
-      font-weight: 600;
-    }
-
-    /* MAIN APP */
-    #appWrapper {
-      display: none;
-      flex-direction: column;
-      height: 100vh;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    /* TOP BAR */
-    .topbar {
-      background: rgba(6, 13, 36, 0.9);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.8rem 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .topbar-row1 {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.65rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
-    }
-
-    .brand-text h1 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .brand-text span {
-      font-size: 0.76rem;
-      color: var(--primary);
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
-    .icon-btn {
-      background: rgba(30, 58, 138, 0.35);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 0.38rem 0.72rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.5rem;
-    }
-
-    .ctrl-select {
-      background: rgba(7, 15, 42, 0.92);
-      border: 1px solid var(--border);
-      color: #f1f5f9;
-      padding: 0.45rem 0.6rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      outline: none;
-      width: 100%;
-    }
-
-    .ctrl-select:focus {
-      border-color: var(--primary);
-    }
-
-    /* CHAT AREA */
-    .chat-area {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .msg-row {
-      display: flex;
-      flex-direction: column;
-      max-width: 90%;
-      animation: fadeUp 0.25s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .msg-row.user {
-      align-self: flex-start;
-    }
-
-    .msg-row.bot {
-      align-self: stretch;
-      max-width: 100%;
-    }
-
-    .bubble {
-      padding: 0.95rem 1.1rem;
-      border-radius: 18px;
-      font-size: 0.93rem;
-      word-wrap: break-word;
-    }
-
-    .msg-row.user .bubble {
-      background: linear-gradient(135deg, #0047cc, #0066ff);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #ffffff;
-      border-bottom-right-radius: 6px;
-      box-shadow: 0 8px 24px rgba(0, 80, 220, 0.28);
-    }
-
-    .msg-row.bot .bubble {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      color: #f1f5f9;
-      border-bottom-left-radius: 6px;
-    }
-
-    .msg-meta {
-      font-size: 0.74rem;
-      color: rgba(226, 232, 240, 0.72);
-      margin-bottom: 0.38rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .user-img-preview {
-      max-width: 240px;
-      max-height: 220px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      margin-top: 0.55rem;
-      display: block;
-      object-fit: cover;
-    }
-
-    .msg-actions {
-      display: flex;
-      gap: 0.45rem;
-      margin-top: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 0.26rem 0.72rem;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.76rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* INTERACTIVE QUIZ INSIDE CHAT */
-    .quiz-card-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .quiz-info-box {
-      background: rgba(4, 9, 26, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 0.9rem 1rem;
-    }
-
-    .quiz-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .q-badge {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--primary);
-      padding: 0.15rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .q-score-live {
-      background: var(--accent-soft);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
-      padding: 0.15rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .key-points-list {
-      margin: 0.45rem 1.2rem 0 0;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .q-item {
-      background: rgba(6, 12, 34, 0.76);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.95rem;
-    }
-
-    .q-text {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 0.65rem;
-      color: #ffffff;
-    }
-
-    .q-opts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.5rem;
-    }
-
-    .q-opt-btn {
-      background: rgba(23, 37, 84, 0.68);
-      border: 1px solid rgba(96, 165, 250, 0.25);
-      color: #f1f5f9;
-      padding: 0.62rem 0.85rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      text-align: right;
-      cursor: pointer;
-      transition: 0.18s;
-    }
-
-    .q-opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.16);
-    }
-
-    .q-opt-btn.correct {
-      background: rgba(34, 197, 94, 0.25);
-      border-color: var(--accent);
-      color: #ecfdf5;
-      font-weight: 700;
-    }
-
-    .q-opt-btn.wrong {
-      background: rgba(251, 113, 133, 0.25);
-      border-color: var(--danger);
-      color: #ffe4e6;
-    }
-
-    .q-exp {
-      display: none;
-      margin-top: 0.65rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1);
-      border-right: 3px solid var(--primary);
-      font-size: 0.86rem;
-      color: #e0f2fe;
-    }
-
-    .q-exp.show {
-      display: block;
-    }
-
-    .final-result-banner {
-      display: none;
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.2));
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      border-radius: 14px;
-      padding: 0.95rem 1.1rem;
-      text-align: center;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .final-result-banner.show {
-      display: block;
-    }
-
-    .svg-box {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 0.75rem;
-      margin: 0.65rem 0;
-      overflow-x: auto;
-      text-align: center;
-    }
-
-    /* INPUT BAR */
-    .composer-wrap {
-      background: rgba(6, 13, 36, 0.94);
-      backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
-      padding: 0.75rem 1rem;
-    }
-
-    .quick-actions {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding-bottom: 0.55rem;
-      scrollbar-width: none;
-    }
-
-    .quick-chip {
-      flex: 0 0 auto;
-      background: rgba(30, 58, 138, 0.38);
-      border: 1px solid var(--border);
-      color: #bae6fd;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .quick-chip:hover {
-      border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.2);
-      color: #fff;
-    }
-
-    .pending-img-bar {
-      display: none;
-      align-items: center;
-      gap: 0.7rem;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border-bright);
-      border-radius: 12px;
-      padding: 0.45rem 0.7rem;
-      margin-bottom: 0.55rem;
-      width: fit-content;
-    }
-
-    .pending-img-bar.show {
-      display: flex;
-    }
-
-    .pending-img-bar img {
-      width: 46px;
-      height: 46px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    .remove-img-btn {
-      background: rgba(251, 113, 133, 0.2);
-      color: var(--danger);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      border-radius: 8px;
-      padding: 0.2rem 0.55rem;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.76rem;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: flex-end;
-    }
-
-    .upload-btn {
-      background: rgba(30, 58, 138, 0.45);
-      border: 1px solid var(--border-bright);
-      color: #7dd3fc;
-      height: 48px;
-      padding: 0 0.9rem;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
-
-    .upload-btn:hover {
-      background: rgba(56, 189, 248, 0.2);
-    }
-
-    #msgInput {
-      flex: 1;
-      min-height: 48px;
-      max-height: 130px;
-      resize: none;
-      background: rgba(8, 16, 44, 0.92);
-      border: 1px solid var(--border-bright);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 0.7rem 0.9rem;
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    #msgInput:focus {
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
-    }
-
-    .send-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #ffffff;
-      border: none;
-      height: 48px;
-      padding: 0 1.2rem;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: 0.18s;
-    }
-
-    .send-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .hint-line {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
-      text-align: center;
-    }
-
-    /* MODALS */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: rgba(2, 6, 18, 0.8);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 560px;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: #0b1535;
-      border: 1px solid var(--border-bright);
-      border-radius: 20px;
-      padding: 1.3rem;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
-    }
-
-    .note-item {
-      background: rgba(4, 9, 26, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 720px) {
-      .controls-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .msg-row {
-        max-width: 96%;
-      }
-      .upload-btn span.txt {
-        display: none;
-      }
-      .q-opts {
-        grid-template-columns: 1fr;
-      }
-    }
+      --bg:#04091a; --panel:rgba(12,23,56,.88); --card:rgba(16,30,74,.74);
+      --b:rgba(96,165,250,.25); --bb:rgba(56,189,248,.55); --p:#38bdf8;
+      --ok:#22c55e; --err:#fb7185; --t:#f8fafc; --m:#94a3b8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Vazirmatn',sans-serif;background:radial-gradient(circle at 15% 15%,rgba(37,99,235,.28),transparent 45%),radial-gradient(circle at 85% 20%,rgba(56,189,248,.2),transparent 45%),var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;line-height:1.7}
+    .btn{background:rgba(30,58,138,.4);border:1px solid var(--b);color:#e2e8f0;padding:.4rem .75rem;border-radius:10px;font:600 .8rem/1 'Vazirmatn',sans-serif;cursor:pointer}
+    .btn:hover,.btn-p:hover{border-color:var(--p);color:#fff}
+    .btn-p{background:linear-gradient(135deg,#0ea5e9,#2563eb);border:none;color:#fff;padding:.8rem;border-radius:14px;font:700 .95rem/1 'Vazirmatn',sans-serif;cursor:pointer;width:100%}
+    .inp{width:100%;background:rgba(4,9,26,.9);border:1px solid var(--b);color:#fff;padding:.8rem 1rem;border-radius:14px;font:500 .95rem 'Fira Code',monospace;outline:none}
+    .inp:focus{border-color:var(--p)}
+
+    #lockScreen{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1rem}
+    .lock-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--bb);border-radius:22px;padding:2rem 1.4rem;text-align:center}
+    .lock-card p{color:var(--m);font-size:.9rem;margin:.4rem 0 1.1rem}
+    #lockErr{color:var(--err);font-size:.85rem;min-height:1.2rem;margin-top:.6rem;font-weight:600}
+
+    #app{display:none;flex-direction:column;height:100vh;max-width:1080px;width:100%;margin:0 auto}
+    .top{background:rgba(6,13,36,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--b);padding:.75rem 1rem;position:sticky;top:0;z-index:20}
+    .top-r1{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+    .brand{display:flex;align-items:center;gap:.55rem}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:grid;place-items:center;font-weight:800}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+    select{background:rgba(7,15,42,.95);border:1px solid var(--b);color:#f1f5f9;padding:.45rem .6rem;border-radius:10px;font:.82rem 'Vazirmatn',sans-serif;outline:none}
+
+    .chat{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+    .row{display:flex;flex-direction:column;max-width:92%}
+    .row.user{align-self:flex-start}
+    .row.bot{align-self:stretch;max-width:100%}
+    .bub{padding:.9rem 1.05rem;border-radius:18px;font-size:.92rem;word-break:break-word}
+    .row.user .bub{background:linear-gradient(135deg,#0047cc,#0066ff);border:1px solid rgba(96,165,250,.45)}
+    .row.bot .bub{background:var(--card);border:1px solid var(--b)}
+    .meta{font-size:.74rem;opacity:.75;margin-bottom:.35rem}
+    .uimg{max-width:230px;max-height:210px;border-radius:12px;margin-top:.5rem;display:block;object-fit:cover}
+    .acts{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
+    .mini{background:rgba(15,23,42,.8);border:1px solid var(--b);color:#cbd5e1;padding:.24rem .7rem;border-radius:999px;font:.76rem 'Vazirmatn',sans-serif;cursor:pointer}
+
+    .qbox{background:rgba(4,9,26,.65);border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:.85rem 1rem;margin-bottom:.75rem}
+    .badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.45rem}
+    .badge{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);color:var(--p);padding:.12rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700}
+    .score{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.45);color:#86efac}
+    .qitem{background:rgba(6,12,34,.78);border:1px solid var(--b);border-radius:14px;padding:.9rem;margin-bottom:.65rem}
+    .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.45rem;margin-top:.55rem}
+    .opt{background:rgba(23,37,84,.7);border:1px solid var(--b);color:#f1f5f9;padding:.6rem .8rem;border-radius:10px;text-align:right;font:.87rem 'Vazirmatn',sans-serif;cursor:pointer}
+    .opt.ok{background:rgba(34,197,94,.25);border-color:var(--ok)}
+    .opt.no{background:rgba(251,113,133,.25);border-color:var(--err)}
+    .exp{display:none;margin-top:.6rem;padding:.6rem .8rem;border-radius:10px;background:rgba(56,189,248,.1);border-right:3px solid var(--p);font-size:.85rem}
+    .exp.show,.show{display:block}
+    .svg-box{background:#fff;border-radius:12px;padding:.7rem;margin:.6rem 0;overflow-x:auto;text-align:center}
+
+    .comp{background:rgba(6,13,36,.95);border-top:1px solid var(--b);padding:.7rem 1rem}
+    .chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.5rem}
+    .chip{flex:0 0 auto;background:rgba(30,58,138,.4);border:1px solid var(--b);color:#bae6fd;padding:.28rem .7rem;border-radius:999px;font:.78rem 'Vazirmatn',sans-serif;cursor:pointer}
+    .pending{display:none;align-items:center;gap:.6rem;background:rgba(15,23,42,.9);border:1px solid var(--bb);border-radius:12px;padding:.4rem .65rem;margin-bottom:.5rem;width:fit-content}
+    .pending.show{display:flex}
+    .pending img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+    .in-row{display:flex;gap:.45rem;align-items:flex-end}
+    textarea{flex:1;min-height:46px;max-height:125px;resize:none;background:rgba(8,16,44,.92);border:1px solid var(--bb);color:#fff;border-radius:14px;padding:.68rem .85rem;font:.9rem 'Vazirmatn',sans-serif;outline:none}
+    .send{background:linear-gradient(135deg,#22c55e,#16a34a);border:none;color:#fff;height:46px;padding:0 1.15rem;border-radius:14px;font:700 .9rem 'Vazirmatn',sans-serif;cursor:pointer}
+    .send:disabled{opacity:.55}
+
+    .modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(2,6,18,.82);align-items:center;justify-content:center;padding:1rem}
+    .modal.show{display:flex}
+    .mbox{width:100%;max-width:540px;max-height:84vh;overflow-y:auto;background:#0b1535;border:1px solid var(--bb);border-radius:20px;padding:1.2rem}
+    .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;border-bottom:1px solid var(--b);padding-bottom:.55rem}
+    .note{background:rgba(4,9,26,.75);border:1px solid var(--b);border-radius:12px;padding:.8rem;margin-bottom:.65rem;font-size:.86rem}
+    @media(max-width:720px){.grid4{grid-template-columns:repeat(2,1fr)}.opts{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 
-  <!-- LOCK SCREEN -->
   <div id="lockScreen">
     <div class="lock-card">
-      <div class="lock-icon">🔐</div>
+      <div style="font-size:2rem">🔐</div>
       <h2>بۆتێ زیرەک یێ پۆلا ١٢</h2>
-      <p>بۆ چوونەژوورێ و تاقیکرنان، کۆدێ تایبەت بنڤیسە</p>
-      <input type="password" id="accessCodeInput" class="lock-input" placeholder="کۆدێ چوونەژوورێ..." autocomplete="off" />
-      <button class="lock-btn" onclick="checkAccessCode()">چوونەژوور ⬅</button>
-      <div class="lock-error" id="lockError"></div>
+      <p>کۆدێ چوونەژوورێ بنڤیسە</p>
+      <input id="codeInp" class="inp" type="password" placeholder="کۆد..." />
+      <button class="btn-p" style="margin-top:.8rem" onclick="unlock()">چوونەژوور ⬅</button>
+      <div id="lockErr"></div>
     </div>
   </div>
 
-  <!-- MAIN APP -->
-  <div id="appWrapper">
-    <header class="topbar">
-      <div class="topbar-row1">
+  <div id="app">
+    <header class="top">
+      <div class="top-r1">
         <div class="brand">
-          <div class="brand-logo">12</div>
-          <div class="brand-text">
-            <h1>بۆتێ پۆلا ١٢ (وێنە ➔ کویز و شڕۆڤە)</h1>
-            <span>خولا دووێ 2025-2026 • هەمی بابەت ب بادینی</span>
+          <div class="logo">12</div>
+          <div>
+            <div style="font-weight:800;font-size:1rem">بۆتێ پۆلا ١٢</div>
+            <div style="font-size:.75rem;color:var(--p)">وێنە ➔ کویز و شڕۆڤە</div>
           </div>
         </div>
-        <div class="top-actions">
-          <button class="icon-btn" onclick="openNotebook()">📒 دەفتەر (<span id="noteCount">0</span>)</button>
-          <button class="icon-btn" onclick="openSettings()">⚙️ Worker</button>
-          <button class="icon-btn" onclick="clearChat()">🗑 پاککرن</button>
-          <button class="icon-btn" onclick="lockApp()">🔒 قفل</button>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <button class="btn" onclick="openNotes()">📒 (<span id="nCount">0</span>)</button>
+          <button class="btn" onclick="openCfg()">⚙️ Worker</button>
+          <button class="btn" onclick="resetChat()">🗑</button>
+          <button class="btn" onclick="lock()">🔒</button>
         </div>
       </div>
-
-      <div class="controls-grid">
-        <select id="subjectSelect" class="ctrl-select" title="بابەت">
-          <option value="هەمی بابەتێن پۆلا 12">📚 هەمی بابەتێن پۆلا 12</option>
-          <option value="زیندەوەرزانی (Biology)">🧬 زیندەوەرزانی (Biology)</option>
-          <option value="فیزیا (Physics)">⚡ فیزیا (Physics)</option>
-          <option value="کیمیا (Chemistry)">🧪 کیمیا (Chemistry)</option>
-          <option value="بیرکاری (Mathematics)">📐 بیرکاری (Math)</option>
-          <option value="کوردی (Kurdish)">📖 کوردی (Kurdish)</option>
-          <option value="عەرەبی (Arabic)">🌙 عەرەبی (Arabic)</option>
-          <option value="ئینگلیزی (English)">🔤 ئینگلیزی (English)</option>
-          <option value="پەروەردا ئیسلامی (Islamic)">🕌 پەروەردا ئیسلامی</option>
-          <option value="بنەمایێن پرۆگرامسازیێ ب C#">💻 پرۆگرامسازی ب C#</option>
+      <div class="grid4">
+        <select id="sub">
+          <option>هەمی بابەتێن پۆلا 12</option>
+          <option>زیندەوەرزانی (Biology)</option>
+          <option>فیزیا (Physics)</option>
+          <option>کیمیا (Chemistry)</option>
+          <option>بیرکاری (Mathematics)</option>
+          <option>کوردی (Kurdish)</option>
+          <option>عەرەبی (Arabic)</option>
+          <option>ئینگلیزی (English)</option>
+          <option>پەروەردا ئیسلامی (Islamic)</option>
+          <option>بنەمایێن پرۆگرامسازیێ ب C#</option>
         </select>
-
-        <select id="modeSelect" class="ctrl-select" title="شێواز">
-          <option value="quiz">🎯 کویز + نمرە (ژ وێنەی/تێکستی)</option>
-          <option value="tutor">📖 شڕۆڤە و تێگەهاندن (Tutor)</option>
-          <option value="hint">💡 هینت (بێ بەرسڤا دوماهیێ)</option>
+        <select id="mode">
+          <option value="quiz">🎯 کویز + نمرە</option>
+          <option value="tutor">📖 شڕۆڤە</option>
+          <option value="hint">💡 هینت</option>
         </select>
-
-        <select id="levelSelect" class="ctrl-select" title="ئاست">
-          <option value="وزاری">🏆 ئاست: وزاری</option>
-          <option value="مامناوەند">📘 ئاست: مامناوەند</option>
-          <option value="بنەڕەتی">🌱 ئاست: بنەڕەتی</option>
+        <select id="lvl">
+          <option value="وزاری">🏆 وزاری</option>
+          <option value="مامناوەند">📘 مامناوەند</option>
+          <option value="بنەڕەتی">🌱 بنەڕەتی</option>
         </select>
-
-        <select id="countSelect" class="ctrl-select" title="ژمارا پرسیاران">
-          <option value="5">📝 5 پرسیار</option>
-          <option value="10">📝 10 پرسیار</option>
-          <option value="15">📝 15 پرسیار</option>
+        <select id="cnt">
+          <option value="5">5 پرسیار</option>
+          <option value="10">10 پرسیار</option>
+          <option value="15">15 پرسیار</option>
         </select>
       </div>
     </header>
 
-    <main class="chat-area" id="chatArea"></main>
+    <main class="chat" id="chat"></main>
 
-    <footer class="composer-wrap">
-      <div class="quick-actions">
-        <button class="quick-chip" onclick="quickAction('quiz', 'ئەڤ وێنەیە یان بابەتە بومن بکە کویز و خالێن گرنگ دیار بکە')">🎯 بومن بکە کویز</button>
-        <button class="quick-chip" onclick="quickAction('tutor', 'ئەڤ وێنەیە چییە و چ بابەتە و چ تشتێ گرنگ تێدایە؟')">📖 تێبگەهینە چییە و چ گرنگە</button>
-        <button class="quick-chip" onclick="quickAction('quiz', '10 پرسیارێن وزاری یێن گرنگ ل سەر ڤی بابەتی بۆ من چێکە')">🏆 10 پرسیارێن وزاری</button>
-        <button class="quick-chip" onclick="quickAction('hint', 'تەنێ هینتەکا زیرەک بدە من بۆ شیکارکرنا ئەڤێ پرسیارێ')">💡 هینت بدە</button>
+    <footer class="comp">
+      <div class="chips">
+        <button class="chip" onclick="send('quiz','ئەڤ وێنەیە یان بابەتە بومن بکە کویز')">🎯 بکە کویز</button>
+        <button class="chip" onclick="send('tutor','ئەڤ وێنەیە چییە و چ گرنگە؟')">📖 چییە؟</button>
+        <button class="chip" onclick="send('quiz','10 پرسیارێن وزاری چێکە')">🏆 10 وزاری</button>
+        <button class="chip" onclick="send('hint','هینتەکا کورت بدە')">💡 هینت</button>
       </div>
-
-      <div class="pending-img-bar" id="pendingImgBar">
-        <img id="pendingImgThumb" alt="پێشبینین" />
-        <span style="font-size:0.82rem; color:#cbd5e1;">وێنە ئامادەیە بۆ ناردنێ ✓</span>
-        <button class="remove-img-btn" onclick="clearPendingImage()">✕ لادان</button>
+      <div class="pending" id="pBar">
+        <img id="pThumb" alt="" />
+        <span style="font-size:.8rem">وێنە ئامادەیە</span>
+        <button class="btn" onclick="clearImg()">✕</button>
       </div>
-
-      <div class="input-row">
-        <input type="file" id="imageFileInput" accept="image/*" hidden onchange="handleImagePicked(event)" />
-        <button class="upload-btn" onclick="document.getElementById('imageFileInput').click()" title="وێنە باربکە">
-          📷 <span class="txt">وێنە</span>
-        </button>
-        <textarea id="msgInput" placeholder="وێنەیەکێ باربکە یان پرسیارێ بنڤیسە... (بۆ نموونە: بومن بکە کویز)"></textarea>
-        <button class="send-btn" id="sendBtn" onclick="sendMessage()">بنێرە</button>
+      <div class="in-row">
+        <input type="file" id="fInp" accept="image/*" hidden onchange="pickImg(event)" />
+        <button class="btn" style="height:46px" onclick="fInp.click()">📷</button>
+        <textarea id="msg" placeholder="وێنەیەکێ باربکە یان بنڤیسە..."></textarea>
+        <button class="send" id="sendBtn" onclick="send()">بنێرە</button>
       </div>
-      <div class="hint-line">Enter بۆ ناردنێ • Shift + Enter بۆ دێرا نوو • دشێی راستەوخۆ وێنەیێ پەڕەکی بنێری!</div>
     </footer>
   </div>
 
-  <!-- NOTEBOOK MODAL -->
-  <div class="modal-backdrop" id="notebookModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📒 دەفتەرا من</h3>
-        <button class="icon-btn" onclick="closeModal('notebookModal')">✕ گرتن</button>
-      </div>
-      <div id="notebookList"></div>
+  <div class="modal" id="notesModal">
+    <div class="mbox">
+      <div class="mhead"><h3>📒 دەفتەر</h3><button class="btn" onclick="notesModal.classList.remove('show')">✕</button></div>
+      <div id="notesList"></div>
     </div>
   </div>
 
-  <!-- WORKER SETTINGS MODAL -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>⚙️ ڕێکخستنا لینکێ Workerـێ</h3>
-        <button class="icon-btn" onclick="closeModal('settingsModal')">✕ گرتن</button>
-      </div>
-      <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:0.75rem;">
-        لینکێ Cloudflare Workerـێ خۆ یێ تەمام ل خوارێ دابنێ (وەکی <code style="color:#7dd3fc;">https://proud-butterfly-2fa3.xxxx.workers.dev</code>):
-      </p>
-      <input type="url" id="workerUrlInput" class="lock-input" style="font-size:0.86rem; text-align:left; direction:ltr;" placeholder="https://proud-butterfly-2fa3.xxxx.workers.dev" />
-      <button class="lock-btn" onclick="saveWorkerUrl()">پاشکەفتکرن و تاقیکرن ✓</button>
-      <div id="workerTestMsg" style="margin-top:0.7rem; font-size:0.86rem; text-align:center;"></div>
+  <div class="modal" id="cfgModal">
+    <div class="mbox">
+      <div class="mhead"><h3>⚙️ Worker URL</h3><button class="btn" onclick="cfgModal.classList.remove('show')">✕</button></div>
+      <input id="cfgInp" class="inp" style="text-align:left;direction:ltr" />
+      <button class="btn-p" style="margin-top:.7rem" onclick="saveCfg()">پاشکەفتکرن و تاقیکرن</button>
+      <div id="cfgMsg" style="margin-top:.6rem;font-size:.85rem;text-align:center"></div>
     </div>
   </div>
 
   <script>
-    // ======= CONFIG =======
-    const ACCESS_CODE = "jehad2006";
-    // ⚠️ لینکێ خۆ یێ Cloudflare Worker ل ڤێرێ دابنێ (یان ژ ناڤ ⚙️ Worker ل سەر شاشێ پاشکەفت بکە):
-    const DEFAULT_WORKER_URL = "https://proud-butterfly-2fa3.YOUR-SUBDOMAIN.workers.dev";
+    const CODE = "jehad2006";
+    const DEFAULT_URL = "https://proud-butterfly-2fa3.jihadzz7879.workers.dev";
+    let url = localStorage.getItem("p12_worker_url") || DEFAULT_URL;
+    if (url.includes("YOUR-SUBDOMAIN")) { url = DEFAULT_URL; localStorage.setItem("p12_worker_url", url); }
 
-    let workerUrl = localStorage.getItem("p12_worker_url") || DEFAULT_WORKER_URL;
-    let chatHistory = [];
-    let pendingImage = null; // { mimeType, data, dataUrl }
+    let hist = [], imgData = null, busy = false;
     let notes = JSON.parse(localStorage.getItem("p12_notes") || "[]");
-    let isBusy = false;
 
-    // ======= LOCK SCREEN =======
-    function initAuth() {
-      if (sessionStorage.getItem("p12_unlocked") === "1") {
-        unlockUI();
-      }
-      document.getElementById("accessCodeInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") checkAccessCode();
-      });
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const timeNow = () => new Date().toLocaleTimeString("en-US", {hour:"2-digit",minute:"2-digit"});
+    const scrollEnd = () => { chat.scrollTop = chat.scrollHeight; };
+
+    function unlock() {
+      if (codeInp.value.trim() === CODE) {
+        sessionStorage.setItem("p12_ok", "1");
+        lockScreen.style.display = "none"; app.style.display = "flex";
+        nCount.textContent = notes.length;
+        if (!chat.children.length) addBot("سڵاڤ! 🎓 وێنەیێ پەڕەکی ب 📷 باربکە یان بنڤیسە **بومن بکە کویز**.", sub.value);
+      } else lockErr.textContent = "کۆد خەلەتە!";
     }
+    function lock() { sessionStorage.removeItem("p12_ok"); app.style.display = "none"; lockScreen.style.display = "flex"; codeInp.value = ""; }
+    if (sessionStorage.getItem("p12_ok") === "1") unlock();
+    codeInp.addEventListener("keydown", e => e.key === "Enter" && unlock());
 
-    function checkAccessCode() {
-      const val = document.getElementById("accessCodeInput").value.trim();
-      const err = document.getElementById("lockError");
-      if (val === ACCESS_CODE) {
-        sessionStorage.setItem("p12_unlocked", "1");
-        err.textContent = "";
-        unlockUI();
-      } else {
-        err.textContent = "کۆد خەلەتە! کۆدێ دروست بنڤیسە.";
-      }
-    }
-
-    function lockApp() {
-      sessionStorage.removeItem("p12_unlocked");
-      document.getElementById("appWrapper").style.display = "none";
-      document.getElementById("lockScreen").style.display = "flex";
-      document.getElementById("accessCodeInput").value = "";
-    }
-
-    function unlockUI() {
-      document.getElementById("lockScreen").style.display = "none";
-      document.getElementById("appWrapper").style.display = "flex";
-      updateNoteCount();
-      if (document.getElementById("chatArea").children.length === 0) {
-        addWelcomeMessage();
-      }
-    }
-
-    function addWelcomeMessage() {
-      addBotTextMessage(
-        "سڵاڤ قوتابیێ هێژا! 🎓\n" +
-        "دشێی هەر **وێنەیەکێ** پەڕێ کتێبێ یان پرسیارێ ب 📷 باربکەی و بێژی **«بومن بکە کویز»** یان **«تێبگەهینە چییە»**:\n" +
-        "• ئێکسەر دێ بۆ تە کەمە **کویزێ ئینتەرئەکتیڤ** و **نمرێ** بۆ تە دانم.\n" +
-        "• دێ دیار کەم کا **چ بابەتە** و **چ تشتێ گرنگ یێ وزاری** تێدایە!",
-        "هەمی بابەتێن پۆلا 12"
-      );
-    }
-
-    // ======= WORKER SETTINGS =======
-    function openSettings() {
-      document.getElementById("workerUrlInput").value = workerUrl;
-      document.getElementById("workerTestMsg").textContent = "";
-      document.getElementById("settingsModal").classList.add("show");
-    }
-
-    async function saveWorkerUrl() {
-      const val = document.getElementById("workerUrlInput").value.trim().replace(/\/+$/, "");
-      const msg = document.getElementById("workerTestMsg");
-      if (!val.startsWith("http")) {
-        msg.style.color = "#fb7185";
-        msg.textContent = "تکایە لینکەکێ دروست بنڤیسە کو ب https:// دەست پێ بکەت.";
-        return;
-      }
-      workerUrl = val;
-      localStorage.setItem("p12_worker_url", val);
-      msg.style.color = "#38bdf8";
-      msg.textContent = "تاقیکرنا پەیوەندیێ دهێتە کرن...";
+    function openCfg() { cfgInp.value = url; cfgMsg.textContent = ""; cfgModal.classList.add("show"); }
+    async function saveCfg() {
+      const v = cfgInp.value.trim().replace(/\/+$/, "");
+      if (!v.startsWith("http")) return cfgMsg.textContent = "لینکێ https:// بنڤیسە";
+      url = v; localStorage.setItem("p12_worker_url", v);
+      cfgMsg.textContent = "تاقیکرن...";
       try {
-        const res = await fetch(workerUrl);
-        const data = await res.json();
-        if (data && data.ok) {
-          msg.style.color = "#34d399";
-          msg.textContent = "پەیوەندی ب سەرکەفتی هاتە گرێدان! ✓";
-          setTimeout(() => closeModal("settingsModal"), 900);
-        } else {
-          msg.style.color = "#fbbf24";
-          msg.textContent = "لینک هاتە پاشکەفتکرن بەلێ بەرسڤ نە ئاسایی بوو.";
-        }
-      } catch {
-        msg.style.color = "#fb7185";
-        msg.textContent = "پەیوەندی ب ڤی لینکی نەهاتە کرن! Deployـێ Cloudflare بپشکنە.";
-      }
+        const d = await (await fetch(url)).json();
+        cfgMsg.textContent = d?.ok ? "باشە ✓" : "بەرسڤ نە ئاساییە";
+        if (d?.ok) setTimeout(() => cfgModal.classList.remove("show"), 700);
+      } catch { cfgMsg.textContent = "پەیوەندی چێنەبوو"; }
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("show");
-    }
-
-    // ======= IMAGE UPLOAD & COMPRESSION =======
-    function handleImagePicked(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      compressImageFile(file);
-      event.target.value = "";
-    }
-
-    function compressImageFile(file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 1280;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
-          const base64 = dataUrl.split(",")[1];
-          pendingImage = { mimeType: "image/jpeg", data: base64, dataUrl };
-          document.getElementById("pendingImgThumb").src = dataUrl;
-          document.getElementById("pendingImgBar").classList.add("show");
+    function compress(file) {
+      const r = new FileReader();
+      r.onload = e => {
+        const im = new Image();
+        im.onload = () => {
+          let w = im.width, h = im.height, m = 1280;
+          if (w > m || h > m) { w > h ? (h = Math.round(h*m/w), w = m) : (w = Math.round(w*m/h), h = m); }
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(im, 0, 0, w, h);
+          const dataUrl = c.toDataURL("image/jpeg", .84);
+          imgData = { mimeType: "image/jpeg", data: dataUrl.split(",")[1], dataUrl };
+          pThumb.src = dataUrl; pBar.classList.add("show");
         };
-        img.src = e.target.result;
+        im.src = e.target.result;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(file);
     }
-
-    function clearPendingImage() {
-      pendingImage = null;
-      document.getElementById("pendingImgBar").classList.remove("show");
-      document.getElementById("pendingImgThumb").src = "";
-    }
-
-    // Paste image directly from clipboard
-    document.addEventListener("paste", (e) => {
-      const items = e.clipboardData && e.clipboardData.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith("image/")) {
-          const file = item.getAsFile();
-          if (file) compressImageFile(file);
-          break;
-        }
-      }
+    const pickImg = e => e.target.files?.[0] && (compress(e.target.files[0]), e.target.value = "");
+    const clearImg = () => { imgData = null; pBar.classList.remove("show"); };
+    document.addEventListener("paste", e => {
+      for (const it of e.clipboardData?.items || []) if (it.type.startsWith("image/")) { compress(it.getAsFile()); break; }
     });
 
-    // ======= CHAT HELPERS =======
-    function getTime() {
-      return new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    function fmt(t) {
+      const svgs = [];
+      let s = t.replace(/```svg\s*([\s\S]*?)```/gi, (_, g) => (svgs.push(`<div class="svg-box">${g.replace(/<script[\s\S]*?<\/script>/gi,"")}</div>`), `@@S${svgs.length-1}@@`));
+      s = esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
+      svgs.forEach((h, i) => s = s.replace(`@@S${i}@@`, h));
+      return s;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function addUser(txt, src, s) {
+      const r = document.createElement("div"); r.className = "row user";
+      r.innerHTML = `<div class="bub"><div class="meta">${esc(s)} • ${timeNow()}</div>${txt ? esc(txt).replace(/\n/g,"<br>") : ""}${src ? `<img class="uimg" src="${src}">` : ""}</div>`;
+      chat.appendChild(r); scrollEnd();
     }
 
-    function formatBotReply(text) {
-      // Extract ```svg ... ``` blocks safely
-      const svgBlocks = [];
-      let safe = text.replace(/```svg\s*([\s\S]*?)```/gi, (_, svgCode) => {
-        const cleanSvg = svgCode.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
-        svgBlocks.push(`<div class="svg-box">${cleanSvg}</div>`);
-        return `@@SVG_BLOCK_${svgBlocks.length - 1}@@`;
-      });
-
-      safe = escapeHtml(safe);
-      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-      safe = safe.replace(/`([^`]+)`/g, '<code style="background:rgba(56,189,248,0.16);padding:2px 6px;border-radius:6px;font-family:Fira Code,monospace;direction:ltr;display:inline-block;">$1</code>');
-      safe = safe.replace(/\n/g, "<br>");
-
-      svgBlocks.forEach((html, i) => {
-        safe = safe.replace(`@@SVG_BLOCK_${i}@@`, html);
-      });
-      return safe;
+    function addBot(txt, s) {
+      const r = document.createElement("div"); r.className = "row bot";
+      r.innerHTML = `<div class="bub"><div class="meta">بۆت • ${esc(s)} • ${timeNow()}</div><div>${fmt(txt)}</div><div class="acts"><button class="mini" onclick="navigator.clipboard.writeText(${JSON.stringify(txt)})">کۆپی</button><button class="mini" onclick="addNote(${JSON.stringify(s)},${JSON.stringify(txt)})">دەفتەر</button></div></div>`;
+      chat.appendChild(r); scrollEnd(); return r;
     }
 
-    function scrollBottom() {
-      const area = document.getElementById("chatArea");
-      area.scrollTop = area.scrollHeight;
-    }
+    function addQuiz(q, s) {
+      const total = q.questions.length; let score = 0, done = 0;
+      const r = document.createElement("div"); r.className = "row bot";
+      const bub = document.createElement("div"); bub.className = "bub";
+      bub.innerHTML = `<div class="qbox"><div class="badges"><span class="badge">${esc(q.subject||s)}</span><span class="badge">${esc(q.topic||"کویز")}</span><span class="badge score" id="sc_${Date.now()}">0 / ${total}</span></div>${q.summary ? `<p>${esc(q.summary)}</p>` : ""}${q.importantPoints?.length ? `<ul style="margin:.4rem 1.1rem 0 0">${q.importantPoints.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>`;
+      const scEl = bub.querySelector(".score");
 
-    function addUserMessage(text, imgUrl, subject) {
-      const area = document.getElementById("chatArea");
-      const row = document.createElement("div");
-      row.className = "msg-row user";
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-
-      const meta = document.createElement("div");
-      meta.className = "msg-meta";
-      meta.textContent = `${subject} • ${getTime()}`;
-      bubble.appendChild(meta);
-
-      if (text) {
-        const p = document.createElement("div");
-        p.innerHTML = escapeHtml(text).replace(/\n/g, "<br>");
-        bubble.appendChild(p);
-      }
-
-      if (imgUrl) {
-        const img = document.createElement("img");
-        img.className = "user-img-preview";
-        img.src = imgUrl;
-        bubble.appendChild(img);
-      }
-
-      row.appendChild(bubble);
-      area.appendChild(row);
-      scrollBottom();
-    }
-
-    function addBotTextMessage(text, subject) {
-      const area = document.getElementById("chatArea");
-      const row = document.createElement("div");
-      row.className = "msg-row bot";
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-
-      const meta = document.createElement("div");
-      meta.className = "msg-meta";
-      meta.textContent = `بۆتێ پۆلا 12 • ${subject} • ${getTime()}`;
-      bubble.appendChild(meta);
-
-      const content = document.createElement("div");
-      content.innerHTML = formatBotReply(text);
-      bubble.appendChild(content);
-
-      const actions = document.createElement("div");
-      actions.className = "msg-actions";
-
-      const copyBtn = document.createElement("button");
-      copyBtn.className = "mini-btn";
-      copyBtn.textContent = "کۆپی";
-      copyBtn.onclick = () => {
-        navigator.clipboard.writeText(text);
-        copyBtn.textContent = "کۆپی بوو ✓";
-        setTimeout(() => (copyBtn.textContent = "کۆپی"), 1300);
-      };
-
-      const saveBtn = document.createElement("button");
-      saveBtn.className = "mini-btn";
-      saveBtn.textContent = "ببە دەفتەرێ";
-      saveBtn.onclick = () => {
-        saveNote(subject, text);
-        saveBtn.textContent = "هاتە پاشکەفتکرن ✓";
-      };
-
-      actions.appendChild(copyBtn);
-      actions.appendChild(saveBtn);
-      bubble.appendChild(actions);
-
-      row.appendChild(bubble);
-      area.appendChild(row);
-      scrollBottom();
-      return row;
-    }
-
-    function addBotQuizMessage(quiz, subjectLabel) {
-      const area = document.getElementById("chatArea");
-      const row = document.createElement("div");
-      row.className = "msg-row bot";
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-
-      const meta = document.createElement("div");
-      meta.className = "msg-meta";
-      meta.textContent = `کویزێ زیرەک • ${quiz.subject || subjectLabel} • ${getTime()}`;
-      bubble.appendChild(meta);
-
-      const wrap = document.createElement("div");
-      wrap.className = "quiz-card-wrap";
-
-      // Info Box: Subject + Topic + Summary + Important Points
-      const infoBox = document.createElement("div");
-      infoBox.className = "quiz-info-box";
-
-      const totalQ = quiz.questions.length;
-      let score = 0;
-      let answeredCount = 0;
-
-      const badges = document.createElement("div");
-      badges.className = "quiz-badges";
-      badges.innerHTML = `
-        <span class="q-badge">📚 ${escapeHtml(quiz.subject || subjectLabel)}</span>
-        <span class="q-badge">📌 ${escapeHtml(quiz.topic || "کویز")}</span>
-      `;
-      const scoreBadge = document.createElement("span");
-      scoreBadge.className = "q-score-live";
-      scoreBadge.textContent = `نمرە: 0 / ${totalQ}`;
-      badges.appendChild(scoreBadge);
-      infoBox.appendChild(badges);
-
-      if (quiz.summary) {
-        const sumP = document.createElement("p");
-        sumP.style.fontSize = "0.9rem";
-        sumP.innerHTML = `<strong>📖 ئەڤە چییە؟</strong> ${escapeHtml(quiz.summary)}`;
-        infoBox.appendChild(sumP);
-      }
-
-      if (Array.isArray(quiz.importantPoints) && quiz.importantPoints.length > 0) {
-        const kpTitle = document.createElement("div");
-        kpTitle.style.cssText = "margin-top:0.5rem; font-weight:700; color:#fbbf24; font-size:0.88rem;";
-        kpTitle.textContent = "⭐ خالێن ژ هەمییان گرنگتر:";
-        infoBox.appendChild(kpTitle);
-
-        const ul = document.createElement("ul");
-        ul.className = "key-points-list";
-        quiz.importantPoints.forEach((pt) => {
-          const li = document.createElement("li");
-          li.textContent = pt;
-          ul.appendChild(li);
-        });
-        infoBox.appendChild(ul);
-      }
-
-      wrap.appendChild(infoBox);
-
-      const finalBanner = document.createElement("div");
-      finalBanner.className = "final-result-banner";
-
-      // Render Questions
-      quiz.questions.forEach((qObj, qIdx) => {
-        const qItem = document.createElement("div");
-        qItem.className = "q-item";
-
-        const qTitle = document.createElement("div");
-        qTitle.className = "q-text";
-        qTitle.textContent = `${qIdx + 1}. ${qObj.question}`;
-        qItem.appendChild(qTitle);
-
-        const optsGrid = document.createElement("div");
-        optsGrid.className = "q-opts";
-
-        const expBox = document.createElement("div");
-        expBox.className = "q-exp";
-        expBox.innerHTML = `<strong>💡 ڕوونکرن:</strong> ${escapeHtml(qObj.explanation || "")}`;
-
+      q.questions.forEach((it, i) => {
+        const box = document.createElement("div"); box.className = "qitem";
+        box.innerHTML = `<div style="font-weight:700">${i+1}. ${esc(it.question)}</div><div class="opts"></div><div class="exp">💡 ${esc(it.explanation||"")}</div>`;
+        const opts = box.querySelector(".opts"), exp = box.querySelector(".exp");
         let locked = false;
-        (qObj.options || []).forEach((optText, optIdx) => {
-          const btn = document.createElement("button");
-          btn.className = "q-opt-btn";
-          btn.textContent = `${String.fromCharCode(65 + optIdx)}) ${optText}`;
-          btn.onclick = () => {
-            if (locked) return;
-            locked = true;
-            answeredCount++;
-            const allBtns = optsGrid.querySelectorAll(".q-opt-btn");
-            allBtns.forEach((b) => (b.disabled = true));
-
-            if (optIdx === Number(qObj.correctIndex)) {
-              btn.classList.add("correct");
-              score++;
-            } else {
-              btn.classList.add("wrong");
-              if (allBtns[Number(qObj.correctIndex)]) {
-                allBtns[Number(qObj.correctIndex)].classList.add("correct");
-              }
-            }
-
-            scoreBadge.textContent = `نمرە: ${score} / ${totalQ}`;
-            expBox.classList.add("show");
-
-            if (answeredCount === totalQ) {
-              const pct = Math.round((score / totalQ) * 100);
-              let grade = "پێتڤی ب پێداچوونێ یە 📚";
-              if (pct >= 90) grade = "نایاب 🌟";
-              else if (pct >= 75) grade = "گەلەک باش 👏";
-              else if (pct >= 50) grade = "باشە 👍";
-
-              finalBanner.innerHTML = `ئەنجامێ دوماهیێ: <strong>${score} ژ ${totalQ} (${pct}%)</strong> — ئاست: ${grade}`;
-              finalBanner.classList.add("show");
-              scrollBottom();
+        (it.options||[]).forEach((o, oi) => {
+          const b = document.createElement("button"); b.className = "opt"; b.textContent = `${String.fromCharCode(65+oi)}) ${o}`;
+          b.onclick = () => {
+            if (locked) return; locked = true; done++;
+            opts.querySelectorAll(".opt").forEach(x => x.disabled = true);
+            if (oi === +it.correctIndex) { b.classList.add("ok"); score++; }
+            else { b.classList.add("no"); opts.children[+it.correctIndex]?.classList.add("ok"); }
+            scEl.textContent = `${score} / ${total}`; exp.classList.add("show");
+            if (done === total) {
+              const res = document.createElement("div"); res.className = "qbox"; res.style.textAlign = "center";
+              res.innerHTML = `<strong>ئەنجام: ${score} ژ ${total} (${Math.round(score/total*100)}%)</strong>`;
+              bub.appendChild(res); scrollEnd();
             }
           };
-          optsGrid.appendChild(btn);
+          opts.appendChild(b);
         });
-
-        qItem.appendChild(optsGrid);
-        qItem.appendChild(expBox);
-        wrap.appendChild(qItem);
+        bub.appendChild(box);
       });
-
-      wrap.appendChild(finalBanner);
-      bubble.appendChild(wrap);
-
-      // Save Quiz Summary to Notebook button
-      const actions = document.createElement("div");
-      actions.className = "msg-actions";
-      const saveBtn = document.createElement("button");
-      saveBtn.className = "mini-btn";
-      saveBtn.textContent = "کویز و خالێن گرنگ ببە دەفتەرێ";
-      saveBtn.onclick = () => {
-        const textSummary =
-          `${quiz.subject || subjectLabel} - ${quiz.topic || ""}\n` +
-          `${quiz.summary || ""}\n` +
-          (quiz.importantPoints || []).map((p) => `• ${p}`).join("\n");
-        saveNote(quiz.subject || subjectLabel, textSummary);
-        saveBtn.textContent = "هاتە پاشکەفتکرن ✓";
-      };
-      actions.appendChild(saveBtn);
-      bubble.appendChild(actions);
-
-      row.appendChild(bubble);
-      area.appendChild(row);
-      scrollBottom();
+      r.appendChild(bub); chat.appendChild(r); scrollEnd();
     }
 
-    // ======= SEND MESSAGE =======
-    function quickAction(forcedMode, promptText) {
-      document.getElementById("modeSelect").value = forcedMode;
-      const input = document.getElementById("msgInput");
-      if (!input.value.trim()) {
-        input.value = promptText;
-      }
-      sendMessage();
-    }
+    async function send(forcedMode, preset) {
+      if (busy) return;
+      let m = forcedMode || mode.value;
+      const txt = (preset || msg.value).trim();
+      if (!txt && !imgData) return;
+      if (/(كويز|کویز|تاقیکرن|quiz)/i.test(txt)) { m = "quiz"; mode.value = "quiz"; }
 
-    async function sendMessage() {
-      if (isBusy) return;
+      const imgSend = imgData ? { mimeType: imgData.mimeType, data: imgData.data } : null;
+      const prev = imgData?.dataUrl || null;
+      addUser(txt || "📷 وێنە", prev, sub.value);
+      if (!preset) msg.value = ""; clearImg();
 
-      if (workerUrl.includes("YOUR-SUBDOMAIN")) {
-        openSettings();
-        return;
-      }
-
-      const input = document.getElementById("msgInput");
-      const rawText = input.value.trim();
-      const subject = document.getElementById("subjectSelect").value;
-      let mode = document.getElementById("modeSelect").value;
-      const level = document.getElementById("levelSelect").value;
-      const questionCount = Number(document.getElementById("countSelect").value);
-
-      if (!rawText && !pendingImage) return;
-
-      // Auto-detect quiz request in Kurdish/English text
-      if (/(كويز|کویز|تاقیکرن|quiz)/i.test(rawText)) {
-        mode = "quiz";
-        document.getElementById("modeSelect").value = "quiz";
-      }
-
-      const imageToSend = pendingImage
-        ? { mimeType: pendingImage.mimeType, data: pendingImage.data }
-        : null;
-      const previewUrl = pendingImage ? pendingImage.dataUrl : null;
-
-      addUserMessage(
-        rawText || (mode === "quiz" ? "📷 وێنە هاتە ناردن (بومن بکە کویز)" : "📷 وێنە هاتە ناردن"),
-        previewUrl,
-        subject
-      );
-
-      input.value = "";
-      clearPendingImage();
-
-      isBusy = true;
-      const sendBtn = document.getElementById("sendBtn");
-      sendBtn.disabled = true;
-      sendBtn.textContent = "چاڤەڕێ بە...";
-
-      const loadingRow = addBotTextMessage("⏳ بۆت یێ ل سەر خواندنا وێنە و پرسیارێ کار دکەت...", subject);
-
+      busy = true; sendBtn.disabled = true;
+      const wait = addBot("⏳ کار دکەت...", sub.value);
       try {
-        const res = await fetch(workerUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            topic: subject,
-            mode,
-            level,
-            questionCount,
-            message: rawText,
-            image: imageToSend,
-            history: mode === "quiz" ? [] : chatHistory.slice(-10),
-          }),
+        const res = await fetch(url, {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ topic: sub.value, mode: m, level: lvl.value, questionCount: +cnt.value, message: txt, image: imgSend, history: m==="quiz"?[]:hist.slice(-10) })
         });
-
         const data = await res.json().catch(() => ({}));
-        loadingRow.remove();
-
-        if (!res.ok) {
-          addBotTextMessage(`❌ خەلەتی: ${data.error || "HTTP " + res.status}`, subject);
-        } else if (data.quiz && Array.isArray(data.quiz.questions)) {
-          addBotQuizMessage(data.quiz, subject);
-        } else {
-          const reply = data.reply || "چ بەرسڤ نەهاتن.";
-          addBotTextMessage(reply, subject);
-          chatHistory.push({ role: "user", text: rawText || "[Image]" });
-          chatHistory.push({ role: "assistant", text: reply });
+        wait.remove();
+        if (!res.ok) addBot("❌ " + (data.error || res.status), sub.value);
+        else if (data.quiz?.questions) addQuiz(data.quiz, sub.value);
+        else {
+          const rep = data.reply || "بەرسڤ نەهات";
+          addBot(rep, sub.value);
+          hist.push({role:"user",text:txt||"[Image]"},{role:"assistant",text:rep});
         }
-      } catch {
-        loadingRow.remove();
-        addBotTextMessage(
-          "❌ کێشە د پەیوەندییا Workerـێ دا چێبوو؛ ئینتەرنێت یان لینکێ ⚙️ Worker و Deployـێ بپشکنە.",
-          subject
-        );
-      } finally {
-        isBusy = false;
-        sendBtn.disabled = false;
-        sendBtn.textContent = "بنێرە";
-      }
+      } catch { wait.remove(); addBot("❌ کێشە د پەیوەندییا Workerـێ دا", sub.value); }
+      finally { busy = false; sendBtn.disabled = false; }
     }
 
-    function clearChat() {
-      chatHistory = [];
-      document.getElementById("chatArea").innerHTML = "";
-      addWelcomeMessage();
+    function addNote(s, t) { notes.unshift({s,t,d:timeNow()}); localStorage.setItem("p12_notes",JSON.stringify(notes)); nCount.textContent = notes.length; }
+    function openNotes() {
+      notesList.innerHTML = notes.length ? notes.map((n,i)=>`<div class="note"><div style="display:flex;justify-content:space-between;color:var(--p);font-size:.78rem"><span>${esc(n.s)} • ${esc(n.d)}</span><button class="btn" onclick="delNote(${i})">✕</button></div><div>${esc(n.t).replace(/\n/g,"<br>")}</div></div>`).join("") : "<p style='color:var(--m)'>خالییە</p>";
+      notesModal.classList.add("show");
     }
-
-    // ======= NOTEBOOK =======
-    function updateNoteCount() {
-      document.getElementById("noteCount").textContent = notes.length;
-    }
-
-    function saveNote(subject, text) {
-      notes.unshift({ subject, text, time: getTime() });
-      localStorage.setItem("p12_notes", JSON.stringify(notes));
-      updateNoteCount();
-    }
-
-    function openNotebook() {
-      const list = document.getElementById("notebookList");
-      if (notes.length === 0) {
-        list.innerHTML = '<p style="color:#94a3b8;text-align:center;">هێشتا چ تێبینی نەهاتینە پاشکەفتکرن.</p>';
-      } else {
-        list.innerHTML = "";
-        notes.forEach((n, idx) => {
-          const item = document.createElement("div");
-          item.className = "note-item";
-          item.innerHTML = `
-            <div style="display:flex;justify-content:space-between;color:#38bdf8;font-size:0.78rem;margin-bottom:0.35rem;">
-              <span>${escapeHtml(n.subject)} • ${escapeHtml(n.time)}</span>
-              <button class="remove-img-btn" onclick="deleteNote(${idx})">ژێبرن</button>
-            </div>
-            <div>${escapeHtml(n.text).replace(/\n/g, "<br>")}</div>
-          `;
-          list.appendChild(item);
-        });
-      }
-      document.getElementById("notebookModal").classList.add("show");
-    }
-
-    function deleteNote(idx) {
-      notes.splice(idx, 1);
-      localStorage.setItem("p12_notes", JSON.stringify(notes));
-      updateNoteCount();
-      openNotebook();
-    }
-
-    // Enter to Send
-    document.getElementById("msgInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-      }
-    });
-
-    initAuth();
+    function delNote(i) { notes.splice(i,1); localStorage.setItem("p12_notes",JSON.stringify(notes)); nCount.textContent = notes.length; openNotes(); }
+    function resetChat() { hist = []; chat.innerHTML = ""; addBot("هاتە پاککرن.", sub.value); }
+    msg.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
   </script>
 </body>
 </html>
