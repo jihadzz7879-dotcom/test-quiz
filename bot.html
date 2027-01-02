@@ -1436,10 +1436,11 @@
           chatHistory.push({ role: "user", text: rawText || "[Image]" });
           chatHistory.push({ role: "assistant", text: reply });
         }
-      } catch {
+      } catch (err) {
         loadingRow.remove();
+        const detail = err && err.message ? ` (${err.message})` : "";
         addBotTextMessage(
-          "❌ کێشە د پەیوەندییا Workerـێ دا چێبوو؛ ئینتەرنێت یان Deployـێ Cloudflare بپشکنە.",
+          `❌ کێشە د پەیوەندییا Workerـێ دا چێبوو${detail}؛ ئینتەرنێت یان Deployـێ Cloudflare بپشکنە.`,
           subject
         );
       } finally {
